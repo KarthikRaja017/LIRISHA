@@ -30,24 +30,24 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
   };
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-10 sm:py-14 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-slate-900 to-blue-950 p-8 sm:p-12 shadow-2xl border border-slate-800 reveal">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#07152F] via-[#0c2147] to-[#123370] p-8 sm:p-12 shadow-[0_24px_60px_-15px_rgba(7,21,47,0.45)] border border-blue-400/20 reveal">
           {/* Decorative ambient background mesh */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             {/* Title & Subtitle */}
             <div className="text-center lg:text-left max-w-xl">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/80 border border-cyan-400/30 mb-3">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/70 border border-cyan-400/30 mb-3.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
                 Zero Risk Free Trial
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
                 {title}
               </h2>
-              <p className="mt-2 text-sm text-slate-300">
+              <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
                 Send us 5 sample images to calibrate styles and test our turnaround without any upfront commitment.
               </p>
             </div>

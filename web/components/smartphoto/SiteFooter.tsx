@@ -23,10 +23,7 @@ const defaultQuickLinks: FooterLinkItem[] = [
   { id: 'ql-4', label: 'Pricing & Packages', url: '/pricing' },
   { id: 'ql-5', label: 'Contact Us', url: '/contact-us' },
   { id: 'ql-6', label: 'Client & Admin Portal', url: '/login' },
-  { id: 'ql-7', label: 'Studio Blog', url: '/blog' },
-  { id: 'ql-8', label: 'Case Studies', url: '/case-study' },
-  { id: 'ql-9', label: 'Testimonials', url: '/testimonials' },
-  { id: 'ql-10', label: 'Privacy Policy', url: '/privacy-policy' },
+  { id: 'ql-7', label: 'Privacy Policy', url: '/privacy-policy' },
 ];
 
 const defaultFeatureLinks: FooterLinkItem[] = [

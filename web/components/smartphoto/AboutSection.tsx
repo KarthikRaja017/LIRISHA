@@ -44,17 +44,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
   ];
 
   return (
-    <section className="py-20 lg:py-28 bg-gradient-to-b from-white via-slate-50/50 to-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 lg:py-28 bg-gradient-to-b from-white via-slate-50/60 to-white overflow-hidden relative">
+      {/* Subtle architectural background glow */}
+      <div className="absolute top-20 left-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-0 w-96 h-96 bg-cyan-100/35 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Narrative */}
           <div className="lg:col-span-6 space-y-6 reveal">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50/90 border border-blue-200/70 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
               <span>Who We Are</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.14]">
               {heading}
             </h2>
 
@@ -66,10 +70,26 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
               {para2}
             </p>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            {/* Studio Assurance Strip */}
+            <div className="grid grid-cols-3 gap-3 py-4 px-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+              <div>
+                <div className="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">99.4%</div>
+                <div className="text-[11px] font-semibold text-slate-500">First-Pass QA</div>
+              </div>
+              <div className="border-x border-slate-200/80 px-3">
+                <div className="text-lg sm:text-xl font-extrabold text-blue-600 tabular-nums">24/7</div>
+                <div className="text-[11px] font-semibold text-slate-500">Global Shifts</div>
+              </div>
+              <div className="pl-1">
+                <div className="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">5 Free</div>
+                <div className="text-[11px] font-semibold text-slate-500">Sample Edits</div>
+              </div>
+            </div>
+
+            <div className="pt-1 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/about-us"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-slate-900 hover:bg-blue-600 transition-colors shadow-md"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-slate-900 hover:bg-blue-600 transition-all duration-200 shadow-md hover:-translate-y-0.5 active:scale-[0.97]"
               >
                 <span>Learn More About Us</span>
                 <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -77,7 +97,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
 
               <Link
                 href="/contact-us"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 hover:border-blue-300 transition-all duration-200 shadow-2xs active:scale-[0.97]"
               >
                 <span>Request Sample Batch</span>
               </Link>
@@ -85,19 +105,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
           </div>
 
           {/* Right Column: Trust Pillars Bento Grid */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal-group">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 reveal-group">
             {pillars.map((pillar, idx) => (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all duration-200 group reveal-card"
+                className="relative overflow-hidden p-6 rounded-2xl bg-white border border-slate-200/85 shadow-[0_6px_24px_-8px_rgba(7,21,47,0.06)] hover:shadow-[0_18px_40px_-10px_rgba(18,101,232,0.14)] hover:border-blue-300 transition-all duration-200 hover:-translate-y-1 group reveal-card"
               >
-                <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 text-lg mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-200">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100/90 flex items-center justify-center text-blue-600 text-lg mb-4 group-hover:from-blue-600 group-hover:to-indigo-600 group-hover:text-white group-hover:border-transparent transition-all duration-200 shadow-2xs">
                   <i className={pillar.icon} />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 mb-1.5">
+                <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition-colors">
                   {pillar.title}
                 </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed">
                   {pillar.desc}
                 </p>
               </div>

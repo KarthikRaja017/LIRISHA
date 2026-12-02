@@ -449,9 +449,9 @@ export const AboutUsContent: React.FC = () => {
             Listen to What <span className="hover">Our <br />Clients</span> Have to Say About Us.
           </h2>
           <Link
-            href="/testimonials"
+            href="/contact-us"
             className="btn round-button read-more-button"
-            title="See More Reviews"
+            title="Request Free Trial"
           >
             See More Reviews
           </Link>
@@ -584,9 +584,9 @@ export const AboutUsContent: React.FC = () => {
                 Photo Editing <span className="hover">Case Study</span>
               </h2>
               <Link
-                href="/case-study/"
+                href="/sample-images"
                 className="btn round-button read-more-button"
-                title="See More Success Stories"
+                title="View Sample Portfolio"
               >
                 See More Success Stories
               </Link>
@@ -618,7 +618,7 @@ export const AboutUsContent: React.FC = () => {
                 <div className="cs-heading-inner-service">
                   <span className="cs-tab2">Image Editing</span>
                   <h3 className="cs-title-inner-service">
-                    <Link href="/case-study/automobile-image-clipping">
+                    <Link href="/image-manipulation/car-image-clipping">
                       UK&apos;s Largest Automotive Seller Clips 5000 Images with SPE&apos;s Image
                       Clipping Support
                     </Link>
@@ -627,7 +627,7 @@ export const AboutUsContent: React.FC = () => {
                     The Client: An Enduring Symbol of Successful Car Sales
                   </p>
                   <Link
-                    href="/case-study/automobile-image-clipping"
+                    href="/image-manipulation/car-image-clipping"
                     className="cs-button"
                   >
                     VIEW NOW &#129030;

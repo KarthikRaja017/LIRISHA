@@ -28,7 +28,7 @@ const defaultCaseStudies: CaseStudyItem[] = [
     alt: "15K Edited Images Delivered to French Studio as Part of Continuous Engagement Project",
     title: "15,000+ Commercial Assets Delivered to Paris Studio",
     desc: "A French visual studio servicing 500+ luxury brands required overnight scaling without sacrificing retouching fidelity.",
-    link: "/case-study/image-clipping-for-design-agency",
+    link: "/sample-images",
   },
   {
     id: 2,
@@ -36,7 +36,7 @@ const defaultCaseStudies: CaseStudyItem[] = [
     alt: "Aerial Videography Company in the UK Outsources Drone Imaging Stitching",
     title: "Drone Imaging & 360 Panorama Stitching for UK Studio",
     desc: "Seamless 360-degree aerial panorama stitching and color grading for high-end architectural real estate marketing.",
-    link: "/case-study/real-estate-studio-scaling-sweden",
+    link: "/sample-images",
   },
   {
     id: 3,
@@ -44,9 +44,11 @@ const defaultCaseStudies: CaseStudyItem[] = [
     alt: "Image Clipping for a Leading US-Based Tech Firm To Enhance Their Product Catalog",
     title: "E-Commerce Catalog Clipping for US Tech Firm",
     desc: "Complex multi-path clipping and vector masking across 4,000 technical hardware components with 99.8% first-pass approval.",
-    link: "/case-study/automobile-image-clipping",
+    link: "/sample-images",
   },
 ];
+
+const highlightMetrics = ["15,000+ Assets", "360° Aerial Stitching", "99.8% First-Pass QA"];
 
 export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData }) => {
   const heading = initialData?.heading || "Photo Editing Success Stories";
@@ -56,35 +58,37 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
   return (
     <section className="py-20 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-header">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-header">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60 mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/70 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-              <span>Proven Case Studies</span>
+              <span>Proven Client Outcomes</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
               {heading}
             </h2>
           </div>
 
           <Link
-            href="/case-study"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors shrink-0"
+            href="/sample-images"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-100 hover:bg-blue-600 hover:text-white transition-all duration-200 active:scale-[0.97] shrink-0"
           >
-            <span>Explore All Case Studies</span>
+            <span>Explore Sample Gallery</span>
             <i className="fa-solid fa-arrow-right text-[10px]" />
           </Link>
         </div>
 
         {/* 3-Column Modern Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal-group">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 reveal-group">
           {caseStudies.map((study, idx) => {
-            const cleanLink = study.link ? study.link.replace(/\.php$/, "") : "/case-study";
+            const rawLink = study.link ? study.link.replace(/\.php$/, "") : "/sample-images";
+            const cleanLink = rawLink.includes("case-study") ? "/sample-images" : rawLink;
+            const badge = highlightMetrics[idx % highlightMetrics.length];
             return (
               <div
                 key={study.id || idx}
-                className="group flex flex-col justify-between bg-white rounded-3xl p-5 border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-blue-300 transition-all duration-300 hover:-translate-y-1 reveal-card"
+                className="group flex flex-col justify-between bg-white rounded-3xl p-5 border border-slate-200/85 shadow-[0_6px_24px_-8px_rgba(7,21,47,0.06)] hover:shadow-[0_22px_45px_-12px_rgba(18,101,232,0.16)] hover:border-blue-300 transition-all duration-300 hover:-translate-y-1 reveal-card"
               >
                 <div>
                   <div className="relative overflow-hidden rounded-2xl aspect-[16/10] bg-slate-100 mb-5 shadow-inner img-reveal-container">
@@ -97,9 +101,12 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
                         target.src = "/images/homepage/case-study-1.webp";
                       }}
                     />
+                    <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[10.5px] font-bold tracking-wide border border-white/15">
+                      {badge}
+                    </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-3">
+                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2.5">
                     {study.title}
                   </h3>
 
@@ -110,9 +117,9 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
 
                 <Link
                   href={cleanLink}
-                  className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 group-hover:text-blue-700 pt-3 border-t border-slate-100"
+                  className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-blue-600 group-hover:text-blue-700 pt-3.5 border-t border-slate-100"
                 >
-                  <span>Read Case Study</span>
+                  <span>View Portfolio Samples</span>
                   <i className="fa-solid fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-1" />
                 </Link>
               </div>

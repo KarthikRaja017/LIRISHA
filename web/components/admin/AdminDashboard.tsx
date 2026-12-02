@@ -264,27 +264,6 @@ export default function AdminDashboard() {
       badge: `${gallery.length} Tabs`,
     },
     {
-      id: 'testimonials',
-      label: 'Testimonials Page',
-      route: '/testimonials',
-      icon: 'fa-comments',
-      badge: `${testimonials.length}`,
-    },
-    {
-      id: 'resources',
-      label: 'Case Studies & Articles',
-      route: '/case-study',
-      icon: 'fa-newspaper',
-      badge: `${resources.filter((r) => r.category !== 'Blog').length}`,
-    },
-    {
-      id: 'blog',
-      label: 'Blog Management',
-      route: '/blog',
-      icon: 'fa-blog',
-      badge: `${resources.filter((r) => r.category === 'Blog' || r.category === 'blog').length} Posts`,
-    },
-    {
       id: 'dropbox',
       label: 'Dropbox Cloud Studio',
       route: 'Cloud Media',

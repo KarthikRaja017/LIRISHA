@@ -45,13 +45,28 @@
 }
 
 :root {
-  --font-plus-jakarta: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-syne: var(--font-plus-jakarta);
-  --font-dm-sans: var(--font-plus-jakarta);
+  --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-dm-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-plus-jakarta: var(--font-dm-sans);
+  --font-inter: var(--font-dm-sans);
+  --font-syne: var(--font-sora);
+
+  /* Design Engineering Easing & Motion Curves */
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-quint: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* ===== UNIVERSAL TYPOGRAPHY: PLUS JAKARTA SANS FOR HEADINGS & BODY ===== */
+/* ===== UNIVERSAL TYPOGRAPHY: SORA (HEADINGS) & DM SANS (BODY & UI) ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(18, 101, 232, 0.16);
+  color: #07152F;
+}
+
 html,
 body,
 p,
@@ -69,8 +84,12 @@ label,
 table,
 td,
 th {
-  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   letter-spacing: -0.01em;
+}
+
+.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands {
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
 }
 
 h1,
@@ -94,9 +113,51 @@ h6,
 .page-title,
 .stastic-head,
 .heading-h2 {
-  font-family: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   font-weight: 700 !important;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+}
+
+/* Tactile Press & Subtle Micro-Interactions Across App */
+a:active,
+button:active {
+  transition-duration: 120ms;
+}
+
+.btn,
+.round-button,
+.btn-brand-primary,
+.btn-brand-secondary {
+  transition: transform 180ms var(--ease-out-expo), box-shadow 200ms var(--ease-out-expo), background-color 180ms ease, border-color 180ms ease !important;
+}
+
+.btn:active,
+.round-button:active,
+.btn-brand-primary:active,
+.btn-brand-secondary:active {
+  transform: scale(0.97) !important;
+}
+
+/* Global Polish for Legacy Inner Pages & Cards */
+.banner-section,
+.spe-inner-banner {
+  position: relative;
+}
+
+.q-process-box,
+.service-list-item,
+.testimonial-box,
+.other-cs-inner-service {
+  border-radius: 20px !important;
+  transition: transform 240ms var(--ease-out-expo), box-shadow 240ms var(--ease-out-expo), border-color 200ms ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .q-process-box:hover,
+  .other-cs-inner-service:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(7, 21, 47, 0.12) !important;
+  }
 }
 
 /* ===== BRAND GLOBAL UTILITIES & LEGACY OVERRIDES ===== */

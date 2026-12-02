@@ -45,18 +45,21 @@ export const CounterSection: React.FC<CounterSectionProps> = ({ initialStats }) 
   const activeStats = initialStats && initialStats.length > 0 ? initialStats : defaultStats;
 
   return (
-    <section className="relative z-20 -mt-6 sm:-mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 reveal-group">
+    <section className="relative z-30 -mt-10 sm:-mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 reveal-group">
         {activeStats.map((stat, idx) => (
           <div
             key={idx}
-            className="group relative reveal-card bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:shadow-[0_16px_40px_rgb(0,0,0,0.1)] hover:border-blue-300 transition-all duration-300 hover:-translate-y-1"
+            className="group relative reveal-card overflow-hidden bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_12px_36px_-8px_rgba(7,21,47,0.12)] hover:shadow-[0_20px_44px_-8px_rgba(18,101,232,0.18)] hover:border-blue-300 transition-all duration-300 hover:-translate-y-1"
           >
+            {/* Subtle top accent line */}
+            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-cyan-400 via-blue-600 to-indigo-600 opacity-75 group-hover:opacity-100 transition-opacity" />
+
             <div className="flex items-center justify-between mb-3">
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
+              <span className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-slate-900 via-blue-700 to-cyan-600 bg-clip-text text-transparent">
                 {stat.count}
               </span>
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center group-hover:scale-110 transition-transform duration-200">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100/80 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-xs">
                 <img
                   src={stat.icon}
                   alt={stat.alt || stat.label}
@@ -64,7 +67,7 @@ export const CounterSection: React.FC<CounterSectionProps> = ({ initialStats }) 
                 />
               </div>
             </div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-snug">
+            <p className="text-xs sm:text-sm font-semibold text-slate-600 leading-snug">
               {stat.label}
             </p>
           </div>

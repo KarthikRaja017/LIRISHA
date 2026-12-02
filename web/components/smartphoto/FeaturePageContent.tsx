@@ -461,18 +461,17 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 </ul>
               </div>
 
-              {/* Resources & Portfolio */}
+              {/* Portfolio & Specialties */}
               <div className="bg-[#f8f9fa] p-6 rounded-2xl border border-gray-200">
                 <h3 className="text-lg font-bold text-[#07152F] border-b pb-3 mb-4">
-                  Resources & Portfolio
+                  Portfolio &amp; Specialties
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-700">
-                  <li><Link href="/resources" className="hover:text-[#1265E8]">Resources Hub</Link></li>
                   <li><Link href="/sample-images" className="hover:text-[#1265E8]">Sample Images Gallery</Link></li>
-                  <li><Link href="/articles" className="hover:text-[#1265E8]">Articles & Guides</Link></li>
-                  <li><Link href="/case-study" className="hover:text-[#1265E8]">Client Case Studies</Link></li>
-                  <li><Link href="/blog" className="hover:text-[#1265E8]">SmartPHOTOeditors Blog</Link></li>
-                  <li><Link href="/testimonials" className="hover:text-[#1265E8]">Customer Testimonials</Link></li>
+                  <li><Link href="/real-estate/floor-plans" className="hover:text-[#1265E8]">2D &amp; 3D Floor Plans</Link></li>
+                  <li><Link href="/real-estate/day-to-dusk-conversion" className="hover:text-[#1265E8]">Day to Dusk Virtual Twilight</Link></li>
+                  <li><Link href="/image-clipping/background-removal-services" className="hover:text-[#1265E8]">Background Removal Services</Link></li>
+                  <li><Link href="/wedding-photo-post-processing" className="hover:text-[#1265E8]">Wedding Photo Post Processing</Link></li>
                 </ul>
               </div>
 

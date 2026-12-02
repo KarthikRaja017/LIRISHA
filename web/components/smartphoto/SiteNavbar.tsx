@@ -13,9 +13,7 @@ export const SiteNavbar: React.FC = () => {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState<
-    'services' | 'resources' | null
-  >(null);
+  const [activeDropdown, setActiveDropdown] = useState<'services' | null>(null);
   const [activeServiceTab, setActiveServiceTab] = useState<string>('real-estate');
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(
     'real-estate',
@@ -79,7 +77,7 @@ export const SiteNavbar: React.FC = () => {
     setMobileExpandedCat('real-estate');
   }, [pathname]);
 
-  const handleMouseEnter = (name: 'services' | 'resources') => {
+  const handleMouseEnter = (name: 'services') => {
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     setActiveDropdown(name);
   };
@@ -104,7 +102,7 @@ export const SiteNavbar: React.FC = () => {
           : 'bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[68px]">
+        <div className="flex items-center justify-between h-[72px]">
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 shrink-0">
             <Link
@@ -789,109 +787,6 @@ export const SiteNavbar: React.FC = () => {
               Pricing
             </Link>
 
-            {/* Resources Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => handleMouseEnter('resources')}
-              onMouseLeave={handleMouseLeave}>
-              <button
-                type="button"
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[13.5px] font-medium rounded-lg transition-all duration-150 outline-none focus:outline-none focus:ring-0 select-none whitespace-nowrap ${
-                  activeDropdown === 'resources' ||
-                  pathname.startsWith('/resources')
-                    ? 'text-blue-600 bg-blue-50/80 font-semibold shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
-                }`}
-                onClick={() =>
-                  setActiveDropdown(
-                    activeDropdown === 'resources' ? null : 'resources',
-                  )
-                }
-                aria-expanded={activeDropdown === 'resources'}>
-                <span>Resources</span>
-                <i
-                  className={`fa-solid fa-chevron-down text-[9.5px] transition-transform duration-200 ${
-                    activeDropdown === 'resources'
-                      ? 'rotate-180 text-blue-600'
-                      : 'text-slate-400'
-                  }`}
-                />
-              </button>
-
-              {activeDropdown === 'resources' && (
-                <div
-                  className="absolute top-full right-0 pt-2.5 w-[320px] animate-in fade-in-50 zoom-in-95 duration-150 z-50"
-                  onMouseEnter={() => handleMouseEnter('resources')}
-                  onMouseLeave={handleMouseLeave}>
-                  <div className="bg-white rounded-2xl shadow-[0_20px_50px_-10px_rgba(15,23,42,0.25),0_0_1px_1px_rgba(15,23,42,0.08)] border border-slate-200/90 p-3 space-y-1">
-                    <Link
-                      href="/blog"
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-100/80 transition-colors w-full">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <i className="fa-regular fa-newspaper text-xs" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[12.5px] font-semibold text-slate-800 group-hover:text-blue-600">
-                          Studio Blog
-                        </div>
-                        <div className="text-[11px] text-slate-500 truncate">
-                          Industry insights &amp; retouching guides
-                        </div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/case-study"
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-100/80 transition-colors w-full">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <i className="fa-solid fa-chart-line text-xs" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[12.5px] font-semibold text-slate-800 group-hover:text-blue-600">
-                          Case Studies
-                        </div>
-                        <div className="text-[11px] text-slate-500 truncate">
-                          Real client scale &amp; turnaround results
-                        </div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/articles"
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-100/80 transition-colors w-full">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <i className="fa-solid fa-book-open text-xs" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[12.5px] font-semibold text-slate-800 group-hover:text-blue-600">
-                          Resource Articles
-                        </div>
-                        <div className="text-[11px] text-slate-500 truncate">
-                          Technical retouching workflows &amp; tips
-                        </div>
-                      </div>
-                    </Link>
-
-                    <Link
-                      href="/testimonials"
-                      className="group flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-slate-100/80 transition-colors w-full">
-                      <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                        <i className="fa-regular fa-comments text-xs" />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[12.5px] font-semibold text-slate-800 group-hover:text-blue-600">
-                          Client Testimonials
-                        </div>
-                        <div className="text-[11px] text-slate-500 truncate">
-                          Verified feedback from studio partners
-                        </div>
-                      </div>
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
-
             {/* Contact */}
             <Link
               href="/contact-us"
@@ -1174,14 +1069,6 @@ export const SiteNavbar: React.FC = () => {
                   onClick={closeMobileMenu}
                   className="flex items-center justify-between px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
                   <span>About Us</span>
-                  <i className="fa-solid fa-chevron-right text-xs text-slate-400" />
-                </Link>
-
-                <Link
-                  href="/blog"
-                  onClick={closeMobileMenu}
-                  className="flex items-center justify-between px-3 py-2 rounded-xl font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
-                  <span>Studio Blog</span>
                   <i className="fa-solid fa-chevron-right text-xs text-slate-400" />
                 </Link>
 

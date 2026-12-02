@@ -30,17 +30,12 @@ const defaultLocations: FooterLocation[] = [
 
 const defaultQuickLinks: FooterLinkItem[] = [
   { id: "ql-1", label: "Services", url: "/services" },
-  { id: "ql-2", label: "Resources", url: "/resources" },
-  { id: "ql-3", label: "About Us", url: '/about-us' },
-  { id: "ql-4", label: "Contact Us", url: '/contact-us' },
-  { id: "ql-5", label: "Portfolio", url: '/sample-images' },
-  { id: "ql-6", label: "Blog", url: '/blog' },
-  { id: "ql-7", label: "Sitemap", url: '/sitemap' },
-  { id: "ql-8", label: "Case Studies", url: '/case-study' },
-  { id: "ql-9", label: "Resource Articles", url: '/articles' },
-  { id: "ql-10", label: "Accessories", url: '/accessories' },
-  { id: "ql-11", label: "Testimonials", url: '/testimonials' },
-  { id: "ql-12", label: "Privacy Policy", url: '/privacy-policy' },
+  { id: "ql-2", label: "About Us", url: '/about-us' },
+  { id: "ql-3", label: "Contact Us", url: '/contact-us' },
+  { id: "ql-4", label: "Portfolio", url: '/sample-images' },
+  { id: "ql-5", label: "Sitemap", url: '/sitemap' },
+  { id: "ql-6", label: "Accessories", url: '/accessories' },
+  { id: "ql-7", label: "Privacy Policy", url: '/privacy-policy' },
 ];
 
 const defaultFeatureLinks: FooterLinkItem[] = [

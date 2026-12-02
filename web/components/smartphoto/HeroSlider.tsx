@@ -116,25 +116,38 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                 />
 
                 {/* Cinematic Vignette & Ambient Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-slate-950/20 pointer-events-none" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/35 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/25 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 pointer-events-none" />
+                <div
+                  className="absolute inset-0 opacity-[0.06] pointer-events-none"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)",
+                    backgroundSize: "56px 56px",
+                  }}
+                />
 
                 {/* Content Container */}
-                <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
-                  <div className="max-w-xl lg:max-w-2xl py-12 pb-24 sm:pb-16">
-                    {/* Eyebrow Pill */}
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-cyan-300 bg-cyan-950/80 border border-cyan-400/40 backdrop-blur-md mb-5 shadow-lg shadow-cyan-950/50">
-                      <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00C8F8] animate-pulse" />
-                      <span>{slide.category}</span>
+                <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+                  <div className="max-w-xl lg:max-w-2xl py-12 pb-24 sm:pb-20">
+                    {/* Eyebrow Pill + Live Slide Counter */}
+                    <div className="flex flex-wrap items-center gap-3 mb-5">
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-cyan-300 bg-cyan-950/80 border border-cyan-400/40 backdrop-blur-md shadow-lg shadow-cyan-950/50">
+                        <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00C8F8] animate-pulse" />
+                        <span>{slide.category}</span>
+                      </div>
+                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums text-slate-300 bg-white/10 border border-white/15 backdrop-blur-md">
+                        {String(activeIndex + 1).padStart(2, "0")} / {String(activeSlides.length).padStart(2, "0")}
+                      </span>
                     </div>
 
                     {/* Headline */}
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.12] mb-4 drop-shadow-md">
+                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-white tracking-tight leading-[1.1] mb-4 drop-shadow-md">
                       {slide.title}
                     </h1>
 
                     {/* Description */}
-                    <p className="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 drop-shadow max-w-xl">
+                    <p className="text-slate-200/95 text-sm sm:text-base lg:text-lg leading-relaxed mb-8 drop-shadow max-w-xl">
                       {slide.description}
                     </p>
 
@@ -142,7 +155,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                       <Link
                         href="/contact-us"
-                        className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-xl shadow-blue-600/35 hover:shadow-blue-500/50 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+                        className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-xl shadow-blue-600/35 hover:shadow-blue-500/50 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                       >
                         <span>Claim 5 Free Edits</span>
                         <i className="fa-solid fa-arrow-right text-xs" />
@@ -150,7 +163,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
 
                       <Link
                         href={slide.link}
-                        className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+                        className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                         aria-label={`Explore ${slide.category}`}
                       >
                         <span>Explore Services</span>
@@ -158,17 +171,17 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                     </div>
 
                     {/* Trust Badges */}
-                    <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-white/15 text-xs font-semibold text-slate-300">
-                      <div className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-bolt text-cyan-400 text-xs" />
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-4 border-t border-white/15 text-xs font-semibold text-slate-200">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
+                        <i className="fa-solid fa-bolt text-cyan-400 text-[11px]" />
                         <span>12–24h Rush Turnaround</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-shield-halved text-cyan-400 text-xs" />
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
+                        <i className="fa-solid fa-shield-halved text-cyan-400 text-[11px]" />
                         <span>ISO 9001 &amp; Bilateral NDA</span>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <i className="fa-solid fa-users text-cyan-400 text-xs" />
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
+                        <i className="fa-solid fa-users text-cyan-400 text-[11px]" />
                         <span>200+ Adobe Certified Artists</span>
                       </div>
                     </div>

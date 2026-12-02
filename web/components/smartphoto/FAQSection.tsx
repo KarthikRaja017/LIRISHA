@@ -86,8 +86,11 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading }) 
                   className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-slate-900 focus:outline-none"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-base sm:text-lg leading-snug">
-                    {faq.question}
+                  <span className="flex items-center gap-3.5 text-base sm:text-lg leading-snug">
+                    <span className="text-xs font-extrabold tabular-nums px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span>{faq.question}</span>
                   </span>
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${

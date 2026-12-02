@@ -3,7 +3,6 @@ import type { Metadata } from "next";
 import { HeroSlider } from "@/components/smartphoto/HeroSlider";
 import { CounterSection } from "@/components/smartphoto/CounterSection";
 import { AboutSection } from "@/components/smartphoto/AboutSection";
-import { VideoSection } from "@/components/smartphoto/VideoSection";
 import { GetStartedCTA } from "@/components/smartphoto/GetStartedCTA";
 import { ServicesScroll } from "@/components/smartphoto/ServicesScroll";
 import { TestimonialsSection } from "@/components/smartphoto/TestimonialsSection";
@@ -31,7 +30,6 @@ export default async function HomePage() {
   const heroSlides = (pageData?.hero as any)?.slides;
   const countersSection = pageData?.sections?.find((s: any) => s.type === "counters");
   const aboutSection = pageData?.sections?.find((s: any) => s.type === "about_intro");
-  const videoSection = pageData?.sections?.find((s: any) => s.type === "video_showcase");
   const ctaSection = pageData?.sections?.find((s: any) => s.type === "get_started_cta");
   const servicesScrollSection = pageData?.sections?.find((s: any) => s.type === "services_showcase");
   const homeTestimonialsSection = pageData?.sections?.find((s: any) => s.type === "home_testimonials");
@@ -47,11 +45,8 @@ export default async function HomePage() {
       {/* Counter Stats Section */}
       <CounterSection initialStats={countersSection?.items} />
 
-      {/* About SmartPHOTOeditors Intro */}
+      {/* About LIRISHA Intro */}
       <AboutSection initialData={aboutSection as any} />
-
-      {/* Video Showcase Section */}
-      <VideoSection initialData={videoSection as any} />
 
       {/* Get Started Quick Action Bar */}
       <GetStartedCTA initialData={ctaSection as any} />

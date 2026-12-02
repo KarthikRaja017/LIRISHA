@@ -20,7 +20,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 }) => {
   const [saving, setSaving] = useState(false);
   const [activeSection, setActiveSection] = useState<
-    "hero" | "counters" | "about" | "video" | "cta" | "services_showcase" | "home_testimonials" | "case_studies" | "faqs" | "enquiry_form"
+    "hero" | "counters" | "about" | "cta" | "services_showcase" | "home_testimonials" | "case_studies" | "faqs" | "enquiry_form"
   >("hero");
 
   // Local state initialized with fallback defaults matching the live site
@@ -138,18 +138,6 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   const [aboutPara2, setAboutPara2] = useState(
     aboutSection?.para2 ||
       "We observed busy professional photographers and creative studios juggling between projects, and we started offering a dedicated hand to take care of their image post-processing activities."
-  );
-
-  // Video Section
-  const videoSection = page?.sections?.find((s: any) => s.type === "video_showcase");
-  const [videoTitle, setVideoTitle] = useState(
-    videoSection?.title || "Watch LIRISHA Showreel"
-  );
-  const [videoPoster, setVideoPoster] = useState(
-    videoSection?.poster || "/images/homepage/image-video-editing.webp"
-  );
-  const [videoSrc, setVideoSrc] = useState(
-    videoSection?.videoSrc || "/images/spe_Showreel_2024.mp4"
   );
 
   // CTA Section
@@ -456,12 +444,6 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         if (abt.para1) setAboutPara1(abt.para1);
         if (abt.para2) setAboutPara2(abt.para2);
       }
-      const vid = page.sections?.find((s: any) => s.type === "video_showcase");
-      if (vid) {
-        if (vid.title) setVideoTitle(vid.title);
-        if (vid.poster) setVideoPoster(vid.poster);
-        if (vid.videoSrc) setVideoSrc(vid.videoSrc);
-      }
       const cta = page.sections?.find((s: any) => s.type === "get_started_cta");
       if (cta) {
         if (cta.title) setCtaTitle(cta.title);
@@ -528,12 +510,6 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             heading: aboutHeading,
             para1: aboutPara1,
             para2: aboutPara2,
-          },
-          {
-            type: "video_showcase",
-            title: videoTitle,
-            poster: videoPoster,
-            videoSrc: videoSrc,
           },
           {
             type: "get_started_cta",
@@ -646,7 +622,6 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           { id: "hero", label: `Hero Slider (${slides.length})`, icon: "fa-images" },
           { id: "counters", label: `Stats Counters (${counters.length})`, icon: "fa-calculator" },
           { id: "about", label: "About SPE Intro", icon: "fa-book-open" },
-          { id: "video", label: "Video Showcase", icon: "fa-film" },
           { id: "cta", label: "Get Started Bar", icon: "fa-bolt" },
           { id: "services_showcase", label: `Services Cards (${servicesCards.length})`, icon: "fa-wand-magic-sparkles" },
           { id: "home_testimonials", label: `Reviews (${homeReviews.length})`, icon: "fa-comments" },
@@ -1079,90 +1054,6 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                   className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Second paragraph..."
                 />
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 4. VIDEO SHOWCASE TAB */}
-      {activeSection === "video" && (
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
-          <div className="border-b border-slate-100 pb-5">
-            <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
-                <i className="fa-solid fa-film"></i>
-              </span>
-              <h3 className="text-base font-extrabold text-slate-900">
-                Video Showcase Section
-              </h3>
-            </div>
-            <p className="text-xs text-slate-500 mt-1">
-              Manage the embedded SPE Showreel video player and poster graphic.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-            <div className="space-y-4">
-              <div>
-                <label className="block font-bold text-slate-800 mb-1.5">Video Title / Alt</label>
-                <input
-                  type="text"
-                  value={videoTitle}
-                  onChange={(e) => setVideoTitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
-                  placeholder="Watch SPE Showreel"
-                />
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="font-bold text-slate-800">Poster Thumbnail Image</label>
-                  <ImageUploadButton
-                    folder="homepage"
-                    label="Upload Poster"
-                    currentValue={videoPoster}
-                    onUploadSuccess={(url) => {
-                      setVideoPoster(url);
-                      showToast("Poster thumbnail uploaded!");
-                    }}
-                  />
-                </div>
-                <input
-                  type="text"
-                  value={videoPoster}
-                  onChange={(e) => setVideoPoster(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
-                  placeholder="/images/homepage/image-video-editing.webp"
-                />
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-800 mb-1.5">MP4 Video Source URL</label>
-                <input
-                  type="text"
-                  value={videoSrc}
-                  onChange={(e) => setVideoSrc(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
-                  placeholder="/images/spe_Showreel_2024.mp4"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block font-bold text-slate-800 mb-2">Live Video Preview</label>
-              <div className="rounded-2xl overflow-hidden border border-slate-300 shadow-md bg-black">
-                <video
-                  width="100%"
-                  poster={videoPoster}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-auto max-h-60 object-cover"
-                >
-                  <source src={videoSrc} type="video/mp4" />
-                  Your browser does not support video playback.
-                </video>
               </div>
             </div>
           </div>

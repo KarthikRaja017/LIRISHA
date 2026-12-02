@@ -193,6 +193,40 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                   Project Scope &amp; Requirements
                 </label>
+                <div className="flex flex-wrap gap-1.5 mb-2.5">
+                  {[
+                    "Real Estate HDR",
+                    "Clipping Path",
+                    "Portrait Retouching",
+                    "Wedding Post-Processing",
+                    "E-Commerce Catalog",
+                  ].map((tag) => {
+                    const isSelected = formData.requirements.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() =>
+                          setFormData((prev) => ({
+                            ...prev,
+                            requirements: prev.requirements.includes(tag)
+                              ? prev.requirements
+                              : prev.requirements
+                              ? `${prev.requirements}, ${tag}`
+                              : `${tag} — `,
+                          }))
+                        }
+                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all active:scale-[0.97] ${
+                          isSelected
+                            ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600"
+                        }`}
+                      >
+                        + {tag}
+                      </button>
+                    );
+                  })}
+                </div>
                 <textarea
                   rows={3}
                   placeholder="e.g. 500 catalog photos/week, pure white background, drop shadow, 24h turnaround..."

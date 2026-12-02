@@ -54,26 +54,29 @@ const defaultReviews: HomeReviewItem[] = [
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initialData }) => {
   const heading1 = initialData?.headingLine1 || "Trusted by Professional";
   const heading2 = initialData?.headingLine2 || "Photographers & Studios Worldwide";
-  const ctaText = initialData?.ctaText || "Read All Reviews";
-  const ctaLink = initialData?.ctaLink || "/testimonials";
+  const ctaText = initialData?.ctaText && initialData.ctaText !== "Read All Reviews" ? initialData.ctaText : "Start 5 Free Edits";
+  const ctaLink =
+    initialData?.ctaLink && !initialData.ctaLink.includes("testimonials")
+      ? initialData.ctaLink
+      : "/contact-us";
   const reviews =
     initialData?.items && initialData.items.length > 0 ? initialData.items : defaultReviews;
 
   return (
-    <section className="py-24 bg-[#080C14] text-white relative overflow-hidden">
+    <section className="py-24 bg-[#071022] text-white relative overflow-hidden">
       {/* Ambient Radial Spotlight */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-600/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal-header">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-header">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-cyan-400 bg-cyan-950/60 border border-cyan-400/30 mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/60 border border-cyan-400/30 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
               <span>Client Endorsements</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.15]">
               {heading1}{" "}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
                 {heading2}
@@ -83,7 +86,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
 
           <Link
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-blue-600 border border-white/20 hover:border-blue-500 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
             <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -95,17 +98,23 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
           {reviews.map((rev, idx) => (
             <div
               key={rev.id || idx}
-              className="bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-3xl p-7 lg:p-8 flex flex-col justify-between hover:border-cyan-400/40 hover:bg-white/[0.07] transition-all duration-300 hover:-translate-y-1 group reveal-card"
+              className="relative bg-white/[0.045] backdrop-blur-xl border border-white/10 rounded-3xl p-7 lg:p-8 flex flex-col justify-between hover:border-cyan-400/40 hover:bg-white/[0.075] transition-all duration-300 hover:-translate-y-1 group reveal-card"
             >
               <div>
-                {/* 5 Stars */}
-                <div className="flex items-center gap-1 text-amber-400 text-sm mb-5">
-                  {[...Array(5)].map((_, i) => (
-                    <i key={i} className="fa-solid fa-star" />
-                  ))}
+                {/* 5 Stars + Verified Badge */}
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <div className="flex items-center gap-1 text-amber-400 text-xs">
+                    {[...Array(5)].map((_, i) => (
+                      <i key={i} className="fa-solid fa-star" />
+                    ))}
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-0.5 rounded-full">
+                    <i className="fa-solid fa-circle-check text-[9px]" />
+                    Verified Studio
+                  </span>
                 </div>
 
-                <p className="text-slate-200 text-sm sm:text-base leading-relaxed mb-6 italic">
+                <p className="text-slate-200 text-sm sm:text-[15px] leading-relaxed mb-6">
                   &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
