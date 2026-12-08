@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent } from "@/types/content";
 import { ImageUploadButton } from "@/components/admin/ImageUploadButton";
+import { IconPicker } from "@/components/admin/IconPicker";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { getServices } from "@/lib/api/content";
 
@@ -88,6 +89,25 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   const [slides, setSlides] = useState<any[]>(
     (page?.hero as any)?.slides || defaultSlides
   );
+  const [heroPrimaryCtaText, setHeroPrimaryCtaText] = useState(
+    (page?.hero as any)?.primaryCtaText || "Claim 5 Free Edits"
+  );
+  const [heroPrimaryCtaLink, setHeroPrimaryCtaLink] = useState(
+    (page?.hero as any)?.primaryCtaLink || "/contact-us"
+  );
+  const [heroPrimaryCtaIcon, setHeroPrimaryCtaIcon] = useState(
+    (page?.hero as any)?.primaryCtaIcon || "fa-solid fa-arrow-right"
+  );
+  const [heroSecondaryCtaText, setHeroSecondaryCtaText] = useState(
+    (page?.hero as any)?.secondaryCtaText || "Explore Services"
+  );
+  const [heroTrustBadges, setHeroTrustBadges] = useState<any[]>(
+    (page?.hero as any)?.trustBadges || [
+      { icon: "fa-solid fa-bolt", text: "12–24h Rush Turnaround" },
+      { icon: "fa-solid fa-shield-halved", text: "Bilateral NDA" },
+      { icon: "fa-solid fa-users", text: "50+ Adobe Certified Artists" },
+    ]
+  );
 
   // Counters
   const defaultCounters = [
@@ -128,21 +148,47 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
   // About Section
   const aboutSection = page?.sections?.find((s: any) => s.type === "about_intro");
+  const [aboutBadge, setAboutBadge] = useState(aboutSection?.badge || "Who We Are");
+  const [aboutBadgeIcon, setAboutBadgeIcon] = useState(aboutSection?.badgeIcon || "");
   const [aboutHeading, setAboutHeading] = useState(
     aboutSection?.heading || "About One Nine Image Editing Specialists"
   );
   const [aboutPara1, setAboutPara1] = useState(
     aboutSection?.para1 ||
-      "One Nine is a team of skilled photo editing specialists with a commitment to providing quality, excellence, and satisfaction. Comprised of experienced artists, One Nine dedicates collective knowledge and capabilities towards transforming photos and images while exceeding client expectations."
+      "One Nine is a global team of skilled photo editing specialists with a commitment to providing quality, excellence, and satisfaction. Comprised of experienced artists, One Nine dedicates collective knowledge and capabilities towards transforming photos and images while exceeding client expectations."
   );
   const [aboutPara2, setAboutPara2] = useState(
     aboutSection?.para2 ||
       "We observed busy professional photographers and creative studios juggling between projects, and we started offering a dedicated hand to take care of their image post-processing activities."
   );
+  const [aboutPillars, setAboutPillars] = useState<any[]>(
+    aboutSection?.pillars || [
+      { icon: "fa-solid fa-bolt", title: "12–24h Overnight Delivery", desc: "Shoot by day, have high-resolution retouched files ready on your desk the next morning." },
+      { icon: "fa-solid fa-award", title: "200+ Certified Artists", desc: "Specialized teams for clipping, high-end skin retouching, jewelry, and architecture." },
+      { icon: "fa-solid fa-shield-halved", title: "Bilateral NDA & SFTP", desc: "Bank-grade data security with biometrically restricted terminals and zero data leakage." },
+      { icon: "fa-solid fa-sliders", title: "Custom Style Calibration", desc: "We adapt directly to your presets, color profiles, layer conventions, and delivery formats." },
+    ]
+  );
+  const [aboutAssuranceStats, setAboutAssuranceStats] = useState<any[]>(
+    aboutSection?.assuranceStats || [
+      { value: "99.4%", label: "First-Pass QA" },
+      { value: "24/7", label: "Global Shifts" },
+      { value: "5 Free", label: "Sample Edits" },
+    ]
+  );
+  const [aboutPrimaryCtaText, setAboutPrimaryCtaText] = useState(aboutSection?.primaryCtaText || "Learn More About Us");
+  const [aboutPrimaryCtaLink, setAboutPrimaryCtaLink] = useState(aboutSection?.primaryCtaLink || "/about-us");
+  const [aboutSecondaryCtaText, setAboutSecondaryCtaText] = useState(aboutSection?.secondaryCtaText || "Request Sample Batch");
+  const [aboutSecondaryCtaLink, setAboutSecondaryCtaLink] = useState(aboutSection?.secondaryCtaLink || "/contact-us");
 
   // CTA Section
   const ctaSection = page?.sections?.find((s: any) => s.type === "get_started_cta");
+  const [ctaBadge, setCtaBadge] = useState(ctaSection?.badge || "Zero Risk Free Trial");
   const [ctaTitle, setCtaTitle] = useState(ctaSection?.title || "Get Start Now!");
+  const [ctaSubtitle, setCtaSubtitle] = useState(
+    ctaSection?.subtitle ||
+      "Send us 5 sample images to calibrate styles and test our turnaround without any upfront commitment."
+  );
   const [ctaEmail, setCtaEmail] = useState(
     ctaSection?.email || "info@lirisha.com"
   );
@@ -150,6 +196,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   const [ctaLink, setCtaLink] = useState(
     ctaSection?.contactLink || "/contact-us"
   );
+  const [ctaButtonText, setCtaButtonText] = useState(ctaSection?.buttonText || "Get Started");
+  const [ctaButtonIcon, setCtaButtonIcon] = useState(ctaSection?.buttonIcon || "fa-solid fa-arrow-right");
+  const [ctaEmailIcon, setCtaEmailIcon] = useState(ctaSection?.emailIcon || "fa-regular fa-copy");
+  const [ctaPhoneIcon, setCtaPhoneIcon] = useState(ctaSection?.phoneIcon || "fa-solid fa-phone");
+  const [ctaChatIcon, setCtaChatIcon] = useState(ctaSection?.chatIcon || "fa-regular fa-comment-dots");
 
   // FAQ Section
   const faqSection = page?.sections?.find((s: any) => s.type === "faqs");
@@ -184,8 +235,13 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
     },
   ];
 
+  const [faqBadge, setFaqBadge] = useState(faqSection?.badge || "Got Questions?");
   const [faqHeading, setFaqHeading] = useState(
     faqSection?.heading || "Frequently Asked Questions"
+  );
+  const [faqSubtitle, setFaqSubtitle] = useState(
+    faqSection?.subtitle ||
+      "Everything you need to know about our outsourcing turnaround, quality guarantees, and sample workflows."
   );
   const [faqs, setFaqs] = useState<any[]>(faqSection?.items || defaultFaqs);
 
@@ -206,6 +262,21 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         "360 Panorama & Tours",
         "Day to Dusk Conversion",
         "Floor Plans (2D, 3D, Site Plan)",
+      ],
+    },
+    {
+      id: "ecommerce",
+      title: "E-Commerce Photo Editing",
+      link: "/ecommerce",
+      image: "/images/homepage/ecommerce-image-editing.webp",
+      alt: "E-Commerce Photo Editing Services",
+      tagline: "Marketplace-ready pure white backgrounds, ghost mannequin & product retouching",
+      iconClass: "fa-solid fa-cart-shopping",
+      subServices: [
+        "Pure White (#FFFFFF) Background",
+        "Drop Shadow & Natural Reflection",
+        "Ghost Mannequin / Neck Joint",
+        "Product Color & Defect Cleanup",
       ],
     },
     {
@@ -281,8 +352,8 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         "/Portfolio/CLipping/1_2.jpg",
         "/Portfolio/Portrait Editing/1a.jpg",
         "/Portfolio/Portrait Editing/DSC_5619_1.jpg",
-        "/Portfolio/Ecommerce/01.jpg",
-        "/Portfolio/Jewelry/01.jpg",
+        "/images/homepage/ecommerce-image-editing.webp",
+        "/images/sample-images/Jewelery/001-after.webp",
       ];
 
       const mappedCards = liveServices.map((s, idx) => {
@@ -360,6 +431,9 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   ];
 
   const testimonialsSection = page?.sections?.find((s: any) => s.type === "home_testimonials");
+  const [testimonialsBadge, setTestimonialsBadge] = useState(
+    testimonialsSection?.badge || "Client Endorsements"
+  );
   const [testimonialsHeadingLine1, setTestimonialsHeadingLine1] = useState(
     testimonialsSection?.headingLine1 || "Listen to What Our"
   );
@@ -367,10 +441,22 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
     testimonialsSection?.headingLine2 || "Clients Have to Say About Us"
   );
   const [testimonialsCtaText, setTestimonialsCtaText] = useState(
-    testimonialsSection?.ctaText || "See More Reviews"
+    testimonialsSection?.ctaText || "Start 5 Free Edits"
   );
   const [testimonialsCtaLink, setTestimonialsCtaLink] = useState(
-    testimonialsSection?.ctaLink || "/testimonials"
+    testimonialsSection?.ctaLink || "/contact-us"
+  );
+  const [testimonialsCtaIcon, setTestimonialsCtaIcon] = useState(
+    testimonialsSection?.ctaIcon || "fa-solid fa-arrow-right"
+  );
+  const [testimonialsVerifiedLabel, setTestimonialsVerifiedLabel] = useState(
+    testimonialsSection?.verifiedLabel || "Verified Studio"
+  );
+  const [testimonialsVerifiedIcon, setTestimonialsVerifiedIcon] = useState(
+    testimonialsSection?.verifiedIcon || "fa-solid fa-circle-check"
+  );
+  const [testimonialsStarIcon, setTestimonialsStarIcon] = useState(
+    testimonialsSection?.starIcon || "fa-solid fa-star"
   );
   const [homeReviews, setHomeReviews] = useState<any[]>(
     testimonialsSection?.items || defaultHomeReviews
@@ -408,8 +494,20 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   ];
 
   const caseStudiesSection = page?.sections?.find((s: any) => s.type === "case_studies" || s.type === "success_stories");
+  const [caseStudiesBadge, setCaseStudiesBadge] = useState(
+    caseStudiesSection?.badge || "Proven Client Outcomes"
+  );
   const [caseStudiesHeading, setCaseStudiesHeading] = useState(
     caseStudiesSection?.heading || "Photo Editing Success Story"
+  );
+  const [caseStudiesCtaText, setCaseStudiesCtaText] = useState(
+    caseStudiesSection?.ctaText || "Explore Sample Gallery"
+  );
+  const [caseStudiesCtaLink, setCaseStudiesCtaLink] = useState(
+    caseStudiesSection?.ctaLink || "/sample-images"
+  );
+  const [caseStudiesCtaIcon, setCaseStudiesCtaIcon] = useState(
+    caseStudiesSection?.ctaIcon || "fa-solid fa-arrow-right"
   );
   const [caseStudies, setCaseStudies] = useState<any[]>(
     caseStudiesSection?.items || defaultCaseStudies
@@ -417,17 +515,34 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
   // Enquiry Form Section
   const enquirySection = page?.sections?.find((s: any) => s.type === "enquiry_form");
+  const [enquiryBadge, setEnquiryBadge] = useState(enquirySection?.badge || "Fast Turnaround Guarantee");
   const [enquiryHeading, setEnquiryHeading] = useState(enquirySection?.heading || "Enquiry Now");
   const [enquirySubtitle, setEnquirySubtitle] = useState(
     enquirySection?.subtitle || "Tell us about your image editing requirements."
   );
-  const [enquiryButtonText, setEnquiryButtonText] = useState(enquirySection?.buttonText || "Submit");
+  const [enquiryButtonText, setEnquiryButtonText] = useState(enquirySection?.buttonText || "Submit Free Trial Request");
+  const [enquiryButtonIcon, setEnquiryButtonIcon] = useState(enquirySection?.buttonIcon || "fa-solid fa-arrow-right");
+  const [enquiryUploadIcon, setEnquiryUploadIcon] = useState(enquirySection?.uploadIcon || "fa-solid fa-cloud-arrow-up");
+  const [enquirySuccessIcon, setEnquirySuccessIcon] = useState(enquirySection?.successIcon || "fa-solid fa-check");
   const [enquirySuccessHeading, setEnquirySuccessHeading] = useState(
     enquirySection?.successHeading || "Thank You!"
   );
   const [enquirySuccessMessage, setEnquirySuccessMessage] = useState(
     enquirySection?.successMessage ||
       "Your enquiry has been received. Our photo editing specialists will get back to you within 12 hours."
+  );
+  const [enquirySecurityNote, setEnquirySecurityNote] = useState(
+    enquirySection?.securityNote ||
+      "Under strict bilateral NDA. We never share or publish your images."
+  );
+  const [enquiryScopeTags, setEnquiryScopeTags] = useState<string[]>(
+    enquirySection?.scopeTags || [
+      "Real Estate HDR",
+      "Clipping Path",
+      "Portrait Retouching",
+      "Wedding Post-Processing",
+      "E-Commerce Catalog",
+    ]
   );
 
   // Sync state when page prop changes
@@ -436,24 +551,46 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       if (page.title) setPageTitle(page.title);
       if (page.metaDescription) setMetaDescription(page.metaDescription);
       if ((page.hero as any)?.slides) setSlides((page.hero as any).slides);
+      if ((page.hero as any)?.primaryCtaText) setHeroPrimaryCtaText((page.hero as any).primaryCtaText);
+      if ((page.hero as any)?.primaryCtaLink) setHeroPrimaryCtaLink((page.hero as any).primaryCtaLink);
+      if ((page.hero as any)?.primaryCtaIcon) setHeroPrimaryCtaIcon((page.hero as any).primaryCtaIcon);
+      if ((page.hero as any)?.secondaryCtaText) setHeroSecondaryCtaText((page.hero as any).secondaryCtaText);
+      if ((page.hero as any)?.trustBadges) setHeroTrustBadges((page.hero as any).trustBadges);
       const cnt = page.sections?.find((s: any) => s.type === "counters");
       if (cnt?.items) setCounters(cnt.items);
       const abt = page.sections?.find((s: any) => s.type === "about_intro");
       if (abt) {
+        if (abt.badge) setAboutBadge(abt.badge);
+        if (abt.badgeIcon !== undefined) setAboutBadgeIcon(abt.badgeIcon);
         if (abt.heading) setAboutHeading(abt.heading);
         if (abt.para1) setAboutPara1(abt.para1);
         if (abt.para2) setAboutPara2(abt.para2);
+        if (abt.pillars) setAboutPillars(abt.pillars);
+        if (abt.assuranceStats) setAboutAssuranceStats(abt.assuranceStats);
+        if (abt.primaryCtaText) setAboutPrimaryCtaText(abt.primaryCtaText);
+        if (abt.primaryCtaLink) setAboutPrimaryCtaLink(abt.primaryCtaLink);
+        if (abt.secondaryCtaText) setAboutSecondaryCtaText(abt.secondaryCtaText);
+        if (abt.secondaryCtaLink) setAboutSecondaryCtaLink(abt.secondaryCtaLink);
       }
       const cta = page.sections?.find((s: any) => s.type === "get_started_cta");
       if (cta) {
+        if (cta.badge) setCtaBadge(cta.badge);
         if (cta.title) setCtaTitle(cta.title);
+        if (cta.subtitle) setCtaSubtitle(cta.subtitle);
         if (cta.email) setCtaEmail(cta.email);
         if (cta.phone) setCtaPhone(cta.phone);
         if (cta.contactLink) setCtaLink(cta.contactLink);
+        if (cta.buttonText) setCtaButtonText(cta.buttonText);
+        if (cta.buttonIcon) setCtaButtonIcon(cta.buttonIcon);
+        if (cta.emailIcon) setCtaEmailIcon(cta.emailIcon);
+        if (cta.phoneIcon) setCtaPhoneIcon(cta.phoneIcon);
+        if (cta.chatIcon) setCtaChatIcon(cta.chatIcon);
       }
       const f = page.sections?.find((s: any) => s.type === "faqs");
       if (f) {
+        if (f.badge) setFaqBadge(f.badge);
         if (f.heading) setFaqHeading(f.heading);
+        if (f.subtitle) setFaqSubtitle(f.subtitle);
         if (f.items) setFaqs(f.items);
       }
       const srv = page.sections?.find((s: any) => s.type === "services_showcase");
@@ -464,25 +601,40 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       }
       const tst = page.sections?.find((s: any) => s.type === "home_testimonials");
       if (tst) {
+        if (tst.badge) setTestimonialsBadge(tst.badge);
         if (tst.headingLine1) setTestimonialsHeadingLine1(tst.headingLine1);
         if (tst.headingLine2) setTestimonialsHeadingLine2(tst.headingLine2);
         if (tst.ctaText) setTestimonialsCtaText(tst.ctaText);
         if (tst.ctaLink) setTestimonialsCtaLink(tst.ctaLink);
+        if (tst.ctaIcon) setTestimonialsCtaIcon(tst.ctaIcon);
+        if (tst.verifiedLabel) setTestimonialsVerifiedLabel(tst.verifiedLabel);
+        if (tst.verifiedIcon) setTestimonialsVerifiedIcon(tst.verifiedIcon);
+        if (tst.starIcon) setTestimonialsStarIcon(tst.starIcon);
         if (tst.items) setHomeReviews(tst.items);
       }
       const cs = page.sections?.find((s: any) => s.type === "case_studies" || s.type === "success_stories");
       if (cs) {
+        if (cs.badge) setCaseStudiesBadge(cs.badge);
         if (cs.heading) setCaseStudiesHeading(cs.heading);
+        if (cs.ctaText) setCaseStudiesCtaText(cs.ctaText);
+        if (cs.ctaLink) setCaseStudiesCtaLink(cs.ctaLink);
+        if (cs.ctaIcon) setCaseStudiesCtaIcon(cs.ctaIcon);
         if (cs.items) setCaseStudies(cs.items);
       }
 
       const enq = page.sections?.find((s: any) => s.type === "enquiry_form");
       if (enq) {
+        if (enq.badge) setEnquiryBadge(enq.badge);
         if (enq.heading) setEnquiryHeading(enq.heading);
         if (enq.subtitle) setEnquirySubtitle(enq.subtitle);
         if (enq.buttonText) setEnquiryButtonText(enq.buttonText);
+        if (enq.buttonIcon) setEnquiryButtonIcon(enq.buttonIcon);
+        if (enq.uploadIcon) setEnquiryUploadIcon(enq.uploadIcon);
+        if (enq.successIcon) setEnquirySuccessIcon(enq.successIcon);
         if (enq.successHeading) setEnquirySuccessHeading(enq.successHeading);
         if (enq.successMessage) setEnquirySuccessMessage(enq.successMessage);
+        if (enq.securityNote) setEnquirySecurityNote(enq.securityNote);
+        if (enq.scopeTags) setEnquiryScopeTags(enq.scopeTags);
       }
     }
   }, [page]);
@@ -498,6 +650,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         hero: {
           title: pageTitle,
           slides: slides,
+          primaryCtaText: heroPrimaryCtaText,
+          primaryCtaLink: heroPrimaryCtaLink,
+          primaryCtaIcon: heroPrimaryCtaIcon,
+          secondaryCtaText: heroSecondaryCtaText,
+          trustBadges: heroTrustBadges,
         } as any,
         sections: [
           {
@@ -507,16 +664,31 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           },
           {
             type: "about_intro",
+            badge: aboutBadge,
+            badgeIcon: aboutBadgeIcon,
             heading: aboutHeading,
             para1: aboutPara1,
             para2: aboutPara2,
+            pillars: aboutPillars,
+            assuranceStats: aboutAssuranceStats,
+            primaryCtaText: aboutPrimaryCtaText,
+            primaryCtaLink: aboutPrimaryCtaLink,
+            secondaryCtaText: aboutSecondaryCtaText,
+            secondaryCtaLink: aboutSecondaryCtaLink,
           },
           {
             type: "get_started_cta",
+            badge: ctaBadge,
             title: ctaTitle,
+            subtitle: ctaSubtitle,
             contactLink: ctaLink,
             email: ctaEmail,
             phone: ctaPhone,
+            buttonText: ctaButtonText,
+            buttonIcon: ctaButtonIcon,
+            emailIcon: ctaEmailIcon,
+            phoneIcon: ctaPhoneIcon,
+            chatIcon: ctaChatIcon,
           },
           {
             type: "services_showcase",
@@ -526,29 +698,46 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           },
           {
             type: "home_testimonials",
+            badge: testimonialsBadge,
             headingLine1: testimonialsHeadingLine1,
             headingLine2: testimonialsHeadingLine2,
             ctaText: testimonialsCtaText,
             ctaLink: testimonialsCtaLink,
+            ctaIcon: testimonialsCtaIcon,
+            verifiedLabel: testimonialsVerifiedLabel,
+            verifiedIcon: testimonialsVerifiedIcon,
+            starIcon: testimonialsStarIcon,
             items: homeReviews,
           },
           {
             type: "case_studies",
+            badge: caseStudiesBadge,
             heading: caseStudiesHeading,
+            ctaText: caseStudiesCtaText,
+            ctaLink: caseStudiesCtaLink,
+            ctaIcon: caseStudiesCtaIcon,
             items: caseStudies,
           },
           {
             type: "faqs",
+            badge: faqBadge,
             heading: faqHeading,
+            subtitle: faqSubtitle,
             items: faqs,
           },
           {
             type: "enquiry_form",
+            badge: enquiryBadge,
             heading: enquiryHeading,
             subtitle: enquirySubtitle,
             buttonText: enquiryButtonText,
+            buttonIcon: enquiryButtonIcon,
+            uploadIcon: enquiryUploadIcon,
+            successIcon: enquirySuccessIcon,
             successHeading: enquirySuccessHeading,
             successMessage: enquirySuccessMessage,
+            securityNote: enquirySecurityNote,
+            scopeTags: enquiryScopeTags,
           },
         ],
       };
@@ -904,6 +1093,78 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
               </div>
             ))}
           </div>
+
+          {/* Hero Global CTA & Trust Badges */}
+          <div className="border-t border-slate-100 pt-6 space-y-5 text-xs">
+            <div>
+              <h4 className="text-sm font-black text-slate-900">Hero CTA Buttons &amp; Trust Badges</h4>
+              <p className="text-[11px] text-slate-500">Shared across all hero slides on the homepage.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Primary CTA Text</label>
+                <input
+                  type="text"
+                  value={heroPrimaryCtaText}
+                  onChange={(e) => setHeroPrimaryCtaText(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Primary CTA Link</label>
+                <input
+                  type="text"
+                  value={heroPrimaryCtaLink}
+                  onChange={(e) => setHeroPrimaryCtaLink(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-900 outline-none"
+                />
+              </div>
+              <IconPicker
+                label="Primary CTA Icon"
+                value={heroPrimaryCtaIcon}
+                onChange={setHeroPrimaryCtaIcon}
+                defaultIcon="fa-solid fa-arrow-right"
+              />
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Secondary CTA Text</label>
+                <input
+                  type="text"
+                  value={heroSecondaryCtaText}
+                  onChange={(e) => setHeroSecondaryCtaText(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {heroTrustBadges.map((tb, tbIdx) => (
+                <div key={tbIdx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2.5">
+                  <span className="font-bold text-slate-800 block">Trust Badge #{tbIdx + 1}</span>
+                  <IconPicker
+                    label="Badge Icon"
+                    value={tb.icon || "fa-solid fa-bolt"}
+                    onChange={(val) => {
+                      const next = [...heroTrustBadges];
+                      next[tbIdx] = { ...next[tbIdx], icon: val };
+                      setHeroTrustBadges(next);
+                    }}
+                    defaultIcon="fa-solid fa-bolt"
+                  />
+                  <input
+                    type="text"
+                    value={tb.text || ""}
+                    onChange={(e) => {
+                      const next = [...heroTrustBadges];
+                      next[tbIdx] = { ...next[tbIdx], text: e.target.value };
+                      setHeroTrustBadges(next);
+                    }}
+                    placeholder="Badge label..."
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-900 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 
@@ -974,8 +1235,22 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 </div>
 
                 <div>
+                  <IconPicker
+                    label="FontAwesome Icon (Optional - overrides URL)"
+                    value={c.iconClass && c.iconClass.includes("fa-") ? c.iconClass : ""}
+                    onChange={(val) => {
+                      const updated = [...counters];
+                      updated[idx] = { ...updated[idx], iconClass: val };
+                      setCounters(updated);
+                    }}
+                    placeholder="Optional e.g. fa-solid fa-award"
+                    defaultIcon=""
+                  />
+                </div>
+
+                <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-[11px] font-bold text-slate-800">Icon URL</label>
+                    <label className="text-[11px] font-bold text-slate-800">Or Graphic Icon URL</label>
                     <ImageUploadButton
                       folder="homepage"
                       label="Upload"
@@ -1022,7 +1297,26 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             </p>
           </div>
 
-          <div className="space-y-5 text-xs">
+          <div className="space-y-6 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">Eyebrow Badge Text</label>
+                <input
+                  type="text"
+                  value={aboutBadge}
+                  onChange={(e) => setAboutBadge(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+              <IconPicker
+                label="Eyebrow Badge Icon (Optional)"
+                value={aboutBadgeIcon}
+                onChange={setAboutBadgeIcon}
+                placeholder="Optional e.g. fa-solid fa-sparkles"
+                defaultIcon=""
+              />
+            </div>
+
             <div>
               <label className="block font-bold text-slate-800 mb-1.5">Section Main Heading (H1)</label>
               <input
@@ -1038,7 +1332,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
               <div>
                 <label className="block font-bold text-slate-800 mb-1.5">Left Column Paragraph</label>
                 <textarea
-                  rows={6}
+                  rows={5}
                   value={aboutPara1}
                   onChange={(e) => setAboutPara1(e.target.value)}
                   className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
@@ -1048,11 +1342,124 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
               <div>
                 <label className="block font-bold text-slate-800 mb-1.5">Right Column Paragraph</label>
                 <textarea
-                  rows={6}
+                  rows={5}
                   value={aboutPara2}
                   onChange={(e) => setAboutPara2(e.target.value)}
                   className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Second paragraph..."
+                />
+              </div>
+            </div>
+
+            {/* 3 Assurance Mini Stats */}
+            <div className="border-t border-slate-100 pt-5 space-y-3">
+              <span className="font-extrabold text-slate-900 uppercase tracking-wider block">Assurance Metrics Strip (3 Items)</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {aboutAssuranceStats.map((st, sIdx) => (
+                  <div key={sIdx} className="p-3 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                    <input
+                      type="text"
+                      value={st.value}
+                      onChange={(e) => {
+                        const next = [...aboutAssuranceStats];
+                        next[sIdx] = { ...next[sIdx], value: e.target.value };
+                        setAboutAssuranceStats(next);
+                      }}
+                      className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-black text-slate-900 outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={st.label}
+                      onChange={(e) => {
+                        const next = [...aboutAssuranceStats];
+                        next[sIdx] = { ...next[sIdx], label: e.target.value };
+                        setAboutAssuranceStats(next);
+                      }}
+                      className="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-semibold text-slate-700 outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 4 Trust Pillars & Icons */}
+            <div className="border-t border-slate-100 pt-5 space-y-3">
+              <span className="font-extrabold text-slate-900 uppercase tracking-wider block">4 Bento Trust Pillars &amp; Icons</span>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {aboutPillars.map((pil, pIdx) => (
+                  <div key={pIdx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2.5">
+                    <span className="font-bold text-slate-800 block">Pillar #{pIdx + 1}</span>
+                    <IconPicker
+                      label="Pillar Card Icon"
+                      value={pil.icon || "fa-solid fa-bolt"}
+                      onChange={(val) => {
+                        const next = [...aboutPillars];
+                        next[pIdx] = { ...next[pIdx], icon: val };
+                        setAboutPillars(next);
+                      }}
+                      defaultIcon="fa-solid fa-bolt"
+                    />
+                    <input
+                      type="text"
+                      value={pil.title || ""}
+                      onChange={(e) => {
+                        const next = [...aboutPillars];
+                        next[pIdx] = { ...next[pIdx], title: e.target.value };
+                        setAboutPillars(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                    />
+                    <textarea
+                      rows={2}
+                      value={pil.desc || ""}
+                      onChange={(e) => {
+                        const next = [...aboutPillars];
+                        next[pIdx] = { ...next[pIdx], desc: e.target.value };
+                        setAboutPillars(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-700 outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="border-t border-slate-100 pt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Primary CTA Text</label>
+                <input
+                  type="text"
+                  value={aboutPrimaryCtaText}
+                  onChange={(e) => setAboutPrimaryCtaText(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Primary CTA Link</label>
+                <input
+                  type="text"
+                  value={aboutPrimaryCtaLink}
+                  onChange={(e) => setAboutPrimaryCtaLink(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Secondary CTA Text</label>
+                <input
+                  type="text"
+                  value={aboutSecondaryCtaText}
+                  onChange={(e) => setAboutSecondaryCtaText(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Secondary CTA Link</label>
+                <input
+                  type="text"
+                  value={aboutSecondaryCtaLink}
+                  onChange={(e) => setAboutSecondaryCtaLink(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 outline-none"
                 />
               </div>
             </div>
@@ -1079,6 +1486,17 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 text-xs">
             <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Eyebrow Badge</label>
+              <input
+                type="text"
+                value={ctaBadge}
+                onChange={(e) => setCtaBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+                placeholder="Zero Risk Free Trial"
+              />
+            </div>
+
+            <div>
               <label className="block font-bold text-slate-800 mb-1.5">Bar Headline</label>
               <input
                 type="text"
@@ -1086,6 +1504,26 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 onChange={(e) => setCtaTitle(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
                 placeholder="Get Start Now!"
+              />
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="block font-bold text-slate-800 mb-1.5">Subtext Description</label>
+              <textarea
+                rows={2}
+                value={ctaSubtitle}
+                onChange={(e) => setCtaSubtitle(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Primary Button Text</label>
+              <input
+                type="text"
+                value={ctaButtonText}
+                onChange={(e) => setCtaButtonText(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
               />
             </div>
 
@@ -1121,6 +1559,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 placeholder="18557291549"
               />
             </div>
+
+            <IconPicker label="Email Button Icon" value={ctaEmailIcon} onChange={setCtaEmailIcon} defaultIcon="fa-regular fa-copy" />
+            <IconPicker label="Call Button Icon" value={ctaPhoneIcon} onChange={setCtaPhoneIcon} defaultIcon="fa-solid fa-phone" />
+            <IconPicker label="Live Chat Icon" value={ctaChatIcon} onChange={setCtaChatIcon} defaultIcon="fa-regular fa-comment-dots" />
+            <IconPicker label="Primary CTA Icon" value={ctaButtonIcon} onChange={setCtaButtonIcon} defaultIcon="fa-solid fa-arrow-right" />
           </div>
         </div>
       )}
@@ -1161,15 +1604,36 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             </button>
           </div>
 
-          <div className="text-xs">
-            <label className="block font-bold text-slate-800 mb-1.5">FAQ Section Heading</label>
-            <input
-              type="text"
-              value={faqHeading}
-              onChange={(e) => setFaqHeading(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
-              placeholder="Frequently Asked Questions"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">FAQ Eyebrow Badge</label>
+              <input
+                type="text"
+                value={faqBadge}
+                onChange={(e) => setFaqBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+                placeholder="Got Questions?"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">FAQ Section Heading</label>
+              <input
+                type="text"
+                value={faqHeading}
+                onChange={(e) => setFaqHeading(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                placeholder="Frequently Asked Questions"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">FAQ Section Subtitle</label>
+              <input
+                type="text"
+                value={faqSubtitle}
+                onChange={(e) => setFaqSubtitle(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -1464,32 +1928,23 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                         placeholder="e.g. High-impact MLS HDR bracket blending, twilight & virtual staging"
                       />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <div>
-                        <label className="block font-bold text-slate-800 mb-1">FontAwesome Icon Class</label>
-                        <div className="flex items-center gap-2">
-                          <span className="w-8 h-8 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 flex items-center justify-center shrink-0 text-sm">
-                            <i className={card.iconClass || "fa-solid fa-wand-magic-sparkles"}></i>
-                          </span>
-                          <input
-                            type="text"
-                            value={card.iconClass || ""}
-                            onChange={(e) => {
-                              const updated = [...servicesCards];
-                              updated[idx].iconClass = e.target.value;
-                              setServicesCards(updated);
-                            }}
-                            className="w-full px-3 py-2 text-xs bg-white text-slate-900 font-mono border border-slate-300 rounded-xl outline-none"
-                            placeholder="e.g. fa-solid fa-house-chimney"
-                          />
-                        </div>
-                      </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+                      <IconPicker
+                        label="Service Card Icon"
+                        value={card.iconClass || "fa-solid fa-wand-magic-sparkles"}
+                        onChange={(val) => {
+                          const updated = [...servicesCards];
+                          updated[idx] = { ...updated[idx], iconClass: val };
+                          setServicesCards(updated);
+                        }}
+                        defaultIcon="fa-solid fa-wand-magic-sparkles"
+                      />
                       <div>
                         <label className="block font-bold text-slate-800 mb-1">Live Screen Preview</label>
                         <Link
                           href={card.link || "/services"}
                           target="_blank"
-                          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 transition-all w-full justify-center"
+                          className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 transition-all w-full justify-center"
                         >
                           <i className="fa-solid fa-arrow-up-right-from-square"></i>
                           <span>Test Link: {card.link || "/services"}</span>
@@ -1582,6 +2037,16 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
             <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Eyebrow Badge</label>
+              <input
+                type="text"
+                value={testimonialsBadge}
+                onChange={(e) => setTestimonialsBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+                placeholder="Client Endorsements"
+              />
+            </div>
+            <div>
               <label className="block font-bold text-slate-800 mb-1.5">Heading Line 1</label>
               <input
                 type="text"
@@ -1608,7 +2073,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 value={testimonialsCtaText}
                 onChange={(e) => setTestimonialsCtaText(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
-                placeholder="See More Reviews"
+                placeholder="Start 5 Free Edits"
               />
             </div>
             <div>
@@ -1618,9 +2083,21 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 value={testimonialsCtaLink}
                 onChange={(e) => setTestimonialsCtaLink(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
-                placeholder="/testimonials"
+                placeholder="/contact-us"
               />
             </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Verified Badge Text</label>
+              <input
+                type="text"
+                value={testimonialsVerifiedLabel}
+                onChange={(e) => setTestimonialsVerifiedLabel(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker label="Rating Star Icon" value={testimonialsStarIcon} onChange={setTestimonialsStarIcon} defaultIcon="fa-solid fa-star" />
+            <IconPicker label="Verified Badge Icon" value={testimonialsVerifiedIcon} onChange={setTestimonialsVerifiedIcon} defaultIcon="fa-solid fa-circle-check" />
+            <IconPicker label="CTA Button Icon" value={testimonialsCtaIcon} onChange={setTestimonialsCtaIcon} defaultIcon="fa-solid fa-arrow-right" />
           </div>
 
           <div className="space-y-6">
@@ -1803,15 +2280,36 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             </button>
           </div>
 
-          <div className="text-xs">
-            <label className="block font-bold text-slate-800 mb-1.5">Section Heading</label>
-            <input
-              type="text"
-              value={caseStudiesHeading}
-              onChange={(e) => setCaseStudiesHeading(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
-              placeholder="Photo Editing Success Story"
-            />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Eyebrow Badge</label>
+              <input
+                type="text"
+                value={caseStudiesBadge}
+                onChange={(e) => setCaseStudiesBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Section Heading</label>
+              <input
+                type="text"
+                value={caseStudiesHeading}
+                onChange={(e) => setCaseStudiesHeading(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
+                placeholder="Photo Editing Success Story"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Gallery CTA Button Text</label>
+              <input
+                type="text"
+                value={caseStudiesCtaText}
+                onChange={(e) => setCaseStudiesCtaText(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker label="CTA Button Icon" value={caseStudiesCtaIcon} onChange={setCaseStudiesCtaIcon} defaultIcon="fa-solid fa-arrow-right" />
           </div>
 
           <div className="space-y-6">
@@ -1914,7 +2412,21 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                         placeholder="Detailed background and results..."
                       />
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div>
+                        <label className="block font-bold text-slate-800 mb-1">Metric Badge Label</label>
+                        <input
+                          type="text"
+                          value={study.metricBadge || ""}
+                          onChange={(e) => {
+                            const updated = [...caseStudies];
+                            updated[idx] = { ...updated[idx], metricBadge: e.target.value };
+                            setCaseStudies(updated);
+                          }}
+                          className="w-full px-3.5 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+                          placeholder="e.g. 15,000+ Assets"
+                        />
+                      </div>
                       <div>
                         <label className="block font-bold text-slate-800 mb-1">Target Page Link</label>
                         <input
@@ -1948,6 +2460,117 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* ENQUIRY FORM TAB */}
+      {activeSection === "enquiry_form" && (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-xs">
+          <div className="border-b border-slate-100 pb-5">
+            <div className="flex items-center gap-2">
+              <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+                <i className="fa-solid fa-envelope-open-text"></i>
+              </span>
+              <h3 className="text-base font-extrabold text-slate-900">
+                Homepage Enquiry &amp; Free Trial Form Section
+              </h3>
+            </div>
+            <p className="text-xs text-slate-500 mt-1">
+              Configure headings, service scope pills, submit/upload/success icons, and confirmation copy.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Eyebrow Badge</label>
+              <input
+                type="text"
+                value={enquiryBadge}
+                onChange={(e) => setEnquiryBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Main Heading</label>
+              <input
+                type="text"
+                value={enquiryHeading}
+                onChange={(e) => setEnquiryHeading(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-800 mb-1.5">Subtitle Description</label>
+            <textarea
+              rows={2}
+              value={enquirySubtitle}
+              onChange={(e) => setEnquirySubtitle(e.target.value)}
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-800 mb-1.5">Quick-Select Service Tags (Comma-Separated)</label>
+            <input
+              type="text"
+              value={enquiryScopeTags.join(", ")}
+              onChange={(e) =>
+                setEnquiryScopeTags(
+                  e.target.value.split(",").map((s) => s.trim()).filter(Boolean)
+                )
+              }
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-semibold text-slate-900 outline-none"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <IconPicker label="Sample Upload Icon" value={enquiryUploadIcon} onChange={setEnquiryUploadIcon} defaultIcon="fa-solid fa-cloud-arrow-up" />
+            <IconPicker label="Submit Button Icon" value={enquiryButtonIcon} onChange={setEnquiryButtonIcon} defaultIcon="fa-solid fa-arrow-right" />
+            <IconPicker label="Success Check Icon" value={enquirySuccessIcon} onChange={setEnquirySuccessIcon} defaultIcon="fa-solid fa-check" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Submit Button Label</label>
+              <input
+                type="text"
+                value={enquiryButtonText}
+                onChange={(e) => setEnquiryButtonText(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Success State Heading</label>
+              <input
+                type="text"
+                value={enquirySuccessHeading}
+                onChange={(e) => setEnquirySuccessHeading(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-800 mb-1.5">Success State Message</label>
+            <textarea
+              rows={2}
+              value={enquirySuccessMessage}
+              onChange={(e) => setEnquirySuccessMessage(e.target.value)}
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-800 outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block font-bold text-slate-800 mb-1.5">Privacy / NDA Footnote</label>
+            <input
+              type="text"
+              value={enquirySecurityNote}
+              onChange={(e) => setEnquirySecurityNote(e.target.value)}
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-slate-700 outline-none"
+            />
           </div>
         </div>
       )}

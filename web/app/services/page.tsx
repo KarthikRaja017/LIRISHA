@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ServicesContent } from "@/components/smartphoto/ServicesContent";
-import { getServices } from "@/lib/api/content";
+import { getPageContent, getServices } from "@/lib/api/content";
 import { getDynamicPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ServicesPage() {
-  const services = await getServices();
-  return <ServicesContent initialServices={services} />;
+  const [services, servicesPage] = await Promise.all([
+    getServices(),
+    getPageContent("services"),
+  ]);
+  return <ServicesContent initialServices={services} initialPage={servicesPage} />;
 }

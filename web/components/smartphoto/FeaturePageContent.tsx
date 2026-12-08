@@ -26,17 +26,29 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
 
   useEffect(() => {
     let isMounted = true;
-    getPageContent(pageType)
-      .then((data) => {
-        if (isMounted && data) {
-          setDynamicPage(data);
-        }
-      })
-      .catch((err) => {
-        console.warn(`Could not load dynamic page for ${pageType}`, err);
-      });
+    const fetchPage = () => {
+      getPageContent(pageType)
+        .then((data) => {
+          if (isMounted && data) {
+            setDynamicPage(data);
+          }
+        })
+        .catch((err) => {
+          console.warn(`Could not load dynamic page for ${pageType}`, err);
+        });
+    };
+    fetchPage();
+
+    const handleCmsUpdate = (e: any) => {
+      if (!e.detail || e.detail.type === "pages") {
+        fetchPage();
+      }
+    };
+    window.addEventListener("lirisha_cms_update", handleCmsUpdate);
+
     return () => {
       isMounted = false;
+      window.removeEventListener("lirisha_cms_update", handleCmsUpdate);
     };
   }, [pageType]);
 
@@ -281,12 +293,19 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
 
   const baseConfig = contentConfig[pageType] || contentConfig.security;
 
-  // Extract dynamic sections
+  // Extract dynamic sections (supporting sections, qa_sections, policy_sections, protocols, pricing_tiers, sla_tiers)
   const dynamicSectionsObj = dynamicPage?.sections?.find(
     (s: any) =>
       s.type === "qa_sections" ||
       s.type === "policy_sections" ||
+      s.type === "protocols" ||
       s.type === "sections"
+  );
+  const pricingTiersObj = dynamicPage?.sections?.find(
+    (s: any) => s.type === "pricing_tiers"
+  );
+  const slaTiersObj = dynamicPage?.sections?.find(
+    (s: any) => s.type === "sla_tiers"
   );
   const legacyPolicy = dynamicPage?.sections?.find(
     (s: any) => s.type === "policy_text"
@@ -296,8 +315,20 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
     dynamicSectionsObj?.items && dynamicSectionsObj.items.length > 0
       ? dynamicSectionsObj.items
       : legacyPolicy
-      ? [{ title: "Privacy Statement", content: legacyPolicy }]
+      ? [{ title: "Privacy Statement", content: legacyPolicy, icon: "fa-solid fa-lock" }]
       : baseConfig.sections;
+
+  const resolvedPricingTiers: any[] | null =
+    pricingTiersObj?.tiers && Array.isArray(pricingTiersObj.tiers) && pricingTiersObj.tiers.length > 0
+      ? pricingTiersObj.tiers
+      : null;
+
+  const resolvedSlaTiers: any[] | null =
+    slaTiersObj?.items && Array.isArray(slaTiersObj.items) && slaTiersObj.items.length > 0
+      ? slaTiersObj.items
+      : null;
+
+  const ctaObj = dynamicPage?.sections?.find((s: any) => s.type === "cta");
 
   // Stages for Quality page
   const stagesObj = dynamicPage?.sections?.find((s: any) => s.type === "stages");
@@ -306,16 +337,19 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       stage: "Stage 1",
       title: "Precision Post-Production",
       desc: "Primary edit by specialized Adobe certified artists.",
+      icon: "fa-solid fa-wand-magic-sparkles",
     },
     {
       stage: "Stage 2",
       title: "Peer Review Audit",
       desc: "Senior supervisor checks color calibration and edge masking.",
+      icon: "fa-solid fa-magnifying-glass-chart",
     },
     {
       stage: "Stage 3",
       title: "Final QC Release",
       desc: "Format, metadata, and pixel resolution verified before delivery.",
+      icon: "fa-solid fa-certificate",
     },
   ];
   const resolvedStages =
@@ -325,12 +359,18 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       ? defaultStages
       : null;
 
+  const resolvedHeroIcon =
+    dynamicPage?.hero?.icon ||
+    (dynamicPage?.hero?.image && dynamicPage.hero.image.includes("fa-")
+      ? dynamicPage.hero.image
+      : baseConfig.icon);
+
   const current = {
     ...baseConfig,
     title: dynamicPage?.hero?.title || dynamicPage?.title || baseConfig.title,
     description: dynamicPage?.hero?.tagline || dynamicPage?.hero?.subtitle || baseConfig.description,
     badge: dynamicPage?.hero?.badge || baseConfig.badge,
-    icon: (dynamicPage?.hero?.image && dynamicPage.hero.image.includes('fa-')) ? dynamicPage.hero.image : baseConfig.icon,
+    icon: resolvedHeroIcon,
     sections: resolvedSections,
   };
 
@@ -414,12 +454,19 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                         {stg.stage || `Stage 0${sIdx + 1}`}
                       </span>
                       <i
-                        className={`fa-solid ${
-                          sIdx === 0
-                            ? "fa-wand-magic-sparkles text-orange-400"
+                        className={`${
+                          stg.icon ||
+                          (sIdx === 0
+                            ? "fa-solid fa-wand-magic-sparkles"
                             : sIdx === 1
-                            ? "fa-magnifying-glass-chart text-blue-400"
-                            : "fa-certificate text-[#713CFF]"
+                            ? "fa-solid fa-magnifying-glass-chart"
+                            : "fa-solid fa-certificate")
+                        } ${
+                          sIdx === 0
+                            ? "text-orange-500"
+                            : sIdx === 1
+                            ? "text-blue-500"
+                            : "text-[#713CFF]"
                         } text-lg`}
                       ></i>
                     </div>
@@ -494,14 +541,84 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
             </div>
           ) : (
             <div className="space-y-10">
+              {resolvedPricingTiers && (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {resolvedPricingTiers.map((tier: any, tIdx: number) => (
+                    <div
+                      key={tIdx}
+                      className="bg-[#f8f9fa] p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 text-[#1265E8] flex items-center justify-center text-lg mb-4">
+                          <i className={tier.icon || "fa-solid fa-tag"}></i>
+                        </div>
+                        <h3 className="text-lg font-bold text-[#07152F] mb-2">
+                          {tier.name}
+                        </h3>
+                        <div className="text-xl font-black text-emerald-600 mb-2">
+                          {tier.price}
+                        </div>
+                        {tier.description && (
+                          <p className="text-xs text-gray-600 leading-relaxed mb-3">
+                            {tier.description}
+                          </p>
+                        )}
+                      </div>
+                      <div className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-gray-600">
+                        <span className="inline-flex items-center gap-1.5">
+                          <i className="fa-regular fa-clock text-[#1265E8]"></i>
+                          <span>{tier.turnaround || "12-24 Hours"}</span>
+                        </span>
+                        <Link href="/contact-us" className="text-[#1265E8] hover:underline font-bold">
+                          Quote &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {resolvedSlaTiers && (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {resolvedSlaTiers.map((sla: any, sIdx: number) => (
+                    <div
+                      key={sIdx}
+                      className="bg-[#f8f9fa] p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-blue-300 transition-all"
+                    >
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#1265E8] border border-blue-200">
+                          {sla.badge || "SLA Tier"}
+                        </span>
+                        <span className="w-9 h-9 rounded-xl bg-white border border-gray-200 text-[#1265E8] flex items-center justify-center text-sm">
+                          <i className={sla.icon || "fa-solid fa-clock"}></i>
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-[#07152F] mb-2">
+                        {sla.title}
+                      </h3>
+                      <p className="text-sm text-gray-600 leading-relaxed mb-0">
+                        {sla.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               {current.sections.map((sec: any, idx: number) => (
                 <div key={idx} className="bg-[#f8f9fa] p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-gray-300 transition-all">
-                  <h3 className="text-xl md:text-2xl font-bold text-[#07152F] mb-3">
-                    {sec.title}
-                  </h3>
-                  <p className="text-gray-700 text-base leading-relaxed">
-                    {sec.content}
-                  </p>
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 text-[#1265E8] flex items-center justify-center text-lg shrink-0 mt-0.5">
+                      <i className={sec.icon || current.icon || "fa-solid fa-circle-check"}></i>
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-xl md:text-2xl font-bold text-[#07152F] mb-3">
+                        {sec.title}
+                      </h3>
+                      <p className="text-gray-700 text-base leading-relaxed mb-0">
+                        {sec.content}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
@@ -516,28 +633,29 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
-              <span className="inline-block text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
-                Enterprise Standards
+              <span className="inline-flex items-center gap-2 text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
+                <i className={ctaObj?.badgeIcon || "fa-solid fa-sparkles"}></i>
+                <span>{ctaObj?.badge || "Enterprise Standards"}</span>
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                Experience the One Nine Standard of Excellence
+                {ctaObj?.title || "Experience the One Nine Standard of Excellence"}
               </h2>
               <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-                Send us your trial test images today for an obligation-free pilot and custom quote.
+                {ctaObj?.description || "Send us your trial test images today for an obligation-free pilot and custom quote."}
               </p>
               <div className="flex justify-center items-center gap-4 flex-wrap">
                 <Link
-                  href="/contact-us"
+                  href={ctaObj?.buttonLink || "/contact-us"}
                   className="btn-brand-primary px-8 py-3.5 rounded-full font-semibold text-base shadow-xl inline-flex items-center gap-2"
                 >
-                  Get Started with Free Sample
+                  {ctaObj?.buttonText || "Get Started with Free Sample"}
                   <i className="fa-solid fa-arrow-right text-xs"></i>
                 </Link>
                 <Link
-                  href="/sample-images"
+                  href={ctaObj?.secondaryButtonLink || "/sample-images"}
                   className="btn bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-semibold text-base transition-all inline-flex items-center gap-2"
                 >
-                  View Sample Gallery
+                  {ctaObj?.secondaryButtonText || "View Sample Gallery"}
                 </Link>
               </div>
             </div>

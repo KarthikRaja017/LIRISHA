@@ -12,7 +12,13 @@ import {
 
 const SERVICES_STORAGE_KEY = "lirisha_cms_services";
 const PAGES_STORAGE_KEY = "lirisha_cms_pages";
-const ALLOWED_CORE_SERVICE_IDS = new Set(["real-estate", "image-clipping", "portrait", "wedding"]);
+const ALLOWED_CORE_SERVICE_IDS = new Set([
+  "real-estate",
+  "ecommerce",
+  "image-clipping",
+  "portrait",
+  "wedding",
+]);
 
 export function notifyCmsUpdate(type: "services" | "pages" | "settings") {
   if (typeof window !== "undefined") {

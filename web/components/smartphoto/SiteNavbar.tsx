@@ -146,6 +146,7 @@ export const SiteNavbar: React.FC = () => {
                   activeDropdown === 'services' ||
                   pathname.startsWith('/services') ||
                   pathname.startsWith('/real-estate') ||
+                  pathname.startsWith('/ecommerce') ||
                   pathname.startsWith('/image-clipping') ||
                   pathname.startsWith('/portrait') ||
                   pathname.startsWith('/wedding')
@@ -429,6 +430,100 @@ export const SiteNavbar: React.FC = () => {
                           </div>
                         )}
 
+                        {/* 2. E-COMMERCE PHOTO EDITING VIEW */}
+                        {activeServiceTab === 'ecommerce' && (
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                                  E-Commerce Product Photo Editing
+                                </span>
+                                <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">
+                                  Amazon &amp; Shopify Ready
+                                </span>
+                              </div>
+                              <Link
+                                href="/ecommerce"
+                                onClick={() => setActiveDropdown(null)}
+                                className="text-xs font-semibold text-blue-600 hover:underline">
+                                View E-Commerce Hub &rarr;
+                              </Link>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-2">
+                              <Link
+                                href="/ecommerce/pure-white-background"
+                                onClick={() => setActiveDropdown(null)}
+                                className="group flex items-start gap-3 p-3 rounded-xl bg-blue-50/50 hover:bg-blue-50 border border-blue-100 transition-all">
+                                <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
+                                  <i className="fa-solid fa-eraser" />
+                                </div>
+                                <div>
+                                  <div className="text-[13.5px] font-bold text-slate-900 group-hover:text-blue-600">
+                                    Pure White Background (#FFFFFF)
+                                  </div>
+                                  <div className="text-xs text-slate-600 mt-0.5 leading-snug">
+                                    Amazon 85% frame rule compliance, halo elimination, and multi-format WebP/JPG/PNG exports.
+                                  </div>
+                                </div>
+                              </Link>
+
+                              <div className="grid grid-cols-2 gap-2">
+                                <Link
+                                  href="/ecommerce/shadow-reflection-creation"
+                                  onClick={() => setActiveDropdown(null)}
+                                  className="group flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
+                                  <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
+                                    <i className="fa-solid fa-circle-half-stroke" />
+                                  </div>
+                                  <div>
+                                    <div className="text-[12.5px] font-bold text-slate-800 group-hover:text-blue-600">
+                                      Shadow &amp; Reflection
+                                    </div>
+                                    <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                                      Cast, drop &amp; mirror reflections.
+                                    </div>
+                                  </div>
+                                </Link>
+
+                                <Link
+                                  href="/ecommerce/product-defect-cleanup"
+                                  onClick={() => setActiveDropdown(null)}
+                                  className="group flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
+                                  <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
+                                    <i className="fa-solid fa-wand-magic-sparkles" />
+                                  </div>
+                                  <div>
+                                    <div className="text-[12.5px] font-bold text-slate-800 group-hover:text-blue-600">
+                                      Defect &amp; Scratch Cleanup
+                                    </div>
+                                    <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
+                                      Lint, dust &amp; polish retouching.
+                                    </div>
+                                  </div>
+                                </Link>
+                              </div>
+
+                              <Link
+                                href="/ecommerce/ghost-mannequin-editing"
+                                onClick={() => setActiveDropdown(null)}
+                                className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
+                                <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-sm shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
+                                  <i className="fa-solid fa-shirt" />
+                                </div>
+                                <div>
+                                  <div className="text-[13px] font-bold text-slate-800 group-hover:text-blue-600">
+                                    Apparel &amp; Ghost Mannequin Editing
+                                  </div>
+                                  <div className="text-xs text-slate-500 mt-0.5 leading-snug">
+                                    Invisible 3D hollow mannequin stitching with symmetrical hem alignment.
+                                  </div>
+                                </div>
+                              </Link>
+                            </div>
+                          </div>
+                        )}
+
                         {/* 2. IMAGE CLIPPING VIEW */}
                         {activeServiceTab === 'image-clipping' && (
                           <div className="space-y-3">
@@ -630,7 +725,7 @@ export const SiteNavbar: React.FC = () => {
                         )}
 
                         {/* 5. Dynamic View for All Other / Newly Added Services */}
-                        {!['real-estate', 'image-clipping', 'portrait', 'wedding'].includes(activeServiceTab) && (() => {
+                        {!['real-estate', 'ecommerce', 'image-clipping', 'portrait', 'wedding'].includes(activeServiceTab) && (() => {
                           const selectedSrv =
                             services.find((s) => s.id === activeServiceTab || s.slug === activeServiceTab) ||
                             services[0];
@@ -978,7 +1073,63 @@ export const SiteNavbar: React.FC = () => {
                 )}
               </div>
 
-              {/* 2. Image Clipping Services Accordion */}
+              {/* 2. E-Commerce Product Image Editing Accordion */}
+              <div>
+                <div className="flex items-center justify-between px-3 py-2 rounded-xl font-bold text-slate-900 hover:bg-slate-50">
+                  <Link
+                    href="/ecommerce"
+                    onClick={closeMobileMenu}
+                    className="flex items-center gap-2 text-slate-900 flex-1 min-w-0">
+                    <i className="fa-solid fa-cart-shopping text-blue-600 text-sm shrink-0" />
+                    <span className="truncate">E-Commerce Photo Editing</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMobileExpandedCat(
+                        mobileExpandedCat === 'ecommerce' ? null : 'ecommerce'
+                      )
+                    }
+                    className="p-1 text-slate-400 hover:text-slate-600 shrink-0">
+                    <i
+                      className={`fa-solid fa-chevron-down text-xs transition-transform ${
+                        mobileExpandedCat === 'ecommerce' ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                </div>
+
+                {mobileExpandedCat === 'ecommerce' && (
+                  <div className="pl-6 py-1 space-y-1 bg-slate-50/70 rounded-xl my-1 border-l-2 border-blue-200">
+                    <Link
+                      href="/ecommerce/pure-white-background"
+                      onClick={closeMobileMenu}
+                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
+                      Pure White Background (#FFFFFF)
+                    </Link>
+                    <Link
+                      href="/ecommerce/shadow-reflection-creation"
+                      onClick={closeMobileMenu}
+                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
+                      Product Shadow &amp; Reflection Creation
+                    </Link>
+                    <Link
+                      href="/ecommerce/product-defect-cleanup"
+                      onClick={closeMobileMenu}
+                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
+                      Product Defect &amp; Scratch Cleanup
+                    </Link>
+                    <Link
+                      href="/ecommerce/ghost-mannequin-editing"
+                      onClick={closeMobileMenu}
+                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
+                      Apparel &amp; Ghost Mannequin Editing
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              {/* 3. Image Clipping Services Accordion */}
               <div>
                 <div className="flex items-center justify-between px-3 py-2 rounded-xl font-bold text-slate-900 hover:bg-slate-50">
                   <Link

@@ -10,10 +10,15 @@ export interface CaseStudyItem {
   title: string;
   desc: string;
   link: string;
+  metricBadge?: string;
 }
 
 export interface CaseStudySectionData {
+  badge?: string;
   heading?: string;
+  ctaText?: string;
+  ctaLink?: string;
+  ctaIcon?: string;
   items?: CaseStudyItem[];
 }
 
@@ -51,7 +56,11 @@ const defaultCaseStudies: CaseStudyItem[] = [
 const highlightMetrics = ["15,000+ Assets", "360° Aerial Stitching", "99.8% First-Pass QA"];
 
 export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData }) => {
+  const badge = initialData?.badge || "Proven Client Outcomes";
   const heading = initialData?.heading || "Photo Editing Success Stories";
+  const ctaText = initialData?.ctaText || "Explore Sample Gallery";
+  const ctaLink = initialData?.ctaLink || "/sample-images";
+  const ctaIcon = initialData?.ctaIcon || "fa-solid fa-arrow-right";
   const caseStudies =
     initialData?.items && initialData.items.length > 0 ? initialData.items : defaultCaseStudies;
 
@@ -62,7 +71,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/70 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-              <span>Proven Client Outcomes</span>
+              <span>{badge}</span>
             </div>
 
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
@@ -71,11 +80,11 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
           </div>
 
           <Link
-            href="/sample-images"
+            href={ctaLink}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-100 hover:bg-blue-600 hover:text-white transition-all duration-200 active:scale-[0.97] shrink-0"
           >
-            <span>Explore Sample Gallery</span>
-            <i className="fa-solid fa-arrow-right text-[10px]" />
+            <span>{ctaText}</span>
+            <i className={`${ctaIcon} text-[10px]`} />
           </Link>
         </div>
 
@@ -84,7 +93,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
           {caseStudies.map((study, idx) => {
             const rawLink = study.link ? study.link.replace(/\.php$/, "") : "/sample-images";
             const cleanLink = rawLink.includes("case-study") ? "/sample-images" : rawLink;
-            const badge = highlightMetrics[idx % highlightMetrics.length];
+            const badgeLabel = study.metricBadge || highlightMetrics[idx % highlightMetrics.length];
             return (
               <div
                 key={study.id || idx}
@@ -102,7 +111,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
                       }}
                     />
                     <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-md text-white text-[10.5px] font-bold tracking-wide border border-white/15">
-                      {badge}
+                      {badgeLabel}
                     </div>
                   </div>
 

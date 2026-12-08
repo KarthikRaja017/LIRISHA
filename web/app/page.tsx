@@ -40,7 +40,7 @@ export default async function HomePage() {
   return (
     <>
       {/* Hero Swiper Slider with Ken Burns Effect */}
-      <HeroSlider initialSlides={heroSlides} />
+      <HeroSlider initialSlides={heroSlides} heroConfig={pageData?.hero as any} />
 
       {/* Counter Stats Section */}
       <CounterSection initialStats={countersSection?.items} />
@@ -61,7 +61,12 @@ export default async function HomePage() {
       <CaseStudySection initialData={caseStudiesSection as any} />
 
       {/* FAQ Accordion Section */}
-      <FAQSection initialFaqs={faqSection?.items} heading={faqSection?.heading} />
+      <FAQSection
+        initialFaqs={faqSection?.items}
+        heading={faqSection?.heading}
+        badge={faqSection?.badge}
+        subtitle={faqSection?.subtitle}
+      />
 
       {/* Animated Clouds Enquiry Form Section */}
       <EnquiryForm initialData={enquirySection as any} />

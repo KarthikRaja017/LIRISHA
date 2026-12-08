@@ -64,12 +64,38 @@ const slides: SlideData[] = [
   },
 ];
 
-export interface HeroSliderProps {
-  initialSlides?: SlideData[];
+export interface HeroTrustBadge {
+  icon: string;
+  text: string;
 }
 
-export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
+export interface HeroSliderProps {
+  initialSlides?: SlideData[];
+  heroConfig?: {
+    primaryCtaText?: string;
+    primaryCtaLink?: string;
+    primaryCtaIcon?: string;
+    secondaryCtaText?: string;
+    trustBadges?: HeroTrustBadge[];
+  };
+}
+
+const defaultTrustBadges: HeroTrustBadge[] = [
+  { icon: "fa-solid fa-bolt", text: "12–24h Rush Turnaround" },
+  { icon: "fa-solid fa-shield-halved", text: "Bilateral NDA" },
+  { icon: "fa-solid fa-users", text: "50+ Adobe Certified Artists" },
+];
+
+export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfig }) => {
   const activeSlides = initialSlides && initialSlides.length > 0 ? initialSlides : slides;
+  const primaryCtaText = heroConfig?.primaryCtaText || "Claim 5 Free Edits";
+  const primaryCtaLink = heroConfig?.primaryCtaLink || "/contact-us";
+  const primaryCtaIcon = heroConfig?.primaryCtaIcon || "fa-solid fa-arrow-right";
+  const secondaryCtaText = heroConfig?.secondaryCtaText || "Explore Services";
+  const trustBadges =
+    heroConfig?.trustBadges && heroConfig.trustBadges.length > 0
+      ? heroConfig.trustBadges
+      : defaultTrustBadges;
 
   return (
     <div className="relative overflow-hidden w-full bg-slate-950 group">
@@ -141,11 +167,11 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                     {/* CTA Button Group */}
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                       <Link
-                        href="/contact-us"
+                        href={primaryCtaLink}
                         className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-xl shadow-blue-600/35 hover:shadow-blue-500/50 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                       >
-                        <span>Claim 5 Free Edits</span>
-                        <i className="fa-solid fa-arrow-right text-xs" />
+                        <span>{primaryCtaText}</span>
+                        <i className={`${primaryCtaIcon} text-xs`} />
                       </Link>
 
                       <Link
@@ -153,24 +179,21 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                         className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                         aria-label={`Explore ${slide.category}`}
                       >
-                        <span>Explore Services</span>
+                        <span>{secondaryCtaText}</span>
                       </Link>
                     </div>
 
                     {/* Trust Badges */}
                     <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-4 border-t border-white/15 text-xs font-semibold text-slate-200">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
-                        <i className="fa-solid fa-bolt text-cyan-400 text-[11px]" />
-                        <span>12–24h Rush Turnaround</span>
-                      </div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
-                        <i className="fa-solid fa-shield-halved text-cyan-400 text-[11px]" />
-                        <span>Bilateral NDA</span>
-                      </div>
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
-                        <i className="fa-solid fa-users text-cyan-400 text-[11px]" />
-                        <span>50+ Adobe Certified Artists</span>
-                      </div>
+                      {trustBadges.map((tb, tbIdx) => (
+                        <div
+                          key={tbIdx}
+                          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm"
+                        >
+                          <i className={`${tb.icon || "fa-solid fa-circle-check"} text-cyan-400 text-[11px]`} />
+                          <span>{tb.text}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>

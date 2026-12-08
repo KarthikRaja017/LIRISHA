@@ -11,21 +11,36 @@ export const AboutUsContent: React.FC = () => {
 
   useEffect(() => {
     let isMounted = true;
-    getPageContent("about-us")
-      .then((data) => {
-        if (isMounted && data) {
-          setPageData(data);
-        }
-      })
-      .catch((err) => {
-        console.warn("Could not fetch about-us dynamic page:", err);
-      });
+    const fetchAbout = () => {
+      getPageContent("about-us")
+        .then((data) => {
+          if (isMounted && data) {
+            setPageData(data);
+          }
+        })
+        .catch((err) => {
+          console.warn("Could not fetch about-us dynamic page:", err);
+        });
+    };
+
+    fetchAbout();
+
+    const handleCmsUpdate = (e: any) => {
+      if (!e.detail || e.detail.type === "pages") {
+        fetchAbout();
+      }
+    };
+    window.addEventListener("lirisha_cms_update", handleCmsUpdate);
+
     return () => {
       isMounted = false;
+      window.removeEventListener("lirisha_cms_update", handleCmsUpdate);
     };
   }, []);
 
   // 1. Hero Banner Content
+  const heroBadge = pageData?.hero?.badge || "About Our Specialists";
+  const heroBadgeIcon = pageData?.hero?.badgeIcon || "fa-solid fa-sparkles";
   const heroTitle = pageData?.hero?.title || "About SPE Image Editing Specialists";
   const heroTaglineRaw =
     pageData?.hero?.tagline ||
@@ -40,11 +55,17 @@ export const AboutUsContent: React.FC = () => {
   const ctaLink = pageData?.hero?.ctaLink || "/contact-us";
 
   // 2. Statistics Section Content
+  const defaultStatIcons = [
+    "fa-solid fa-trophy",
+    "fa-solid fa-clock",
+    "fa-solid fa-diagram-project",
+    "fa-solid fa-face-smile",
+  ];
   const defaultStats = [
-    { value: "05+", label: "AWARDS REWARDED" },
-    { value: "13+", label: "YEARS OF EXPERIENCE" },
-    { value: "1000+", label: "COMPLETED PROJECT" },
-    { value: "1300+", label: "HAPPY CLIENT" },
+    { value: "05+", label: "AWARDS REWARDED", icon: defaultStatIcons[0] },
+    { value: "13+", label: "YEARS OF EXPERIENCE", icon: defaultStatIcons[1] },
+    { value: "1000+", label: "COMPLETED PROJECT", icon: defaultStatIcons[2] },
+    { value: "1300+", label: "HAPPY CLIENT", icon: defaultStatIcons[3] },
   ];
   const statsSection = pageData?.sections?.find(
     (s: any) => s.type === "statistics"
@@ -53,6 +74,10 @@ export const AboutUsContent: React.FC = () => {
     statsSection?.items && statsSection.items.length > 0
       ? statsSection.items
       : defaultStats;
+  const dividerIcon1 =
+    statsSection?.dividerIcon1 || "/images/about/camera-stand-icon.webp";
+  const dividerIcon2 =
+    statsSection?.dividerIcon2 || "/images/about/flash-icon-76x106.webp";
 
   // 3. Automation Section Content
   const automationSection = pageData?.sections?.find(
@@ -84,37 +109,51 @@ export const AboutUsContent: React.FC = () => {
   const scaleImage =
     scaleSection?.image || "/images/about/professionals-1.webp";
 
-  // 5. Why Businesses Choose SPE Content
+  // 5. Why Businesses Choose One Nine Content
+  const defaultWhyChooseIcons = [
+    "fa-solid fa-bolt",
+    "fa-solid fa-award",
+    "fa-solid fa-palette",
+    "fa-solid fa-users",
+    "fa-solid fa-wand-magic-sparkles",
+    "fa-solid fa-circle-check",
+  ];
   const defaultWhyChooseItems = [
     {
       title: "Faster Project Turnaround",
       description:
         "AI-assisted workflows help reduce repetitive editing time, while human editors review and refine the final output.",
+      icon: defaultWhyChooseIcons[0],
     },
     {
       title: "Consistent Quality at Scale",
       description:
         "Defined workflows and human quality checks help maintain consistency across projects, batches, and growing image volumes.",
+      icon: defaultWhyChooseIcons[1],
     },
     {
       title: "Support Your Brand Standards",
       description:
         "Our editors work according to your specifications, helping ensure every image reflects your preferred style and brand requirements.",
+      icon: defaultWhyChooseIcons[2],
     },
     {
       title: "Overcome Resource Challenges",
       description:
         "Access dedicated editing capacity when workloads increase without the cost and complexity of expanding your in-house team.",
+      icon: defaultWhyChooseIcons[3],
     },
     {
       title: "Natural, Accurate Results",
       description:
         "Technology supports the workflow, while experienced editors apply the judgment needed to deliver realistic, polished results.",
+      icon: defaultWhyChooseIcons[4],
     },
     {
       title: "Reliable Human Verification",
       description:
         "Every project benefits from human review, helping identify issues, make refinements, and ensure the final output meets expectations.",
+      icon: defaultWhyChooseIcons[5],
     },
   ];
   const whyChooseSection = pageData?.sections?.find(
@@ -134,8 +173,70 @@ export const AboutUsContent: React.FC = () => {
   const whyChooseCol1 = whyChooseItems.slice(0, halfIndex);
   const whyChooseCol2 = whyChooseItems.slice(halfIndex);
 
-  // 6. Outsource CTA Content
+  // 6. Process Cards Section
+  const defaultProcessCards = [
+    { number: "01", title: "Security", link: "/security", icon: "fa-solid fa-shield-halved" },
+    { number: "02", title: "Quality", link: "/quality", icon: "fa-solid fa-certificate" },
+    { number: "03", title: "Pricing", link: "/pricing", icon: "fa-solid fa-tags" },
+    { number: "04", title: "Benefits", link: "/benefits", icon: "fa-solid fa-circle-check" },
+  ];
+  const processSection = pageData?.sections?.find(
+    (s: any) => s.type === "process_cards"
+  );
+  const processCards =
+    processSection?.items && processSection.items.length > 0
+      ? processSection.items
+      : defaultProcessCards;
+
+  // 7. Testimonials Section
+  const defaultTestimonials = [
+    {
+      quote:
+        "My experience with Frederick at One Nine has been incredibly positive, particularly in terms of editing my photographs. I am impressed by the professionalism extended to me, as well as the swift turnaround time in handling my items.",
+      author: "Photography Professional",
+      location: "United Kingdom",
+      avatar: "/images/about/test2.webp",
+      icon: "fa-solid fa-quote-left",
+    },
+    {
+      quote:
+        'I\'ve recently had the opportunity to review the edited photos from the "Millenium Towers" project and I was profoundly impressed. The team at One Nine is top-notch!',
+      author: "Real Estate Agent",
+      location: "Germany",
+      avatar: "/images/about/test4.webp",
+      icon: "fa-solid fa-quote-left",
+    },
+    {
+      quote:
+        "Frederick was very helpful throughout the process and produced amazing results. The turnaround was super quick, and revisions were handled without any hesitation.",
+      author: "E-Commerce Merchant",
+      location: "United States",
+      avatar: "/images/about/test3.webp",
+      icon: "fa-solid fa-quote-left",
+    },
+  ];
+  const testimonialsSection = pageData?.sections?.find(
+    (s: any) => s.type === "testimonials"
+  );
+  const testimonialsHeading =
+    testimonialsSection?.heading || "Listen to What";
+  const testimonialsHighlight =
+    testimonialsSection?.highlightWord || "Our Clients Have to Say About Us.";
+  const testimonialsCtaText =
+    testimonialsSection?.ctaText || "See More Reviews";
+  const testimonialsCtaLink =
+    testimonialsSection?.ctaLink || "/contact-us";
+  const testimonialsStarIcon =
+    testimonialsSection?.starIcon || "fa-solid fa-star";
+  const testimonialItems =
+    testimonialsSection?.items && testimonialsSection.items.length > 0
+      ? testimonialsSection.items
+      : defaultTestimonials;
+
+  // 8. Outsource CTA Content
   const ctaSection = pageData?.sections?.find((s: any) => s.type === "cta");
+  const ctaBadge = ctaSection?.badge || "Global Creative Support";
+  const ctaBadgeIcon = ctaSection?.badgeIcon || "fa-solid fa-earth-americas";
   const ctaTitle =
     ctaSection?.title || "Outsource Image Editing Services to the Experts";
   const ctaDescription =
@@ -144,6 +245,62 @@ export const AboutUsContent: React.FC = () => {
   const ctaBtnText =
     ctaSection?.buttonText || "Contact Us to Get Free Quote";
   const ctaBtnLink = ctaSection?.buttonLink || "/contact-us";
+  const ctaSecondaryText =
+    ctaSection?.secondaryButtonText || "Contact Our Team";
+  const ctaSecondaryLink =
+    ctaSection?.secondaryButtonLink || "/contact-us";
+
+  // 9. Case Studies Section
+  const defaultCaseStudies = [
+    {
+      badge: "Image Clipping",
+      badgeIcon: "fa-solid fa-scissors",
+      title: "Time-critical Image Clipping Project for Atlanta-based Design Agency",
+      subtitle: "",
+      link: "/image-clipping/image-clipping-for-design-agency",
+    },
+    {
+      badge: "Image Editing",
+      badgeIcon: "fa-solid fa-car",
+      title: "UK's Largest Automotive Seller Clips 5000 Images with SPE's Image Clipping Support",
+      subtitle: "The Client: An Enduring Symbol of Successful Car Sales",
+      link: "/image-manipulation/car-image-clipping",
+    },
+  ];
+  const caseStudiesSection = pageData?.sections?.find(
+    (s: any) => s.type === "case_studies"
+  );
+  const caseStudiesEyebrow =
+    caseStudiesSection?.eyebrow || "Our Success Story";
+  const caseStudiesHeading =
+    caseStudiesSection?.heading || "Photo Editing";
+  const caseStudiesHighlight =
+    caseStudiesSection?.highlightWord || "Case Study";
+  const caseStudiesCtaText =
+    caseStudiesSection?.ctaText || "See More Success Stories";
+  const caseStudiesCtaLink =
+    caseStudiesSection?.ctaLink || "/sample-images";
+  const caseStudyItems =
+    caseStudiesSection?.items && caseStudiesSection.items.length > 0
+      ? caseStudiesSection.items
+      : defaultCaseStudies;
+
+  const renderDivider = (dividerValue: string, altText: string) => {
+    if (dividerValue.startsWith("fa-")) {
+      return (
+        <div className="stastic-divider-img">
+          <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-[#1265E8] flex items-center justify-center text-lg shadow-2xs">
+            <i className={dividerValue}></i>
+          </div>
+        </div>
+      );
+    }
+    return (
+      <div className="stastic-divider-img">
+        <Image alt={altText} width={40} height={48} src={dividerValue} />
+      </div>
+    );
+  };
 
   return (
     <div className="about-page-inner">
@@ -155,7 +312,8 @@ export const AboutUsContent: React.FC = () => {
               <div className="banner-text">
                 <div className="banner-badge-attractive">
                   <span className="banner-badge-dot"></span>
-                  <span>About Our Specialists</span>
+                  {heroBadgeIcon && <i className={`${heroBadgeIcon} text-[#1265E8]`}></i>}
+                  <span>{heroBadge}</span>
                 </div>
                 <h1>{heroTitle}</h1>
                 {heroParagraphs.map((para, i) => (
@@ -191,35 +349,35 @@ export const AboutUsContent: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-md-12 stastic-counter-row pt-3">
-              {statsItems.map((stat: any, idx: number) => (
-                <React.Fragment key={idx}>
-                  <div className="stastic-counter mb-2">
-                    <div className="stastic-head">{stat.value}</div>
-                    <div className="stastic-desc">{stat.label}</div>
-                  </div>
+              {statsItems.map((stat: any, idx: number) => {
+                const statIcon =
+                  stat.icon || defaultStatIcons[idx % defaultStatIcons.length];
+                return (
+                  <React.Fragment key={idx}>
+                    <div className="stastic-counter mb-2 flex flex-col items-center">
+                      {statIcon && (
+                        <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-[#1265E8] flex items-center justify-center text-lg mb-2.5 shadow-2xs">
+                          <i className={statIcon}></i>
+                        </div>
+                      )}
+                      <div className="stastic-head">{stat.value}</div>
+                      <div className="stastic-desc">{stat.label}</div>
+                    </div>
 
-                  {idx < statsItems.length - 1 && (
-                    <>
-                      <div className="line-seperator">
-                        <div className="line"></div>
-                      </div>
-
-                      <div className="stastic-divider-img">
-                        <Image
-                          alt="camera-icon"
-                          width={idx % 2 === 0 ? 40 : 38}
-                          height={idx % 2 === 0 ? 48 : 53}
-                          src={
-                            idx % 2 === 0
-                              ? "/images/about/camera-stand-icon.webp"
-                              : "/images/about/flash-icon-76x106.webp"
-                          }
-                        />
-                      </div>
-                    </>
-                  )}
-                </React.Fragment>
-              ))}
+                    {idx < statsItems.length - 1 && (
+                      <>
+                        <div className="line-seperator">
+                          <div className="line"></div>
+                        </div>
+                        {renderDivider(
+                          idx % 2 === 0 ? dividerIcon1 : dividerIcon2,
+                          "studio-divider-icon"
+                        )}
+                      </>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -243,7 +401,7 @@ export const AboutUsContent: React.FC = () => {
                 title="country-info"
                 width={1000}
                 height={250}
-                className="img-fluid"
+                className="img-fluid mx-auto"
                 src={automationImage}
                 unoptimized={automationImage.startsWith("http")}
               />
@@ -277,7 +435,7 @@ export const AboutUsContent: React.FC = () => {
                 title="Professionals"
                 width={500}
                 height={350}
-                className="img-fluid"
+                className="img-fluid mx-auto"
                 src={scaleImage}
                 unoptimized={scaleImage.startsWith("http")}
               />
@@ -286,7 +444,7 @@ export const AboutUsContent: React.FC = () => {
         </div>
       </div>
 
-      {/* 5. WHY BUSINESSES CHOOSE SPE */}
+      {/* 5. WHY BUSINESSES CHOOSE ONE NINE */}
       <div className="section eclipse-style-right" style={{ padding: "0px 0px 50px" }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row mb-5">
@@ -299,27 +457,35 @@ export const AboutUsContent: React.FC = () => {
               </p>
             </div>
           </div>
-          <div className="row">
-            <div className="col-md-6">
-              <ul className="service-list">
-                {whyChooseCol1.map((item: any, idx: number) => (
-                  <li key={idx} className="service-list-item">
-                    <h3>{item.title}</h3>
-                    <p className="m-0">{item.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="col-md-6">
-              <ul className="service-list">
-                {whyChooseCol2.map((item: any, idx: number) => (
-                  <li key={idx} className="service-list-item">
-                    <h3>{item.title}</h3>
-                    <p className="m-0">{item.description}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[whyChooseCol1, whyChooseCol2].map((col, cIdx) => (
+              <div key={cIdx} className="space-y-5">
+                {col.map((item: any, idx: number) => {
+                  const globalIdx = cIdx === 0 ? idx : halfIndex + idx;
+                  const itemIcon =
+                    item.icon ||
+                    defaultWhyChooseIcons[globalIdx % defaultWhyChooseIcons.length];
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-200 transition-all"
+                    >
+                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200/70 text-[#1265E8] flex items-center justify-center text-lg shrink-0 shadow-2xs">
+                        <i className={itemIcon}></i>
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-[#0c1624] mb-1.5">
+                          {item.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed m-0">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -330,112 +496,19 @@ export const AboutUsContent: React.FC = () => {
           <div className="row">
             <div className="col-12">
               <ul className="quality-process-list mb-4">
-                {/* 01 Security */}
-                <li>
-                  <Link href="/security" className="q-process-box">
-                    <div className="counter">01</div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="38.603"
-                      height="48.686"
-                      viewBox="0 0 38.603 48.686"
-                    >
-                      <g transform="translate(0 0)">
-                        <path
-                          d="M7.186,32.644c-1.218,0-2.358.024-3.5-.01a1.065,1.065,0,0,1-1.065-1.043c-.32-2.065-.623-4.13-.93-6.2C1.146,21.7.608,17.995.05,14.3c-.2-1.344.19-1.836,1.544-1.836q17.714,0,35.428,0c1.324,0,1.729.5,1.533,1.8q-1.05,7.006-2.075,14.015c-.167,1.128-.333,2.257-.515,3.384a1.016,1.016,0,0,1-.972.955c-1.172.043-2.347.013-3.589.013v-.587q0-3.479,0-6.959a3.081,3.081,0,0,0-3.184-3.359A13.282,13.282,0,0,1,21,19.44a2.737,2.737,0,0,0-3.363-.01,13.366,13.366,0,0,1-7.329,2.3,3.074,3.074,0,0,0-3.116,3.266c0,2.338,0,4.675,0,7.012v.639"
-                          transform="translate(0 2.523)"
-                          fill="#1265E8"
-                        />
-                        <path
-                          d="M7.677,28.065c0-1.459,0-2.916,0-4.373,0-.993.314-1.318,1.311-1.374a15.789,15.789,0,0,0,6.73-1.7c.462-.249.9-.55,1.334-.842a1.1,1.1,0,0,1,1.37-.006,14.625,14.625,0,0,0,7.959,2.542c1.144.071,1.415.339,1.415,1.48,0,2.389-.024,4.779.006,7.167a13.264,13.264,0,0,1-6.342,11.883A33.053,33.053,0,0,1,18.293,44.6a1.189,1.189,0,0,1-.9.071,16.534,16.534,0,0,1-7.846-6.363,13.121,13.121,0,0,1-1.872-7.03c0-1.071,0-2.143,0-3.214m10.084,8.7c.28,0,.562,0,.842,0,.72-.012,1.016-.358.911-1.079-.113-.78-.215-1.563-.361-2.339a1.671,1.671,0,0,1,.461-1.658,2.453,2.453,0,0,0-.156-3.5,2.522,2.522,0,0,0-3.478.061,2.45,2.45,0,0,0-.088,3.461,1.61,1.61,0,0,1,.438,1.611c-.142.794-.25,1.593-.36,2.392-.093.689.208,1.034.9,1.047.3.006.6,0,.895,0"
-                          transform="translate(1.554 3.955)"
-                          fill="#1265E8"
-                        />
-                        <path
-                          d="M4.718,12.948H2.4c-.01-.19-.025-.375-.025-.559q0-5.48,0-10.961c0-1.038.39-1.42,1.442-1.42C6.313.007,8.808.02,11.3,0a1.384,1.384,0,0,1,1.419.868c.2.446.456.869.664,1.313a3.411,3.411,0,0,0,3.4,2.1c5.622-.023,11.243-.01,16.863-.007a4.4,4.4,0,0,1,.735.04,1,1,0,0,1,.883.969c.011,2.529,0,5.058-.011,7.585,0,.013-.02.026-.054.069H32.919c0-.83,0-1.633,0-2.436,0-.492.014-.984,0-1.474a2.023,2.023,0,0,0-2.127-2.063c-2.2-.008-4.391,0-6.588,0H7.071A2.088,2.088,0,0,0,4.718,9.329c0,1.19,0,2.381,0,3.619"
-                          transform="translate(0.481 0)"
-                          fill="#1265E8"
-                        />
-                        <rect
-                          width="24.035"
-                          height="3.909"
-                          transform="translate(7.277 9.022)"
-                          fill="#1265E8"
-                        />
-                      </g>
-                    </svg>
-                    <span>Security</span>
-                  </Link>
-                </li>
-
-                {/* 02 Quality */}
-                <li>
-                  <Link href="/quality" className="q-process-box">
-                    <div className="counter">02</div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="42.793"
-                      height="48.815"
-                      viewBox="0 0 42.793 48.815"
-                    >
-                      <g transform="translate(0 0)">
-                        <path
-                          d="M37.33,18.4a15.823,15.823,0,0,0-5.832-12.2,16.089,16.089,0,0,0-21.728.847A15.815,15.815,0,0,0,4.5,19.261a15.421,15.421,0,0,0,3.31,10.686L0,42.508l6.837,6.307,8.23-11.47a15.938,15.938,0,0,0,5.856,1.109A15.81,15.81,0,0,0,32.355,33.1,15.4,15.4,0,0,0,37.33,18.4ZM20.923,34.4a11.834,11.834,0,0,1-8.916-4.041L16.48,24.13a6.852,6.852,0,0,0,4.443,1.642,6.969,6.969,0,0,0,6.953-6.953,6.864,6.864,0,0,0-1.642-4.443l6.229-4.473a11.9,11.9,0,0,1,0,16.985A11.758,11.758,0,0,1,20.923,34.4Z"
-                          fill="#1265E8"
-                        />
-                      </g>
-                    </svg>
-                    <span>Quality</span>
-                  </Link>
-                </li>
-
-                {/* 03 Pricing */}
-                <li>
-                  <Link href="/pricing" className="q-process-box">
-                    <div className="counter">03</div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="45.986"
-                      height="46.002"
-                      viewBox="0 0 45.986 46.002"
-                    >
-                      <g transform="translate(0 0)">
-                        <path
-                          d="M38.868,26.471l-15.4-15.4a4.119,4.119,0,0,0-2.923-1.218H4.12A4.125,4.125,0,0,0,0,13.974V30.4a4.118,4.118,0,0,0,1.218,2.923l15.4,15.4a4.13,4.13,0,0,0,5.846,0L38.868,32.317a4.13,4.13,0,0,0,0-5.846ZM9.566,19.42A2.433,2.433,0,1,1,12,16.987,2.433,2.433,0,0,1,9.566,19.42Z"
-                          transform="translate(0 -9.849)"
-                          fill="#1265E8"
-                        />
-                        <path
-                          d="M32.887,4.12A4.12,4.12,0,0,0,29.964,2.9H17.2a4.126,4.126,0,0,1,3.488,1.961l15.4,15.4a4.12,4.12,0,0,1,0,5.846L30.9,31.3l2.846,2.846a4.13,4.13,0,0,0,5.846,0L44.768,18.96a4.13,4.13,0,0,0,0-5.846Z"
-                          transform="translate(1.218 -2.902)"
-                          fill="#1265E8"
-                        />
-                      </g>
-                    </svg>
-                    <span>Pricing</span>
-                  </Link>
-                </li>
-
-                {/* 04 Benefits */}
-                <li>
-                  <Link href="/benefits" className="q-process-box">
-                    <div className="counter">04</div>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="48.001"
-                      height="48.001"
-                      viewBox="0 0 48.001 48.001"
-                    >
-                      <g transform="translate(0 0)">
-                        <path
-                          d="M24,0A24,24,0,1,0,48,24,24.027,24.027,0,0,0,24,0Zm0,44.4A20.4,20.4,0,1,1,44.4,24,20.423,20.423,0,0,1,24,44.4Zm10.4-27.8a1.8,1.8,0,0,0-2.546,0L20.4,28.055l-4.254-4.255a1.8,1.8,0,0,0-2.546,2.546l5.527,5.527a1.8,1.8,0,0,0,2.546,0L34.4,19.146A1.8,1.8,0,0,0,34.4,16.6Z"
-                          fill="#1265E8"
-                        />
-                      </g>
-                    </svg>
-                    <span>Benefits</span>
-                  </Link>
-                </li>
+                {processCards.map((card: any, idx: number) => (
+                  <li key={idx}>
+                    <Link href={card.link || "/services"} className="q-process-box">
+                      <div className="counter">
+                        {card.number || String(idx + 1).padStart(2, "0")}
+                      </div>
+                      <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200/80 text-[#1265E8] flex items-center justify-center text-2xl mb-3 shadow-xs">
+                        <i className={card.icon || "fa-solid fa-shield-halved"}></i>
+                      </div>
+                      <span>{card.title}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -446,93 +519,58 @@ export const AboutUsContent: React.FC = () => {
       <div className="testimonials-section mb-5 mt-5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="heading-h2">
-            Listen to What <span className="hover">Our <br />Clients</span> Have to Say About Us.
+            {testimonialsHeading}{" "}
+            <span className="hover">{testimonialsHighlight}</span>
           </h2>
           <Link
-            href="/contact-us"
+            href={testimonialsCtaLink}
             className="btn round-button read-more-button"
-            title="Request Free Trial"
+            title={testimonialsCtaText}
           >
-            See More Reviews
+            {testimonialsCtaText}
           </Link>
 
-          {/* Row 1 */}
           <div className="row">
-            {/* Testimonial 1 */}
-            <div className="col-md-4">
-              <div className="testimonial-box first" id="testimonial1">
-                <p className="test-text">
-                  My experience with Frederick at One Nine has been incredibly
-                  positive, particularly in terms of editing my photographs. I am
-                  impressed by the professionalism extended to me, as well as the swift
-                  turnaround time in handling my items.
-                </p>
-                <div className="test-meta">
-                  <div className="test-img">
-                    <Image
-                      alt="SPE testimonial 2"
-                      width={55}
-                      height={55}
-                      src="/images/about/test2.webp"
-                    />
+            {testimonialItems.map((item: any, idx: number) => (
+              <div
+                key={idx}
+                className={`col-md-4 ${idx === testimonialItems.length - 1 ? "last" : ""}`}
+              >
+                <div
+                  className={`testimonial-box ${
+                    idx === 0 ? "first" : idx === 1 ? "second" : "third"
+                  }`}
+                  id={`testimonial${idx + 1}`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="w-8 h-8 rounded-lg bg-blue-50 text-[#1265E8] flex items-center justify-center text-xs">
+                      <i className={item.icon || "fa-solid fa-quote-left"}></i>
+                    </span>
+                    <div className="flex items-center gap-0.5 text-amber-400 text-xs">
+                      {[...Array(5)].map((_, sIdx) => (
+                        <i key={sIdx} className={testimonialsStarIcon}></i>
+                      ))}
+                    </div>
                   </div>
-                  <div className="test-meta-text">
-                    <p className="tname">Photography Professional</p>
-                    <p className="tdesc">United Kingdom</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Testimonial 2 */}
-            <div className="col-md-4">
-              <div className="testimonial-box second" id="testimonial2">
-                <p className="test-text">
-                  I&apos;ve recently had the opportunity to review the edited photos from the
-                  &quot;Millenium Towers&quot; project and I was profoundly impressed. The
-                  team at One Nine is top-notch!
-                </p>
-                <div className="test-meta">
-                  <div className="test-img">
-                    <Image
-                      alt="SPE testimonial 4"
-                      width={55}
-                      height={55}
-                      src="/images/about/test4.webp"
-                    />
-                  </div>
-                  <div className="test-meta-text">
-                    <p className="tname">Real Estate Agent</p>
-                    <p className="tdesc">Germany</p>
+                  <p className="test-text">{item.quote}</p>
+                  <div className="test-meta">
+                    <div className="test-img">
+                      <Image
+                        alt={item.author || "Client Testimonial"}
+                        width={55}
+                        height={55}
+                        src={item.avatar || "/images/about/test2.webp"}
+                        unoptimized={(item.avatar || "").startsWith("http")}
+                      />
+                    </div>
+                    <div className="test-meta-text">
+                      <p className="tname">{item.author}</p>
+                      <p className="tdesc">{item.location}</p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            {/* Testimonial 3 */}
-            <div className="col-md-4 last">
-              <div className="testimonial-box third" id="testimonial3">
-                <p className="test-text">
-                  Frederick was very helpful throughout the process and produced amazing
-                  results. The turnaround was super quick, and revisions were handled
-                  without any hesitation.
-                </p>
-                <div className="test-meta">
-                  <div className="test-img">
-                    <Image
-                      alt="SPE testimonial 3"
-                      width={55}
-                      height={55}
-                      src="/images/about/test3.webp"
-                    />
-                  </div>
-                  <div className="test-meta-text">
-                    <p className="tname">E-Commerce Merchant</p>
-                    <p className="tdesc">United States</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -544,8 +582,9 @@ export const AboutUsContent: React.FC = () => {
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
-              <span className="inline-block text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
-                Global Creative Support
+              <span className="inline-flex items-center gap-2 text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
+                {ctaBadgeIcon && <i className={ctaBadgeIcon}></i>}
+                <span>{ctaBadge}</span>
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
                 {ctaTitle}
@@ -562,10 +601,10 @@ export const AboutUsContent: React.FC = () => {
                   <i className="fa-solid fa-arrow-right text-xs"></i>
                 </Link>
                 <Link
-                  href="/contact-us"
+                  href={ctaSecondaryLink}
                   className="btn bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-semibold text-base transition-all inline-flex items-center gap-2"
                 >
-                  Contact Our Team
+                  {ctaSecondaryText}
                 </Link>
               </div>
             </div>
@@ -579,62 +618,50 @@ export const AboutUsContent: React.FC = () => {
           <div className="row">
             {/* Title Column */}
             <div className="col-md-4 mb-3">
-              <h5>Our Success Story</h5>
+              <h5>{caseStudiesEyebrow}</h5>
               <h2 className="heading-h2">
-                Photo Editing <span className="hover">Case Study</span>
+                {caseStudiesHeading}{" "}
+                <span className="hover">{caseStudiesHighlight}</span>
               </h2>
               <Link
-                href="/sample-images"
+                href={caseStudiesCtaLink}
                 className="btn round-button read-more-button"
-                title="View Sample Portfolio"
+                title={caseStudiesCtaText}
               >
-                See More Success Stories
+                {caseStudiesCtaText}
               </Link>
             </div>
 
-            {/* Case Study 1 */}
-            <div className="col-md-4 mb-3">
-              <div className="other-cs-inner-service">
-                <div className="cs-heading-inner-service">
-                  <span className="cs-tab1">Image Clipping</span>
-                  <h3 className="cs-title-inner-service">
-                    <Link href="/image-clipping/image-clipping-for-design-agency">
-                      Time-critical Image Clipping Project for Atlanta-based Design Agency
+            {caseStudyItems.map((study: any, idx: number) => (
+              <div key={idx} className="col-md-4 mb-3">
+                <div className="other-cs-inner-service">
+                  <div className="cs-heading-inner-service">
+                    <span
+                      className={`${idx % 2 === 0 ? "cs-tab1" : "cs-tab2"} inline-flex items-center gap-1.5`}
+                    >
+                      {study.badgeIcon && <i className={study.badgeIcon}></i>}
+                      <span>{study.badge}</span>
+                    </span>
+                    <h3 className="cs-title-inner-service">
+                      <Link href={study.link || "/sample-images"}>
+                        {study.title}
+                      </Link>
+                    </h3>
+                    {study.subtitle && (
+                      <p style={{ fontSize: "14px", color: "#666", marginBottom: "12px" }}>
+                        {study.subtitle}
+                      </p>
+                    )}
+                    <Link
+                      href={study.link || "/sample-images"}
+                      className="cs-button"
+                    >
+                      VIEW NOW &#129030;
                     </Link>
-                  </h3>
-                  <Link
-                    href="/image-clipping/image-clipping-for-design-agency"
-                    className="cs-button"
-                  >
-                    VIEW NOW &#129030;
-                  </Link>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Case Study 2 */}
-            <div className="col-md-4 mb-3">
-              <div className="other-cs-inner-service">
-                <div className="cs-heading-inner-service">
-                  <span className="cs-tab2">Image Editing</span>
-                  <h3 className="cs-title-inner-service">
-                    <Link href="/image-manipulation/car-image-clipping">
-                      UK&apos;s Largest Automotive Seller Clips 5000 Images with SPE&apos;s Image
-                      Clipping Support
-                    </Link>
-                  </h3>
-                  <p style={{ fontSize: "14px", color: "#666", marginBottom: "12px" }}>
-                    The Client: An Enduring Symbol of Successful Car Sales
-                  </p>
-                  <Link
-                    href="/image-manipulation/car-image-clipping"
-                    className="cs-button"
-                  >
-                    VIEW NOW &#129030;
-                  </Link>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

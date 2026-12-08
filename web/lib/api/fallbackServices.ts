@@ -242,6 +242,90 @@ export const FALLBACK_SERVICES: ServiceCategory[] = [
     ]
   },
   {
+    "id": "ecommerce",
+    "slug": "ecommerce",
+    "name": "E-Commerce Product Image Editing",
+    "tagline": "Marketplace-Ready Product Imagery for Amazon, Shopify, eBay & Walmart",
+    "shortDesc": "Pure #FFFFFF white backgrounds, natural cast and drop shadows, dust/scratch removal, color matching, and ghost mannequin apparel editing.",
+    "fullDesc": "Online shoppers decide in seconds based on product clarity and visual trust. One Nine optimizes your entire e-commerce catalog to meet Amazon, Shopify, Walmart, and Google Shopping compliance—combining handcrafted clipping paths, pure RGB (255,255,255) backgrounds, dimensional drop shadows, and blemish-free product retouching.",
+    "iconClass": "fa-solid fa-cart-shopping",
+    "heroImage": "/images/homepage/banner-3.webp",
+    "beforeSrc": "/Portfolio/CLipping/1_1.jpg",
+    "afterSrc": "/Portfolio/CLipping/1_2.jpg",
+    "beforeAlt": "Product Before E-Commerce Retouching",
+    "afterAlt": "Product After E-Commerce White Background & Shadow Editing",
+    "turnaroundTime": "12 - 24 Hours",
+    "deliverables": [
+      "Pure White Background JPEG (RGB 255,255,255)",
+      "Transparent PNG & High-Res Zoomable 2000px+ Files",
+      "Layered PSD with Embedded Clipping Paths"
+    ],
+    "keyBenefits": [
+      "100% Amazon, Shopify, eBay & Walmart marketplace compliance",
+      "Consistent 85% frame fill margins & symmetrical product alignment",
+      "Natural cast, drop, and mirror reflection shadow creation",
+      "High-volume daily capacity for 5,000+ SKU catalog launches"
+    ],
+    "subServices": [
+      {
+        "id": "pure-white-background",
+        "link": "/ecommerce/pure-white-background",
+        "name": "Pure White Background (#FFFFFF)",
+        "iconClass": "fa-solid fa-eraser",
+        "beforeSrc": "/Portfolio/CLipping/1_1.jpg",
+        "afterSrc": "/Portfolio/CLipping/1_2.jpg",
+        "features": [
+          "Amazon 85% frame rule compliance",
+          "Clean edge halo elimination",
+          "Multi-format export (WebP, JPG, transparent PNG)"
+        ],
+        "description": "Replace distracting backgrounds with clean Amazon, eBay, and Shopify compliant 255/255/255 pure white backgrounds."
+      },
+      {
+        "id": "shadow-reflection-creation",
+        "link": "/ecommerce/shadow-reflection-creation",
+        "name": "Product Shadow & Reflection Creation",
+        "iconClass": "fa-solid fa-circle-half-stroke",
+        "beforeSrc": "/Portfolio/CLipping/1_1.jpg",
+        "afterSrc": "/Portfolio/CLipping/1_2.jpg",
+        "features": [
+          "Natural cast shadow placement",
+          "Glossy mirror surface reflection",
+          "Soft commercial drop shadow"
+        ],
+        "description": "Generate authentic natural cast shadows, soft drop shadows, or glossy mirror reflections for floating product realism."
+      },
+      {
+        "id": "product-defect-cleanup",
+        "link": "/ecommerce/product-defect-cleanup",
+        "name": "Product Defect & Scratch Cleanup",
+        "iconClass": "fa-solid fa-wand-magic-sparkles",
+        "beforeSrc": "/Portfolio/CLipping/DETAIL - PREMIUM - 1.jpg",
+        "afterSrc": "/Portfolio/CLipping/DETAIL - PREMIUM - 1_Clipped.jpg",
+        "features": [
+          "Micro scratch removal",
+          "Fabric lint & thread cleanup",
+          "Color vibrancy & metal polish"
+        ],
+        "description": "Digitally erase manufacturing imperfections, scratches, lint, dust specs, sensor spots, and fingerprint blemishes."
+      },
+      {
+        "id": "ghost-mannequin-editing",
+        "link": "/ecommerce/ghost-mannequin-editing",
+        "name": "Apparel & Ghost Mannequin Editing",
+        "iconClass": "fa-solid fa-shirt",
+        "beforeSrc": "/Portfolio/CLipping/1_1.jpg",
+        "afterSrc": "/Portfolio/CLipping/1_2.jpg",
+        "features": [
+          "Inner collar stitching",
+          "3D depth restoration",
+          "Symmetrical hem alignment"
+        ],
+        "description": "Merge neck, collar, and inner lining shots into invisible 3D hollow mannequin apparel presentation."
+      }
+    ]
+  },
+  {
     "id": "image-clipping",
     "slug": "image-clipping",
     "name": "Image Clipping Services",

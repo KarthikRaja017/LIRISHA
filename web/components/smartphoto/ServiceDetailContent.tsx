@@ -160,7 +160,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
                 >
                   <div>
                     <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#1265E8] flex items-center justify-center text-base mb-4">
-                      <i className="fa-solid fa-wand-magic-sparkles"></i>
+                      <i className={sub.iconClass || 'fa-solid fa-wand-magic-sparkles'}></i>
                     </div>
                     <h3 className="text-lg font-bold text-gray-900 mb-2">
                       <Link href={subUrl} className="hover:text-[#1265E8] transition-colors">

@@ -10,6 +10,8 @@ export interface FAQItem {
 export interface FAQSectionProps {
   initialFaqs?: FAQItem[];
   heading?: string;
+  badge?: string;
+  subtitle?: string;
 }
 
 const defaultFaqs: FAQItem[] = [
@@ -40,9 +42,13 @@ const defaultFaqs: FAQItem[] = [
   },
 ];
 
-export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading }) => {
+export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, badge, subtitle }) => {
   const activeFaqs = initialFaqs && initialFaqs.length > 0 ? initialFaqs : defaultFaqs;
   const activeHeading = heading || "Frequently Asked Questions";
+  const activeBadge = badge || "Got Questions?";
+  const activeSubtitle =
+    subtitle ||
+    "Everything you need to know about our outsourcing turnaround, quality guarantees, and sample workflows.";
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFAQ = (index: number) => {
@@ -55,7 +61,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading }) 
         <div className="text-center mb-16 reveal-header">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-            <span>Got Questions?</span>
+            <span>{activeBadge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -63,7 +69,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading }) 
           </h2>
 
           <p className="mt-3 text-sm sm:text-base text-slate-500 max-w-xl mx-auto">
-            Everything you need to know about our outsourcing turnaround, quality guarantees, and sample workflows.
+            {activeSubtitle}
           </p>
         </div>
 

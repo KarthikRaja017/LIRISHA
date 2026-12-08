@@ -59,12 +59,20 @@ export const CounterSection: React.FC<CounterSectionProps> = ({ initialStats }) 
               <span className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-slate-900 via-blue-700 to-cyan-600 bg-clip-text text-transparent">
                 {stat.count}
               </span>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100/80 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-xs">
-                <img
-                  src={stat.icon}
-                  alt={stat.alt || stat.label}
-                  className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
-                />
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100/80 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-xs text-[#1265E8] text-lg">
+                {stat.iconClass && stat.iconClass.includes("fa-") ? (
+                  <i className={stat.iconClass} />
+                ) : stat.icon && stat.icon.includes("fa-") ? (
+                  <i className={stat.icon} />
+                ) : stat.icon ? (
+                  <img
+                    src={stat.icon}
+                    alt={stat.alt || stat.label}
+                    className="w-5 h-5 sm:w-6 sm:h-6 object-contain"
+                  />
+                ) : (
+                  <i className="fa-solid fa-award" />
+                )}
               </div>
             </div>
             <p className="text-xs sm:text-sm font-semibold text-slate-600 leading-snug">

@@ -4,12 +4,29 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent } from "@/types/content";
 import { ImageUploadButton } from "@/components/admin/ImageUploadButton";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 interface AboutUsPageEditorProps {
   page?: PageContent;
   onSave: (updatedPage: PageContent) => Promise<void>;
   showToast: (message: string, type?: "success" | "error") => void;
 }
+
+const DEFAULT_STAT_ICONS = [
+  "fa-solid fa-trophy",
+  "fa-solid fa-clock",
+  "fa-solid fa-diagram-project",
+  "fa-solid fa-face-smile",
+];
+
+const DEFAULT_WHY_ICONS = [
+  "fa-solid fa-bolt",
+  "fa-solid fa-award",
+  "fa-solid fa-palette",
+  "fa-solid fa-users",
+  "fa-solid fa-wand-magic-sparkles",
+  "fa-solid fa-circle-check",
+];
 
 export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   page,
@@ -18,7 +35,15 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
 }) => {
   const [saving, setSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<
-    "banner" | "stats" | "automation" | "scale" | "why_choose" | "cta"
+    | "banner"
+    | "stats"
+    | "automation"
+    | "scale"
+    | "why_choose"
+    | "process_cards"
+    | "testimonials"
+    | "cta"
+    | "case_studies"
   >("banner");
 
   const [pageTitle, setPageTitle] = useState(
@@ -29,7 +54,13 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
       "One Nine provides value-focused, quality services from a team of skilled Adobe experts who set the benchmark for image editing solutions."
   );
 
-  // Hero Banner
+  // 1. Hero Banner
+  const [heroBadge, setHeroBadge] = useState(
+    page?.hero?.badge || "About Our Specialists"
+  );
+  const [heroBadgeIcon, setHeroBadgeIcon] = useState(
+    page?.hero?.badgeIcon || "fa-solid fa-sparkles"
+  );
   const [heroTitle, setHeroTitle] = useState(
     page?.hero?.title || "About SPE Image Editing Specialists"
   );
@@ -47,21 +78,30 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
     page?.hero?.ctaLink || "/contact-us"
   );
 
-  // Statistics Section
+  // 2. Statistics Section
   const defaultStats = [
-    { value: "05+", label: "AWARDS REWARDED" },
-    { value: "13+", label: "YEARS OF EXPERIENCE" },
-    { value: "1000+", label: "COMPLETED PROJECT" },
-    { value: "1300+", label: "HAPPY CLIENT" },
+    { value: "05+", label: "AWARDS REWARDED", icon: DEFAULT_STAT_ICONS[0] },
+    { value: "13+", label: "YEARS OF EXPERIENCE", icon: DEFAULT_STAT_ICONS[1] },
+    { value: "1000+", label: "COMPLETED PROJECT", icon: DEFAULT_STAT_ICONS[2] },
+    { value: "1300+", label: "HAPPY CLIENT", icon: DEFAULT_STAT_ICONS[3] },
   ];
   const statsSection = page?.sections?.find((s: any) => s.type === "statistics");
   const [statsItems, setStatsItems] = useState<any[]>(
     statsSection?.items && statsSection.items.length > 0
-      ? statsSection.items
+      ? statsSection.items.map((it: any, idx: number) => ({
+          ...it,
+          icon: it.icon || DEFAULT_STAT_ICONS[idx % DEFAULT_STAT_ICONS.length],
+        }))
       : defaultStats
   );
+  const [dividerIcon1, setDividerIcon1] = useState(
+    statsSection?.dividerIcon1 || "/images/about/camera-stand-icon.webp"
+  );
+  const [dividerIcon2, setDividerIcon2] = useState(
+    statsSection?.dividerIcon2 || "/images/about/flash-icon-76x106.webp"
+  );
 
-  // Automation / Human-in-the-Loop Section
+  // 3. Automation / Human-in-the-Loop Section
   const automationSection = page?.sections?.find((s: any) => s.type === "automation");
   const [automationTitle, setAutomationTitle] = useState(
     automationSection?.title ||
@@ -81,7 +121,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
       : defaultAutomationParagraphs
   );
 
-  // Scale With You Section
+  // 4. Scale With You Section
   const scaleSection = page?.sections?.find((s: any) => s.type === "scale");
   const [scaleTitle, setScaleTitle] = useState(
     scaleSection?.title ||
@@ -95,37 +135,43 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
     scaleSection?.image || "/images/about/professionals-1.webp"
   );
 
-  // Why Businesses Choose SPE
+  // 5. Why Businesses Choose One Nine
   const defaultWhyChooseItems = [
     {
       title: "Faster Project Turnaround",
       description:
         "AI-assisted workflows help reduce repetitive editing time, while human editors review and refine the final output.",
+      icon: DEFAULT_WHY_ICONS[0],
     },
     {
       title: "Consistent Quality at Scale",
       description:
         "Defined workflows and human quality checks help maintain consistency across projects, batches, and growing image volumes.",
+      icon: DEFAULT_WHY_ICONS[1],
     },
     {
       title: "Support Your Brand Standards",
       description:
         "Our editors work according to your specifications, helping ensure every image reflects your preferred style and brand requirements.",
+      icon: DEFAULT_WHY_ICONS[2],
     },
     {
       title: "Overcome Resource Challenges",
       description:
         "Access dedicated editing capacity when workloads increase without the cost and complexity of expanding your in-house team.",
+      icon: DEFAULT_WHY_ICONS[3],
     },
     {
       title: "Natural, Accurate Results",
       description:
         "Technology supports the workflow, while experienced editors apply the judgment needed to deliver realistic, polished results.",
+      icon: DEFAULT_WHY_ICONS[4],
     },
     {
       title: "Reliable Human Verification",
       description:
         "Every project benefits from human review, helping identify issues, make refinements, and ensure the final output meets expectations.",
+      icon: DEFAULT_WHY_ICONS[5],
     },
   ];
   const whyChooseSection = page?.sections?.find((s: any) => s.type === "why_choose");
@@ -138,12 +184,84 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [whyChooseItems, setWhyChooseItems] = useState<any[]>(
     whyChooseSection?.items && whyChooseSection.items.length > 0
-      ? whyChooseSection.items
+      ? whyChooseSection.items.map((it: any, idx: number) => ({
+          ...it,
+          icon: it.icon || DEFAULT_WHY_ICONS[idx % DEFAULT_WHY_ICONS.length],
+        }))
       : defaultWhyChooseItems
   );
 
-  // Outsource CTA
+  // 6. Process Cards (4 pillars: Security, Quality, Pricing, Benefits)
+  const defaultProcessCards = [
+    { number: "01", title: "Security", link: "/security", icon: "fa-solid fa-shield-halved" },
+    { number: "02", title: "Quality", link: "/quality", icon: "fa-solid fa-certificate" },
+    { number: "03", title: "Pricing", link: "/pricing", icon: "fa-solid fa-tags" },
+    { number: "04", title: "Benefits", link: "/benefits", icon: "fa-solid fa-circle-check" },
+  ];
+  const processSection = page?.sections?.find((s: any) => s.type === "process_cards");
+  const [processCards, setProcessCards] = useState<any[]>(
+    processSection?.items && processSection.items.length > 0
+      ? processSection.items
+      : defaultProcessCards
+  );
+
+  // 7. Testimonials Section
+  const defaultTestimonials = [
+    {
+      quote:
+        "My experience with Frederick at One Nine has been incredibly positive, particularly in terms of editing my photographs. I am impressed by the professionalism extended to me, as well as the swift turnaround time in handling my items.",
+      author: "Photography Professional",
+      location: "United Kingdom",
+      avatar: "/images/about/test2.webp",
+      icon: "fa-solid fa-quote-left",
+    },
+    {
+      quote:
+        'I\'ve recently had the opportunity to review the edited photos from the "Millenium Towers" project and I was profoundly impressed. The team at One Nine is top-notch!',
+      author: "Real Estate Agent",
+      location: "Germany",
+      avatar: "/images/about/test4.webp",
+      icon: "fa-solid fa-quote-left",
+    },
+    {
+      quote:
+        "Frederick was very helpful throughout the process and produced amazing results. The turnaround was super quick, and revisions were handled without any hesitation.",
+      author: "E-Commerce Merchant",
+      location: "United States",
+      avatar: "/images/about/test3.webp",
+      icon: "fa-solid fa-quote-left",
+    },
+  ];
+  const testimonialsSection = page?.sections?.find((s: any) => s.type === "testimonials");
+  const [testimonialsHeading, setTestimonialsHeading] = useState(
+    testimonialsSection?.heading || "Listen to What"
+  );
+  const [testimonialsHighlight, setTestimonialsHighlight] = useState(
+    testimonialsSection?.highlightWord || "Our Clients Have to Say About Us."
+  );
+  const [testimonialsCtaText, setTestimonialsCtaText] = useState(
+    testimonialsSection?.ctaText || "See More Reviews"
+  );
+  const [testimonialsCtaLink, setTestimonialsCtaLink] = useState(
+    testimonialsSection?.ctaLink || "/contact-us"
+  );
+  const [testimonialsStarIcon, setTestimonialsStarIcon] = useState(
+    testimonialsSection?.starIcon || "fa-solid fa-star"
+  );
+  const [testimonialItems, setTestimonialItems] = useState<any[]>(
+    testimonialsSection?.items && testimonialsSection.items.length > 0
+      ? testimonialsSection.items
+      : defaultTestimonials
+  );
+
+  // 8. Outsource CTA
   const ctaSection = page?.sections?.find((s: any) => s.type === "cta");
+  const [ctaBadge, setCtaBadge] = useState(
+    ctaSection?.badge || "Global Creative Support"
+  );
+  const [ctaBadgeIcon, setCtaBadgeIcon] = useState(
+    ctaSection?.badgeIcon || "fa-solid fa-earth-americas"
+  );
   const [ctaTitle, setCtaTitle] = useState(
     ctaSection?.title || "Outsource Image Editing Services to the Experts"
   );
@@ -157,12 +275,59 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   const [ctaBtnLink, setCtaBtnLink] = useState(
     ctaSection?.buttonLink || "/contact-us"
   );
+  const [ctaSecondaryText, setCtaSecondaryText] = useState(
+    ctaSection?.secondaryButtonText || "Contact Our Team"
+  );
+  const [ctaSecondaryLink, setCtaSecondaryLink] = useState(
+    ctaSection?.secondaryButtonLink || "/contact-us"
+  );
+
+  // 9. Case Studies
+  const defaultCaseStudies = [
+    {
+      badge: "Image Clipping",
+      badgeIcon: "fa-solid fa-scissors",
+      title: "Time-critical Image Clipping Project for Atlanta-based Design Agency",
+      subtitle: "",
+      link: "/image-clipping/image-clipping-for-design-agency",
+    },
+    {
+      badge: "Image Editing",
+      badgeIcon: "fa-solid fa-car",
+      title: "UK's Largest Automotive Seller Clips 5000 Images with SPE's Image Clipping Support",
+      subtitle: "The Client: An Enduring Symbol of Successful Car Sales",
+      link: "/image-manipulation/car-image-clipping",
+    },
+  ];
+  const caseStudiesSection = page?.sections?.find((s: any) => s.type === "case_studies");
+  const [caseStudiesEyebrow, setCaseStudiesEyebrow] = useState(
+    caseStudiesSection?.eyebrow || "Our Success Story"
+  );
+  const [caseStudiesHeading, setCaseStudiesHeading] = useState(
+    caseStudiesSection?.heading || "Photo Editing"
+  );
+  const [caseStudiesHighlight, setCaseStudiesHighlight] = useState(
+    caseStudiesSection?.highlightWord || "Case Study"
+  );
+  const [caseStudiesCtaText, setCaseStudiesCtaText] = useState(
+    caseStudiesSection?.ctaText || "See More Success Stories"
+  );
+  const [caseStudiesCtaLink, setCaseStudiesCtaLink] = useState(
+    caseStudiesSection?.ctaLink || "/sample-images"
+  );
+  const [caseStudyItems, setCaseStudyItems] = useState<any[]>(
+    caseStudiesSection?.items && caseStudiesSection.items.length > 0
+      ? caseStudiesSection.items
+      : defaultCaseStudies
+  );
 
   // Populate from prop whenever it arrives
   useEffect(() => {
     if (page) {
       if (page.title) setPageTitle(page.title);
       if (page.metaDescription) setMetaDescription(page.metaDescription);
+      if (page.hero?.badge) setHeroBadge(page.hero.badge);
+      if (page.hero?.badgeIcon) setHeroBadgeIcon(page.hero.badgeIcon);
       if (page.hero?.title) setHeroTitle(page.hero.title);
       if (page.hero?.tagline) setHeroTagline(page.hero.tagline);
       if (page.hero?.image) setHeroImage(page.hero.image);
@@ -170,7 +335,18 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
       if (page.hero?.ctaLink) setCtaLink(page.hero.ctaLink);
 
       const s = page.sections?.find((sec: any) => sec.type === "statistics");
-      if (s?.items && s.items.length > 0) setStatsItems(s.items);
+      if (s) {
+        if (s.items && s.items.length > 0) {
+          setStatsItems(
+            s.items.map((it: any, idx: number) => ({
+              ...it,
+              icon: it.icon || DEFAULT_STAT_ICONS[idx % DEFAULT_STAT_ICONS.length],
+            }))
+          );
+        }
+        if (s.dividerIcon1) setDividerIcon1(s.dividerIcon1);
+        if (s.dividerIcon2) setDividerIcon2(s.dividerIcon2);
+      }
 
       const auto = page.sections?.find((sec: any) => sec.type === "automation");
       if (auto) {
@@ -191,15 +367,49 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
       if (wc) {
         if (wc.title) setWhyChooseTitle(wc.title);
         if (wc.description) setWhyChooseDescription(wc.description);
-        if (wc.items && wc.items.length > 0) setWhyChooseItems(wc.items);
+        if (wc.items && wc.items.length > 0) {
+          setWhyChooseItems(
+            wc.items.map((it: any, idx: number) => ({
+              ...it,
+              icon: it.icon || DEFAULT_WHY_ICONS[idx % DEFAULT_WHY_ICONS.length],
+            }))
+          );
+        }
+      }
+
+      const pc = page.sections?.find((sec: any) => sec.type === "process_cards");
+      if (pc?.items && pc.items.length > 0) setProcessCards(pc.items);
+
+      const tst = page.sections?.find((sec: any) => sec.type === "testimonials");
+      if (tst) {
+        if (tst.heading) setTestimonialsHeading(tst.heading);
+        if (tst.highlightWord) setTestimonialsHighlight(tst.highlightWord);
+        if (tst.ctaText) setTestimonialsCtaText(tst.ctaText);
+        if (tst.ctaLink) setTestimonialsCtaLink(tst.ctaLink);
+        if (tst.starIcon) setTestimonialsStarIcon(tst.starIcon);
+        if (tst.items && tst.items.length > 0) setTestimonialItems(tst.items);
       }
 
       const ct = page.sections?.find((sec: any) => sec.type === "cta");
       if (ct) {
+        if (ct.badge) setCtaBadge(ct.badge);
+        if (ct.badgeIcon) setCtaBadgeIcon(ct.badgeIcon);
         if (ct.title) setCtaTitle(ct.title);
         if (ct.description) setCtaDescription(ct.description);
         if (ct.buttonText) setCtaBtnText(ct.buttonText);
         if (ct.buttonLink) setCtaBtnLink(ct.buttonLink);
+        if (ct.secondaryButtonText) setCtaSecondaryText(ct.secondaryButtonText);
+        if (ct.secondaryButtonLink) setCtaSecondaryLink(ct.secondaryButtonLink);
+      }
+
+      const cs = page.sections?.find((sec: any) => sec.type === "case_studies");
+      if (cs) {
+        if (cs.eyebrow) setCaseStudiesEyebrow(cs.eyebrow);
+        if (cs.heading) setCaseStudiesHeading(cs.heading);
+        if (cs.highlightWord) setCaseStudiesHighlight(cs.highlightWord);
+        if (cs.ctaText) setCaseStudiesCtaText(cs.ctaText);
+        if (cs.ctaLink) setCaseStudiesCtaLink(cs.ctaLink);
+        if (cs.items && cs.items.length > 0) setCaseStudyItems(cs.items);
       }
     }
   }, [page]);
@@ -213,6 +423,8 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         title: pageTitle,
         metaDescription: metaDescription,
         hero: {
+          badge: heroBadge,
+          badgeIcon: heroBadgeIcon,
           title: heroTitle,
           tagline: heroTagline,
           image: heroImage,
@@ -223,6 +435,8 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
           {
             type: "statistics",
             title: "Key Statistics",
+            dividerIcon1,
+            dividerIcon2,
             items: statsItems,
           },
           {
@@ -244,17 +458,44 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
             items: whyChooseItems,
           },
           {
+            type: "process_cards",
+            title: "Quality Process Pillars",
+            items: processCards,
+          },
+          {
+            type: "testimonials",
+            heading: testimonialsHeading,
+            highlightWord: testimonialsHighlight,
+            ctaText: testimonialsCtaText,
+            ctaLink: testimonialsCtaLink,
+            starIcon: testimonialsStarIcon,
+            items: testimonialItems,
+          },
+          {
             type: "cta",
+            badge: ctaBadge,
+            badgeIcon: ctaBadgeIcon,
             title: ctaTitle,
             description: ctaDescription,
             buttonText: ctaBtnText,
             buttonLink: ctaBtnLink,
+            secondaryButtonText: ctaSecondaryText,
+            secondaryButtonLink: ctaSecondaryLink,
+          },
+          {
+            type: "case_studies",
+            eyebrow: caseStudiesEyebrow,
+            heading: caseStudiesHeading,
+            highlightWord: caseStudiesHighlight,
+            ctaText: caseStudiesCtaText,
+            ctaLink: caseStudiesCtaLink,
+            items: caseStudyItems,
           },
         ],
       };
 
       await onSave(payload);
-      showToast("About Us Page saved successfully!");
+      showToast("About Us Page & all icons saved to PostgreSQL successfully!");
     } catch (err: any) {
       showToast(err.message || "Failed to save About Us page", "error");
     } finally {
@@ -262,8 +503,8 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
     }
   };
 
-  // Helper functions for array updates
-  const updateStatItem = (index: number, field: "value" | "label", val: string) => {
+  // Helper functions
+  const updateStatItem = (index: number, field: "value" | "label" | "icon", val: string) => {
     const next = [...statsItems];
     next[index] = { ...next[index], [field]: val };
     setStatsItems(next);
@@ -285,7 +526,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
 
   const updateWhyChooseItem = (
     index: number,
-    field: "title" | "description",
+    field: "title" | "description" | "icon",
     val: string
   ) => {
     const next = [...whyChooseItems];
@@ -296,7 +537,11 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   const addWhyChooseItem = () => {
     setWhyChooseItems([
       ...whyChooseItems,
-      { title: "New Feature Benefit", description: "Describe this benefit..." },
+      {
+        title: "New Feature Benefit",
+        description: "Describe this benefit...",
+        icon: "fa-solid fa-star",
+      },
     ]);
   };
 
@@ -318,11 +563,11 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                 About Us Page Studio
               </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold whitespace-nowrap shrink-0">
-                Route: /about-us 
+                Route: /about-us
               </span>
             </div>
             <p className="text-xs text-gray-500 mt-0.5 truncate sm:whitespace-normal">
-              Edit all sections: Hero banner, 4 statistics counters, AI automation info, scale section, why choose benefits, and outsource CTA.
+              Edit all 9 sections &amp; every icon on /about-us: Hero, Statistics, Automation, Scale, Why Choose, Process Cards, Testimonials, CTA &amp; Case Studies.
             </p>
           </div>
         </div>
@@ -352,16 +597,20 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-gray-200 scrollbar-none text-xs font-bold">
         {[
           { id: "banner", label: "1. Hero Banner", icon: "fa-image" },
-          { id: "stats", label: "2. Statistics (4)", icon: "fa-chart-simple" },
+          { id: "stats", label: "2. Stats & Icons (4)", icon: "fa-chart-simple" },
           { id: "automation", label: "3. AI & Human Touch", icon: "fa-microchip" },
           { id: "scale", label: "4. Scale With You", icon: "fa-arrow-up-right-dots" },
-          { id: "why_choose", label: "5. Why Choose (6 Cards)", icon: "fa-star" },
-          { id: "cta", label: "6. Outsource CTA", icon: "fa-bullhorn" },
+          { id: "why_choose", label: "5. Why Choose & Icons", icon: "fa-star" },
+          { id: "process_cards", label: "6. Process Cards & Icons", icon: "fa-shield-halved" },
+          { id: "testimonials", label: "7. Testimonials", icon: "fa-comments" },
+          { id: "cta", label: "8. Outsource CTA", icon: "fa-bullhorn" },
+          { id: "case_studies", label: "9. Case Studies", icon: "fa-trophy" },
         ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
             onClick={() => setActiveTab(tab.id as any)}
-            className={`px-4 py-2.5 rounded-xl whitespace-nowrap flex items-center gap-2 transition-all ${
+            className={`px-3.5 py-2.5 rounded-xl whitespace-nowrap flex items-center gap-2 transition-all shrink-0 ${
               activeTab === tab.id
                 ? "bg-[#1265E8] text-white shadow-sm"
                 : "text-gray-600 hover:bg-gray-100"
@@ -384,8 +633,28 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               Hero Banner Section
             </h3>
             <p className="text-gray-500 mt-1">
-              Top intro banner with headline, introductory paragraphs, banner graphic, and quote button.
+              Top intro banner with badge, icon, headline, introductory paragraphs, banner graphic, and quote button.
             </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-gray-800 mb-1.5">
+                Hero Badge Label
+              </label>
+              <input
+                type="text"
+                value={heroBadge}
+                onChange={(e) => setHeroBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+              />
+            </div>
+            <IconPicker
+              label="Hero Badge Icon"
+              value={heroBadgeIcon}
+              onChange={setHeroBadgeIcon}
+              defaultIcon="fa-solid fa-sparkles"
+            />
           </div>
 
           <div>
@@ -503,49 +772,97 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-chart-simple"></i>
               </span>
-              Key Statistics Counters
+              Key Statistics Counters &amp; Divider Icons
             </h3>
             <p className="text-gray-500 mt-1">
-              The 4 milestone counters displayed horizontally with photography icons.
+              Edit the 4 milestone counters, their FontAwesome icons, and the divider icons between them.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {statsItems.map((item, idx) => (
               <div
                 key={idx}
                 className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm"
               >
-                <div className="flex items-center justify-between text-gray-400 font-bold text-[11px]">
+                <div className="flex items-center justify-between text-gray-500 font-bold text-[11px]">
                   <span>Metric #{idx + 1}</span>
-                  <i className="fa-solid fa-hashtag text-blue-500"></i>
+                  <i className={`${item.icon || DEFAULT_STAT_ICONS[idx % 4]} text-[#1265E8]`}></i>
                 </div>
-                <div>
-                  <label className="block text-gray-700 font-bold mb-1">
-                    Value / Number
-                  </label>
-                  <input
-                    type="text"
-                    value={item.value}
-                    onChange={(e) => updateStatItem(idx, "value", e.target.value)}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-extrabold text-lg border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm text-center"
-                    placeholder="15+"
-                  />
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-gray-700 font-bold mb-1">
+                      Value / Number
+                    </label>
+                    <input
+                      type="text"
+                      value={item.value}
+                      onChange={(e) => updateStatItem(idx, "value", e.target.value)}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-extrabold text-base border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      placeholder="15+"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 font-bold mb-1">
+                      Label Description
+                    </label>
+                    <input
+                      type="text"
+                      value={item.label}
+                      onChange={(e) => updateStatItem(idx, "label", e.target.value)}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-semibold text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      placeholder="AWARDS REWARDED"
+                    />
+                  </div>
                 </div>
-                <div>
-                  <label className="block text-gray-700 font-bold mb-1">
-                    Label Description
-                  </label>
-                  <input
-                    type="text"
-                    value={item.label}
-                    onChange={(e) => updateStatItem(idx, "label", e.target.value)}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm text-center"
-                    placeholder="AWARDS REWARDED"
-                  />
-                </div>
+                <IconPicker
+                  label="Stat Icon"
+                  value={item.icon || DEFAULT_STAT_ICONS[idx % 4]}
+                  onChange={(val) => updateStatItem(idx, "icon", val)}
+                />
               </div>
             ))}
+          </div>
+
+          {/* Divider Icons between stats */}
+          <div className="pt-4 border-t border-gray-100 space-y-3">
+            <h4 className="font-extrabold text-gray-900 text-sm">
+              Divider Icons Between Stats (Image URL or FontAwesome Class)
+            </h4>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="font-bold text-gray-800">Divider Icon #1 (Stand / Odd)</label>
+                  <ImageUploadButton
+                    folder="about"
+                    label="Upload Icon"
+                    currentValue={dividerIcon1}
+                    onUploadSuccess={setDividerIcon1}
+                  />
+                </div>
+                <IconPicker
+                  value={dividerIcon1}
+                  onChange={setDividerIcon1}
+                  placeholder="/images/about/camera-stand-icon.webp or fa-solid fa-camera"
+                />
+              </div>
+              <div className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2.5">
+                <div className="flex items-center justify-between">
+                  <label className="font-bold text-gray-800">Divider Icon #2 (Flash / Even)</label>
+                  <ImageUploadButton
+                    folder="about"
+                    label="Upload Icon"
+                    currentValue={dividerIcon2}
+                    onUploadSuccess={setDividerIcon2}
+                  />
+                </div>
+                <IconPicker
+                  value={dividerIcon2}
+                  onChange={setDividerIcon2}
+                  placeholder="/images/about/flash-icon-76x106.webp or fa-solid fa-bolt"
+                />
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -611,19 +928,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                     }}
                     buttonText="Upload New Country Info Graphic"
                   />
-                  {automationImage !== "/images/about/country-info-1000x250.webp" && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setAutomationImage(
-                          "/images/about/country-info-1000x250.webp"
-                        )
-                      }
-                      className="text-xs text-gray-500 hover:text-red-500 underline"
-                    >
-                      Reset Default
-                    </button>
-                  )}
                 </div>
               </div>
             </div>
@@ -737,34 +1041,21 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
                   placeholder="/images/about/professionals-1.webp"
                 />
-                <div className="flex items-center gap-3">
-                  <ImageUploadButton
-                    folder="about"
-                    onUploadSuccess={(url) => {
-                      setScaleImage(url);
-                      showToast("Professionals graphic uploaded!");
-                    }}
-                    buttonText="Upload New Professionals Graphic"
-                  />
-                  {scaleImage !== "/images/about/professionals-1.webp" && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setScaleImage("/images/about/professionals-1.webp")
-                      }
-                      className="text-xs text-gray-500 hover:text-red-500 underline"
-                    >
-                      Reset Default
-                    </button>
-                  )}
-                </div>
+                <ImageUploadButton
+                  folder="about"
+                  onUploadSuccess={(url) => {
+                    setScaleImage(url);
+                    showToast("Professionals graphic uploaded!");
+                  }}
+                  buttonText="Upload New Professionals Graphic"
+                />
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 5: WHY CHOOSE SPE (6 CARDS) */}
+      {/* TAB 5: WHY CHOOSE ONE NINE (6 CARDS + ICONS) */}
       {activeTab === "why_choose" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
@@ -772,10 +1063,10 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-star"></i>
               </span>
-              Why Businesses Choose Us (Feature Benefits)
+              Why Businesses Choose Us (Feature Benefits &amp; Icons)
             </h3>
             <p className="text-gray-500 mt-1">
-              Display reasons clients partner with One Nine arranged in 2 columns.
+              Customize every benefit card and its icon displayed in 2 columns.
             </p>
           </div>
 
@@ -788,7 +1079,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               value={whyChooseTitle}
               onChange={(e) => setWhyChooseTitle(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-              placeholder="Why Businesses Choose One Nine"
             />
           </div>
 
@@ -801,7 +1091,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               value={whyChooseDescription}
               onChange={(e) => setWhyChooseDescription(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
-              placeholder="Overview statement for why clients select our services..."
             />
           </div>
 
@@ -824,7 +1113,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               {whyChooseItems.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-2.5 relative shadow-sm"
+                  className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 relative shadow-sm"
                 >
                   <div className="flex items-center justify-between text-gray-400 font-bold text-[11px]">
                     <span className="text-[#1265E8] font-bold">
@@ -841,6 +1130,11 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                       </button>
                     )}
                   </div>
+                  <IconPicker
+                    label="Card Icon"
+                    value={item.icon || DEFAULT_WHY_ICONS[idx % 6]}
+                    onChange={(val) => updateWhyChooseItem(idx, "icon", val)}
+                  />
                   <div>
                     <label className="block text-gray-700 font-bold mb-1">
                       Feature Title
@@ -852,7 +1146,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                         updateWhyChooseItem(idx, "title", e.target.value)
                       }
                       className="w-full px-3 py-2 bg-white text-gray-900 font-bold text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-                      placeholder="e.g. Faster Project Turnaround"
                     />
                   </div>
                   <div>
@@ -866,7 +1159,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                         updateWhyChooseItem(idx, "description", e.target.value)
                       }
                       className="w-full px-3 py-2 bg-white text-gray-900 text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-                      placeholder="Description of this feature..."
                     />
                   </div>
                 </div>
@@ -876,7 +1168,283 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         </div>
       )}
 
-      {/* TAB 6: OUTSOURCE CTA */}
+      {/* TAB 6: QUALITY PROCESS CARDS (4 CARDS + ICONS) */}
+      {activeTab === "process_cards" && (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+            <div>
+              <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+                  <i className="fa-solid fa-shield-halved"></i>
+                </span>
+                Quality Process Pillar Cards (01 Security, 02 Quality, 03 Pricing, 04 Benefits)
+              </h3>
+              <p className="text-gray-500 mt-1">
+                Customize the 4 rounded process cards, their numbers, links, and icons.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setProcessCards([
+                  ...processCards,
+                  {
+                    number: String(processCards.length + 1).padStart(2, "0"),
+                    title: "New Pillar",
+                    link: "/services",
+                    icon: "fa-solid fa-star",
+                  },
+                ])
+              }
+              className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg flex items-center gap-1.5"
+            >
+              <i className="fa-solid fa-plus"></i> Add Card
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {processCards.map((card, idx) => (
+              <div key={idx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#1265E8]">Process Card #{idx + 1}</span>
+                  {processCards.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setProcessCards(processCards.filter((_, i) => i !== idx))}
+                      className="text-gray-400 hover:text-red-500"
+                    >
+                      <i className="fa-solid fa-trash-can"></i>
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Number Badge</label>
+                    <input
+                      type="text"
+                      value={card.number}
+                      onChange={(e) => {
+                        const next = [...processCards];
+                        next[idx] = { ...next[idx], number: e.target.value };
+                        setProcessCards(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Title</label>
+                    <input
+                      type="text"
+                      value={card.title}
+                      onChange={(e) => {
+                        const next = [...processCards];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        setProcessCards(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+                    />
+                  </div>
+                </div>
+                <IconPicker
+                  label="Pillar Icon"
+                  value={card.icon || "fa-solid fa-shield-halved"}
+                  onChange={(val) => {
+                    const next = [...processCards];
+                    next[idx] = { ...next[idx], icon: val };
+                    setProcessCards(next);
+                  }}
+                />
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">Target Link</label>
+                  <input
+                    type="text"
+                    value={card.link}
+                    onChange={(e) => {
+                      const next = [...processCards];
+                      next[idx] = { ...next[idx], link: e.target.value };
+                      setProcessCards(next);
+                    }}
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 7: TESTIMONIALS */}
+      {activeTab === "testimonials" && (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+            <div>
+              <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+                  <i className="fa-solid fa-comments"></i>
+                </span>
+                About Us Testimonials Section
+              </h3>
+              <p className="text-gray-500 mt-1">
+                Manage client review cards, avatars, star icons, and quote icons displayed on /about-us.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setTestimonialItems([
+                  ...testimonialItems,
+                  {
+                    quote: "Outstanding quality and reliable overnight turnaround.",
+                    author: "Creative Director",
+                    location: "United States",
+                    avatar: "/images/about/test2.webp",
+                    icon: "fa-solid fa-quote-left",
+                  },
+                ])
+              }
+              className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg flex items-center gap-1.5"
+            >
+              <i className="fa-solid fa-plus"></i> Add Testimonial
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Heading Prefix</label>
+              <input
+                type="text"
+                value={testimonialsHeading}
+                onChange={(e) => setTestimonialsHeading(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Highlighted Heading Text</label>
+              <input
+                type="text"
+                value={testimonialsHighlight}
+                onChange={(e) => setTestimonialsHighlight(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker
+              label="Star Rating Icon"
+              value={testimonialsStarIcon}
+              onChange={setTestimonialsStarIcon}
+              defaultIcon="fa-solid fa-star"
+            />
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Button Text</label>
+              <input
+                type="text"
+                value={testimonialsCtaText}
+                onChange={(e) => setTestimonialsCtaText(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Button Link</label>
+              <input
+                type="text"
+                value={testimonialsCtaLink}
+                onChange={(e) => setTestimonialsCtaLink(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {testimonialItems.map((item, idx) => (
+              <div key={idx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#1265E8]">Testimonial #{idx + 1}</span>
+                  {testimonialItems.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setTestimonialItems(testimonialItems.filter((_, i) => i !== idx))}
+                      className="text-gray-400 hover:text-red-500"
+                    >
+                      <i className="fa-solid fa-trash-can"></i>
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  rows={2}
+                  value={item.quote}
+                  onChange={(e) => {
+                    const next = [...testimonialItems];
+                    next[idx] = { ...next[idx], quote: e.target.value };
+                    setTestimonialItems(next);
+                  }}
+                  className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none"
+                />
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Author / Role</label>
+                    <input
+                      type="text"
+                      value={item.author}
+                      onChange={(e) => {
+                        const next = [...testimonialItems];
+                        next[idx] = { ...next[idx], author: e.target.value };
+                        setTestimonialItems(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Location</label>
+                    <input
+                      type="text"
+                      value={item.location}
+                      onChange={(e) => {
+                        const next = [...testimonialItems];
+                        next[idx] = { ...next[idx], location: e.target.value };
+                        setTestimonialItems(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
+                    />
+                  </div>
+                  <IconPicker
+                    label="Quote Icon"
+                    value={item.icon || "fa-solid fa-quote-left"}
+                    onChange={(val) => {
+                      const next = [...testimonialItems];
+                      next[idx] = { ...next[idx], icon: val };
+                      setTestimonialItems(next);
+                    }}
+                  />
+                </div>
+                <div className="flex items-center gap-3">
+                  <input
+                    type="text"
+                    value={item.avatar}
+                    onChange={(e) => {
+                      const next = [...testimonialItems];
+                      next[idx] = { ...next[idx], avatar: e.target.value };
+                      setTestimonialItems(next);
+                    }}
+                    className="flex-1 px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
+                    placeholder="/images/about/test2.webp"
+                  />
+                  <ImageUploadButton
+                    folder="about"
+                    label="Upload Avatar"
+                    currentValue={item.avatar}
+                    onUploadSuccess={(url) => {
+                      const next = [...testimonialItems];
+                      next[idx] = { ...next[idx], avatar: url };
+                      setTestimonialItems(next);
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 8: OUTSOURCE CTA */}
       {activeTab === "cta" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
@@ -891,6 +1459,24 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
             </p>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-gray-800 mb-1.5">CTA Badge Text</label>
+              <input
+                type="text"
+                value={ctaBadge}
+                onChange={(e) => setCtaBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker
+              label="CTA Badge Icon"
+              value={ctaBadgeIcon}
+              onChange={setCtaBadgeIcon}
+              defaultIcon="fa-solid fa-earth-americas"
+            />
+          </div>
+
           <div>
             <label className="block font-bold text-gray-800 mb-1.5">
               Call to Action Heading
@@ -900,7 +1486,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               value={ctaTitle}
               onChange={(e) => setCtaTitle(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-              placeholder="Outsource Image Editing Services to the Experts"
             />
           </div>
 
@@ -913,35 +1498,213 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               value={ctaDescription}
               onChange={(e) => setCtaDescription(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
-              placeholder="World-class support helps you discover new ways..."
             />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block font-bold text-gray-800 mb-1.5">
-                Button Text
-              </label>
+              <label className="block font-bold text-gray-800 mb-1.5">Primary Button</label>
               <input
                 type="text"
                 value={ctaBtnText}
                 onChange={(e) => setCtaBtnText(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-                placeholder="Contact Us to Get Free Quote"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
               />
             </div>
             <div>
-              <label className="block font-bold text-gray-800 mb-1.5">
-                Button Target Link
-              </label>
+              <label className="block font-bold text-gray-800 mb-1.5">Primary Link</label>
               <input
                 type="text"
                 value={ctaBtnLink}
                 onChange={(e) => setCtaBtnLink(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-                placeholder="/contact-us"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
               />
             </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1.5">Secondary Button</label>
+              <input
+                type="text"
+                value={ctaSecondaryText}
+                onChange={(e) => setCtaSecondaryText(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1.5">Secondary Link</label>
+              <input
+                type="text"
+                value={ctaSecondaryLink}
+                onChange={(e) => setCtaSecondaryLink(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 9: CASE STUDIES */}
+      {activeTab === "case_studies" && (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
+          <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+            <div>
+              <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+                  <i className="fa-solid fa-trophy"></i>
+                </span>
+                About Us Case Studies Section
+              </h3>
+              <p className="text-gray-500 mt-1">
+                Edit the bottom success story cards, category badges, and icons on /about-us.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                setCaseStudyItems([
+                  ...caseStudyItems,
+                  {
+                    badge: "Image Editing",
+                    badgeIcon: "fa-solid fa-wand-magic-sparkles",
+                    title: "New Studio Case Study",
+                    subtitle: "",
+                    link: "/sample-images",
+                  },
+                ])
+              }
+              className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg flex items-center gap-1.5"
+            >
+              <i className="fa-solid fa-plus"></i> Add Case Study
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Eyebrow Label</label>
+              <input
+                type="text"
+                value={caseStudiesEyebrow}
+                onChange={(e) => setCaseStudiesEyebrow(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Heading Prefix</label>
+              <input
+                type="text"
+                value={caseStudiesHeading}
+                onChange={(e) => setCaseStudiesHeading(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">Highlighted Word</label>
+              <input
+                type="text"
+                value={caseStudiesHighlight}
+                onChange={(e) => setCaseStudiesHighlight(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">CTA Button Text</label>
+              <input
+                type="text"
+                value={caseStudiesCtaText}
+                onChange={(e) => setCaseStudiesCtaText(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-800 mb-1">CTA Button Link</label>
+              <input
+                type="text"
+                value={caseStudiesCtaLink}
+                onChange={(e) => setCaseStudiesCtaLink(e.target.value)}
+                className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {caseStudyItems.map((study, idx) => (
+              <div key={idx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm">
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-[#1265E8]">Case Study #{idx + 1}</span>
+                  {caseStudyItems.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setCaseStudyItems(caseStudyItems.filter((_, i) => i !== idx))}
+                      className="text-gray-400 hover:text-red-500"
+                    >
+                      <i className="fa-solid fa-trash-can"></i>
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Badge Text</label>
+                    <input
+                      type="text"
+                      value={study.badge}
+                      onChange={(e) => {
+                        const next = [...caseStudyItems];
+                        next[idx] = { ...next[idx], badge: e.target.value };
+                        setCaseStudyItems(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-gray-700 mb-1">Link</label>
+                    <input
+                      type="text"
+                      value={study.link}
+                      onChange={(e) => {
+                        const next = [...caseStudyItems];
+                        next[idx] = { ...next[idx], link: e.target.value };
+                        setCaseStudyItems(next);
+                      }}
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
+                    />
+                  </div>
+                </div>
+                <IconPicker
+                  label="Badge Icon"
+                  value={study.badgeIcon || "fa-solid fa-scissors"}
+                  onChange={(val) => {
+                    const next = [...caseStudyItems];
+                    next[idx] = { ...next[idx], badgeIcon: val };
+                    setCaseStudyItems(next);
+                  }}
+                />
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">Title</label>
+                  <input
+                    type="text"
+                    value={study.title}
+                    onChange={(e) => {
+                      const next = [...caseStudyItems];
+                      next[idx] = { ...next[idx], title: e.target.value };
+                      setCaseStudyItems(next);
+                    }}
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-gray-700 mb-1">Subtitle (Optional)</label>
+                  <input
+                    type="text"
+                    value={study.subtitle || ""}
+                    onChange={(e) => {
+                      const next = [...caseStudyItems];
+                      next[idx] = { ...next[idx], subtitle: e.target.value };
+                      setCaseStudyItems(next);
+                    }}
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none"
+                  />
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}
@@ -951,7 +1714,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="flex items-center gap-2 text-xs text-gray-600">
           <i className="fa-solid fa-circle-info text-[#1265E8]"></i>
           <span>
-            Changes saved here update immediately on /about-us and /about-us.
+            Changes saved here update immediately on /about-us in PostgreSQL.
           </span>
         </div>
         <button

@@ -3,17 +3,19 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ServiceCategory } from "@/types/content";
-import { getServices } from "@/lib/api/content";
+import { PageContent, ServiceCategory } from "@/types/content";
+import { getPageContent, getServices } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 
 interface ServicesContentProps {
   initialServices?: ServiceCategory[];
+  initialPage?: PageContent | null;
 }
 
-export const ServicesContent: React.FC<ServicesContentProps> = ({ initialServices }) => {
+export const ServicesContent: React.FC<ServicesContentProps> = ({ initialServices, initialPage }) => {
   const [services, setServices] = useState<ServiceCategory[]>(initialServices || []);
+  const [pageData, setPageData] = useState<PageContent | null>(initialPage || null);
   const [loading, setLoading] = useState(!initialServices || initialServices.length === 0);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -30,6 +32,14 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         });
     };
 
+    const fetchPage = () => {
+      getPageContent("services")
+        .then((data) => {
+          if (isMounted && data) setPageData(data);
+        })
+        .catch(() => {});
+    };
+
     if (!initialServices || initialServices.length === 0) {
       setLoading(true);
       fetchServices();
@@ -37,9 +47,16 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       setLoading(false);
     }
 
+    if (!initialPage) {
+      fetchPage();
+    }
+
     const handleUpdate = (e: any) => {
-      if (!e.detail || e.detail.type === "services") {
+      if (!e.detail || e.detail.type === "services" || e.detail.scope === "services") {
         fetchServices();
+      }
+      if (!e.detail || e.detail.scope === "pages") {
+        fetchPage();
       }
     };
 
@@ -51,7 +68,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       window.removeEventListener("lirisha_cms_update", handleUpdate);
       window.removeEventListener("storage", fetchServices);
     };
-  }, [initialServices]);
+  }, [initialServices, initialPage]);
 
   const filteredServices =
     selectedCategory === "all"
@@ -64,7 +81,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
     ...services.map((s) => ({ id: s.id, label: s.name })),
   ];
 
-  const serviceFaqs = [
+  const defaultServiceFaqs = [
     {
       q: "What is your typical turnaround time for bulk image editing projects?",
       a: "Our standard turnaround time is 12 to 24 hours for most real estate, clipping path, and portrait batches. For high-volume projects or complex jewelry macro retouching, turnaround is 24 to 48 hours. We also offer express 6-12 hour rush delivery options upon request.",
@@ -87,6 +104,77 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
     },
   ];
 
+  const heroBadge = pageData?.hero?.badge || "Professional Image Editing";
+  const heroIcon = pageData?.hero?.icon || "";
+  const heroTitle = pageData?.hero?.title || "Image Editing Services";
+  const heroTagline =
+    pageData?.hero?.tagline ||
+    "Enterprise-grade photo editing, retouching, clipping, and restoration solutions delivered by Adobe-certified specialists with human-in-the-loop precision.";
+  const heroImage = pageData?.hero?.image || "/images/banner-bg.webp";
+
+  const statsSec = pageData?.sections?.find((s: any) => s.type === "stats");
+  const statsList: { value: string; label: string; icon?: string }[] =
+    statsSec?.items && Array.isArray(statsSec.items) && statsSec.items.length > 0
+      ? statsSec.items
+      : [
+          { value: "13+", label: "Years Experience" },
+          { value: "5M+", label: "Images Edited" },
+          { value: "12-24h", label: "Average Turnaround" },
+          { value: "99.4%", label: "Quality Satisfaction" },
+        ];
+
+  const workflowSec = pageData?.sections?.find((s: any) => s.type === "workflow");
+  const workflowBadge = workflowSec?.badge || "Simple & Transparent";
+  const workflowHeading = workflowSec?.heading || "How We Work with Our Clients";
+  const workflowSubheading =
+    workflowSec?.subheading ||
+    "From free trial pilots to ongoing dedicated team setups, our workflow is designed for frictionless communication and reliable delivery.";
+  const workflowSteps: { num: string; title: string; desc: string }[] =
+    workflowSec?.items && Array.isArray(workflowSec.items) && workflowSec.items.length > 0
+      ? workflowSec.items
+      : [
+          { num: "01", title: "1. Send Files & Brief", desc: "Upload your raw images and guidelines via our secure FTP, Dropbox, Drive, or API with your desired specifications." },
+          { num: "02", title: "2. Free Trial / Pilot", desc: "We edit a sample batch to calibrate against your lighting, color palette, and styling preferences for approval." },
+          { num: "03", title: "3. Scaled Production", desc: "Our Adobe specialists process your bulk orders in structured shifts, supported by automated workflow routing." },
+          { num: "04", title: "4. QA & Fast Delivery", desc: "Senior QA controllers review all deliverables before dispatching web-ready and print-ready files within 12-24 hours." },
+        ];
+
+  const advantageSec = pageData?.sections?.find((s: any) => s.type === "advantages");
+  const advantageHeading = advantageSec?.heading || "The One Nine Advantage";
+  const advantageSubheading =
+    advantageSec?.subheading ||
+    "Enterprise standards engineered to protect your intellectual property, guarantee SLA adherence, and deliver exceptional aesthetic value.";
+  const advantagePillars: { num: string; title: string; link: string; icon: string }[] =
+    advantageSec?.items && Array.isArray(advantageSec.items) && advantageSec.items.length > 0
+      ? advantageSec.items
+      : [
+          { num: "01", title: "ISO Security & NDA Protection", link: "/security", icon: "fa-solid fa-shield-halved" },
+          { num: "02", title: "2-Tier Quality Control", link: "/quality", icon: "fa-solid fa-circle-check" },
+          { num: "03", title: "Transparent Volume Pricing", link: "/pricing", icon: "fa-solid fa-tags" },
+          { num: "04", title: "24/7 Global Time-Zone Coverage", link: "/benefits", icon: "fa-solid fa-bolt" },
+        ];
+
+  const faqSec = pageData?.sections?.find((s: any) => s.type === "faqs");
+  const faqHeading = faqSec?.heading || "Frequently Asked Questions";
+  const faqSubheading =
+    faqSec?.subheading || "Everything you need to know about partnering with our photo editing studio.";
+  const serviceFaqs: { q: string; a: string }[] =
+    faqSec?.items && Array.isArray(faqSec.items) && faqSec.items.length > 0
+      ? faqSec.items
+      : defaultServiceFaqs;
+
+  const ctaSec = pageData?.sections?.find((s: any) => s.type === "cta");
+  const ctaBadge = ctaSec?.badge || "Partner With One Nine";
+  const ctaHeading = ctaSec?.heading || "Ready to Accelerate Your Image Editing Workflow?";
+  const ctaText =
+    ctaSec?.text ||
+    "Send us your sample images today for a free test edit and custom volume price quote within 12-24 hours.";
+  const ctaBtnText = ctaSec?.buttonText || "Get a Free Quote & Trial";
+  const ctaBtnLink = ctaSec?.buttonLink || "/contact-us";
+  const ctaBtnIcon = ctaSec?.icon || "fa-solid fa-arrow-right";
+  const ctaSecondaryText = ctaSec?.secondaryText || "View Sample Gallery";
+  const ctaSecondaryLink = ctaSec?.secondaryLink || "/sample-images";
+
   if (loading && services.length === 0) {
     return (
       <div className="min-h-[75vh] flex items-center justify-center bg-white">
@@ -105,7 +193,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       <section
         className="spe-inner-banner py-12 md:py-16 bg-[#f1f5f4] border-b border-gray-200"
         style={{
-          backgroundImage: "url('/images/banner-bg.webp')",
+          backgroundImage: `url('${heroImage}')`,
           backgroundPosition: "center right",
           backgroundRepeat: "no-repeat",
           backgroundSize: "cover",
@@ -116,14 +204,18 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
             <div className="col-lg-8">
               <div className="banner-title-block mb-3">
                 <div className="banner-badge-attractive">
-                  <span className="banner-badge-dot"></span>
-                  <span>Professional Image Editing</span>
+                  {heroIcon ? (
+                    <i className={`${heroIcon} text-[#1265E8] text-xs`}></i>
+                  ) : (
+                    <span className="banner-badge-dot"></span>
+                  )}
+                  <span>{heroBadge}</span>
                 </div>
                 <h1 className="text-3xl md:text-5xl font-bold text-gray-900 leading-tight mb-2">
-                  Image Editing Services
+                  {heroTitle}
                 </h1>
                 <p className="text-base md:text-lg text-gray-600 mt-2 max-w-2xl leading-relaxed">
-                  Enterprise-grade photo editing, retouching, clipping, and restoration solutions delivered by Adobe-certified specialists with human-in-the-loop precision.
+                  {heroTagline}
                 </p>
               </div>
               <ul className="flex items-center gap-2 text-sm text-gray-600 mt-3 list-none p-0 flex-wrap">
@@ -145,31 +237,24 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-md-12 stastic-counter-row pt-2 flex flex-wrap justify-between items-center text-center">
-              <div className="stastic-counter mb-2 flex-1 min-w-[140px]">
-                <div className="stastic-head text-3xl font-bold text-[#1265E8]">13+</div>
-                <div className="stastic-desc text-xs uppercase tracking-wider font-semibold text-gray-600">Years Experience</div>
-              </div>
-              <div className="line-seperator hidden md:block">
-                <div className="line"></div>
-              </div>
-              <div className="stastic-counter mb-2 flex-1 min-w-[140px]">
-                <div className="stastic-head text-3xl font-bold text-[#07152F]">5M+</div>
-                <div className="stastic-desc text-xs uppercase tracking-wider font-semibold text-gray-600">Images Edited</div>
-              </div>
-              <div className="line-seperator hidden md:block">
-                <div className="line"></div>
-              </div>
-              <div className="stastic-counter mb-2 flex-1 min-w-[140px]">
-                <div className="stastic-head text-3xl font-bold text-[#1265E8]">12-24h</div>
-                <div className="stastic-desc text-xs uppercase tracking-wider font-semibold text-gray-600">Average Turnaround</div>
-              </div>
-              <div className="line-seperator hidden md:block">
-                <div className="line"></div>
-              </div>
-              <div className="stastic-counter mb-2 flex-1 min-w-[140px]">
-                <div className="stastic-head text-3xl font-bold text-[#07152F]">99.4%</div>
-                <div className="stastic-desc text-xs uppercase tracking-wider font-semibold text-gray-600">Quality Satisfaction</div>
-              </div>
+              {statsList.map((stat, sIdx) => (
+                <React.Fragment key={sIdx}>
+                  {sIdx > 0 && (
+                    <div className="line-seperator hidden md:block">
+                      <div className="line"></div>
+                    </div>
+                  )}
+                  <div className="stastic-counter mb-2 flex-1 min-w-[140px]">
+                    <div className={`stastic-head text-3xl font-bold flex items-center justify-center gap-2 ${sIdx % 2 === 0 ? "text-[#1265E8]" : "text-[#07152F]"}`}>
+                      {stat.icon && <i className={`${stat.icon} text-xl`}></i>}
+                      <span>{stat.value}</span>
+                    </div>
+                    <div className="stastic-desc text-xs uppercase tracking-wider font-semibold text-gray-600">
+                      {stat.label}
+                    </div>
+                  </div>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>
@@ -324,52 +409,28 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-[#1265E8] text-sm font-bold uppercase tracking-widest">
-              Simple & Transparent
+              {workflowBadge}
             </span>
             <h2 className="text-3xl md:text-4xl font-bold mt-2 text-white">
-              How We Work with Our Clients
+              {workflowHeading}
             </h2>
             <p className="text-gray-300 text-sm md:text-base mt-2">
-              From free trial pilots to ongoing dedicated team setups, our workflow is designed for frictionless communication and reliable delivery.
+              {workflowSubheading}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {/* Step 1 */}
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl relative">
-              <div className="text-4xl font-extrabold text-[#1265E8]/30 mb-2">01</div>
-              <h3 className="text-lg font-bold text-white mb-2">1. Send Files & Brief</h3>
-              <p className="text-gray-300 text-xs leading-relaxed">
-                Upload your raw images and guidelines via our secure FTP, Dropbox, Drive, or API with your desired specifications.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl relative">
-              <div className="text-4xl font-extrabold text-[#1265E8]/30 mb-2">02</div>
-              <h3 className="text-lg font-bold text-white mb-2">2. Free Trial / Pilot</h3>
-              <p className="text-gray-300 text-xs leading-relaxed">
-                We edit a sample batch to calibrate against your lighting, color palette, and styling preferences for approval.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl relative">
-              <div className="text-4xl font-extrabold text-[#1265E8]/30 mb-2">03</div>
-              <h3 className="text-lg font-bold text-white mb-2">3. Scaled Production</h3>
-              <p className="text-gray-300 text-xs leading-relaxed">
-                Our Adobe specialists process your bulk orders in structured shifts, supported by automated workflow routing.
-              </p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-white/5 border border-white/10 p-6 rounded-2xl relative">
-              <div className="text-4xl font-extrabold text-[#1265E8]/30 mb-2">04</div>
-              <h3 className="text-lg font-bold text-white mb-2">4. QA & Fast Delivery</h3>
-              <p className="text-gray-300 text-xs leading-relaxed">
-                Senior QA controllers review all deliverables before dispatching web-ready and print-ready files within 12-24 hours.
-              </p>
-            </div>
+            {workflowSteps.map((st, idx) => (
+              <div key={idx} className="bg-white/5 border border-white/10 p-6 rounded-2xl relative">
+                <div className="text-4xl font-extrabold text-[#1265E8]/30 mb-2">
+                  {st.num || String(idx + 1).padStart(2, "0")}
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">{st.title}</h3>
+                <p className="text-gray-300 text-xs leading-relaxed">
+                  {st.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -379,44 +440,25 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#07152F] mb-2">
-              The One Nine Advantage
+              {advantageHeading}
             </h2>
             <p className="text-gray-600 text-sm md:text-base">
-              Enterprise standards engineered to protect your intellectual property, guarantee SLA adherence, and deliver exceptional aesthetic value.
+              {advantageSubheading}
             </p>
           </div>
 
           <div className="row">
             <div className="col-12">
               <ul className="quality-process-list mb-4">
-                <li>
-                  <Link href="/security" className="q-process-box">
-                    <div className="counter">01</div>
-                    <i className="fa-solid fa-shield-halved text-4xl text-[#1265E8] mb-2"></i>
-                    <span>ISO Security & NDA Protection</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/quality" className="q-process-box">
-                    <div className="counter">02</div>
-                    <i className="fa-solid fa-circle-check text-4xl text-[#1265E8] mb-2"></i>
-                    <span>2-Tier Quality Control</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/pricing" className="q-process-box">
-                    <div className="counter">03</div>
-                    <i className="fa-solid fa-tags text-4xl text-[#1265E8] mb-2"></i>
-                    <span>Transparent Volume Pricing</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/benefits" className="q-process-box">
-                    <div className="counter">04</div>
-                    <i className="fa-solid fa-bolt text-4xl text-[#1265E8] mb-2"></i>
-                    <span>24/7 Global Time-Zone Coverage</span>
-                  </Link>
-                </li>
+                {advantagePillars.map((pil, idx) => (
+                  <li key={idx}>
+                    <Link href={pil.link || "/benefits"} className="q-process-box">
+                      <div className="counter">{pil.num || String(idx + 1).padStart(2, "0")}</div>
+                      <i className={`${pil.icon || "fa-solid fa-circle-check"} text-4xl text-[#1265E8] mb-2`}></i>
+                      <span>{pil.title}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -428,10 +470,10 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#07152F] mb-2">
-              Frequently Asked Questions
+              {faqHeading}
             </h2>
             <p className="text-gray-600 text-sm md:text-base">
-              Everything you need to know about partnering with our photo editing studio.
+              {faqSubheading}
             </p>
           </div>
 
@@ -474,27 +516,27 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
               <span className="inline-block text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
-                Partner With One Nine
+                {ctaBadge}
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                Ready to Accelerate Your Image Editing Workflow?
+                {ctaHeading}
               </h2>
               <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-                Send us your sample images today for a free test edit and custom volume price quote within 12-24 hours.
+                {ctaText}
               </p>
               <div className="flex justify-center items-center gap-4 flex-wrap">
                 <Link
-                  href="/contact-us"
+                  href={ctaBtnLink}
                   className="btn-brand-primary px-8 py-3.5 rounded-full font-semibold text-base shadow-xl inline-flex items-center gap-2"
                 >
-                  Get a Free Quote & Trial
-                  <i className="fa-solid fa-arrow-right text-xs"></i>
+                  {ctaBtnText}
+                  <i className={`${ctaBtnIcon} text-xs`}></i>
                 </Link>
                 <Link
-                  href="/sample-images"
+                  href={ctaSecondaryLink}
                   className="btn bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-semibold text-base transition-all inline-flex items-center gap-2"
                 >
-                  View Sample Gallery
+                  {ctaSecondaryText}
                 </Link>
               </div>
             </div>

@@ -4,21 +4,49 @@ import React, { useState } from "react";
 
 export interface EnquiryFormProps {
   initialData?: {
+    badge?: string;
     heading?: string;
     subtitle?: string;
     buttonText?: string;
+    buttonIcon?: string;
+    uploadIcon?: string;
+    successIcon?: string;
     successHeading?: string;
     successMessage?: string;
+    securityNote?: string;
+    scopeTags?: string[];
   };
 }
 
+const defaultScopeTags = [
+  "Real Estate HDR",
+  "Clipping Path",
+  "Portrait Retouching",
+  "Wedding Post-Processing",
+  "E-Commerce Catalog",
+];
+
 export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
+  const badge = initialData?.badge || "Fast Turnaround Guarantee";
   const heading = initialData?.heading || "Get Your Free Quote & 5 Sample Edits";
+  const subtitle =
+    initialData?.subtitle ||
+    "Tell us about your shoot volume, deadlines, and requirements. We will tailor a dedicated workflow for your studio.";
   const buttonText = initialData?.buttonText || "Submit Free Trial Request";
+  const buttonIcon = initialData?.buttonIcon || "fa-solid fa-arrow-right";
+  const uploadIcon = initialData?.uploadIcon || "fa-solid fa-cloud-arrow-up";
+  const successIcon = initialData?.successIcon || "fa-solid fa-check";
   const successHeading = initialData?.successHeading || "Request Received!";
   const successMessage =
     initialData?.successMessage ||
     "Thank you for contacting One Nine. Our senior post-production lead will review your files and get back to you with calibrated samples within 12 hours.";
+  const securityNote =
+    initialData?.securityNote ||
+    "Under strict bilateral NDA. We never share or publish your images.";
+  const scopeTags =
+    initialData?.scopeTags && initialData.scopeTags.length > 0
+      ? initialData.scopeTags
+      : defaultScopeTags;
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -65,7 +93,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
         <div className="text-center max-w-2xl mx-auto mb-12 reveal-header">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60 mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-            <span>Fast Turnaround Guarantee</span>
+            <span>{badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -73,7 +101,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
           </h2>
 
           <p className="mt-3 text-sm sm:text-base text-slate-500">
-            Tell us about your shoot volume, deadlines, and requirements. We will tailor a dedicated workflow for your studio.
+            {subtitle}
           </p>
         </div>
 
@@ -82,7 +110,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
           {submitted ? (
             <div className="bg-white/95 backdrop-blur-xl border border-emerald-200 rounded-3xl p-10 sm:p-12 shadow-2xl text-center animate-in zoom-in-95 duration-200">
               <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-3xl mx-auto mb-5 border border-emerald-200 shadow-sm">
-                <i className="fa-solid fa-check" />
+                <i className={successIcon} />
               </div>
 
               <h3 className="text-2xl font-bold text-slate-900 mb-2">
@@ -194,13 +222,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                   Project Scope &amp; Requirements
                 </label>
                 <div className="flex flex-wrap gap-1.5 mb-2.5">
-                  {[
-                    "Real Estate HDR",
-                    "Clipping Path",
-                    "Portrait Retouching",
-                    "Wedding Post-Processing",
-                    "E-Commerce Catalog",
-                  ].map((tag) => {
+                  {scopeTags.map((tag) => {
                     const isSelected = formData.requirements.includes(tag);
                     return (
                       <button
@@ -246,7 +268,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                   htmlFor="sample-file"
                   className="w-full flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/30 cursor-pointer transition-colors"
                 >
-                  <i className="fa-solid fa-cloud-arrow-up text-slate-400 text-lg" />
+                  <i className={`${uploadIcon} text-slate-400 text-lg`} />
                   <span className="text-xs font-semibold text-slate-600">
                     {selectedFile
                       ? selectedFile.name
@@ -275,13 +297,14 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                 ) : (
                   <>
                     <span>{buttonText}</span>
-                    <i className="fa-solid fa-arrow-right text-[10px]" />
+                    <i className={`${buttonIcon} text-[10px]`} />
                   </>
                 )}
               </button>
 
-              <p className="text-center text-[11px] text-slate-400">
-                🔒 Under strict bilateral NDA. We never share or publish your images.
+              <p className="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                <i className="fa-solid fa-lock text-slate-400 text-[10px]" />
+                <span>{securityNote}</span>
               </p>
             </form>
           )}

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent } from "@/types/content";
-import { ImageUploadButton } from "@/components/admin/ImageUploadButton";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 interface PricingPageEditorProps {
   page?: PageContent;
@@ -17,7 +17,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
   showToast,
 }) => {
   const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<"banner" | "tiers">("banner");
+  const [activeTab, setActiveTab] = useState<"banner" | "tiers" | "cta">("banner");
 
   const [pageTitle, setPageTitle] = useState(
     page?.title || "Transparent Pricing | One Nine"
@@ -28,6 +28,12 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
   );
 
   // Hero
+  const [heroBadge, setHeroBadge] = useState(
+    page?.hero?.badge || "Pricing Guide"
+  );
+  const [heroIcon, setHeroIcon] = useState(
+    page?.hero?.icon || "fa-solid fa-tag"
+  );
   const [heroTitle, setHeroTitle] = useState(
     page?.hero?.title || "Simple, Scalable Pricing"
   );
@@ -40,19 +46,38 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
 
   // Pricing Tiers
   const defaultTiers = [
-    { name: "Standard Retouching", price: "From $0.80 / image", turnaround: "24 Hours" },
-    { name: "Real Estate HDR", price: "From $1.20 / image", turnaround: "12-24 Hours" },
-    { name: "Clipping Path & Masking", price: "From $0.50 / image", turnaround: "12 Hours" },
-    { name: "High-Volume E-Commerce", price: "Volume Retainers Available", turnaround: "Same Day" },
+    { name: "Standard Retouching", price: "From $0.80 / image", turnaround: "24 Hours", icon: "fa-solid fa-wand-magic-sparkles", description: "Consistent exposure, color balance, and cleanup." },
+    { name: "Real Estate HDR", price: "From $1.20 / image", turnaround: "12-24 Hours", icon: "fa-solid fa-house-chimney", description: "Multi-bracket blending, sky swap & perspective fix." },
+    { name: "Clipping Path & Masking", price: "From $0.50 / image", turnaround: "12 Hours", icon: "fa-solid fa-bezier-curve", description: "Hand-drawn vector paths and complex hair masking." },
+    { name: "High-Volume E-Commerce", price: "Volume Retainers Available", turnaround: "Same Day", icon: "fa-solid fa-bag-shopping", description: "Dedicated artist pods with catalog QC." },
   ];
 
   const tiersSection = page?.sections?.find((s: any) => s.type === "pricing_tiers");
   const [tiers, setTiers] = useState<any[]>(tiersSection?.tiers || defaultTiers);
 
+  const ctaSection = page?.sections?.find((s: any) => s.type === "cta");
+  const [bottomCtaHeading, setBottomCtaHeading] = useState(
+    ctaSection?.heading || "Need Custom Volume Pricing?"
+  );
+  const [bottomCtaText, setBottomCtaText] = useState(
+    ctaSection?.text || "Send us 3–5 sample RAW files and receive a bespoke quote and free trial edit within 12 hours."
+  );
+  const [bottomCtaBtnText, setBottomCtaBtnText] = useState(
+    ctaSection?.buttonText || "Request Custom Quote"
+  );
+  const [bottomCtaBtnLink, setBottomCtaBtnLink] = useState(
+    ctaSection?.buttonLink || "/contact-us"
+  );
+  const [bottomCtaIcon, setBottomCtaIcon] = useState(
+    ctaSection?.icon || "fa-solid fa-paper-plane"
+  );
+
   useEffect(() => {
     if (page) {
       if (page.title) setPageTitle(page.title);
       if (page.metaDescription) setMetaDescription(page.metaDescription);
+      if (page.hero?.badge) setHeroBadge(page.hero.badge);
+      if (page.hero?.icon) setHeroIcon(page.hero.icon);
       if (page.hero?.title) setHeroTitle(page.hero.title);
       if (page.hero?.tagline) setHeroTagline(page.hero.tagline);
       if (page.hero?.ctaText) setCtaText(page.hero.ctaText);
@@ -60,6 +85,15 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
 
       const sec = page.sections?.find((s: any) => s.type === "pricing_tiers");
       if (sec?.tiers) setTiers(sec.tiers);
+
+      const cSec = page.sections?.find((s: any) => s.type === "cta");
+      if (cSec) {
+        if (cSec.heading) setBottomCtaHeading(cSec.heading);
+        if (cSec.text) setBottomCtaText(cSec.text);
+        if (cSec.buttonText) setBottomCtaBtnText(cSec.buttonText);
+        if (cSec.buttonLink) setBottomCtaBtnLink(cSec.buttonLink);
+        if (cSec.icon) setBottomCtaIcon(cSec.icon);
+      }
     }
   }, [page]);
 
@@ -72,6 +106,8 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
         title: pageTitle,
         metaDescription: metaDescription,
         hero: {
+          badge: heroBadge,
+          icon: heroIcon,
           title: heroTitle,
           tagline: heroTagline,
           ctaText: ctaText,
@@ -81,6 +117,14 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
           {
             type: "pricing_tiers",
             tiers: tiers,
+          },
+          {
+            type: "cta",
+            heading: bottomCtaHeading,
+            text: bottomCtaText,
+            buttonText: bottomCtaBtnText,
+            buttonLink: bottomCtaBtnLink,
+            icon: bottomCtaIcon,
           },
         ],
       };
@@ -139,8 +183,9 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
       {/* Tabs */}
       <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto scrollbar-none">
         {[
-          { id: "banner", label: "Hero Banner", icon: "fa-image" },
+          { id: "banner", label: "Hero Banner & Icon", icon: "fa-image" },
           { id: "tiers", label: `Pricing Tiers (${tiers.length})`, icon: "fa-money-bill-wave" },
+          { id: "cta", label: "Bottom CTA Banner", icon: "fa-bullhorn" },
         ].map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -172,6 +217,26 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
               <h3 className="text-base font-extrabold text-slate-900">Hero Banner Copy</h3>
             </div>
             <p className="text-xs text-slate-500 mt-1">Top headline and call-to-action on the Pricing page.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">
+                Hero Badge Label
+              </label>
+              <input
+                type="text"
+                value={heroBadge}
+                onChange={(e) => setHeroBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+              />
+            </div>
+            <IconPicker
+              label="Hero Badge Icon"
+              value={heroIcon}
+              onChange={setHeroIcon}
+              defaultIcon="fa-solid fa-tag"
+            />
           </div>
 
           <div>
@@ -247,7 +312,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
               onClick={() => {
                 setTiers([
                   ...tiers,
-                  { name: "New Service Tier", price: "From $1.00 / image", turnaround: "24 Hours" },
+                  { name: "New Service Tier", price: "From $1.00 / image", turnaround: "24 Hours", icon: "fa-solid fa-tag", description: "" },
                 ]);
               }}
               className="px-4 py-2 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 text-xs font-bold flex items-center gap-1.5 transition-all self-start"
@@ -277,10 +342,36 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
                     value={t.name}
                     onChange={(e) => {
                       const updated = [...tiers];
-                      updated[idx].name = e.target.value;
+                      updated[idx] = { ...updated[idx], name: e.target.value };
                       setTiers(updated);
                     }}
                     className="w-full px-3 py-2 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  />
+                </div>
+
+                <IconPicker
+                  label="Tier Card Icon"
+                  value={t.icon || "fa-solid fa-tag"}
+                  onChange={(val) => {
+                    const updated = [...tiers];
+                    updated[idx] = { ...updated[idx], icon: val };
+                    setTiers(updated);
+                  }}
+                  defaultIcon="fa-solid fa-tag"
+                />
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-800 mb-1.5">Short Scope Description</label>
+                  <input
+                    type="text"
+                    value={t.description || ""}
+                    onChange={(e) => {
+                      const updated = [...tiers];
+                      updated[idx] = { ...updated[idx], description: e.target.value };
+                      setTiers(updated);
+                    }}
+                    placeholder="Optional short scope summary..."
+                    className="w-full px-3 py-2 bg-white text-slate-800 border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none transition-all"
                   />
                 </div>
 
@@ -292,7 +383,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
                       value={t.price}
                       onChange={(e) => {
                         const updated = [...tiers];
-                        updated[idx].price = e.target.value;
+                        updated[idx] = { ...updated[idx], price: e.target.value };
                         setTiers(updated);
                       }}
                       className="w-full px-3 py-2 bg-white text-emerald-700 font-extrabold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
@@ -305,7 +396,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
                       value={t.turnaround}
                       onChange={(e) => {
                         const updated = [...tiers];
-                        updated[idx].turnaround = e.target.value;
+                        updated[idx] = { ...updated[idx], turnaround: e.target.value };
                         setTiers(updated);
                       }}
                       className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
@@ -314,6 +405,62 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* 3. BOTTOM CTA BANNER */}
+      {activeTab === "cta" && (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5 text-xs">
+          <div className="border-b border-slate-100 pb-4">
+            <h3 className="text-base font-extrabold text-slate-900">Bottom Pricing CTA Banner</h3>
+            <p className="text-xs text-slate-500 mt-1">Customize the bottom callout block displayed below pricing cards.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">CTA Heading</label>
+              <input
+                type="text"
+                value={bottomCtaHeading}
+                onChange={(e) => setBottomCtaHeading(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker
+              label="CTA Button Icon"
+              value={bottomCtaIcon}
+              onChange={setBottomCtaIcon}
+              defaultIcon="fa-solid fa-paper-plane"
+            />
+          </div>
+          <div>
+            <label className="block font-bold text-slate-800 mb-1.5">CTA Description</label>
+            <textarea
+              rows={2}
+              value={bottomCtaText}
+              onChange={(e) => setBottomCtaText(e.target.value)}
+              className="w-full px-3.5 py-2.5 bg-white text-slate-800 border border-slate-300 rounded-xl outline-none"
+            />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">CTA Button Label</label>
+              <input
+                type="text"
+                value={bottomCtaBtnText}
+                onChange={(e) => setBottomCtaBtnText(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">CTA Button Link</label>
+              <input
+                type="text"
+                value={bottomCtaBtnLink}
+                onChange={(e) => setBottomCtaBtnLink(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
           </div>
         </div>
       )}

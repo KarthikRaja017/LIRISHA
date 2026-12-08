@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent } from "@/types/content";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 interface PrivacyPolicyPageEditorProps {
   page?: PageContent;
@@ -29,6 +30,9 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
   const [heroBadge, setHeroBadge] = useState(
     page?.hero?.badge || "Legal & Privacy"
   );
+  const [heroIcon, setHeroIcon] = useState(
+    page?.hero?.icon || "fa-solid fa-lock"
+  );
   const [heroTitle, setHeroTitle] = useState(
     page?.hero?.title || "Privacy & Data Protection Policy"
   );
@@ -42,21 +46,25 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
       title: "Information We Collect",
       content:
         "We collect contact information (name, email, phone number) and visual assets solely for the purpose of fulfilling your image editing requests.",
+      icon: "fa-solid fa-file-shield",
     },
     {
       title: "No Third-Party Sharing",
       content:
         "We never sell, rent, or distribute your contact details or uploaded photographs to any third-party advertisers or external organizations.",
+      icon: "fa-solid fa-user-shield",
     },
     {
       title: "Data Retention & Automatic Purging",
       content:
         "Raw client image files are securely retained for 30 days following project completion to assist with any rework or revision requests, after which they are permanently deleted from our active production systems.",
+      icon: "fa-solid fa-clock-rotate-left",
     },
     {
       title: "Confidentiality & Non-Disclosure",
       content:
         "All our photo editing specialists sign bilateral NDAs and work in biometrically secured environments with restricted external storage devices.",
+      icon: "fa-solid fa-scale-balanced",
     },
   ];
 
@@ -81,6 +89,7 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
       if (page.hero?.title) setHeroTitle(page.hero.title);
       if (page.hero?.tagline) setHeroTagline(page.hero.tagline);
       if (page.hero?.badge) setHeroBadge(page.hero.badge);
+      if (page.hero?.icon) setHeroIcon(page.hero.icon);
 
       const sec = page.sections?.find(
         (s: any) => s.type === "policy_sections" || s.type === "sections"
@@ -108,6 +117,7 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
           title: heroTitle,
           tagline: heroTagline,
           badge: heroBadge,
+          icon: heroIcon,
         },
         sections: [
           {
@@ -126,7 +136,7 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
     }
   };
 
-  const updateSection = (index: number, field: "title" | "content", val: string) => {
+  const updateSection = (index: number, field: "title" | "content" | "icon", val: string) => {
     const next = [...sectionsList];
     next[index] = { ...next[index], [field]: val };
     setSectionsList(next);
@@ -138,6 +148,7 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
       {
         title: "New Policy Clause",
         content: "Enter the legal terms and disclosures for this policy clause...",
+        icon: "fa-solid fa-scale-balanced",
       },
     ]);
   };
@@ -272,6 +283,13 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
                   />
                 </div>
 
+                <IconPicker
+                  label="Clause Card Icon"
+                  value={sec.icon || "fa-solid fa-scale-balanced"}
+                  onChange={(val) => updateSection(idx, "icon", val)}
+                  defaultIcon="fa-solid fa-scale-balanced"
+                />
+
                 <div>
                   <label className="block text-slate-800 font-bold mb-1">
                     Clause Details &amp; Legal Text
@@ -305,16 +323,24 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
             </p>
           </div>
 
-          <div>
-            <label className="block font-bold text-slate-800 mb-1.5">
-              Badge Label
-            </label>
-            <input
-              type="text"
-              value={heroBadge}
-              onChange={(e) => setHeroBadge(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-slate-800 outline-none shadow-sm"
-              placeholder="Legal & Privacy"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">
+                Badge Label
+              </label>
+              <input
+                type="text"
+                value={heroBadge}
+                onChange={(e) => setHeroBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-slate-800 outline-none shadow-sm"
+                placeholder="Legal & Privacy"
+              />
+            </div>
+            <IconPicker
+              label="Hero Badge Icon"
+              value={heroIcon}
+              onChange={setHeroIcon}
+              defaultIcon="fa-solid fa-lock"
             />
           </div>
 

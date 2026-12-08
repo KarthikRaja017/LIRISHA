@@ -13,10 +13,15 @@ export interface HomeReviewItem {
 }
 
 export interface HomeTestimonialsData {
+  badge?: string;
   headingLine1?: string;
   headingLine2?: string;
   ctaText?: string;
   ctaLink?: string;
+  ctaIcon?: string;
+  verifiedLabel?: string;
+  verifiedIcon?: string;
+  starIcon?: string;
   items?: HomeReviewItem[];
 }
 
@@ -52,6 +57,7 @@ const defaultReviews: HomeReviewItem[] = [
 ];
 
 export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initialData }) => {
+  const badge = initialData?.badge || "Client Endorsements";
   const heading1 = initialData?.headingLine1 || "Trusted by Professional";
   const heading2 = initialData?.headingLine2 || "Photographers & Studios Worldwide";
   const ctaText = initialData?.ctaText && initialData.ctaText !== "Read All Reviews" ? initialData.ctaText : "Start 5 Free Edits";
@@ -59,6 +65,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
     initialData?.ctaLink && !initialData.ctaLink.includes("testimonials")
       ? initialData.ctaLink
       : "/contact-us";
+  const ctaIcon = initialData?.ctaIcon || "fa-solid fa-arrow-right";
+  const verifiedLabel = initialData?.verifiedLabel || "Verified Studio";
+  const verifiedIcon = initialData?.verifiedIcon || "fa-solid fa-circle-check";
+  const starIcon = initialData?.starIcon || "fa-solid fa-star";
   const reviews =
     initialData?.items && initialData.items.length > 0 ? initialData.items : defaultReviews;
 
@@ -73,10 +83,10 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/60 border border-cyan-400/30 mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              <span>Client Endorsements</span>
+              <span>{badge}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight text-white leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-white tracking-tight leading-[1.15]">
               {heading1}{" "}
               <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
                 {heading2}
@@ -89,7 +99,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-blue-600 border border-white/20 hover:border-blue-500 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
-            <i className="fa-solid fa-arrow-right text-[10px]" />
+            <i className={`${ctaIcon} text-[10px]`} />
           </Link>
         </div>
 
@@ -105,12 +115,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
                 <div className="flex items-center justify-between gap-2 mb-5">
                   <div className="flex items-center gap-1 text-amber-400 text-xs">
                     {[...Array(5)].map((_, i) => (
-                      <i key={i} className="fa-solid fa-star" />
+                      <i key={i} className={starIcon} />
                     ))}
                   </div>
                   <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/10 border border-emerald-400/20 px-2.5 py-0.5 rounded-full">
-                    <i className="fa-solid fa-circle-check text-[9px]" />
-                    Verified Studio
+                    <i className={`${verifiedIcon} text-[9px]`} />
+                    {verifiedLabel}
                   </span>
                 </div>
 

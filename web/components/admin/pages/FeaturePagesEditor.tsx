@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent } from "@/types/content";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 export interface FeaturePagesEditorProps {
   pages: PageContent[];
@@ -177,7 +178,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
   const [heroTitle, setHeroTitle] = useState("");
   const [heroSubtitle, setHeroSubtitle] = useState("");
   const [icon, setIcon] = useState("");
-  const [sections, setSections] = useState<{ title: string; content: string }[]>([]);
+  const [sections, setSections] = useState<{ title: string; content: string; icon?: string }[]>([]);
 
   // Load content when selectedSlug changes or pages update
   useEffect(() => {
@@ -195,7 +196,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
     setBadge(existing?.hero?.badge || defaults.badge);
     setHeroTitle(existing?.hero?.title || defaults.title);
     setHeroSubtitle(existing?.hero?.tagline || existing?.hero?.subtitle || defaults.description);
-    setIcon(existing?.hero?.image || defaults.icon);
+    setIcon(existing?.hero?.icon || existing?.hero?.image || defaults.icon);
 
     const dynamicSectionsObj = existing?.sections?.find(
       (s: any) => s.type === "sections" || s.type === "qa_sections" || s.type === "policy_sections"
@@ -213,6 +214,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
       {
         title: "New Key Section",
         content: "Enter detailed explanation or operational deliverable here.",
+        icon: "fa-solid fa-circle-check",
       },
     ]);
   };
@@ -221,7 +223,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
     setSections(sections.filter((_, i) => i !== idx));
   };
 
-  const handleSectionChange = (idx: number, field: "title" | "content", val: string) => {
+  const handleSectionChange = (idx: number, field: "title" | "content" | "icon", val: string) => {
     const copy = [...sections];
     copy[idx] = { ...copy[idx], [field]: val };
     setSections(copy);
@@ -237,6 +239,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
         metaDescription: metaDescription,
         hero: {
           badge: badge,
+          icon: icon,
           title: heroTitle,
           tagline: heroSubtitle,
           subtitle: heroSubtitle,
@@ -403,21 +406,12 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  FontAwesome Icon Class
-                </label>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 text-sm shrink-0">
-                    <i className={icon || "fa-solid fa-file"}></i>
-                  </div>
-                  <input
-                    type="text"
-                    value={icon}
-                    onChange={(e) => setIcon(e.target.value)}
-                    placeholder="e.g. fa-solid fa-gem, fa-solid fa-clock"
-                    className="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 font-mono focus:outline-none focus:border-[#1265E8]"
-                  />
-                </div>
+                <IconPicker
+                  label="Hero Badge FontAwesome Icon"
+                  value={icon || "fa-solid fa-file"}
+                  onChange={setIcon}
+                  defaultIcon="fa-solid fa-file"
+                />
               </div>
             </div>
           )}
@@ -456,6 +450,13 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                       Remove
                     </button>
                   </div>
+
+                  <IconPicker
+                    label="Section Card Icon"
+                    value={sec.icon || "fa-solid fa-circle-check"}
+                    onChange={(val) => handleSectionChange(idx, "icon", val)}
+                    defaultIcon="fa-solid fa-circle-check"
+                  />
 
                   <div>
                     <input

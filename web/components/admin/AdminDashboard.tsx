@@ -709,8 +709,10 @@ export default function AdminDashboard() {
                   {activeMenu === 'services' && (
                     <ServicesPageEditor
                       services={services}
+                      servicesPage={pages.find((p) => p.slug === 'services')}
                       onSaveService={handleSaveService}
                       onDeleteService={handleDeleteService}
+                      onSavePage={handleSavePageContent}
                       showToast={showToast}
                     />
                   )}
@@ -742,8 +744,10 @@ export default function AdminDashboard() {
                   {activeMenu === 'sample-images' && (
                     <GalleryPageEditor
                       galleryTabs={gallery}
+                      sampleImagesPage={pages.find((p) => p.slug === 'sample-images')}
                       onSaveTab={handleSaveGalleryTab}
                       onDeleteTab={handleDeleteGalleryTab}
+                      onSavePage={handleSavePageContent}
                       showToast={showToast}
                     />
                   )}

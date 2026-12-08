@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent, SiteSettingsMap } from "@/types/content";
 import { ImageUploadButton } from "@/components/admin/ImageUploadButton";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 export interface ContactLocation {
   id: string;
@@ -43,6 +44,12 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   );
 
   // Hero
+  const [heroBadge, setHeroBadge] = useState(
+    page?.hero?.badge || "24/7 Global Post-Production Support"
+  );
+  const [heroIcon, setHeroIcon] = useState(
+    page?.hero?.icon || "fa-solid fa-headset"
+  );
   const [heroTitle, setHeroTitle] = useState(
     page?.hero?.title || "Get in Touch with Photo Editing Experts"
   );
@@ -80,6 +87,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   // Quote & Inquiry Form Settings
   const quoteSec = page?.sections?.find((s: any) => s.type === "quote_form" || s.type === "inquiry_form");
   const [quoteBadge, setQuoteBadge] = useState(quoteSec?.badge || "Direct Inquiry Form");
+  const [quoteIcon, setQuoteIcon] = useState(quoteSec?.icon || "fa-regular fa-paper-plane");
   const [quoteTitle, setQuoteTitle] = useState(quoteSec?.title || "Request a Custom Quote or Free Trial");
   const [quoteSubtitle, setQuoteSubtitle] = useState(
     quoteSec?.subtitle ||
@@ -90,6 +98,37 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   const [quoteSuccessMessage, setQuoteSuccessMessage] = useState(
     quoteSec?.successMessage ||
       "Thank you for contacting One Nine. A dedicated account manager and senior retouching supervisor will review your project and get back to you within one business day."
+  );
+
+  // Global Hubs Header, Security Card & Contact FAQs
+  const [hubsTitle, setHubsTitle] = useState(contactSection?.hubsTitle || "Global Production Hubs");
+  const [hubsSubtitle, setHubsSubtitle] = useState(contactSection?.hubsSubtitle || "Seamless round-the-clock operations");
+  const [hubsIcon, setHubsIcon] = useState(contactSection?.hubsIcon || "fa-solid fa-earth-americas");
+
+  const securitySec = page?.sections?.find((s: any) => s.type === "security_card");
+  const defaultSecItems = [
+    { label: "100% Bilateral NDA:", text: "All media is covered by legally binding confidentiality agreements.", icon: "fa-solid fa-circle-check" },
+    { label: "256-Bit SSL Transfer:", text: "Secure FTP, encrypted cloud pipelines, and automatic file archiving.", icon: "fa-solid fa-circle-check" },
+    { label: "ISO 9001:2015 QA:", text: "Strict 3-stage peer review guarantees zero defect delivery.", icon: "fa-solid fa-circle-check" },
+  ];
+  const [securityTitle, setSecurityTitle] = useState(securitySec?.title || "Client Asset & Data Security");
+  const [securityIcon, setSecurityIcon] = useState(securitySec?.icon || "fa-solid fa-shield-check");
+  const [securityItems, setSecurityItems] = useState<any[]>(
+    securitySec?.items && securitySec.items.length > 0 ? securitySec.items : defaultSecItems
+  );
+
+  const faqSec = page?.sections?.find((s: any) => s.type === "contact_faqs");
+  const defaultFaqs = [
+    { q: "How soon will I receive a quote or trial edit?", a: "Our account management team replies to all inquiries within 1 to 2 business hours. Free trial edits (up to 3-5 images) are processed and delivered within 12 to 24 hours." },
+    { q: "How do we transfer large batches of RAW files?", a: "You can securely upload files via Dropbox, Google Drive, WeTransfer, or our high-speed encrypted SFTP servers. We provide dedicated credentials upon request." },
+    { q: "Is there any obligation when requesting a sample edit?", a: "None whatsoever. Our pilot tests are 100% free with zero commitments, allowing you to verify our quality, color fidelity, and turnaround before onboarding." },
+    { q: "Do you sign Non-Disclosure Agreements (NDAs)?", a: "Yes. Every client engagement is backed by legally binding bilateral NDAs. Your raw images, product prototypes, and client assets remain strictly confidential." },
+  ];
+  const [faqBadge, setFaqBadge] = useState(faqSec?.badge || "Clear & Transparent");
+  const [faqTitle, setFaqTitle] = useState(faqSec?.title || "Frequently Asked Questions");
+  const [faqSubtitle, setFaqSubtitle] = useState(faqSec?.subtitle || "Everything you need to know about starting your first project or free trial.");
+  const [contactFaqs, setContactFaqs] = useState<any[]>(
+    faqSec?.items && faqSec.items.length > 0 ? faqSec.items : defaultFaqs
   );
 
   // Locations Manager
@@ -118,6 +157,8 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
     if (page) {
       if (page.title) setPageTitle(page.title);
       if (page.metaDescription) setMetaDescription(page.metaDescription);
+      if (page.hero?.badge) setHeroBadge(page.hero.badge);
+      if (page.hero?.icon) setHeroIcon(page.hero.icon);
       if (page.hero?.title) setHeroTitle(page.hero.title);
       if (page.hero?.tagline) setHeroTagline(page.hero.tagline);
       if (page.hero?.image) setHeroImage(page.hero.image);
@@ -129,6 +170,9 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         if (c.address) setAddress(c.address);
         if (c.hours) setHours(c.hours);
         if (c.mapEmbedUrl) setMapEmbedUrl(c.mapEmbedUrl);
+        if (c.hubsTitle) setHubsTitle(c.hubsTitle);
+        if (c.hubsSubtitle) setHubsSubtitle(c.hubsSubtitle);
+        if (c.hubsIcon) setHubsIcon(c.hubsIcon);
         if (c.locations && Array.isArray(c.locations) && c.locations.length > 0) {
           setLocations(c.locations);
         }
@@ -137,11 +181,27 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
       const q = page.sections?.find((sec: any) => sec.type === "quote_form" || sec.type === "inquiry_form");
       if (q) {
         if (q.badge) setQuoteBadge(q.badge);
+        if (q.icon) setQuoteIcon(q.icon);
         if (q.title) setQuoteTitle(q.title);
         if (q.subtitle) setQuoteSubtitle(q.subtitle);
         if (q.buttonText) setQuoteButtonText(q.buttonText);
         if (q.successTitle) setQuoteSuccessTitle(q.successTitle);
         if (q.successMessage) setQuoteSuccessMessage(q.successMessage);
+      }
+
+      const sCard = page.sections?.find((sec: any) => sec.type === "security_card");
+      if (sCard) {
+        if (sCard.title) setSecurityTitle(sCard.title);
+        if (sCard.icon) setSecurityIcon(sCard.icon);
+        if (sCard.items && sCard.items.length > 0) setSecurityItems(sCard.items);
+      }
+
+      const fSec = page.sections?.find((sec: any) => sec.type === "contact_faqs");
+      if (fSec) {
+        if (fSec.badge) setFaqBadge(fSec.badge);
+        if (fSec.title) setFaqTitle(fSec.title);
+        if (fSec.subtitle) setFaqSubtitle(fSec.subtitle);
+        if (fSec.items && fSec.items.length > 0) setContactFaqs(fSec.items);
       }
     }
   }, [page]);
@@ -180,6 +240,8 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         title: pageTitle,
         metaDescription: metaDescription,
         hero: {
+          badge: heroBadge,
+          icon: heroIcon,
           title: heroTitle,
           tagline: heroTagline,
           image: heroImage,
@@ -192,16 +254,33 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
             address: address,
             hours: hours,
             mapEmbedUrl: mapEmbedUrl,
+            hubsTitle: hubsTitle,
+            hubsSubtitle: hubsSubtitle,
+            hubsIcon: hubsIcon,
             locations: locations,
           },
           {
             type: "quote_form",
             badge: quoteBadge,
+            icon: quoteIcon,
             title: quoteTitle,
             subtitle: quoteSubtitle,
             buttonText: quoteButtonText,
             successTitle: quoteSuccessTitle,
             successMessage: quoteSuccessMessage,
+          },
+          {
+            type: "security_card",
+            title: securityTitle,
+            icon: securityIcon,
+            items: securityItems,
+          },
+          {
+            type: "contact_faqs",
+            badge: faqBadge,
+            title: faqTitle,
+            subtitle: faqSubtitle,
+            items: contactFaqs,
           },
         ],
       };
@@ -275,6 +354,24 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
           <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
             <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">1</span>
             <h3 className="text-base font-extrabold text-slate-900">Hero Banner Configuration</h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Hero Badge Label</label>
+              <input
+                type="text"
+                value={heroBadge}
+                onChange={(e) => setHeroBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker
+              label="Hero Badge Icon"
+              value={heroIcon}
+              onChange={setHeroIcon}
+              defaultIcon="fa-solid fa-headset"
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -422,6 +519,33 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
             </button>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1">Hubs Card Heading</label>
+              <input
+                type="text"
+                value={hubsTitle}
+                onChange={(e) => setHubsTitle(e.target.value)}
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1">Hubs Card Subtitle</label>
+              <input
+                type="text"
+                value={hubsSubtitle}
+                onChange={(e) => setHubsSubtitle(e.target.value)}
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 outline-none"
+              />
+            </div>
+            <IconPicker
+              label="Hubs Card Icon"
+              value={hubsIcon}
+              onChange={setHubsIcon}
+              defaultIcon="fa-solid fa-earth-americas"
+            />
+          </div>
+
           {/* Add Location Card */}
           {isAddingLocation && (
             <form onSubmit={handleAddLocation} className="p-4 bg-blue-50/70 border border-blue-200 rounded-2xl space-y-3">
@@ -530,6 +654,24 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
+              <label className="block font-bold text-slate-800 mb-1.5">Hero Badge Label</label>
+              <input
+                type="text"
+                value={heroBadge}
+                onChange={(e) => setHeroBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl outline-none"
+              />
+            </div>
+            <IconPicker
+              label="Hero Badge Icon"
+              value={heroIcon}
+              onChange={setHeroIcon}
+              defaultIcon="fa-solid fa-headset"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
               <label className="block font-bold text-slate-800 mb-1.5">Quote Form Badge</label>
               <input
                 type="text"
@@ -539,7 +681,13 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
               />
             </div>
-            <div>
+            <IconPicker
+              label="Submit Button Icon"
+              value={quoteIcon}
+              onChange={setQuoteIcon}
+              defaultIcon="fa-regular fa-paper-plane"
+            />
+            <div className="md:col-span-2">
               <label className="block font-bold text-slate-800 mb-1.5">Quote Form Heading</label>
               <input
                 type="text"
@@ -588,6 +736,187 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 placeholder="Thank you for contacting One Nine..."
                 className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-medium border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
               />
+            </div>
+          </div>
+        </div>
+        {/* SECTION 6: SECURITY ASSURANCE CARD & CONTACT FAQS */}
+        <div className="border-t border-slate-100 pt-6 space-y-5">
+          <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">6</span>
+            <h3 className="text-base font-extrabold text-slate-900">Client Security Card &amp; Contact FAQs</h3>
+          </div>
+
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Security Card Title</label>
+                <input
+                  type="text"
+                  value={securityTitle}
+                  onChange={(e) => setSecurityTitle(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <IconPicker
+                label="Security Card Header Icon"
+                value={securityIcon}
+                onChange={setSecurityIcon}
+                defaultIcon="fa-solid fa-shield-check"
+              />
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="font-bold text-slate-800">Security Bullet Points ({securityItems.length})</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSecurityItems([
+                      ...securityItems,
+                      { label: "New Guarantee:", text: "Describe assurance detail...", icon: "fa-solid fa-circle-check" },
+                    ])
+                  }
+                  className="px-3 py-1 rounded-lg bg-blue-50 text-[#1265E8] font-bold text-xs"
+                >
+                  + Add Item
+                </button>
+              </div>
+              {securityItems.map((item, idx) => (
+                <div key={idx} className="p-3 bg-white border border-slate-200 rounded-xl grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Bold Prefix</label>
+                    <input
+                      type="text"
+                      value={item.label || ""}
+                      onChange={(e) => {
+                        const next = [...securityItems];
+                        next[idx] = { ...next[idx], label: e.target.value };
+                        setSecurityItems(next);
+                      }}
+                      className="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-900 outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-700 mb-1">Description</label>
+                    <input
+                      type="text"
+                      value={item.text || ""}
+                      onChange={(e) => {
+                        const next = [...securityItems];
+                        next[idx] = { ...next[idx], text: e.target.value };
+                        setSecurityItems(next);
+                      }}
+                      className="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-slate-700 outline-none"
+                    />
+                  </div>
+                  <div className="flex items-end gap-2">
+                    <div className="flex-1">
+                      <IconPicker
+                        label="Bullet Icon"
+                        value={item.icon || "fa-solid fa-circle-check"}
+                        onChange={(val) => {
+                          const next = [...securityItems];
+                          next[idx] = { ...next[idx], icon: val };
+                          setSecurityItems(next);
+                        }}
+                        defaultIcon="fa-solid fa-circle-check"
+                      />
+                    </div>
+                    {securityItems.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setSecurityItems(securityItems.filter((_, i) => i !== idx))}
+                        className="px-2.5 py-2 rounded-lg text-red-500 hover:bg-red-50"
+                      >
+                        <i className="fa-solid fa-trash-can"></i>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">FAQ Badge</label>
+                <input
+                  type="text"
+                  value={faqBadge}
+                  onChange={(e) => setFaqBadge(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">FAQ Heading</label>
+                <input
+                  type="text"
+                  value={faqTitle}
+                  onChange={(e) => setFaqTitle(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">FAQ Subtitle</label>
+                <input
+                  type="text"
+                  value={faqSubtitle}
+                  onChange={(e) => setFaqSubtitle(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-800 outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between">
+              <span className="font-bold text-slate-800">Contact FAQs ({contactFaqs.length})</span>
+              <button
+                type="button"
+                onClick={() => setContactFaqs([...contactFaqs, { q: "New question?", a: "Answer details..." }])}
+                className="px-3 py-1 rounded-lg bg-blue-50 text-[#1265E8] font-bold text-xs"
+              >
+                + Add FAQ
+              </button>
+            </div>
+            <div className="space-y-3">
+              {contactFaqs.map((faq, idx) => (
+                <div key={idx} className="p-3 bg-white border border-slate-200 rounded-xl space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-slate-700">FAQ #{idx + 1}</span>
+                    {contactFaqs.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setContactFaqs(contactFaqs.filter((_, i) => i !== idx))}
+                        className="text-red-500 text-xs font-bold"
+                      >
+                        <i className="fa-solid fa-trash-can"></i>
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={faq.q || ""}
+                    onChange={(e) => {
+                      const next = [...contactFaqs];
+                      next[idx] = { ...next[idx], q: e.target.value };
+                      setContactFaqs(next);
+                    }}
+                    placeholder="Question..."
+                    className="w-full px-3 py-1.5 border border-slate-300 rounded-lg font-bold text-slate-900 outline-none"
+                  />
+                  <textarea
+                    rows={2}
+                    value={faq.a || ""}
+                    onChange={(e) => {
+                      const next = [...contactFaqs];
+                      next[idx] = { ...next[idx], a: e.target.value };
+                      setContactFaqs(next);
+                    }}
+                    placeholder="Answer..."
+                    className="w-full px-3 py-1.5 border border-slate-300 rounded-lg text-slate-700 outline-none"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>

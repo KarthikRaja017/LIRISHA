@@ -3,6 +3,7 @@ export interface SubServiceItem {
   name: string;
   description: string;
   link: string;
+  iconClass?: string;
   features?: string[];
   tagline?: string;
   beforeSrc?: string;

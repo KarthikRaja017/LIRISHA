@@ -66,10 +66,10 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Fetch page data dynamically if not provided initially
+  // Fetch page data dynamically if not provided initially and listen for CMS updates
   useEffect(() => {
     let isMounted = true;
-    if (!initialPage) {
+    const syncPage = () => {
       getPageContent('contact-us')
         .then((data) => {
           if (isMounted && data) {
@@ -79,13 +79,28 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
         .catch((err) => {
           console.warn('Could not load dynamic contact-us page content:', err);
         });
+    };
+
+    if (!initialPage) {
+      syncPage();
     }
+
+    const handleCmsUpdate = (e: any) => {
+      if (e.detail?.scope === 'pages') {
+        syncPage();
+      }
+    };
+    window.addEventListener('lirisha_cms_update', handleCmsUpdate);
     return () => {
       isMounted = false;
+      window.removeEventListener('lirisha_cms_update', handleCmsUpdate);
     };
   }, [initialPage]);
 
   // Extract dynamic values
+  const heroBadge =
+    pageData?.hero?.badge || '24/7 Global Post-Production Support';
+  const heroIcon = pageData?.hero?.icon || 'fa-solid fa-headset';
   const heroTitle = pageData?.hero?.title || 'Get in Touch with Our Artists';
   const heroTagline =
     pageData?.hero?.tagline ||
@@ -98,7 +113,14 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
   const quoteSection = pageData?.sections?.find(
     (s: any) => s.type === 'quote_form' || s.type === 'inquiry_form',
   );
-  const quoteBadge = quoteSection?.badge || '{quoteBadge}';
+  const securitySection = pageData?.sections?.find(
+    (s: any) => s.type === 'security_card',
+  );
+  const faqSection = pageData?.sections?.find(
+    (s: any) => s.type === 'contact_faqs',
+  );
+  const quoteBadge = quoteSection?.badge || 'Direct Inquiry Form';
+  const quoteIcon = quoteSection?.icon || 'fa-regular fa-paper-plane';
   const quoteTitle =
     quoteSection?.title ||
     quoteSection?.heading ||
@@ -228,7 +250,28 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
     }, 1200);
   };
 
-  const contactFaqs = [
+  const hubsTitle = contactSection?.hubsTitle || 'Global Production Hubs';
+  const hubsSubtitle = contactSection?.hubsSubtitle || 'Seamless round-the-clock operations';
+  const hubsIcon = contactSection?.hubsIcon || 'fa-solid fa-earth-americas';
+
+  const securityTitle = securitySection?.title || 'Client Asset & Data Security';
+  const securityIcon = securitySection?.icon || 'fa-solid fa-shield-check';
+  const securityItems: { label: string; text: string; icon?: string }[] =
+    securitySection?.items && Array.isArray(securitySection.items) && securitySection.items.length > 0
+      ? securitySection.items
+      : [
+          { label: '100% Bilateral NDA:', text: 'All media is covered by legally binding confidentiality agreements.', icon: 'fa-solid fa-circle-check' },
+          { label: '256-Bit SSL Transfer:', text: 'Secure FTP, encrypted cloud pipelines, and automatic file archiving.', icon: 'fa-solid fa-circle-check' },
+          { label: 'ISO 9001:2015 QA:', text: 'Strict 3-stage peer review guarantees zero defect delivery.', icon: 'fa-solid fa-circle-check' },
+        ];
+
+  const faqBadge = faqSection?.badge || 'Clear & Transparent';
+  const faqTitle = faqSection?.title || 'Frequently Asked Questions';
+  const faqSubtitle =
+    faqSection?.subtitle ||
+    'Everything you need to know about starting your first project or free trial.';
+
+  const defaultContactFaqs = [
     {
       q: 'How soon will I receive a quote or trial edit?',
       a: 'Our account management team replies to all inquiries within 1 to 2 business hours. Free trial edits (up to 3-5 images) are processed and delivered within 12 to 24 hours.',
@@ -246,6 +289,11 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       a: 'Yes. Every client engagement is backed by legally binding bilateral NDAs. Your raw images, product prototypes, and client assets remain strictly confidential.',
     },
   ];
+
+  const contactFaqs: { q: string; a: string }[] =
+    faqSection?.items && Array.isArray(faqSection.items) && faqSection.items.length > 0
+      ? faqSection.items
+      : defaultContactFaqs;
 
   return (
     <div className="contact-page-inner bg-[#F7F9FC]">
@@ -270,8 +318,8 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1265E8] text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-[#1265E8] animate-pulse"></span>
-              <i className="fa-solid fa-headset"></i>
-              <span>24/7 Global Post-Production Support</span>
+              <i className={heroIcon}></i>
+              <span>{heroBadge}</span>
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold text-[#07152F] leading-tight mb-3">
               {heroTitle}
@@ -305,7 +353,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               <div className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200 shadow-sm">
                 <div className="mb-8">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#1265E8] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 inline-block mb-2">
-                    Direct Inquiry Form
+                    {quoteBadge}
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-[#07152F]">
                     {quoteTitle}
@@ -586,7 +634,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                         </>
                       ) : (
                         <>
-                          <i className="fa-regular fa-paper-plane"></i>
+                          <i className={quoteIcon}></i>
                           <span>{quoteButtonText}</span>
                         </>
                       )}
@@ -602,14 +650,14 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
                 <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
                   <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-lg">
-                    <i className="fa-solid fa-earth-americas"></i>
+                    <i className={hubsIcon}></i>
                   </div>
                   <div>
                     <h3 className="text-lg font-black text-[#07152F]">
-                      Global Production Hubs
+                      {hubsTitle}
                     </h3>
                     <p className="text-xs text-gray-500">
-                      Seamless round-the-clock operations
+                      {hubsSubtitle}
                     </p>
                   </div>
                 </div>
@@ -656,38 +704,19 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               {/* Security & Confidentiality Badges */}
               <div className="bg-[#07152F] text-white rounded-3xl p-6 sm:p-8 shadow-md">
                 <h4 className="text-base font-black text-white mb-4 flex items-center gap-2">
-                  <i className="fa-solid fa-shield-check text-[#00C8F8]"></i>
-                  <span>Client Asset & Data Security</span>
+                  <i className={`${securityIcon} text-[#00C8F8]`}></i>
+                  <span>{securityTitle}</span>
                 </h4>
                 <div className="space-y-3.5 text-xs text-gray-300">
-                  <div className="flex items-start gap-2.5">
-                    <i className="fa-solid fa-circle-check text-[#00C8F8] mt-0.5 text-xs shrink-0"></i>
-                    <span>
-                      <strong className="text-white">
-                        100% Bilateral NDA:
-                      </strong>{' '}
-                      All media is covered by legally binding confidentiality
-                      agreements.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <i className="fa-solid fa-circle-check text-[#00C8F8] mt-0.5 text-xs shrink-0"></i>
-                    <span>
-                      <strong className="text-white">
-                        256-Bit SSL Transfer:
-                      </strong>{' '}
-                      Secure FTP, encrypted cloud pipelines, and automatic file
-                      archiving.
-                    </span>
-                  </div>
-                  <div className="flex items-start gap-2.5">
-                    <i className="fa-solid fa-circle-check text-[#00C8F8] mt-0.5 text-xs shrink-0"></i>
-                    <span>
-                      <strong className="text-white">ISO 9001:2015 QA:</strong>{' '}
-                      Strict 3-stage peer review guarantees zero defect
-                      delivery.
-                    </span>
-                  </div>
+                  {securityItems.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5">
+                      <i className={`${item.icon || 'fa-solid fa-circle-check'} text-[#00C8F8] mt-0.5 text-xs shrink-0`}></i>
+                      <span>
+                        {item.label && <strong className="text-white">{item.label} </strong>}
+                        {item.text}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -700,14 +729,13 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs uppercase font-extrabold tracking-wider text-[#1265E8] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-              Clear & Transparent
+              {faqBadge}
             </span>
             <h2 className="text-2xl md:text-3xl font-black text-[#07152F] mt-2">
-              Frequently Asked Questions
+              {faqTitle}
             </h2>
             <p className="text-sm text-gray-500 mt-1">
-              Everything you need to know about starting your first project or
-              free trial.
+              {faqSubtitle}
             </p>
           </div>
 

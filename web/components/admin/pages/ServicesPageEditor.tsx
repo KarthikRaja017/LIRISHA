@@ -2,27 +2,217 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ServiceCategory, SubServiceItem } from "@/types/content";
+import { PageContent, ServiceCategory, SubServiceItem } from "@/types/content";
 import { ImageUploadButton } from "@/components/admin/ImageUploadButton";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 interface ServicesPageEditorProps {
   services: ServiceCategory[];
+  servicesPage?: PageContent;
   onSaveService: (service: ServiceCategory) => Promise<void>;
   onDeleteService: (id: string) => Promise<void>;
+  onSavePage?: (updatedPage: PageContent) => Promise<void>;
   showToast: (message: string, type?: "success" | "error") => void;
 }
 
 export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
   services,
+  servicesPage,
   onSaveService,
   onDeleteService,
+  onSavePage,
   showToast,
 }) => {
+  const [editorMode, setEditorMode] = useState<"service_pages" | "hub_page">("service_pages");
   const [selectedServiceId, setSelectedServiceId] = useState<string>(
     services[0]?.id || ""
   );
   const [saving, setSaving] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  // --- HUB PAGE (/services) STATES ---
+  const [hubTitle, setHubTitle] = useState(
+    servicesPage?.title || "Professional Image Editing Services | One Nine"
+  );
+  const [hubMetaDesc, setHubMetaDesc] = useState(
+    servicesPage?.metaDescription ||
+      "Explore full-spectrum image editing solutions delivered by Adobe-certified specialists."
+  );
+  const [hubBadge, setHubBadge] = useState(
+    servicesPage?.hero?.badge || "Professional Image Editing"
+  );
+  const [hubIcon, setHubIcon] = useState(
+    servicesPage?.hero?.icon || "fa-solid fa-wand-magic-sparkles"
+  );
+  const [hubHeadline, setHubHeadline] = useState(
+    servicesPage?.hero?.title || "Image Editing Services"
+  );
+  const [hubTagline, setHubTagline] = useState(
+    servicesPage?.hero?.tagline ||
+      "Enterprise-grade photo editing, retouching, clipping, and restoration solutions delivered by Adobe-certified specialists with human-in-the-loop precision."
+  );
+  const [hubBannerImg, setHubBannerImg] = useState(
+    servicesPage?.hero?.image || "/images/banner-bg.webp"
+  );
+
+  const hubStatsSec = servicesPage?.sections?.find((s: any) => s.type === "stats");
+  const [hubStats, setHubStats] = useState<any[]>(
+    hubStatsSec?.items?.length
+      ? hubStatsSec.items
+      : [
+          { value: "13+", label: "Years Experience", icon: "" },
+          { value: "5M+", label: "Images Edited", icon: "" },
+          { value: "12-24h", label: "Average Turnaround", icon: "" },
+          { value: "99.4%", label: "Quality Satisfaction", icon: "" },
+        ]
+  );
+
+  const hubWorkflowSec = servicesPage?.sections?.find((s: any) => s.type === "workflow");
+  const [workflowBadge, setWorkflowBadge] = useState(hubWorkflowSec?.badge || "Simple & Transparent");
+  const [workflowHeading, setWorkflowHeading] = useState(hubWorkflowSec?.heading || "How We Work with Our Clients");
+  const [workflowSub, setWorkflowSub] = useState(
+    hubWorkflowSec?.subheading ||
+      "From free trial pilots to ongoing dedicated team setups, our workflow is designed for frictionless communication and reliable delivery."
+  );
+  const [workflowSteps, setWorkflowSteps] = useState<any[]>(
+    hubWorkflowSec?.items?.length
+      ? hubWorkflowSec.items
+      : [
+          { num: "01", title: "1. Send Files & Brief", desc: "Upload your raw images and guidelines via our secure FTP, Dropbox, Drive, or API with your desired specifications." },
+          { num: "02", title: "2. Free Trial / Pilot", desc: "We edit a sample batch to calibrate against your lighting, color palette, and styling preferences for approval." },
+          { num: "03", title: "3. Scaled Production", desc: "Our Adobe specialists process your bulk orders in structured shifts, supported by automated workflow routing." },
+          { num: "04", title: "4. QA & Fast Delivery", desc: "Senior QA controllers review all deliverables before dispatching web-ready and print-ready files within 12-24 hours." },
+        ]
+  );
+
+  const hubAdvSec = servicesPage?.sections?.find((s: any) => s.type === "advantages");
+  const [advHeading, setAdvHeading] = useState(hubAdvSec?.heading || "The One Nine Advantage");
+  const [advSub, setAdvSub] = useState(
+    hubAdvSec?.subheading ||
+      "Enterprise standards engineered to protect your intellectual property, guarantee SLA adherence, and deliver exceptional aesthetic value."
+  );
+  const [advPillars, setAdvPillars] = useState<any[]>(
+    hubAdvSec?.items?.length
+      ? hubAdvSec.items
+      : [
+          { num: "01", title: "ISO Security & NDA Protection", link: "/security", icon: "fa-solid fa-shield-halved" },
+          { num: "02", title: "2-Tier Quality Control", link: "/quality", icon: "fa-solid fa-circle-check" },
+          { num: "03", title: "Transparent Volume Pricing", link: "/pricing", icon: "fa-solid fa-tags" },
+          { num: "04", title: "24/7 Global Time-Zone Coverage", link: "/benefits", icon: "fa-solid fa-bolt" },
+        ]
+  );
+
+  const hubFaqSec = servicesPage?.sections?.find((s: any) => s.type === "faqs");
+  const [hubFaqHeading, setHubFaqHeading] = useState(hubFaqSec?.heading || "Frequently Asked Questions");
+  const [hubFaqSub, setHubFaqSub] = useState(
+    hubFaqSec?.subheading || "Everything you need to know about partnering with our photo editing studio."
+  );
+  const [hubFaqs, setHubFaqs] = useState<any[]>(
+    hubFaqSec?.items?.length
+      ? hubFaqSec.items
+      : [
+          { q: "What is your typical turnaround time for bulk image editing projects?", a: "Our standard turnaround time is 12 to 24 hours for most real estate, clipping path, and portrait batches." },
+          { q: "Do you offer a free sample or trial before committing to a contract?", a: "Yes! We provide a 100% free pilot/trial test for up to 3-5 images with zero obligations." },
+          { q: "How do we securely upload and transfer large RAW or PSD files?", a: "We support high-speed secure FTP / SFTP transfers, Dropbox, Google Drive, OneDrive, and WeTransfer protected by 256-bit SSL." },
+        ]
+  );
+
+  const hubCtaSec = servicesPage?.sections?.find((s: any) => s.type === "cta");
+  const [hubCtaBadge, setHubCtaBadge] = useState(hubCtaSec?.badge || "Partner With One Nine");
+  const [hubCtaHeading, setHubCtaHeading] = useState(hubCtaSec?.heading || "Ready to Accelerate Your Image Editing Workflow?");
+  const [hubCtaText, setHubCtaText] = useState(
+    hubCtaSec?.text || "Send us your sample images today for a free test edit and custom volume price quote within 12-24 hours."
+  );
+  const [hubCtaBtnText, setHubCtaBtnText] = useState(hubCtaSec?.buttonText || "Get a Free Quote & Trial");
+  const [hubCtaBtnLink, setHubCtaBtnLink] = useState(hubCtaSec?.buttonLink || "/contact-us");
+  const [hubCtaBtnIcon, setHubCtaBtnIcon] = useState(hubCtaSec?.icon || "fa-solid fa-arrow-right");
+  const [hubCtaSecText, setHubCtaSecText] = useState(hubCtaSec?.secondaryText || "View Sample Gallery");
+  const [hubCtaSecLink, setHubCtaSecLink] = useState(hubCtaSec?.secondaryLink || "/sample-images");
+
+  React.useEffect(() => {
+    if (servicesPage) {
+      if (servicesPage.title) setHubTitle(servicesPage.title);
+      if (servicesPage.metaDescription) setHubMetaDesc(servicesPage.metaDescription);
+      if (servicesPage.hero?.badge) setHubBadge(servicesPage.hero.badge);
+      if (servicesPage.hero?.icon) setHubIcon(servicesPage.hero.icon);
+      if (servicesPage.hero?.title) setHubHeadline(servicesPage.hero.title);
+      if (servicesPage.hero?.tagline) setHubTagline(servicesPage.hero.tagline);
+      if (servicesPage.hero?.image) setHubBannerImg(servicesPage.hero.image);
+      const st = servicesPage.sections?.find((s: any) => s.type === "stats");
+      if (st?.items?.length) setHubStats(st.items);
+      const wf = servicesPage.sections?.find((s: any) => s.type === "workflow");
+      if (wf) {
+        if (wf.badge) setWorkflowBadge(wf.badge);
+        if (wf.heading) setWorkflowHeading(wf.heading);
+        if (wf.subheading) setWorkflowSub(wf.subheading);
+        if (wf.items?.length) setWorkflowSteps(wf.items);
+      }
+      const adv = servicesPage.sections?.find((s: any) => s.type === "advantages");
+      if (adv) {
+        if (adv.heading) setAdvHeading(adv.heading);
+        if (adv.subheading) setAdvSub(adv.subheading);
+        if (adv.items?.length) setAdvPillars(adv.items);
+      }
+      const fq = servicesPage.sections?.find((s: any) => s.type === "faqs");
+      if (fq) {
+        if (fq.heading) setHubFaqHeading(fq.heading);
+        if (fq.subheading) setHubFaqSub(fq.subheading);
+        if (fq.items?.length) setHubFaqs(fq.items);
+      }
+      const ct = servicesPage.sections?.find((s: any) => s.type === "cta");
+      if (ct) {
+        if (ct.badge) setHubCtaBadge(ct.badge);
+        if (ct.heading) setHubCtaHeading(ct.heading);
+        if (ct.text) setHubCtaText(ct.text);
+        if (ct.buttonText) setHubCtaBtnText(ct.buttonText);
+        if (ct.buttonLink) setHubCtaBtnLink(ct.buttonLink);
+        if (ct.icon) setHubCtaBtnIcon(ct.icon);
+        if (ct.secondaryText) setHubCtaSecText(ct.secondaryText);
+        if (ct.secondaryLink) setHubCtaSecLink(ct.secondaryLink);
+      }
+    }
+  }, [servicesPage]);
+
+  const handleSaveHubPage = async () => {
+    if (!onSavePage) return;
+    setSaving(true);
+    try {
+      await onSavePage({
+        slug: "services",
+        title: hubTitle,
+        metaDescription: hubMetaDesc,
+        hero: {
+          badge: hubBadge,
+          icon: hubIcon,
+          title: hubHeadline,
+          tagline: hubTagline,
+          image: hubBannerImg,
+        },
+        sections: [
+          { type: "stats", items: hubStats },
+          { type: "workflow", badge: workflowBadge, heading: workflowHeading, subheading: workflowSub, items: workflowSteps },
+          { type: "advantages", heading: advHeading, subheading: advSub, items: advPillars },
+          { type: "faqs", heading: hubFaqHeading, subheading: hubFaqSub, items: hubFaqs },
+          {
+            type: "cta",
+            badge: hubCtaBadge,
+            heading: hubCtaHeading,
+            text: hubCtaText,
+            buttonText: hubCtaBtnText,
+            buttonLink: hubCtaBtnLink,
+            icon: hubCtaBtnIcon,
+            secondaryText: hubCtaSecText,
+            secondaryLink: hubCtaSecLink,
+          },
+        ],
+      });
+      showToast("/services Hub Page & icons saved to PostgreSQL!");
+    } catch (err: any) {
+      showToast(err.message || "Failed to save /services Hub Page", "error");
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const activeService =
     services.find((s) => s.id === selectedServiceId) || services[0];
@@ -121,35 +311,476 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap">
-          {serviceForm && (
-            <Link
-              href={`/${serviceForm.slug}`}
-              target="_blank"
-              className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
-            >
-              <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
-              <span>View /{serviceForm.slug}</span>
-            </Link>
+          {editorMode === "hub_page" ? (
+            <>
+              <Link
+                href="/services"
+                target="_blank"
+                className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
+              >
+                <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+                <span>View /services</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleSaveHubPage}
+                disabled={saving}
+                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+                <span>{saving ? "Saving..." : "Save /services Page"}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              {serviceForm && (
+                <Link
+                  href={`/${serviceForm.slug}`}
+                  target="_blank"
+                  className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
+                >
+                  <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+                  <span>View /{serviceForm.slug}</span>
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={handleCreateNewService}
+                className="px-4 py-2.5 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+              >
+                <i className="fa-solid fa-plus"></i>
+                <span>Add Service Page</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSave()}
+                disabled={saving || !serviceForm}
+                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+                <span>{saving ? "Saving..." : "Save Service"}</span>
+              </button>
+            </>
           )}
-          <button
-            type="button"
-            onClick={handleCreateNewService}
-            className="px-4 py-2.5 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
-          >
-            <i className="fa-solid fa-plus"></i>
-            <span>Add Service Page</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => handleSave()}
-            disabled={saving || !serviceForm}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
-          >
-            <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
-            <span>{saving ? "Saving..." : "Save Service"}</span>
-          </button>
         </div>
       </div>
+
+      {/* Mode Switcher: Individual Service Pages vs /services Hub Page */}
+      <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto scrollbar-none">
+        <button
+          type="button"
+          onClick={() => setEditorMode("service_pages")}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
+            editorMode === "service_pages"
+              ? "bg-[#1c2a5a] text-white shadow-md"
+              : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
+          }`}
+        >
+          <i className="fa-solid fa-layer-group text-[#ff5b0a]"></i>
+          <span>1. Individual Service Pages ({services.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setEditorMode("hub_page")}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
+            editorMode === "hub_page"
+              ? "bg-[#1c2a5a] text-white shadow-md"
+              : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
+          }`}
+        >
+          <i className="fa-solid fa-table-cells-large text-[#00C8F8]"></i>
+          <span>2. /services Hub Banner, Workflow, Advantage Icons &amp; FAQs</span>
+        </button>
+      </div>
+
+      {editorMode === "hub_page" ? (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8 text-xs">
+          {/* Hub Hero */}
+          <div className="space-y-4">
+            <h3 className="text-base font-black text-slate-900 border-b border-slate-100 pb-2">
+              /services Hero Banner &amp; Icon
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Hero Badge</label>
+                <input
+                  type="text"
+                  value={hubBadge}
+                  onChange={(e) => setHubBadge(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl font-semibold text-slate-900 outline-none"
+                />
+              </div>
+              <IconPicker
+                label="Hero Badge Icon"
+                value={hubIcon}
+                onChange={setHubIcon}
+                defaultIcon="fa-solid fa-wand-magic-sparkles"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Hero Title</label>
+                <input
+                  type="text"
+                  value={hubHeadline}
+                  onChange={(e) => setHubHeadline(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">SEO Page Title</label>
+                <input
+                  type="text"
+                  value={hubTitle}
+                  onChange={(e) => setHubTitle(e.target.value)}
+                  className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl font-semibold text-slate-900 outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1">Hero Tagline</label>
+              <textarea
+                rows={2}
+                value={hubTagline}
+                onChange={(e) => setHubTagline(e.target.value)}
+                className="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-slate-800 outline-none"
+              />
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <label className="font-bold text-slate-800">Banner Background URL</label>
+                <ImageUploadButton
+                  folder="services"
+                  label="Upload Banner"
+                  currentValue={hubBannerImg}
+                  onUploadSuccess={(url) => setHubBannerImg(url)}
+                />
+              </div>
+              <input
+                type="text"
+                value={hubBannerImg}
+                onChange={(e) => setHubBannerImg(e.target.value)}
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-mono text-slate-800 outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Stats Bar */}
+          <div className="border-t border-slate-100 pt-6 space-y-4">
+            <h3 className="text-base font-black text-slate-900">Stats Bar (4 Metrics)</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {hubStats.map((st, idx) => (
+                <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2.5">
+                  <span className="font-bold text-slate-800">Stat #{idx + 1}</span>
+                  <input
+                    type="text"
+                    value={st.value}
+                    onChange={(e) => {
+                      const next = [...hubStats];
+                      next[idx] = { ...next[idx], value: e.target.value };
+                      setHubStats(next);
+                    }}
+                    placeholder="Value (e.g. 13+)"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={st.label}
+                    onChange={(e) => {
+                      const next = [...hubStats];
+                      next[idx] = { ...next[idx], label: e.target.value };
+                      setHubStats(next);
+                    }}
+                    placeholder="Label"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-700 outline-none"
+                  />
+                  <IconPicker
+                    label="Optional Stat Icon"
+                    value={st.icon || ""}
+                    onChange={(val) => {
+                      const next = [...hubStats];
+                      next[idx] = { ...next[idx], icon: val };
+                      setHubStats(next);
+                    }}
+                    placeholder="Optional e.g. fa-solid fa-star"
+                    defaultIcon=""
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4-Step Workflow */}
+          <div className="border-t border-slate-100 pt-6 space-y-4">
+            <h3 className="text-base font-black text-slate-900">4-Step Workflow Process</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={workflowBadge}
+                onChange={(e) => setWorkflowBadge(e.target.value)}
+                placeholder="Eyebrow badge"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+              <input
+                type="text"
+                value={workflowHeading}
+                onChange={(e) => setWorkflowHeading(e.target.value)}
+                placeholder="Workflow heading"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+            </div>
+            <textarea
+              rows={2}
+              value={workflowSub}
+              onChange={(e) => setWorkflowSub(e.target.value)}
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-slate-800 outline-none"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {workflowSteps.map((step, idx) => (
+                <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                  <div className="grid grid-cols-3 gap-2">
+                    <input
+                      type="text"
+                      value={step.num || ""}
+                      onChange={(e) => {
+                        const next = [...workflowSteps];
+                        next[idx] = { ...next[idx], num: e.target.value };
+                        setWorkflowSteps(next);
+                      }}
+                      placeholder="01"
+                      className="px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={step.title || ""}
+                      onChange={(e) => {
+                        const next = [...workflowSteps];
+                        next[idx] = { ...next[idx], title: e.target.value };
+                        setWorkflowSteps(next);
+                      }}
+                      placeholder="Step title"
+                      className="col-span-2 px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                    />
+                  </div>
+                  <textarea
+                    rows={2}
+                    value={step.desc || ""}
+                    onChange={(e) => {
+                      const next = [...workflowSteps];
+                      next[idx] = { ...next[idx], desc: e.target.value };
+                      setWorkflowSteps(next);
+                    }}
+                    className="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-xl text-slate-700 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 4 Advantage Pillars & Icons */}
+          <div className="border-t border-slate-100 pt-6 space-y-4">
+            <h3 className="text-base font-black text-slate-900">One Nine Advantage Pillars &amp; Icons</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={advHeading}
+                onChange={(e) => setAdvHeading(e.target.value)}
+                placeholder="Section heading"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+              <input
+                type="text"
+                value={advSub}
+                onChange={(e) => setAdvSub(e.target.value)}
+                placeholder="Section subtitle"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-slate-800 outline-none"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {advPillars.map((pil, idx) => (
+                <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-3">
+                  <span className="font-bold text-slate-800 block">Advantage #{idx + 1}</span>
+                  <IconPicker
+                    label="Pillar Icon"
+                    value={pil.icon || "fa-solid fa-circle-check"}
+                    onChange={(val) => {
+                      const next = [...advPillars];
+                      next[idx] = { ...next[idx], icon: val };
+                      setAdvPillars(next);
+                    }}
+                    defaultIcon="fa-solid fa-circle-check"
+                  />
+                  <input
+                    type="text"
+                    value={pil.title || ""}
+                    onChange={(e) => {
+                      const next = [...advPillars];
+                      next[idx] = { ...next[idx], title: e.target.value };
+                      setAdvPillars(next);
+                    }}
+                    placeholder="Title"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={pil.link || ""}
+                    onChange={(e) => {
+                      const next = [...advPillars];
+                      next[idx] = { ...next[idx], link: e.target.value };
+                      setAdvPillars(next);
+                    }}
+                    placeholder="/security"
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-mono text-slate-700 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* FAQs */}
+          <div className="border-t border-slate-100 pt-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-black text-slate-900">Service FAQs ({hubFaqs.length})</h3>
+              <button
+                type="button"
+                onClick={() => setHubFaqs([...hubFaqs, { q: "New FAQ Question?", a: "Detailed answer..." }])}
+                className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#1265E8] font-bold text-xs"
+              >
+                + Add FAQ
+              </button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={hubFaqHeading}
+                onChange={(e) => setHubFaqHeading(e.target.value)}
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+              <input
+                type="text"
+                value={hubFaqSub}
+                onChange={(e) => setHubFaqSub(e.target.value)}
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-slate-800 outline-none"
+              />
+            </div>
+            <div className="space-y-3">
+              {hubFaqs.map((fq, idx) => (
+                <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-2xl space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-slate-800">FAQ #{idx + 1}</span>
+                    {hubFaqs.length > 1 && (
+                      <button
+                        type="button"
+                        onClick={() => setHubFaqs(hubFaqs.filter((_, i) => i !== idx))}
+                        className="text-red-500 text-xs font-bold"
+                      >
+                        <i className="fa-solid fa-trash-can"></i>
+                      </button>
+                    )}
+                  </div>
+                  <input
+                    type="text"
+                    value={fq.q}
+                    onChange={(e) => {
+                      const next = [...hubFaqs];
+                      next[idx] = { ...next[idx], q: e.target.value };
+                      setHubFaqs(next);
+                    }}
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+                  />
+                  <textarea
+                    rows={2}
+                    value={fq.a}
+                    onChange={(e) => {
+                      const next = [...hubFaqs];
+                      next[idx] = { ...next[idx], a: e.target.value };
+                      setHubFaqs(next);
+                    }}
+                    className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-slate-700 outline-none"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="border-t border-slate-100 pt-6 space-y-4">
+            <h3 className="text-base font-black text-slate-900">Bottom Services CTA Card</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={hubCtaBadge}
+                onChange={(e) => setHubCtaBadge(e.target.value)}
+                placeholder="CTA Badge"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+              <IconPicker
+                label="CTA Button Icon"
+                value={hubCtaBtnIcon}
+                onChange={setHubCtaBtnIcon}
+                defaultIcon="fa-solid fa-arrow-right"
+              />
+            </div>
+            <input
+              type="text"
+              value={hubCtaHeading}
+              onChange={(e) => setHubCtaHeading(e.target.value)}
+              placeholder="CTA Heading"
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+            />
+            <textarea
+              rows={2}
+              value={hubCtaText}
+              onChange={(e) => setHubCtaText(e.target.value)}
+              placeholder="CTA Subtext"
+              className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-slate-800 outline-none"
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input
+                type="text"
+                value={hubCtaBtnText}
+                onChange={(e) => setHubCtaBtnText(e.target.value)}
+                placeholder="Primary Button Label"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+              <input
+                type="text"
+                value={hubCtaBtnLink}
+                onChange={(e) => setHubCtaBtnLink(e.target.value)}
+                placeholder="Primary Button Link"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-slate-800 outline-none"
+              />
+              <input
+                type="text"
+                value={hubCtaSecText}
+                onChange={(e) => setHubCtaSecText(e.target.value)}
+                placeholder="Secondary Button Label"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl font-bold text-slate-900 outline-none"
+              />
+              <input
+                type="text"
+                value={hubCtaSecLink}
+                onChange={(e) => setHubCtaSecLink(e.target.value)}
+                placeholder="Secondary Button Link"
+                className="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-slate-800 outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="pt-4 border-t border-slate-100 flex justify-end">
+            <button
+              type="button"
+              onClick={handleSaveHubPage}
+              disabled={saving}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md"
+            >
+              <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+              <span>{saving ? "Saving..." : "Save /services Hub Page"}</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
 
       {/* Service Page Switcher Pills */}
       <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
@@ -304,16 +935,12 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 />
               </div>
 
-              <div>
-                <label className="block font-bold text-slate-800 mb-1.5">FontAwesome Icon Class</label>
-                <input
-                  type="text"
-                  value={serviceForm.iconClass}
-                  onChange={(e) => setServiceForm({ ...serviceForm, iconClass: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold font-mono border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
-                  placeholder="fa-solid fa-user-tie"
-                />
-              </div>
+              <IconPicker
+                label="Service Category Icon"
+                value={serviceForm.iconClass || "fa-solid fa-wand-magic-sparkles"}
+                onChange={(val) => setServiceForm({ ...serviceForm, iconClass: val })}
+                defaultIcon="fa-solid fa-wand-magic-sparkles"
+              />
             </div>
 
             <div>
@@ -573,6 +1200,16 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                       className="w-full px-3 py-2 bg-white text-slate-900 font-bold font-mono text-xs border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
                     />
                   </div>
+                  <IconPicker
+                    label="Sub-Service Card Icon"
+                    value={sub.iconClass || "fa-solid fa-wand-magic-sparkles"}
+                    onChange={(val) => {
+                      const updated = [...serviceForm.subServices];
+                      updated[idx] = { ...updated[idx], iconClass: val };
+                      setServiceForm({ ...serviceForm, subServices: updated });
+                    }}
+                    defaultIcon="fa-solid fa-wand-magic-sparkles"
+                  />
                 </div>
               ))}
             </div>
@@ -660,6 +1297,8 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-12 text-center text-slate-400">
           <p>No service selected. Click Add Service Page above.</p>
         </div>
+      )}
+        </>
       )}
     </div>
   );

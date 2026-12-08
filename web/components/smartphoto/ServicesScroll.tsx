@@ -47,6 +47,21 @@ const defaultCards: ServiceCardItem[] = [
     ],
   },
   {
+    id: "ecommerce",
+    title: "E-Commerce Product Image Editing",
+    link: "/ecommerce",
+    image: "/images/homepage/banner-3.webp",
+    alt: "E-Commerce Product Image Editing Services",
+    tagline: "Amazon & Shopify compliant pure white backgrounds, shadows & defect cleanup",
+    iconClass: "fa-solid fa-cart-shopping",
+    subServices: [
+      "Pure White Background (#FFFFFF)",
+      "Product Shadow & Reflection Creation",
+      "Product Defect & Scratch Cleanup",
+      "Apparel & Ghost Mannequin Editing",
+    ],
+  },
+  {
     id: "image-clipping",
     title: "Image Clipping Services",
     link: "/image-clipping",
@@ -117,11 +132,10 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
 
     const defaultImgs = [
       "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg",
+      "/images/homepage/ecommerce-image-editing.webp",
       "/Portfolio/CLipping/1_2.jpg",
       "/Portfolio/Portrait Editing/1a.jpg",
       "/Portfolio/Portrait Editing/DSC_5619_1.jpg",
-      "/Portfolio/Ecommerce/01.jpg",
-      "/Portfolio/Jewelry/01.jpg",
     ];
 
     const initialItems = initialData?.items || [];

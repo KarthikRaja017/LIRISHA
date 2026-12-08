@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { PageContent } from "@/types/content";
+import { IconPicker } from "@/components/admin/IconPicker";
 
 interface QualityPageEditorProps {
   page?: PageContent;
@@ -29,6 +30,9 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
   const [heroBadge, setHeroBadge] = useState(
     page?.hero?.badge || "Quality Assurance"
   );
+  const [heroIcon, setHeroIcon] = useState(
+    page?.hero?.icon || "fa-solid fa-certificate"
+  );
   const [heroTitle, setHeroTitle] = useState(
     page?.hero?.title || "Our Commitment to Flawless Quality & Precision"
   );
@@ -43,16 +47,19 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
       stage: "Stage 1",
       title: "Precision Post-Production",
       desc: "Primary edit by specialized Adobe certified artists.",
+      icon: "fa-solid fa-wand-magic-sparkles",
     },
     {
       stage: "Stage 2",
       title: "Peer Review Audit",
       desc: "Senior supervisor checks color calibration and edge masking.",
+      icon: "fa-solid fa-magnifying-glass-chart",
     },
     {
       stage: "Stage 3",
       title: "Final QC Release",
       desc: "Format, metadata, and pixel resolution verified before delivery.",
+      icon: "fa-solid fa-award",
     },
   ];
 
@@ -69,16 +76,19 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
       title: "Multi-Tier QA Inspection Process",
       content:
         "Every single image undergoes a primary check by the senior retouching lead followed by an independent inspection by our dedicated Quality Assurance team before client dispatch.",
+      icon: "fa-solid fa-list-check",
     },
     {
       title: "Calibrated IPS Color Management",
       content:
         "All editing suites are equipped with hardware-calibrated color-accurate IPS displays to ensure true-to-life Pantone and sRGB/AdobeRGB fidelity.",
+      icon: "fa-solid fa-palette",
     },
     {
       title: "Zero-Cost Rework Guarantee",
       content:
         "If any deliverable does not match your creative brief or technical guidelines, we provide unlimited prompt revisions with zero additional fees.",
+      icon: "fa-solid fa-rotate",
     },
   ];
 
@@ -98,6 +108,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
       if (page.hero?.title) setHeroTitle(page.hero.title);
       if (page.hero?.tagline) setHeroTagline(page.hero.tagline);
       if (page.hero?.badge) setHeroBadge(page.hero.badge);
+      if (page.hero?.icon) setHeroIcon(page.hero.icon);
 
       const st = page.sections?.find((s: any) => s.type === "stages");
       if (st?.items && st.items.length > 0) setStages(st.items);
@@ -121,6 +132,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
           title: heroTitle,
           tagline: heroTagline,
           badge: heroBadge,
+          icon: heroIcon,
         },
         sections: [
           {
@@ -144,13 +156,13 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
     }
   };
 
-  const updateStage = (index: number, field: "stage" | "title" | "desc", val: string) => {
+  const updateStage = (index: number, field: "stage" | "title" | "desc" | "icon", val: string) => {
     const next = [...stages];
     next[index] = { ...next[index], [field]: val };
     setStages(next);
   };
 
-  const updateSection = (index: number, field: "title" | "content", val: string) => {
+  const updateSection = (index: number, field: "title" | "content" | "icon", val: string) => {
     const next = [...sectionsList];
     next[index] = { ...next[index], [field]: val };
     setSectionsList(next);
@@ -162,6 +174,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
       {
         title: "New Quality Standard",
         content: "Describe the quality control process or guarantee here...",
+        icon: "fa-solid fa-circle-check",
       },
     ]);
   };
@@ -251,16 +264,24 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
             </p>
           </div>
 
-          <div>
-            <label className="block font-bold text-slate-800 mb-1.5">
-              Badge Label
-            </label>
-            <input
-              type="text"
-              value={heroBadge}
-              onChange={(e) => setHeroBadge(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none shadow-sm"
-              placeholder="Quality Assurance"
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">
+                Badge Label
+              </label>
+              <input
+                type="text"
+                value={heroBadge}
+                onChange={(e) => setHeroBadge(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none shadow-sm"
+                placeholder="Quality Assurance"
+              />
+            </div>
+            <IconPicker
+              label="Hero Badge Icon"
+              value={heroIcon}
+              onChange={setHeroIcon}
+              defaultIcon="fa-solid fa-certificate"
             />
           </div>
 
@@ -352,6 +373,13 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                   />
                 </div>
 
+                <IconPicker
+                  label="Stage Icon"
+                  value={stg.icon || "fa-solid fa-circle-check"}
+                  onChange={(val) => updateStage(idx, "icon", val)}
+                  defaultIcon="fa-solid fa-circle-check"
+                />
+
                 <div>
                   <label className="block text-slate-800 font-bold mb-1">
                     Stage Description
@@ -430,6 +458,13 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                     placeholder="e.g. Multi-Tier QA Inspection Process"
                   />
                 </div>
+
+                <IconPicker
+                  label="Standard Pillar Icon"
+                  value={sec.icon || "fa-solid fa-circle-check"}
+                  onChange={(val) => updateSection(idx, "icon", val)}
+                  defaultIcon="fa-solid fa-circle-check"
+                />
 
                 <div>
                   <label className="block text-slate-800 font-bold mb-1">
