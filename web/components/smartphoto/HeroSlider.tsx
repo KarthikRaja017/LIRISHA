@@ -101,7 +101,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
             slides[index % slides.length]?.image || "/images/homepage/banner-1.webp";
           return (
             <SwiperSlide key={slide.id || index}>
-              <div className="relative overflow-hidden w-full h-[80dvh] min-h-[580px] sm:h-[76dvh] sm:min-h-[560px] lg:h-[86dvh] lg:min-h-[640px]">
+              <div className="relative overflow-hidden w-full h-[86dvh] min-h-[620px] sm:h-[84dvh] sm:min-h-[620px] lg:h-[90dvh] lg:min-h-[680px]">
                 {/* Background Image with Ken Burns zoom */}
                 <img
                   src={slide.image || fallbackBanner}
@@ -129,7 +129,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
 
                 {/* Content Container */}
                 <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-                  <div className="max-w-xl lg:max-w-2xl py-12 pb-24 sm:pb-20">
+                  <div className="max-w-xl lg:max-w-2xl pt-32 pb-24 sm:pt-36 sm:pb-24 lg:pt-40">
                     {/* Eyebrow Pill + Live Slide Counter */}
                     <div className="flex flex-wrap items-center gap-3 mb-5">
                       <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-cyan-300 bg-cyan-950/80 border border-cyan-400/40 backdrop-blur-md shadow-lg shadow-cyan-950/50">
@@ -178,11 +178,11 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                       </div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
                         <i className="fa-solid fa-shield-halved text-cyan-400 text-[11px]" />
-                        <span>ISO 9001 &amp; Bilateral NDA</span>
+                        <span>Bilateral NDA</span>
                       </div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm">
                         <i className="fa-solid fa-users text-cyan-400 text-[11px]" />
-                        <span>200+ Adobe Certified Artists</span>
+                        <span>50+ Adobe Certified Artists</span>
                       </div>
                     </div>
                   </div>
