@@ -24,7 +24,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
           backgroundSize: "cover",
         }}
       >
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-lg-8">
               <div className="banner-title-block mb-3">
@@ -62,7 +62,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
 
       {/* 2. OVERVIEW & BEFORE/AFTER SHOWCASE */}
       <section className="py-16 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row items-center">
             <div className="w-full col-lg-6 mb-8 lg:mb-0">
               <span className="text-[#1265E8] text-xs font-bold uppercase tracking-widest">
@@ -135,7 +135,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
 
       {/* 3. SUB-SERVICES BREAKDOWN */}
       <section className="py-16 bg-[#f8f9fa]">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-[#1265E8] text-xs font-bold uppercase tracking-widest">
               Specialized Sub-Services
@@ -204,7 +204,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
 
       {/* 4. TECHNICAL DELIVERABLES & SPECS */}
       <section className="py-16 bg-white border-t border-gray-200">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row items-center">
             <div className="w-full col-lg-6 mb-8 lg:mb-0">
               <h2 className="text-2xl md:text-3xl font-bold text-[#07152F] mb-4">
@@ -246,7 +246,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
 
       {/* 5. BOTTOM CTA */}
       <section className="section cta-section py-16 text-white">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />

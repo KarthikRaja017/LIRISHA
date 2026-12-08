@@ -61,7 +61,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({ initialTabs 
           backgroundSize: "cover",
         }}
       >
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-lg-8">
               <div className="banner-title-block mb-3">
@@ -92,7 +92,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({ initialTabs 
 
       {/* Main Content Section */}
       <section className="sec-articles-gallery py-12 bg-gray-50 min-h-[600px]">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="py-20 flex justify-center">
               <BrandLoader size="lg" message="Loading sample galleries..." />

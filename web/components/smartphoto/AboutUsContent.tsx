@@ -149,7 +149,7 @@ export const AboutUsContent: React.FC = () => {
     <div className="about-page-inner">
       {/* 1. BANNER SECTION */}
       <div className="banner-section aboutus-banner">
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row align-items-center">
             <div className="col-md-6 d-flex align-items-center">
               <div className="banner-text">
@@ -188,7 +188,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 2. STATISTIC SECTION */}
       <div className="section stastic-section">
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-md-12 stastic-counter-row pt-3">
               {statsItems.map((stat: any, idx: number) => (
@@ -230,7 +230,7 @@ export const AboutUsContent: React.FC = () => {
         className="service-intro-about mt-5"
         style={{ background: "#e4eaff", padding: "70px 0px 50px" }}
       >
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row mb-3">
             <div className="col-md-12 mb-2 text-center mar-auto">
               <h2 className="heading-h2 w-60 element-center">
@@ -261,7 +261,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 4. SCALE SECTION */}
       <div className="service-section eclipse-style-left">
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row mb-3 align-items-center">
             <div className="col-md-6">
               <div className="service-div w-80">
@@ -288,7 +288,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 5. WHY BUSINESSES CHOOSE SPE */}
       <div className="section eclipse-style-right" style={{ padding: "0px 0px 50px" }}>
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row mb-5">
             <div className="col-md-12 text-center">
               <h2 className="w-90 element-center heading-h2">
@@ -326,7 +326,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 6. QUALITY PROCESS CARDS */}
       <section className="sec-quality-process mt-5 mb-5">
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-12">
               <ul className="quality-process-list mb-4">
@@ -444,7 +444,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 7. TESTIMONIALS SECTION */}
       <div className="testimonials-section mb-5 mt-5">
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="heading-h2">
             Listen to What <span className="hover">Our <br />Clients</span> Have to Say About Us.
           </h2>
@@ -539,7 +539,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 8. CTA SECTION */}
       <section className="section cta-section py-16 text-white">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
@@ -575,7 +575,7 @@ export const AboutUsContent: React.FC = () => {
 
       {/* 9. PORTRAIT CASE STUDIES SECTION */}
       <div className="section portrait-cs-section">
-        <div className="container">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             {/* Title Column */}
             <div className="col-md-4 mb-3">

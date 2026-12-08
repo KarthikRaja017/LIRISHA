@@ -85,7 +85,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
           backgroundSize: "cover",
         }}
       >
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-lg-8">
               <div className="banner-title-block mb-3">
@@ -130,7 +130,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
 
       {/* 2. MAIN CONTENT & BEFORE/AFTER */}
       <section className="py-16 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row items-center">
             <div className="w-full col-lg-6 mb-8 lg:mb-0">
               <span className="text-[#1265E8] text-xs font-bold uppercase tracking-widest">
@@ -205,7 +205,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
 
       {/* 3. RELATED SIBLING SUB-SERVICES */}
       <section className="py-14 bg-[#f8f9fa] border-b border-gray-200">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
             <div>
               <h3 className="text-xl md:text-2xl font-bold text-[#07152F]">
@@ -247,7 +247,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
 
       {/* 4. HIGH CONVERSION CTA */}
       <section className="section cta-section py-16 text-white">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />

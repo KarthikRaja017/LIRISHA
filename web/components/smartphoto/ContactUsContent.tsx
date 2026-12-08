@@ -266,7 +266,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
           backgroundRepeat: 'no-repeat',
           backgroundSize: 'cover',
         }}>
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1265E8] text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-[#1265E8] animate-pulse"></span>
@@ -298,7 +298,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
 
       {/* 3. MAIN FORM & LOCATION SHOWCASE */}
       <section className="py-16">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* LEFT COLUMN: THE FORM (7 COLS) */}
             <div className="lg:col-span-7">
@@ -697,7 +697,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
 
       {/* 4. CLIENT FAQ SECTION */}
       <section className="py-16 bg-white border-t border-gray-200">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <span className="text-xs uppercase font-extrabold tracking-wider text-[#1265E8] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
               Clear & Transparent

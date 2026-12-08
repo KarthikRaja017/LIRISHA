@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectFade, Navigation } from "swiper/modules";
@@ -70,7 +70,6 @@ export interface HeroSliderProps {
 
 export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
   const activeSlides = initialSlides && initialSlides.length > 0 ? initialSlides : slides;
-  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <div className="relative overflow-hidden w-full bg-slate-950 group">
@@ -83,7 +82,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
           disableOnInteraction: false,
         }}
         loop={true}
-        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         pagination={{
           clickable: true,
           el: ".hero-custom-pagination",
@@ -130,17 +128,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
                 {/* Content Container */}
                 <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
                   <div className="max-w-xl lg:max-w-2xl pt-28 pb-32 sm:pt-32 sm:pb-36 lg:pt-36 lg:pb-36">
-                    {/* Eyebrow Pill + Live Slide Counter */}
-                    <div className="flex flex-wrap items-center gap-3 mb-5">
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-cyan-300 bg-cyan-950/80 border border-cyan-400/40 backdrop-blur-md shadow-lg shadow-cyan-950/50">
-                        <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#00C8F8] animate-pulse" />
-                        <span>{slide.category}</span>
-                      </div>
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold tabular-nums text-slate-300 bg-white/10 border border-white/15 backdrop-blur-md">
-                        {String(activeIndex + 1).padStart(2, "0")} / {String(activeSlides.length).padStart(2, "0")}
-                      </span>
-                    </div>
-
                     {/* Headline */}
                     <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-white tracking-tight leading-[1.1] mb-4 drop-shadow-md">
                       {slide.title}

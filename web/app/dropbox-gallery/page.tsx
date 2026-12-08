@@ -35,7 +35,7 @@ export default function DropboxGalleryPage() {
       </section>
 
       {/* ── Gallery Tabs (Portrait, Real Estate, etc.) ──────────────── */}
-      <section className="container mx-auto px-4 py-12">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <DropboxFolderTabs
           tabs={galleryTabs}
           title="Browse by Category"
@@ -44,8 +44,8 @@ export default function DropboxGalleryPage() {
       </section>
 
       {/* ── Sample Images Section ────────────────────────────────────── */}
-      <section className="bg-white py-12 px-4">
-        <div className="container mx-auto">
+      <section className="bg-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <DropboxGallery
             folderPath="/lirisha-media/sample-images"
             title="Sample Images"
@@ -56,8 +56,8 @@ export default function DropboxGalleryPage() {
       </section>
 
       {/* ── Resources Section ───────────────────────────────────────── */}
-      <section className="bg-gray-50 py-12 px-4">
-        <div className="container mx-auto">
+      <section className="bg-gray-50 py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <DropboxGallery
             folderPath="/lirisha-media/resources"
             title="Resources"

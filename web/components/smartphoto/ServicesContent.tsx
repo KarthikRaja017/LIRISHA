@@ -111,7 +111,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
           backgroundSize: "cover",
         }}
       >
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-lg-8">
               <div className="banner-title-block mb-3">
@@ -142,7 +142,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 2. STATS BAR */}
       <div className="section stastic-section py-6 bg-white border-b border-gray-100">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-md-12 stastic-counter-row pt-2 flex flex-wrap justify-between items-center text-center">
               <div className="stastic-counter mb-2 flex-1 min-w-[140px]">
@@ -177,7 +177,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 3. CATEGORY FILTER TABS */}
       <section className="py-8 bg-[#f8f9fa] border-b border-gray-200 sticky top-[76px] z-20 backdrop-blur-md bg-white/90">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center flex-wrap gap-2 md:gap-3">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat.id;
@@ -201,7 +201,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 4. MAIN SERVICES GRID */}
       <section className="py-16 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="text-3xl md:text-4xl font-bold text-[#07152F] mb-4">
               Comprehensive Post-Production Capabilities
@@ -321,7 +321,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 5. 4-STEP WORKFLOW PROCESS */}
       <section className="py-16 bg-[#07152F] text-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-[#1265E8] text-sm font-bold uppercase tracking-widest">
               Simple & Transparent
@@ -376,7 +376,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 6. WHY OUTSOURCE TO SPE (4 PILLARS) */}
       <section className="sec-quality-process py-16 bg-white">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#07152F] mb-2">
               The One Nine Advantage
@@ -425,7 +425,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 7. FAQ SECTION */}
       <section className="py-16 bg-[#f8f9fa] border-t border-gray-200">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#07152F] mb-2">
               Frequently Asked Questions
@@ -468,7 +468,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
       {/* 8. HIGH CONVERSION CTA */}
       <section className="section cta-section py-16 text-white">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />

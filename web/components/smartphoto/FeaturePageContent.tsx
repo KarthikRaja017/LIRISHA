@@ -346,7 +346,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
           backgroundSize: "cover",
         }}
       >
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="row">
             <div className="col-lg-8">
               <div className="banner-title-block mb-3">
@@ -379,8 +379,8 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       {/* 2. QUALITY PROCESS STAGES (If Quality Page) */}
       {resolvedStages && resolvedStages.length > 0 && (
         <section className="pt-12 pb-6 bg-[#fbfcfd] border-b border-gray-200">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full">
               <div className="text-center mb-8">
                 <span className="text-xs uppercase font-extrabold tracking-wider text-[#ff5b0a] bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
                   Verification Protocol
@@ -439,7 +439,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
 
       {/* 3. MAIN CONTENT BODY */}
       <section className="py-16 bg-white border-b border-gray-200">
-        <div className="container mx-auto px-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {pageType === "sitemap" ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Main Services */}
@@ -493,7 +493,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
               </div>
             </div>
           ) : (
-            <div className="max-w-4xl mx-auto space-y-10">
+            <div className="space-y-10">
               {current.sections.map((sec: any, idx: number) => (
                 <div key={idx} className="bg-[#f8f9fa] p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-gray-300 transition-all">
                   <h3 className="text-xl md:text-2xl font-bold text-[#07152F] mb-3">
@@ -511,7 +511,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
 
       {/* 4. CTA */}
       <section className="section cta-section py-16 text-white">
-        <div className="container mx-auto px-4 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
             <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
