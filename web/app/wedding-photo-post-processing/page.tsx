@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "wedding-photo-post-processing",
-    "Wedding Photo Post Processing Services | LIRISHA",
+    "Wedding Photo Post Processing Services | One Nine",
     "High-volume wedding photo editing, RAW culling, custom Lightroom preset matching, tone curve harmonization, and hero portrait retouching with guaranteed fast turnaround."
   );
 }

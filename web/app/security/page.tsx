@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "security",
-    "Data Security & NDAs | SmartPHOTOeditors",
+    "Data Security & NDAs | One Nine",
     "Enterprise-grade security, bilateral non-disclosure agreements, and 256-bit encrypted file transfers for client media."
   );
 }

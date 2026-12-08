@@ -131,7 +131,7 @@ class ResourceRepository(BaseRepository):
                 data.get("excerpt", ""),
                 data.get("content", data.get("excerpt", "")),
                 data.get("date", ""),
-                data.get("author", "SmartPHOTOeditors Team"),
+                data.get("author", "One Nine Team"),
                 data.get("readTime", data.get("read_time", "5 min read")),
                 data.get("image", ""),
                 data.get("link", f"/resources/{data.get('slug', data['id'])}"),

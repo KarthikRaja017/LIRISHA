@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "pricing",
-    "Pricing & Volume Rates | SmartPHOTOeditors",
+    "Pricing & Volume Rates | One Nine",
     "Transparent, cost-effective photo editing pricing and volume discount tiers for studios and e-commerce brands."
   );
 }

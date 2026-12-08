@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "High-End Beauty & Commercial Retouching | SmartPHOTOeditors",
+  title: "High-End Beauty & Commercial Retouching | One Nine",
   description: "Magazine-grade high-end retouching for commercial advertising, editorial magazine covers, and celebrity headshots.",
 };
 

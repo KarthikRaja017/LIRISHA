@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "compliant-software",
-    "100% Compliant Software & Licensing | LIRISHA",
+    "100% Compliant Software & Licensing | One Nine",
     "We operate exclusively with genuine, certified Adobe Creative Cloud enterprise software licenses."
   );
 }

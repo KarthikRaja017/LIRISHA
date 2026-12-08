@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "panorama360",
-    "360 Panorama Stitching Services | LIRISHA",
+    "360 Panorama Stitching Services | One Nine",
     "Seamless multi-bracket panorama stitching, nadir tripod removal, and HDR 360 degree virtual tour post-production."
   );
 }

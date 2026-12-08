@@ -224,13 +224,13 @@ export default function ClientPortalPage() {
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                 <img
                   src="/images/lirisha-camera-logo.png"
-                  alt="LIRISHA"
+                  alt="One Nine"
                   className="w-full h-full object-contain filter drop-shadow-xs"
                 />
               </div>
               <div>
                 <span className="font-black text-base sm:text-lg tracking-wider text-slate-900 font-heading block leading-tight">
-                  LIRISHA
+                  One Nine
                 </span>
                 <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider block">
                   Client Deliverables Portal

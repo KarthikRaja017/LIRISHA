@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Portrait Exposure Corrections | SmartPHOTOeditors",
+  title: "Portrait Exposure Corrections | One Nine",
   description: "Dynamic range optimization, highlight recovery, and shadow leveling for portraits and outdoor photo shoots.",
 };
 

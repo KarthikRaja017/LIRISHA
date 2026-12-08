@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "ecommerce",
-    "E-Commerce Product Image Editing Services | LIRISHA",
+    "E-Commerce Product Image Editing Services | One Nine",
     "Professional bulk e-commerce photo editing: pure white background, shadow creation, clipping path, ghost mannequin, and marketplace compliance."
   );
 }

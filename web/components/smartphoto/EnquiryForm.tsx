@@ -18,7 +18,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
   const successHeading = initialData?.successHeading || "Request Received!";
   const successMessage =
     initialData?.successMessage ||
-    "Thank you for contacting LIRISHA. Our senior post-production lead will review your files and get back to you with calibrated samples within 12 hours.";
+    "Thank you for contacting One Nine. Our senior post-production lead will review your files and get back to you with calibrated samples within 12 hours.";
 
   const [formData, setFormData] = useState({
     fullName: "",

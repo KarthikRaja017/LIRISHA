@@ -36,7 +36,7 @@ const defaultReviews: HomeReviewItem[] = [
   {
     id: 2,
     quote:
-      "LIRISHA always nails our architectural and real estate edits. Color accuracy, window pull masks, and sky blending look flawless. They feel like a natural extension of our local studio.",
+      "One Nine always nails our architectural and real estate edits. Color accuracy, window pull masks, and sky blending look flawless. They feel like a natural extension of our local studio.",
     authorRole: "Lead Photography Director",
     authorCompany: "Commercial Studio, Australia",
     avatar: "/images/homepage/testi-user2.webp",

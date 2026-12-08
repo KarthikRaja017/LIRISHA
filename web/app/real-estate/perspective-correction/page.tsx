@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Real Estate Perspective Correction Services | LIRISHA",
+  title: "Real Estate Perspective Correction Services | One Nine",
   description:
     "Fix lens barrel distortion, keystone vertical tilting, and wide-angle convergence in architectural and real estate photography.",
 };

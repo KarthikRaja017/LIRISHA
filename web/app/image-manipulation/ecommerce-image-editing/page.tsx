@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "E-Commerce Product Image Editing Services | LIRISHA",
+  title: "E-Commerce Product Image Editing Services | One Nine",
   description:
     "Marketplace-compliant product image editing for Amazon, eBay, Shopify, and Walmart. Pure white background, drop shadow creation, and color matching.",
 };

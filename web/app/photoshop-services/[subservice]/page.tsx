@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = matched?.name || cleanSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${title} | Photoshop & Creative Services | LIRISHA`,
+    title: `${title} | Photoshop & Creative Services | One Nine`,
     description: matched?.description || `Professional ${title} services with 12-24h turnaround.`,
   };
 }

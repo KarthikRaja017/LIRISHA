@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "photo-restoration",
-    "Old Photo Restoration & Colorization | LIRISHA",
+    "Old Photo Restoration & Colorization | One Nine",
     "Restoration of damaged, torn, faded vintage photographs with scratch repair, tear blending, and realistic digital colorization."
   );
 }

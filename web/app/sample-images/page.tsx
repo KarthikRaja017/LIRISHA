@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "sample-images",
-    "Sample Images & Portfolio Gallery | LIRISHA",
-    "Sample images for image clipping, image manipulation, Panorama 360, photo restoration, portrait and real estate imaging services from LIRISHA."
+    "Sample Images & Portfolio Gallery | One Nine",
+    "Sample images for image clipping, image manipulation, Panorama 360, photo restoration, portrait and real estate imaging services from One Nine."
   );
 }
 

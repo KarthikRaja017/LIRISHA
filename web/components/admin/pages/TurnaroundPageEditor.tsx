@@ -17,7 +17,7 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
 }) => {
   const [saving, setSaving] = useState(false);
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Turnaround Times | SmartPHOTOeditors"
+    page?.title || "Turnaround Times | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||

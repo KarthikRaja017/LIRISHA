@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Photo Montage & Creative Compositing | SmartPHOTOeditors",
+  title: "Photo Montage & Creative Compositing | One Nine",
   description: "Seamless photo montage creation, multi-subject compositing, and artistic background blending for memorable portraits.",
 };
 

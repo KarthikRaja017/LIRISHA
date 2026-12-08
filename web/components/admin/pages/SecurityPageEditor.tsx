@@ -17,15 +17,15 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
 }) => {
   const [saving, setSaving] = useState(false);
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Enterprise Data Security & Confidentiality | SmartPHOTOeditors"
+    page?.title || "Enterprise Data Security & Confidentiality | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||
-      "At SmartPHOTOeditors, we uphold strict information security management standards to safeguard our clients intellectual property and digital visual assets."
+      "At One Nine, we uphold strict information security management standards to safeguard our clients intellectual property and digital visual assets."
   );
 
   const [heroTitle, setHeroTitle] = useState(
-    page?.hero?.title || "Enterprise Data Security & Confidentiality"
+    page?.hero?.title || "Enterprise Data Security & Confidentiality | One Nine"
   );
   const [heroTagline, setHeroTagline] = useState(
     page?.hero?.tagline ||
@@ -119,7 +119,7 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
             value={heroTitle}
             onChange={(e) => setHeroTitle(e.target.value)}
             className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
-            placeholder="Enterprise Data Security & Confidentiality"
+            placeholder="Enterprise Data Security & Confidentiality | One Nine"
           />
         </div>
 

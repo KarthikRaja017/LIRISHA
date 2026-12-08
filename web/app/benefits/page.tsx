@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "benefits",
-    "Benefits of Outsourcing Photo Editing | LIRISHA",
-    "Discover why top commercial studios, realtors, and brands outsource photo retouching to LIRISHA."
+    "Benefits of Outsourcing Photo Editing | One Nine",
+    "Discover why top commercial studios, realtors, and brands outsource photo retouching to One Nine."
   );
 }
 

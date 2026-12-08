@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "adobe-specialized-artists",
-    "Adobe Certified Specialized Artists | LIRISHA",
+    "Adobe Certified Specialized Artists | One Nine",
     "Our post-production team consists of full-time retouching professionals trained in advanced Photoshop and Lightroom workflows."
   );
 }

@@ -18,8 +18,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "home",
-    "Outsource Photo Editing Services Company | LIRISHA",
-    "LIRISHA is a premier ISO-certified photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
+    "Outsource Photo Editing Services Company | One Nine",
+    "One Nine is a premier ISO-certified photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
   );
 }
 
@@ -45,7 +45,7 @@ export default async function HomePage() {
       {/* Counter Stats Section */}
       <CounterSection initialStats={countersSection?.items} />
 
-      {/* About LIRISHA Intro */}
+      {/* About One Nine Intro */}
       <AboutSection initialData={aboutSection as any} />
 
       {/* Get Started Quick Action Bar */}

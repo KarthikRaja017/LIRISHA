@@ -230,10 +230,10 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
             </label>
             <input
               type="text"
-              value={getValue("footer_copyright", "© 2026 SmartPHOTOeditors. All rights reserved.")}
+              value={getValue("footer_copyright", "© 2026 One Nine. All rights reserved.")}
               onChange={(e) => setValue("footer_copyright", e.target.value)}
               className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
-              placeholder="© 2026 SmartPHOTOeditors. All rights reserved."
+              placeholder="© 2026 One Nine. All rights reserved."
             />
           </div>
         </div>

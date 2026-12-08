@@ -62,7 +62,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <BrandLoader
         fullScreen
         size="lg"
-        message="Loading LIRISHA..."
+        message="Loading One Nine..."
         // subMessage="Connecting to database & live assets"
       />
     );

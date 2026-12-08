@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Raster to Vector Tracing Services | SmartPHOTOeditors",
+  title: "Raster to Vector Tracing Services | One Nine",
   description: "Convert low-resolution raster images, logos, and artwork into infinitely scalable vector formats (AI, EPS, SVG).",
 };
 

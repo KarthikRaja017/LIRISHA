@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Real Estate HDR Blending Corrections | LIRISHA",
+  title: "Real Estate HDR Blending Corrections | One Nine",
   description:
     "Manual multi-exposure HDR blending for interior real estate photography. Window pull exposure masking, flambient blending, and natural lighting harmony.",
 };

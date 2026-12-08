@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "fashion",
-    "Fashion & Apparel Photo Editing Services | LIRISHA",
+    "Fashion & Apparel Photo Editing Services | One Nine",
     "Apparel ghost mannequin, wrinkle removal, symmetry alignment, and e-commerce model color matching."
   );
 }

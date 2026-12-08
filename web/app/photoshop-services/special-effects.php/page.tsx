@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Creative Special Effects & Compositing | SmartPHOTOeditors",
+  title: "Creative Special Effects & Compositing | One Nine",
   description: "Photoshop special effects, lighting flares, particle rendering, atmosphere additions, and surreal composites.",
 };
 

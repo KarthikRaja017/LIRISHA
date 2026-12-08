@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Focus Stacking & Macro Alignment | SmartPHOTOeditors",
+  title: "Focus Stacking & Macro Alignment | One Nine",
   description: "Macro focus stacking services for jewelry, watches, packaging, and commercial product photography.",
 };
 

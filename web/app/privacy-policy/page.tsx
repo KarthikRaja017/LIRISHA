@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "privacy-policy",
-    "Privacy Policy | SmartPHOTOeditors",
-    "Learn how SmartPHOTOeditors protects client information, copyright, and visual data assets."
+    "Privacy Policy | One Nine",
+    "Learn how One Nine protects client information, copyright, and visual data assets."
   );
 }
 

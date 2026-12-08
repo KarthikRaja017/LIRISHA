@@ -129,7 +129,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides }) => {
 
                 {/* Content Container */}
                 <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-                  <div className="max-w-xl lg:max-w-2xl pt-32 pb-24 sm:pt-36 sm:pb-24 lg:pt-40">
+                  <div className="max-w-xl lg:max-w-2xl pt-28 pb-32 sm:pt-32 sm:pb-36 lg:pt-36 lg:pb-36">
                     {/* Eyebrow Pill + Live Slide Counter */}
                     <div className="flex flex-wrap items-center gap-3 mb-5">
                       <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase text-cyan-300 bg-cyan-950/80 border border-cyan-400/40 backdrop-blur-md shadow-lg shadow-cyan-950/50">

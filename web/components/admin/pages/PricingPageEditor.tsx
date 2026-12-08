@@ -20,7 +20,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
   const [activeTab, setActiveTab] = useState<"banner" | "tiers">("banner");
 
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Transparent Pricing | SmartPHOTOeditors"
+    page?.title || "Transparent Pricing | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||

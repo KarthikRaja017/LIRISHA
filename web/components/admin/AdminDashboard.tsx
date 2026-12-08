@@ -331,7 +331,7 @@ export default function AdminDashboard() {
     document.title = `Admin Mode | ${label}`;
   }, [activeMenu, isAuthenticated]);
 
-  // Ensure Favicon points to the new camera logo
+  // Ensure Favicon points to the brand tab icon
   useEffect(() => {
     if (typeof document !== 'undefined') {
       let link: HTMLLinkElement | null =
@@ -342,7 +342,7 @@ export default function AdminDashboard() {
         document.head.appendChild(link);
       }
       link.type = 'image/png';
-      link.href = '/favicon.png';
+      link.href = '/favicon.png?v=2';
     }
   }, []);
 
@@ -365,7 +365,7 @@ export default function AdminDashboard() {
             <div className="w-18 h-18 w-[72px] h-[72px] rounded-2xl bg-slate-900 border border-slate-800 p-2 text-white flex items-center justify-center mx-auto shadow-xl shadow-blue-500/10">
               <img
                 src="/images/lirisha-camera-logo.png"
-                alt="LIRISHA"
+                alt="One Nine"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -373,7 +373,7 @@ export default function AdminDashboard() {
               Admin Authentication
             </h2>
             <p className="text-xs text-slate-500">
-              Sign in with your administrator credentials to access LIRISHA
+              Sign in with your administrator credentials to access One Nine
               Admin Mode
             </p>
           </div>
@@ -444,7 +444,7 @@ export default function AdminDashboard() {
       <BrandLoader
         fullScreen
         size="lg"
-        message="Loading LIRISHA Studio..."
+        message="Loading One Nine Studio..."
         // subMessage="Connecting to PostgreSQL database & loading live records"
       />
     );
@@ -484,7 +484,7 @@ export default function AdminDashboard() {
             <div className="w-9 h-9 rounded-xl bg-slate-900/90 border border-slate-700/60 p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
               <img
                 src="/images/lirisha-camera-logo.png"
-                alt="LIRISHA"
+                alt="One Nine"
                 className="w-full h-full object-contain"
               />
             </div>

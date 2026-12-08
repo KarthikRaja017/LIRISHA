@@ -29,7 +29,7 @@ export const AboutUsContent: React.FC = () => {
   const heroTitle = pageData?.hero?.title || "About SPE Image Editing Specialists";
   const heroTaglineRaw =
     pageData?.hero?.tagline ||
-    "SmartPHOTOeditors (SPE) provides professional, AI-assisted image editing and post-production support to businesses that need high-quality work delivered consistently, efficiently, and at scale. We work as an extension of our clients' teams, helping them manage everything from day-to-day editing requirements to large-volume projects with demanding turnaround times.\n\nOur clients include real estate businesses, e-commerce companies, photography studios, marketing agencies, and other organizations that depend on high-quality visual content. Whether the requirement involves a few specialized edits or thousands of images, we provide the people, processes, and technology needed to keep projects moving without compromising on quality.";
+    "One Nine provides professional, AI-assisted image editing and post-production support to businesses that need high-quality work delivered consistently, efficiently, and at scale. We work as an extension of our clients' teams, helping them manage everything from day-to-day editing requirements to large-volume projects with demanding turnaround times.\n\nOur clients include real estate businesses, e-commerce companies, photography studios, marketing agencies, and other organizations that depend on high-quality visual content. Whether the requirement involves a few specialized edits or thousands of images, we provide the people, processes, and technology needed to keep projects moving without compromising on quality.";
   const heroParagraphs = heroTaglineRaw
     .split(/\n\s*\n|\n/)
     .map((p) => p.trim())
@@ -121,7 +121,7 @@ export const AboutUsContent: React.FC = () => {
     (s: any) => s.type === "why_choose"
   );
   const whyChooseTitle =
-    whyChooseSection?.title || "Why Businesses Choose SmartPHOTOeditors";
+    whyChooseSection?.title || "Why Businesses Choose One Nine";
   const whyChooseDescription =
     whyChooseSection?.description ||
     "Our approach combines experienced editors, AI-assisted workflows, and structured quality checks to help businesses manage image editing requirements more efficiently. Technology helps us reduce repetitive effort and improve turnaround times, while human expertise remains responsible for reviewing and refining every project. With scalable teams, secure processes, licensed software, and flexible support models, we help global clients maintain quality while controlling costs.";
@@ -140,7 +140,7 @@ export const AboutUsContent: React.FC = () => {
     ctaSection?.title || "Outsource Image Editing Services to the Experts";
   const ctaDescription =
     ctaSection?.description ||
-    "World-class support helps you discover new ways to enhance your images to connect with your customers, showcase your brand, and fulfill your marketing strategies. Contact SmartPHOTOeditors to be your photo editing service partner.";
+    "World-class support helps you discover new ways to enhance your images to connect with your customers, showcase your brand, and fulfill your marketing strategies. Contact One Nine to be your photo editing service partner.";
   const ctaBtnText =
     ctaSection?.buttonText || "Contact Us to Get Free Quote";
   const ctaBtnLink = ctaSection?.buttonLink || "/contact-us";
@@ -462,7 +462,7 @@ export const AboutUsContent: React.FC = () => {
             <div className="col-md-4">
               <div className="testimonial-box first" id="testimonial1">
                 <p className="test-text">
-                  My experience with Frederick at SmartPHOTOeditors has been incredibly
+                  My experience with Frederick at One Nine has been incredibly
                   positive, particularly in terms of editing my photographs. I am
                   impressed by the professionalism extended to me, as well as the swift
                   turnaround time in handling my items.
@@ -490,7 +490,7 @@ export const AboutUsContent: React.FC = () => {
                 <p className="test-text">
                   I&apos;ve recently had the opportunity to review the edited photos from the
                   &quot;Millenium Towers&quot; project and I was profoundly impressed. The
-                  team at SmartPHOTOeditors is top-notch!
+                  team at One Nine is top-notch!
                 </p>
                 <div className="test-meta">
                   <div className="test-img">

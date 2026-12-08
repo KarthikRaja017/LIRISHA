@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "turnaround-time",
-    "Turnaround Time Guarantee | SmartPHOTOeditors",
+    "Turnaround Time Guarantee | One Nine",
     "Fast 12-24 hour turnaround times for bulk photo editing projects with dedicated shift teams around the clock."
   );
 }

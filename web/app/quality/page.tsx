@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "quality",
-    "Quality Assurance Commitment | SmartPHOTOeditors",
+    "Quality Assurance Commitment | One Nine",
     "Two-tier quality review process and zero-error commitment for professional photo editing and retouching."
   );
 }

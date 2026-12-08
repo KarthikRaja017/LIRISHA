@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "360° Virtual Tour & Panorama Stitching Services | LIRISHA",
+  title: "360° Virtual Tour & Panorama Stitching Services | One Nine",
   description:
     "Seamless 360-degree spherical panorama stitching, tripod nadir removal, HDR color balancing for Matterport, Zillow 3D, and Kuula virtual tours.",
 };

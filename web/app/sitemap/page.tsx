@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "sitemap",
-    "Site Directory & Sitemap | LIRISHA",
+    "Site Directory & Sitemap | One Nine",
     "Quick navigation index across all services, subservices, case studies, resources, and company pages."
   );
 }

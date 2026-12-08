@@ -68,7 +68,7 @@ function LoginForm() {
           <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 p-2.5 flex items-center justify-center mx-auto shadow-md group-hover:scale-105 transition-transform">
             <img
               src="/images/lirisha-camera-logo.png"
-              alt="LIRISHA"
+              alt="One Nine"
               className="w-full h-full object-contain filter drop-shadow-sm"
             />
           </div>

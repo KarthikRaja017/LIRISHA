@@ -24,7 +24,7 @@ const FEATURE_PAGE_OPTIONS = [
 const DEFAULT_CONFIGS: Record<string, { badge: string; title: string; description: string; icon: string; sections: { title: string; content: string }[] }> = {
   benefits: {
     badge: "Partner Value",
-    title: "Why Outsource Image Editing to LIRISHA",
+    title: "Why Outsource Image Editing to One Nine",
     description: "Unlock agility, increase studio shooting capacity, and dramatically lower fixed operating costs.",
     icon: "fa-solid fa-gem",
     sections: [
@@ -148,7 +148,7 @@ const DEFAULT_CONFIGS: Record<string, { badge: string; title: string; descriptio
   },
   sitemap: {
     badge: "Navigation",
-    title: "LIRISHA Sitemap Directory",
+    title: "One Nine Sitemap Directory",
     description: "Quick navigation index across all services, resources, and company pages.",
     icon: "fa-solid fa-sitemap",
     sections: [
@@ -190,7 +190,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
       sections: [],
     };
 
-    setPageTitle(existing?.title || `${defaults.title} | LIRISHA`);
+    setPageTitle(existing?.title || `${defaults.title} | One Nine`);
     setMetaDescription(existing?.metaDescription || defaults.description);
     setBadge(existing?.hero?.badge || defaults.badge);
     setHeroTitle(existing?.hero?.title || defaults.title);

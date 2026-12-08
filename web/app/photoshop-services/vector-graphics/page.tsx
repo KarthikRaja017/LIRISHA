@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Vector Graphics Editing Services | SmartPHOTOeditors",
+  title: "Vector Graphics Editing Services | One Nine",
   description: "High-precision vector graphic creation, emblem design, technical vector illustrations, and print-ready conversions.",
 };
 

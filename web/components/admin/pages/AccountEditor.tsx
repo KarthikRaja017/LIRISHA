@@ -113,7 +113,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
     const text = [
       `Hello ${name},`,
       ``,
-      `Your account credentials for LIRISHA are ready:`,
+      `Your account credentials for One Nine are ready:`,
       ``,
       `• Sign-In URL: ${loginUrl}`,
       `• Email Address: ${email}`,

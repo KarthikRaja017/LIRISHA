@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Real Estate Image Enhancement Services | LIRISHA",
+  title: "Real Estate Image Enhancement Services | One Nine",
   description:
     "Enhance interior and exterior real estate photographs: lawn enhancement, window pull clarity, lighting balance, and foliage color enhancement.",
 };

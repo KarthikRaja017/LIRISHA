@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Stock Photo Editing & Customization | SmartPHOTOeditors",
+  title: "Stock Photo Editing & Customization | One Nine",
   description: "Customize royalty-free stock photos to match your brand palette, replace logos, swap screens, and tailor assets.",
 };
 

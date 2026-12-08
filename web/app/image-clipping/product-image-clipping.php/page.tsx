@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Product Image Clipping Services | SmartPHOTOeditors",
+  title: "Product Image Clipping Services | One Nine",
   description: "High-volume product image clipping, cutout paths, and shadow creation for e-commerce stores and print catalogs.",
 };
 

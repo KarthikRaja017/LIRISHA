@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Natural Shadow Creation for Portraits | SmartPHOTOeditors",
+  title: "Natural Shadow Creation for Portraits | One Nine",
   description: "Realistic drop, cast, and ambient contact shadow creation for extracted portraits and studio photography.",
 };
 

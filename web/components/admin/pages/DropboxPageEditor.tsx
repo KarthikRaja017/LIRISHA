@@ -174,7 +174,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
     const text = [
       `Hello ${name},`,
       ``,
-      `Your private photo deliverables portal credentials for LIRISHA are ready:`,
+      `Your private photo deliverables portal credentials for One Nine are ready:`,
       ``,
       `• Portal Sign-In URL: ${loginUrl}`,
       `• Email Address: ${email}`,

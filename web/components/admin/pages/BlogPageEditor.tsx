@@ -55,7 +55,7 @@ Key Takeaways:
 - Utilize non-destructive layers in editing suites
 - Standardize turnaround workflows for high volume`,
       date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-      author: "LIRISHA Editorial Team",
+      author: "One Nine Editorial Team",
       readTime: "5 min read",
       image: "/images/about/professionals-1.webp",
       link: `/blog/${defaultSlug}`,
@@ -445,7 +445,7 @@ Key Takeaways:
                     value={editingItem.author}
                     onChange={(e) => setEditingItem({ ...editingItem, author: e.target.value })}
                     className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] shadow-sm outline-none"
-                    placeholder="e.g. LIRISHA Studio"
+                    placeholder="e.g. One Nine Studio"
                   />
                 </div>
                 <div>

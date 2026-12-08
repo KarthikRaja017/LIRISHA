@@ -27,7 +27,7 @@ export const SiteNavbar: React.FC = () => {
     rawLogo && !rawLogo.includes('camera-logo')
       ? rawLogo
       : '/images/lirisha-logo-header.png';
-  const siteName = getSettingValue('site_name', 'LIRISHA');
+  const siteName = getSettingValue('site_name', 'One Nine');
 
   const isHome = pathname === '/';
   const isTransparentTop = isHome && !isScrolled && activeDropdown === null && !isOpen;
@@ -108,10 +108,10 @@ export const SiteNavbar: React.FC = () => {
           ? '!bg-gradient-to-b from-slate-950/70 via-slate-950/30 to-transparent !border-b !border-white/10 shadow-none'
           : '!bg-transparent !border-b !border-transparent shadow-none'
       }`}>
-      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between h-[76px] sm:h-[84px] gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[76px] sm:h-[84px] gap-4">
           {/* Logo & Brand */}
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center shrink-0 lg:justify-self-start">
             <Link
               href="/"
               onClick={closeMobileMenu}
@@ -120,7 +120,7 @@ export const SiteNavbar: React.FC = () => {
               <img
                 src={isTransparentTop ? '/images/logo-white.png' : logoUrl}
                 alt={siteName}
-                className="h-12 sm:h-14 lg:h-[62px] w-auto max-w-[220px] sm:max-w-[260px] object-contain transition-all duration-300"
+                className="h-12 sm:h-14 lg:h-[60px] w-auto max-w-[220px] sm:max-w-[260px] object-contain transition-all duration-300"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (target.src !== '/images/lirisha-logo-header.png') {
@@ -133,7 +133,7 @@ export const SiteNavbar: React.FC = () => {
 
           {/* Desktop Navigation Links */}
           <nav
-            className="hidden lg:flex items-center gap-1 xl:gap-2 !border-0 transition-all duration-300"
+            className="hidden lg:flex items-center justify-center lg:justify-self-center gap-0.5 xl:gap-1.5 !border-0 transition-all duration-300"
             aria-label="Primary Navigation">
             {/* Services Mega-Menu Dropdown */}
             <div
@@ -142,7 +142,7 @@ export const SiteNavbar: React.FC = () => {
               onMouseLeave={handleMouseLeave}>
               <button
                 type="button"
-                className={`relative inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-2 text-[14.5px] xl:text-[15.5px] font-medium tracking-[0.01em] rounded-full transition-all duration-200 outline-none focus:outline-none focus:ring-0 select-none whitespace-nowrap ${
+                className={`relative inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-2 text-[15.5px] xl:text-[16.5px] font-bold tracking-[0.01em] rounded-full transition-all duration-200 outline-none focus:outline-none focus:ring-0 select-none whitespace-nowrap ${
                   activeDropdown === 'services' ||
                   pathname.startsWith('/services') ||
                   pathname.startsWith('/real-estate') ||
@@ -150,11 +150,11 @@ export const SiteNavbar: React.FC = () => {
                   pathname.startsWith('/portrait') ||
                   pathname.startsWith('/wedding')
                     ? isTransparentTop
-                      ? 'text-white font-semibold bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-cyan-400'
-                      : 'text-blue-600 font-semibold bg-blue-50/90'
+                      ? 'text-white bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-cyan-400'
+                      : 'text-blue-600 bg-blue-50/90'
                     : isTransparentTop
-                    ? 'text-white/90 hover:text-white hover:bg-white/10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]'
-                    : 'text-slate-700 hover:text-blue-600 hover:bg-slate-100/80'
+                    ? 'text-white/95 hover:text-white hover:bg-white/10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
+                    : 'text-slate-800 hover:text-blue-600 hover:bg-slate-100/80'
                 }`}
                 onClick={() =>
                   setActiveDropdown(
@@ -164,12 +164,12 @@ export const SiteNavbar: React.FC = () => {
                 aria-expanded={activeDropdown === 'services'}>
                 <span>Services</span>
                 <i
-                  className={`fa-solid fa-chevron-down text-[10px] transition-transform duration-200 ${
+                  className={`fa-solid fa-chevron-down text-[11px] transition-transform duration-200 ${
                     activeDropdown === 'services'
                       ? 'rotate-180 text-blue-600'
                       : isTransparentTop
-                      ? 'text-white/75'
-                      : 'text-slate-400'
+                      ? 'text-white/80'
+                      : 'text-slate-500'
                   }`}
                 />
               </button>
@@ -177,7 +177,7 @@ export const SiteNavbar: React.FC = () => {
               {/* Mega-Flyout Panel */}
               {activeDropdown === 'services' && (
                 <div
-                  className="absolute top-full -left-2 xl:-left-6 pt-3.5 w-[920px] xl:w-[980px] animate-in fade-in-50 zoom-in-95 duration-150 z-50"
+                  className="absolute top-full -left-24 xl:-left-44 pt-3.5 w-[min(920px,calc(100vw-2rem))] xl:w-[960px] animate-in fade-in-50 zoom-in-95 duration-150 z-50"
                   onMouseEnter={() => handleMouseEnter('services')}
                   onMouseLeave={handleMouseLeave}>
                   <div
@@ -778,14 +778,14 @@ export const SiteNavbar: React.FC = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative px-3.5 xl:px-4 py-2 text-[14.5px] xl:text-[15.5px] font-medium tracking-[0.01em] rounded-full transition-all duration-200 whitespace-nowrap outline-none focus:outline-none ${
+                className={`relative px-3 xl:px-3.5 py-2 text-[15.5px] xl:text-[16.5px] font-bold tracking-[0.01em] rounded-full transition-all duration-200 whitespace-nowrap outline-none focus:outline-none ${
                   pathname === item.href
                     ? isTransparentTop
-                      ? 'text-white font-semibold bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-cyan-400'
-                      : 'text-blue-600 font-semibold bg-blue-50/90'
+                      ? 'text-white bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-cyan-400'
+                      : 'text-blue-600 bg-blue-50/90'
                     : isTransparentTop
-                    ? 'text-white/90 hover:text-white hover:bg-white/10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.4)]'
-                    : 'text-slate-700 hover:text-blue-600 hover:bg-slate-100/80'
+                    ? 'text-white/95 hover:text-white hover:bg-white/10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
+                    : 'text-slate-800 hover:text-blue-600 hover:bg-slate-100/80'
                 }`}>
                 {item.label}
               </Link>
@@ -793,7 +793,7 @@ export const SiteNavbar: React.FC = () => {
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="hidden lg:flex items-center justify-end shrink-0">
+          <div className="hidden lg:flex items-center justify-end lg:justify-self-end shrink-0">
             <Link
               href="/contact-us"
               className={`group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[13px] font-semibold leading-none tracking-wide transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 whitespace-nowrap ${

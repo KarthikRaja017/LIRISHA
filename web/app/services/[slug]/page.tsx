@@ -17,11 +17,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const cleanSlug = slug.replace(/\.php$/, "");
   const service = await getServiceBySlug(cleanSlug);
   if (!service) {
-    return { title: "Service Not Found | LIRISHA" };
+    return { title: "Service Not Found | One Nine" };
   }
   return await getDynamicServiceMetadata(
     cleanSlug,
-    `${service.name} | LIRISHA`,
+    `${service.name} | One Nine`,
     service.tagline || service.shortDesc || "Professional image editing solutions."
   );
 }

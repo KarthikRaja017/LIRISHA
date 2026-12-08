@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "image-clipping",
-    "Image Clipping Path & Masking Services | LIRISHA",
+    "Image Clipping Path & Masking Services | One Nine",
     "Handcrafted vector clipping path, multi-path isolation, alpha channel hair masking, and automated shadow creation."
   );
 }

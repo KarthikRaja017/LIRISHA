@@ -71,7 +71,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
   const [brandDesc, setBrandDesc] = useState(
     getInitial(
       "footer_brand_desc",
-      "LIRISHA is a team of skilled photo editing specialists with a commitment to providing quality, excellence, and satisfaction."
+      "One Nine is a team of skilled photo editing specialists with a commitment to providing quality, excellence, and satisfaction."
     )
   );
 
@@ -132,7 +132,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
   const [copyright, setCopyright] = useState(
     getInitial(
       "footer_copyright",
-      `© ${currentYear} www.smartphotoeditors.com | Web Property of Flatworld Solutions Inc.`
+      `© ${currentYear} One Nine. All Rights Reserved.`
     )
   );
   const [facebook, setFacebook] = useState(
@@ -412,7 +412,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               value={brandDesc}
               onChange={(e) => setBrandDesc(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
-              placeholder="e.g. LIRISHA is a team of skilled photo editing specialists..."
+              placeholder="e.g. One Nine is a team of skilled photo editing specialists..."
             />
           </div>
         </div>

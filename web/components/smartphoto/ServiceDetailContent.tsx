@@ -75,7 +75,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
                 {service.fullDesc}
               </p>
               <p className="text-gray-600 text-sm leading-relaxed mb-6">
-                SmartPHOTOeditors acts as a seamless extension of your in-house creative team. Our dedicated Adobe-certified specialists execute pixel-level adjustments while maintaining rigorous turnaround SLAs.
+                One Nine acts as a seamless extension of your in-house creative team. Our dedicated Adobe-certified specialists execute pixel-level adjustments while maintaining rigorous turnaround SLAs.
               </p>
 
               {/* Metrics Pills */}

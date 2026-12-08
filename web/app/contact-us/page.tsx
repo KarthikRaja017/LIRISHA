@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "contact-us",
-    "Contact Us | SmartPHOTOeditors",
-    "Get in touch with SmartPHOTOeditors for professional image editing requests, free sample trials, and custom quote inquiries."
+    "Contact Us | One Nine",
+    "Get in touch with One Nine for professional image editing requests, free sample trials, and custom quote inquiries."
   );
 }
 

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = matched?.name || cleanSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return {
-    title: `${title} | Real Estate Floor Plans | LIRISHA`,
+    title: `${title} | Real Estate Floor Plans | One Nine`,
     description: matched?.description || `Professional ${title} drafting services with 12-24h turnaround.`,
   };
 }

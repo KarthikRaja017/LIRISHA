@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Clipping Path Services | SmartPHOTOeditors",
+  title: "Clipping Path Services | One Nine",
   description: "Handcrafted Photoshop Pen Tool clipping path services for e-commerce products, apparel, and commercial catalogs.",
 };
 
@@ -13,7 +13,7 @@ export default function ClippingPathServicesPage() {
       subServiceSlug="clipping-path"
       title="Handcrafted Clipping Path Services"
       tagline="100% Hand-Drawn Vector Paths Zoomed in Up to 300% for Razor-Sharp Edge Extraction"
-      description="Say goodbye to ragged edges and halos created by automated algorithms. SmartPHOTOeditors creates handcrafted vector clipping paths using the Photoshop Pen Tool for smooth, razor-sharp object isolation ready for print or digital marketplaces."
+      description="Say goodbye to ragged edges and halos created by automated algorithms. One Nine creates handcrafted vector clipping paths using the Photoshop Pen Tool for smooth, razor-sharp object isolation ready for print or digital marketplaces."
       features={[
         "Single & multi-path vector isolation",
         "Handcrafted Pen Tool anchor placement",

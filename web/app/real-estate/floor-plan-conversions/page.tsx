@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "2D & 3D Floor Plan Conversion Services | LIRISHA",
+  title: "2D & 3D Floor Plan Conversion Services | One Nine",
   description:
     "Convert architectural sketches, blueprints, and matterport scans into textured 2D and 3D floor plans with room measurements and furniture layouts.",
 };

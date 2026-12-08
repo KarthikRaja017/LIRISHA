@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Image File Conversion Services | SmartPHOTOeditors",
+  title: "Image File Conversion Services | One Nine",
   description: "Bulk image format conversions, color profile standardization (sRGB/CMYK), and compression optimization.",
 };
 

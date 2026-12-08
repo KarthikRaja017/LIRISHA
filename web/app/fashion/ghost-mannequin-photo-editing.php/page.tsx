@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Ghost Mannequin Photo Editing Services | SmartPHOTOeditors",
+  title: "Ghost Mannequin Photo Editing Services | One Nine",
   description: "3D invisible ghost mannequin effect, neck joint assembly, wrinkle removal, and symmetry alignment for fashion brands.",
 };
 

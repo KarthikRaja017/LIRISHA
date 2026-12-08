@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Real Estate Photo Corrections & Decluttering | LIRISHA",
+  title: "Real Estate Photo Corrections & Decluttering | One Nine",
   description:
     "Erase distracting personal clutter, cars, cords, garbage cans, and furniture from real estate photos for a clean, spacious presentation.",
 };

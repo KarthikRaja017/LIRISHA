@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const matched = category?.subServices?.find((s) => s.id === "floor-plans");
 
   return {
-    title: "Floor Plans | Real Estate Architectural Drafting | LIRISHA",
+    title: "Floor Plans | Real Estate Architectural Drafting | One Nine",
     description:
       matched?.description ||
       "Professional 2D floor plans, 3D photorealistic floor plans, and site plans for real estate listings.",

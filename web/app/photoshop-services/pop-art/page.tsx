@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Pop Art & Artistic Effects | SmartPHOTOeditors",
+  title: "Pop Art & Artistic Effects | One Nine",
   description: "Transform standard photographs into vibrant Andy Warhol-style pop art, comic book illustrations, and digital paintings.",
 };
 

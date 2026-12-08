@@ -113,7 +113,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
     quoteSection?.successTitle || 'Inquiry Received Successfully!';
   const quoteSuccessMessage =
     quoteSection?.successMessage ||
-    'Thank you for contacting LIRISHA. A dedicated account manager and senior retouching supervisor will review your project and get back to you within one business day.';
+    'Thank you for contacting One Nine. A dedicated account manager and senior retouching supervisor will review your project and get back to you within one business day.';
 
   const phone =
     contactSection?.phone || getSettingValue('contact_phone', '1-855-695-6028');
@@ -649,7 +649,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                     allowFullScreen={false}
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="SmartPHOTOeditors Headquarters Location"></iframe>
+                    title="One Nine Headquarters Location"></iframe>
                 </div>
               </div>
 

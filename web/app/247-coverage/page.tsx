@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "247-coverage",
-    "24/7 Global Time-Zone Coverage | LIRISHA",
+    "24/7 Global Time-Zone Coverage | One Nine",
     "Round-the-clock global editing operations enabling overnight deliveries across North America and Europe."
   );
 }

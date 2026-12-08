@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Remove Portrait Backgrounds | SmartPHOTOeditors",
+  title: "Remove Portrait Backgrounds | One Nine",
   description: "Clean background extraction and replacement for corporate headshots, studio portraits, and fashion catalogs.",
 };
 

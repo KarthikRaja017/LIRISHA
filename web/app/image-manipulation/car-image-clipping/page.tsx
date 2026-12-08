@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Automotive Car Image Clipping Services | LIRISHA",
+  title: "Automotive Car Image Clipping Services | One Nine",
   description:
     "Professional car clipping paths, digital showroom background replacements, window tint adjustments, and wheel spoke cutouts for automotive dealerships.",
 };

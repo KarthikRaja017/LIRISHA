@@ -35,11 +35,11 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   const [saving, setSaving] = useState(false);
 
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Contact Us | LIRISHA"
+    page?.title || "Contact Us | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||
-      "Get in touch with LIRISHA for professional image editing requests, free sample trials, and custom quote inquiries."
+      "Get in touch with One Nine for professional image editing requests, free sample trials, and custom quote inquiries."
   );
 
   // Hero
@@ -89,7 +89,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   const [quoteSuccessTitle, setQuoteSuccessTitle] = useState(quoteSec?.successTitle || "Inquiry Received Successfully!");
   const [quoteSuccessMessage, setQuoteSuccessMessage] = useState(
     quoteSec?.successMessage ||
-      "Thank you for contacting LIRISHA. A dedicated account manager and senior retouching supervisor will review your project and get back to you within one business day."
+      "Thank you for contacting One Nine. A dedicated account manager and senior retouching supervisor will review your project and get back to you within one business day."
   );
 
   // Locations Manager
@@ -585,7 +585,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 rows={2}
                 value={quoteSuccessMessage}
                 onChange={(e) => setQuoteSuccessMessage(e.target.value)}
-                placeholder="Thank you for contacting LIRISHA..."
+                placeholder="Thank you for contacting One Nine..."
                 className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-medium border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
               />
             </div>

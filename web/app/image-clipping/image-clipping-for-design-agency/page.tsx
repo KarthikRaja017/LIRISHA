@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Image Clipping for Design Agencies | SmartPHOTOeditors",
+  title: "Image Clipping for Design Agencies | One Nine",
   description: "Dedicated high-volume clipping path and masking partnership for advertising, branding, and creative agencies.",
 };
 
@@ -13,7 +13,7 @@ export default function ClippingForAgenciesPage() {
       subServiceSlug="agency-clipping"
       title="Image Clipping for Creative Agencies"
       tagline="Overnight Post-Production Bandwidth for High-Paced Design Agencies & Marketing Firms"
-      description="Design agencies love working with SmartPHOTOeditors because we eliminate tedious production cutouts from their art directors' workload. Send us raw campaign assets at the end of your workday and receive layered, masked PSDs before your morning review."
+      description="Design agencies love working with One Nine because we eliminate tedious production cutouts from their art directors' workload. Send us raw campaign assets at the end of your workday and receive layered, masked PSDs before your morning review."
       features={[
         "Overnight 12-hour agency turnaround SLA",
         "Multi-path vector separation for independent recoloring",

@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Portrait Color Correction Services | SmartPHOTOeditors",
+  title: "Portrait Color Correction Services | One Nine",
   description: "Precise portrait skin tone balancing, white balance synchronization, and creative color grading for studio sessions.",
 };
 

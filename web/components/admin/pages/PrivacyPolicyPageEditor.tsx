@@ -19,11 +19,11 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
   const [activeTab, setActiveTab] = useState<"banner" | "sections">("sections");
 
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Privacy Policy & GDPR Compliance | SmartPHOTOeditors"
+    page?.title || "Privacy Policy & GDPR Compliance | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||
-      "Privacy policy, data protection, and asset confidentiality commitments by SmartPHOTOeditors."
+      "Privacy policy, data protection, and asset confidentiality commitments by One Nine."
   );
 
   const [heroBadge, setHeroBadge] = useState(
@@ -34,7 +34,7 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
   );
   const [heroTagline, setHeroTagline] = useState(
     page?.hero?.tagline ||
-      "How SmartPHOTOeditors collects, stores, and protects personal information and visual digital assets."
+      "How One Nine collects, stores, and protects personal information and visual digital assets."
   );
 
   const defaultPolicySections = [
@@ -340,7 +340,7 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
               value={heroTagline}
               onChange={(e) => setHeroTagline(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-slate-800 outline-none leading-relaxed shadow-sm"
-              placeholder="How SmartPHOTOeditors collects, stores, and protects personal information and visual digital assets."
+              placeholder="How One Nine collects, stores, and protects personal information and visual digital assets."
             />
           </div>
         </div>

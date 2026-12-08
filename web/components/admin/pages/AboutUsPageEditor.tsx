@@ -22,11 +22,11 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   >("banner");
 
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "About Us | SmartPHOTOeditors"
+    page?.title || "About Us | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||
-      "SmartPHOTOeditors provides value-focused, quality services from a team of skilled Adobe experts who set the benchmark for image editing solutions."
+      "One Nine provides value-focused, quality services from a team of skilled Adobe experts who set the benchmark for image editing solutions."
   );
 
   // Hero Banner
@@ -35,7 +35,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [heroTagline, setHeroTagline] = useState(
     page?.hero?.tagline ||
-      "SmartPHOTOeditors (SPE) provides professional, AI-assisted image editing and post-production support to businesses that need high-quality work delivered consistently, efficiently, and at scale. We work as an extension of our clients' teams, helping them manage everything from day-to-day editing requirements to large-volume projects with demanding turnaround times.\n\nOur clients include real estate businesses, e-commerce companies, photography studios, marketing agencies, and other organizations that depend on high-quality visual content. Whether the requirement involves a few specialized edits or thousands of images, we provide the people, processes, and technology needed to keep projects moving without compromising on quality."
+      "One Nine provides professional, AI-assisted image editing and post-production support to businesses that need high-quality work delivered consistently, efficiently, and at scale. We work as an extension of our clients' teams, helping them manage everything from day-to-day editing requirements to large-volume projects with demanding turnaround times.\n\nOur clients include real estate businesses, e-commerce companies, photography studios, marketing agencies, and other organizations that depend on high-quality visual content. Whether the requirement involves a few specialized edits or thousands of images, we provide the people, processes, and technology needed to keep projects moving without compromising on quality."
   );
   const [heroImage, setHeroImage] = useState(
     page?.hero?.image || "/images/about/about-banner-540x671.webp"
@@ -130,7 +130,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   ];
   const whyChooseSection = page?.sections?.find((s: any) => s.type === "why_choose");
   const [whyChooseTitle, setWhyChooseTitle] = useState(
-    whyChooseSection?.title || "Why Businesses Choose SmartPHOTOeditors"
+    whyChooseSection?.title || "Why Businesses Choose One Nine"
   );
   const [whyChooseDescription, setWhyChooseDescription] = useState(
     whyChooseSection?.description ||
@@ -149,7 +149,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [ctaDescription, setCtaDescription] = useState(
     ctaSection?.description ||
-      "World-class support helps you discover new ways to enhance your images to connect with your customers, showcase your brand, and fulfill your marketing strategies. Contact SmartPHOTOeditors to be your photo editing service partner."
+      "World-class support helps you discover new ways to enhance your images to connect with your customers, showcase your brand, and fulfill your marketing strategies. Contact One Nine to be your photo editing service partner."
   );
   const [ctaBtnText, setCtaBtnText] = useState(
     ctaSection?.buttonText || "Contact Us to Get Free Quote"
@@ -775,7 +775,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               Why Businesses Choose Us (Feature Benefits)
             </h3>
             <p className="text-gray-500 mt-1">
-              Display reasons clients partner with SmartPHOTOeditors arranged in 2 columns.
+              Display reasons clients partner with One Nine arranged in 2 columns.
             </p>
           </div>
 
@@ -788,7 +788,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               value={whyChooseTitle}
               onChange={(e) => setWhyChooseTitle(e.target.value)}
               className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
-              placeholder="Why Businesses Choose SmartPHOTOeditors"
+              placeholder="Why Businesses Choose One Nine"
             />
           </div>
 

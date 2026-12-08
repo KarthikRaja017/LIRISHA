@@ -45,7 +45,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       badge: "Security & Data Protection",
       title: "Enterprise Data Security & Confidentiality",
       description:
-        "At SmartPHOTOeditors, we uphold strict information security management standards to safeguard our clients' intellectual property and digital visual assets.",
+        "At One Nine, we uphold strict information security management standards to safeguard our clients' intellectual property and digital visual assets.",
       icon: "fa-solid fa-shield-halved",
       sections: [
         {
@@ -134,7 +134,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
     },
     benefits: {
       badge: "Partner Value",
-      title: "Why Outsource Image Editing to SmartPHOTOeditors",
+      title: "Why Outsource Image Editing to One Nine",
       description:
         "Unlock agility, increase studio shooting capacity, and dramatically lower fixed operating costs.",
       icon: "fa-solid fa-gem",
@@ -210,7 +210,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
     },
     sitemap: {
       badge: "Navigation",
-      title: "SmartPHOTOeditors Sitemap",
+      title: "One Nine Sitemap",
       description: "Quick navigation index across all services, resources, and company pages.",
       icon: "fa-solid fa-sitemap",
       sections: [],
@@ -243,7 +243,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       badge: "Legal & Privacy",
       title: "Privacy & Data Protection Policy",
       description:
-        "How SmartPHOTOeditors collects, stores, and protects personal information and visual digital assets.",
+        "How One Nine collects, stores, and protects personal information and visual digital assets.",
       icon: "fa-solid fa-lock",
       sections: [
         {
@@ -481,7 +481,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                   Company & Security
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-700">
-                  <li><Link href="/about-us" className="hover:text-[#1265E8]">About SmartPHOTOeditors</Link></li>
+                  <li><Link href="/about-us" className="hover:text-[#1265E8]">About One Nine</Link></li>
                   <li><Link href="/contact-us" className="hover:text-[#1265E8]">Contact Us</Link></li>
                   <li><Link href="/security" className="hover:text-[#1265E8]">Security & NDA Policy</Link></li>
                   <li><Link href="/quality" className="hover:text-[#1265E8]">Quality Assurance</Link></li>
@@ -520,7 +520,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 Enterprise Standards
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                Experience the LIRISHA Standard of Excellence
+                Experience the One Nine Standard of Excellence
               </h2>
               <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
                 Send us your trial test images today for an obligation-free pilot and custom quote.

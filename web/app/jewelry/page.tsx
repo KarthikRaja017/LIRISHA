@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "jewelry",
-    "Jewelry Photo Retouching Services | LIRISHA",
+    "Jewelry Photo Retouching Services | One Nine",
     "Macro metal polish, gemstone sparkle enhancement, diamond color correction, and shadow creation for fine jewelry sellers."
   );
 }

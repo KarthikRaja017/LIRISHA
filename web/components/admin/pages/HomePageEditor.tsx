@@ -25,11 +25,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
   // Local state initialized with fallback defaults matching the live site
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Outsource Photo Editing Services Company | LIRISHA"
+    page?.title || "Outsource Photo Editing Services Company | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||
-      "LIRISHA is a premier ISO-certified photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
+      "One Nine is a premier ISO-certified photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
   );
 
   // Hero Slides
@@ -40,7 +40,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       category: "Image Editing",
       title: "Professional Image Editing Services",
       description:
-        "LIRISHA is a trusted outsource image editing service with over 200 professional editors, serving clients globally since 2010. Its 12-hour delivery and 100% quality output make it a top choice for professional photographers.",
+        "One Nine is a trusted outsource image editing service with over 200 professional editors, serving clients globally since 2010. Its 12-hour delivery and 100% quality output make it a top choice for professional photographers.",
       link: "/photoshop-services/",
       alt: "Image Editing",
     },
@@ -60,7 +60,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       category: "Ecommerce Photo Editing",
       title: "Ecommerce Photo Editing Services",
       description:
-        "LIRISHA provides fast, cost-effective E-Commerce Photo Editing Services, specializing in product photo retouching for key markets including the UK, US, and Australia.",
+        "One Nine provides fast, cost-effective E-Commerce Photo Editing Services, specializing in product photo retouching for key markets including the UK, US, and Australia.",
       link: "/image-manipulation/ecommerce-image-editing",
       alt: "Ecommerce Photo Editing",
     },
@@ -129,11 +129,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   // About Section
   const aboutSection = page?.sections?.find((s: any) => s.type === "about_intro");
   const [aboutHeading, setAboutHeading] = useState(
-    aboutSection?.heading || "About LIRISHA Image Editing Specialists"
+    aboutSection?.heading || "About One Nine Image Editing Specialists"
   );
   const [aboutPara1, setAboutPara1] = useState(
     aboutSection?.para1 ||
-      "LIRISHA is a team of skilled photo editing specialists with a commitment to providing quality, excellence, and satisfaction. Comprised of experienced artists, LIRISHA dedicates collective knowledge and capabilities towards transforming photos and images while exceeding client expectations."
+      "One Nine is a team of skilled photo editing specialists with a commitment to providing quality, excellence, and satisfaction. Comprised of experienced artists, One Nine dedicates collective knowledge and capabilities towards transforming photos and images while exceeding client expectations."
   );
   const [aboutPara2, setAboutPara2] = useState(
     aboutSection?.para2 ||
@@ -1014,7 +1014,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 <i className="fa-solid fa-book-open"></i>
               </span>
               <h3 className="text-base font-extrabold text-slate-900">
-                About SmartPHOTOeditors Intro Section
+                About One Nine Intro Section
               </h3>
             </div>
             <p className="text-xs text-slate-500 mt-1">
@@ -1030,7 +1030,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 value={aboutHeading}
                 onChange={(e) => setAboutHeading(e.target.value)}
                 className="w-full px-3.5 py-3 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
-                placeholder="About SmartPHOTOeditors Image Editing specialists"
+                placeholder="About One Nine Image Editing specialists"
               />
             </div>
 

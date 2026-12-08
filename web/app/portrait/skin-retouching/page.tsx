@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Skin Retouching Services | SmartPHOTOeditors",
+  title: "Skin Retouching Services | One Nine",
   description: "Advanced frequency separation skin retouching for portraits, headshots, and beauty photography.",
 };
 

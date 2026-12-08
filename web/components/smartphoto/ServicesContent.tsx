@@ -379,7 +379,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         <div className="container mx-auto px-4">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#07152F] mb-2">
-              The SmartPHOTOeditors Advantage
+              The One Nine Advantage
             </h2>
             <p className="text-gray-600 text-sm md:text-base">
               Enterprise standards engineered to protect your intellectual property, guarantee SLA adherence, and deliver exceptional aesthetic value.
@@ -474,7 +474,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10">
               <span className="inline-block text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
-                Partner With LIRISHA
+                Partner With One Nine
               </span>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
                 Ready to Accelerate Your Image Editing Workflow?

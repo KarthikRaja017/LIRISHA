@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Real Estate Sky Replacement & Twilight Services | LIRISHA",
+  title: "Real Estate Sky Replacement & Twilight Services | One Nine",
   description:
     "Swap dull grey skies for bright blue skies or dramatic golden hour sunsets. Day to dusk virtual twilight conversions that captivate real estate buyers.",
 };

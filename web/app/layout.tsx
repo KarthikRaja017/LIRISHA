@@ -8,16 +8,16 @@ import { FadeInObserver } from "@/components/smartphoto/FadeInObserver";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Outsource Image Editing Services - LIRISHA",
+  title: "Outsource Image Editing Services - One Nine",
   description:
-    "LIRISHA provides bulk image editing services globally. We cater particularly to North America, Europe, and Australia.",
+    "One Nine provides bulk image editing services globally. We cater particularly to North America, Europe, and Australia.",
   icons: {
     icon: [
-      { url: "/favicon.png", type: "image/png" },
-      { url: "/favicon.ico" },
+      { url: "/favicon.png?v=2", type: "image/png" },
+      { url: "/favicon.ico?v=2" },
     ],
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    shortcut: "/favicon.png?v=2",
+    apple: "/favicon.png?v=2",
   },
 };
 

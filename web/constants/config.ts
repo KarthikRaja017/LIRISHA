@@ -22,7 +22,7 @@ const resolveApiUrl = (): string => {
 };
 
 export const APP_CONFIG = {
-  appName: process.env.NEXT_PUBLIC_APP_NAME || "Lirisha",
+  appName: process.env.NEXT_PUBLIC_APP_NAME || "One Nine",
   get apiUrl(): string {
     return resolveApiUrl();
   },

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata: Metadata = {
-  title: "Aerial Drone Image Editing Services | LIRISHA",
+  title: "Aerial Drone Image Editing Services | One Nine",
   description:
     "Enhance aerial drone photography: property boundary line drawing, haze removal, lawn enhancement, sky replacement, and color vibrance.",
 };

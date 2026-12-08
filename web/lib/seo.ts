@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import { getPageContent, getServiceBySlug } from "./api/content";
 
+function normalizeBrandTitle(title: string): string {
+  const normalized = title
+    .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine")
+    .trim();
+  if (!normalized) return "One Nine";
+  if (!/\bOne Nine\b/i.test(normalized)) {
+    return `${normalized} | One Nine`;
+  }
+  return normalized;
+}
+
 /**
  * Dynamically resolves SEO and meta tags for pages configured in Admin Studio.
  * Fetches page content (title, metaDescription) from PostgreSQL via API,
@@ -11,10 +22,12 @@ export async function getDynamicPageMetadata(
   defaultTitle: string,
   defaultDescription: string
 ): Promise<Metadata> {
+  const fallbackTitle = normalizeBrandTitle(defaultTitle);
   try {
     const page = await getPageContent(slug);
-    const title = page?.title?.trim() || defaultTitle;
-    const description = page?.metaDescription?.trim() || defaultDescription;
+    const title = normalizeBrandTitle(page?.title?.trim() || defaultTitle);
+    const description = (page?.metaDescription?.trim() || defaultDescription)
+      .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
 
     return {
       title,
@@ -32,8 +45,8 @@ export async function getDynamicPageMetadata(
     };
   } catch {
     return {
-      title: defaultTitle,
-      description: defaultDescription,
+      title: fallbackTitle,
+      description: defaultDescription.replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine"),
     };
   }
 }
@@ -48,11 +61,14 @@ export async function getDynamicServiceMetadata(
   defaultTitle: string,
   defaultDescription: string
 ): Promise<Metadata> {
+  const fallbackTitle = normalizeBrandTitle(defaultTitle);
+  const cleanDefaultDesc = defaultDescription.replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
   try {
     const page = await getPageContent(slug);
     if (page?.title || page?.metaDescription) {
-      const title = page?.title?.trim() || defaultTitle;
-      const description = page?.metaDescription?.trim() || defaultDescription;
+      const title = normalizeBrandTitle(page?.title?.trim() || defaultTitle);
+      const description = (page?.metaDescription?.trim() || cleanDefaultDesc)
+        .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
       return {
         title,
         description,
@@ -61,8 +77,9 @@ export async function getDynamicServiceMetadata(
       };
     }
     const service = await getServiceBySlug(slug);
-    const title = service?.name ? `${service.name} | LIRISHA` : defaultTitle;
-    const description = service?.tagline || service?.shortDesc || defaultDescription;
+    const title = normalizeBrandTitle(service?.name ? `${service.name} | One Nine` : defaultTitle);
+    const description = (service?.tagline || service?.shortDesc || cleanDefaultDesc)
+      .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
     return {
       title,
       description,
@@ -71,8 +88,8 @@ export async function getDynamicServiceMetadata(
     };
   } catch {
     return {
-      title: defaultTitle,
-      description: defaultDescription,
+      title: fallbackTitle,
+      description: cleanDefaultDesc,
     };
   }
 }

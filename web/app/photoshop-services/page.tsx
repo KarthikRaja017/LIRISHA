@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
     "photoshop-services",
-    "Custom Photoshop Retouching Services | LIRISHA",
+    "Custom Photoshop Retouching Services | One Nine",
     "Advanced Photoshop editing: focus stacking, pop art effects, stock photo manipulation, and raster-to-vector graphics."
   );
 }

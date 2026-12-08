@@ -43,7 +43,7 @@ export const SiteFooter: React.FC = () => {
   const currentYear = new Date().getFullYear();
   const [copied, setCopied] = useState(false);
 
-  const siteName = getSettingValue('site_name', 'LIRISHA');
+  const siteName = getSettingValue('site_name', 'One Nine');
   const footerLogo = getSettingValue(
     'site_footer_logo',
     getSettingValue('site_logo', '/images/lirisha-camera-logo.png'),

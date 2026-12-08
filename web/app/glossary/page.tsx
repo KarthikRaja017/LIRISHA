@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "glossary",
-    "Photo Editing Glossary & Terminology | LIRISHA",
+    "Photo Editing Glossary & Terminology | One Nine",
     "Comprehensive glossary of image editing terminology including clipping path, frequency separation, HDR blending, and color grading."
   );
 }

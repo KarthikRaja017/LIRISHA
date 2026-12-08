@@ -19,7 +19,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
   const [activeTab, setActiveTab] = useState<"banner" | "stages" | "sections">("banner");
 
   const [pageTitle, setPageTitle] = useState(
-    page?.title || "Quality Assurance Commitment | SmartPHOTOeditors"
+    page?.title || "Quality Assurance Commitment | One Nine"
   );
   const [metaDescription, setMetaDescription] = useState(
     page?.metaDescription ||

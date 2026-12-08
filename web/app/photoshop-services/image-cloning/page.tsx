@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Image Cloning & Seamless Compositing | SmartPHOTOeditors",
+  title: "Image Cloning & Seamless Compositing | One Nine",
   description: "Advanced image cloning, texture replication, crowd replication, and canvas extension services.",
 };
 

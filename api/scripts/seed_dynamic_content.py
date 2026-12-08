@@ -1,5 +1,5 @@
 """
-Dynamic Content Database Seeder for LIRISHA Platform.
+Dynamic Content Database Seeder for One Nine Platform.
 Imports data from seed_data JSON files into Supabase PostgreSQL:
 - services
 - resources (articles, case studies, blogs)
@@ -147,7 +147,7 @@ def seed_resources(cursor, seed_dir: Path):
                 item.get("excerpt", ""),
                 item.get("content", item.get("excerpt", "")),
                 item.get("date", ""),
-                item.get("author", "SmartPHOTOeditors Team"),
+                item.get("author", "One Nine Team"),
                 item.get("readTime", "5 min read"),
                 item.get("image", ""),
                 item.get("link", f"/resources/{item.get('slug', item.get('id'))}"),
@@ -245,8 +245,8 @@ def seed_pages(cursor):
     core_pages = [
         {
             "slug": "about-us",
-            "title": "About Us | SmartPHOTOeditors",
-            "meta_description": "SmartPHOTOeditors provides value-focused, quality services from a team of skilled Adobe experts.",
+            "title": "About Us | One Nine",
+            "meta_description": "One Nine provides value-focused, quality services from a team of skilled Adobe experts.",
             "hero": {
                 "title": "About SPE Image Editing Specialists",
                 "tagline": "AI-assisted image editing & post-production support at scale",
@@ -274,7 +274,7 @@ def seed_pages(cursor):
         },
         {
             "slug": "pricing",
-            "title": "Transparent Pricing | SmartPHOTOeditors",
+            "title": "Transparent Pricing | One Nine",
             "meta_description": "Affordable image editing pricing packages tailored to your project volume.",
             "hero": {
                 "title": "Simple, Scalable Pricing",
@@ -295,7 +295,7 @@ def seed_pages(cursor):
         },
         {
             "slug": "quality",
-            "title": "Quality Assurance | SmartPHOTOeditors",
+            "title": "Quality Assurance | One Nine",
             "meta_description": "Learn about our 3-tier quality control process guaranteeing flawless images.",
             "hero": {
                 "title": "Uncompromising Quality Control",
@@ -305,7 +305,7 @@ def seed_pages(cursor):
         },
         {
             "slug": "turnaround-time",
-            "title": "Turnaround Times | SmartPHOTOeditors",
+            "title": "Turnaround Times | One Nine",
             "meta_description": "Fast 12-24 hour turnaround times with 24/7 global production shifts.",
             "hero": {
                 "title": "Rapid 12 - 24 Hour Turnaround",

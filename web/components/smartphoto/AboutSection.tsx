@@ -12,10 +12,10 @@ export interface AboutSectionProps {
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
-  const heading = initialData?.heading || "About LIRISHA Image Editing Specialists";
+  const heading = initialData?.heading || "About One Nine Image Editing Specialists";
   const para1 =
     initialData?.para1 ||
-    "LIRISHA is a global team of skilled photo editing specialists dedicated to absolute quality, precision, and delivery excellence. Comprised of experienced artists, LIRISHA channels collective domain knowledge towards transforming raw photos and commercial assets while consistently surpassing studio expectations.";
+    "One Nine is a global team of skilled photo editing specialists dedicated to absolute quality, precision, and delivery excellence. Comprised of experienced artists, One Nine channels collective domain knowledge towards transforming raw photos and commercial assets while consistently surpassing studio expectations.";
   const para2 =
     initialData?.para2 ||
     "We observed busy commercial photographers and creative agencies juggling between demanding shoots and exhausting post-processing. We stepped in as a seamless extension of their in-house team — delivering overnight turnarounds with 100% style consistency.";

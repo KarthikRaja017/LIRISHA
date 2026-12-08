@@ -2,7 +2,7 @@ import React from "react";
 import { SubServiceDetailContent } from "@/components/smartphoto/SubServiceDetailContent";
 
 export const metadata = {
-  title: "Advanced Hair & Fur Masking Services | SmartPHOTOeditors",
+  title: "Advanced Hair & Fur Masking Services | One Nine",
   description: "Alpha channel hair masking and refine edge services for intricate portraits, pets, and semi-transparent fabrics.",
 };
 
