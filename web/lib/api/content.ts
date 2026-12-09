@@ -8,6 +8,8 @@ import {
   GalleryTab,
   PageContent,
   SiteSettingsMap,
+  AuditLogItem,
+  AuditLogListResponse,
 } from "@/types/content";
 
 const SERVICES_STORAGE_KEY = "lirisha_cms_services";
@@ -298,4 +300,22 @@ export async function saveSettings(settings: Record<string, any>): Promise<SiteS
 
 export async function saveSingleSetting(key: string, value: string, metadata?: any): Promise<any> {
   return await apiClient.put<any>(ENDPOINTS.SETTINGS.BY_KEY(key), { value, metadata });
+}
+
+/**
+ * Audit Logs API Methods (bdata, adata, actor, system IP address)
+ */
+export async function getAuditLogs(params?: {
+  entity_type?: string;
+  entity_id?: string;
+  action?: string;
+  search?: string;
+  page?: number;
+  page_size?: number;
+}): Promise<AuditLogListResponse> {
+  return await apiClient.get<AuditLogListResponse>(ENDPOINTS.LOGS.BASE, { params });
+}
+
+export async function getAuditLogById(id: number): Promise<AuditLogItem> {
+  return await apiClient.get<AuditLogItem>(ENDPOINTS.LOGS.BY_ID(id));
 }

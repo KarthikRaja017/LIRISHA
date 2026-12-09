@@ -5,6 +5,7 @@ Provides dynamic REST endpoints for portfolio gallery tabs and before/after comp
 from flask import Blueprint
 from app.repositories.gallery_repository import GalleryRepository
 from app.utils.response import success_response
+from app.utils.audit import record_audit_log
 from app.errors.exceptions import NotFoundError
 
 gallery_bp = Blueprint("gallery", __name__)
@@ -40,7 +41,16 @@ def create_gallery_tab():
     body = request.get_json() or {}
     if not body.get("id") or not body.get("name"):
         raise NotFoundError(message="Gallery tab 'id' and 'name' are required")
+    bdata = gallery_repo.find_tab_by_id(body["id"])
     created = gallery_repo.upsert(body)
+    record_audit_log(
+        entity_type="gallery_tab",
+        entity_id=created["id"],
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=created,
+        summary=f"{'Updated' if bdata else 'Created'} portfolio tab '{created.get('name', created['id'])}'",
+    )
     return success_response(data=created, message="Gallery tab created successfully")
 
 
@@ -49,16 +59,34 @@ def update_gallery_tab(tab_id: str):
     """PUT /api/v1/gallery/<tab_id>"""
     from flask import request
     body = request.get_json() or {}
+    bdata = gallery_repo.find_tab_by_id(tab_id)
     body["id"] = tab_id
     updated = gallery_repo.upsert(body)
+    record_audit_log(
+        entity_type="gallery_tab",
+        entity_id=tab_id,
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=updated,
+        summary=f"{'Updated' if bdata else 'Created'} portfolio tab '{updated.get('name', tab_id)}'",
+    )
     return success_response(data=updated, message="Gallery tab updated successfully")
 
 
 @gallery_bp.route("/<tab_id>", methods=["DELETE"])
 def delete_gallery_tab(tab_id: str):
     """DELETE /api/v1/gallery/<tab_id>"""
+    bdata = gallery_repo.find_tab_by_id(tab_id)
     deleted = gallery_repo.delete(tab_id)
     if not deleted:
         raise NotFoundError(message=f"Gallery tab '{tab_id}' not found")
+    record_audit_log(
+        entity_type="gallery_tab",
+        entity_id=tab_id,
+        action="DELETE",
+        bdata=bdata,
+        adata=None,
+        summary=f"Deleted portfolio tab '{(bdata or {}).get('name', tab_id)}'",
+    )
     return success_response(data={"id": tab_id}, message="Gallery tab deleted successfully")
 

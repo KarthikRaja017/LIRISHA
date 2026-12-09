@@ -51,6 +51,7 @@ import { FooterEditor } from './pages/FooterEditor';
 import { AccountEditor } from './pages/AccountEditor';
 import { OverviewDashboard } from './pages/OverviewDashboard';
 import { FeaturePagesEditor } from './pages/FeaturePagesEditor';
+import { AuditLogsViewer } from './pages/AuditLogsViewer';
 
 export type PageMenuId =
   | 'home'
@@ -70,6 +71,7 @@ export type PageMenuId =
   | 'dropbox'
   | 'footer'
   | 'overview'
+  | 'logs'
   | 'branding'
   | 'account';
 
@@ -305,6 +307,7 @@ export default function AdminDashboard() {
 
   const systemMenuItems = [
     { id: 'overview', label: 'Dashboard Overview', icon: 'fa-chart-pie' },
+    { id: 'logs', label: 'Audit & Activity Logs', icon: 'fa-clock-rotate-left' },
     { id: 'dropbox', label: 'Dropbox Cloud Studio', icon: 'fa-cloud' },
     { id: 'footer', label: 'Global Footer Settings', icon: 'fa-shoe-prints' },
     { id: 'branding', label: 'Website Branding & Logos', icon: 'fa-gear' },
@@ -833,6 +836,10 @@ export default function AdminDashboard() {
                         setActiveMenu(menuId as PageMenuId)
                       }
                     />
+                  )}
+
+                  {activeMenu === 'logs' && (
+                    <AuditLogsViewer showToast={showToast} />
                   )}
 
                   {activeMenu === 'footer' && (

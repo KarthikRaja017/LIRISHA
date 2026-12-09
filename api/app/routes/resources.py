@@ -5,6 +5,7 @@ Provides dynamic REST endpoints for articles, case studies, blogs, and testimoni
 from flask import Blueprint, request
 from app.repositories.resource_repository import ResourceRepository
 from app.utils.response import success_response
+from app.utils.audit import record_audit_log
 from app.errors.exceptions import NotFoundError
 
 resources_bp = Blueprint("resources", __name__)
@@ -50,7 +51,16 @@ def create_resource():
     body = request.get_json() or {}
     if not body.get("id") or not body.get("title"):
         raise NotFoundError(message="Resource 'id' and 'title' are required")
+    bdata = resource_repo.find_resource_by_slug_or_id(body["id"])
     created = resource_repo.upsert_resource(body)
+    record_audit_log(
+        entity_type="resource",
+        entity_id=created["id"],
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=created,
+        summary=f"{'Updated' if bdata else 'Created'} resource '{created.get('title', created['id'])}'",
+    )
     return success_response(data=created, message="Resource created successfully")
 
 
@@ -58,17 +68,35 @@ def create_resource():
 def update_resource(identifier: str):
     """PUT /api/v1/resources/<identifier>"""
     body = request.get_json() or {}
+    bdata = resource_repo.find_resource_by_slug_or_id(identifier)
     body["id"] = identifier
     updated = resource_repo.upsert_resource(body)
+    record_audit_log(
+        entity_type="resource",
+        entity_id=identifier,
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=updated,
+        summary=f"{'Updated' if bdata else 'Created'} resource '{updated.get('title', identifier)}'",
+    )
     return success_response(data=updated, message="Resource updated successfully")
 
 
 @resources_bp.route("/<identifier>", methods=["DELETE"])
 def delete_resource(identifier: str):
     """DELETE /api/v1/resources/<identifier>"""
+    bdata = resource_repo.find_resource_by_slug_or_id(identifier)
     deleted = resource_repo.delete_resource(identifier)
     if not deleted:
         raise NotFoundError(message=f"Resource '{identifier}' not found")
+    record_audit_log(
+        entity_type="resource",
+        entity_id=identifier,
+        action="DELETE",
+        bdata=bdata,
+        adata=None,
+        summary=f"Deleted resource '{(bdata or {}).get('title', identifier)}'",
+    )
     return success_response(data={"id": identifier}, message="Resource deleted successfully")
 
 
@@ -78,7 +106,16 @@ def create_testimonial():
     body = request.get_json() or {}
     if not body.get("id") or not body.get("quote"):
         raise NotFoundError(message="Testimonial 'id' and 'quote' are required")
+    bdata = resource_repo.find_testimonial_by_id(body["id"])
     created = resource_repo.upsert_testimonial(body)
+    record_audit_log(
+        entity_type="testimonial",
+        entity_id=created["id"],
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=created,
+        summary=f"{'Updated' if bdata else 'Created'} testimonial by '{created.get('author', created['id'])}'",
+    )
     return success_response(data=created, message="Testimonial created successfully")
 
 
@@ -86,16 +123,34 @@ def create_testimonial():
 def update_testimonial(identifier: str):
     """PUT /api/v1/resources/testimonials/<identifier>"""
     body = request.get_json() or {}
+    bdata = resource_repo.find_testimonial_by_id(identifier)
     body["id"] = identifier
     updated = resource_repo.upsert_testimonial(body)
+    record_audit_log(
+        entity_type="testimonial",
+        entity_id=identifier,
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=updated,
+        summary=f"{'Updated' if bdata else 'Created'} testimonial by '{updated.get('author', identifier)}'",
+    )
     return success_response(data=updated, message="Testimonial updated successfully")
 
 
 @resources_bp.route("/testimonials/<identifier>", methods=["DELETE"])
 def delete_testimonial(identifier: str):
     """DELETE /api/v1/resources/testimonials/<identifier>"""
+    bdata = resource_repo.find_testimonial_by_id(identifier)
     deleted = resource_repo.delete_testimonial(identifier)
     if not deleted:
         raise NotFoundError(message=f"Testimonial '{identifier}' not found")
+    record_audit_log(
+        entity_type="testimonial",
+        entity_id=identifier,
+        action="DELETE",
+        bdata=bdata,
+        adata=None,
+        summary=f"Deleted testimonial '{(bdata or {}).get('author', identifier)}'",
+    )
     return success_response(data={"id": identifier}, message="Testimonial deleted successfully")
 

@@ -89,6 +89,18 @@ class ResourceRepository(BaseRepository):
         rows = self.fetch_all(query)
         return [self.to_testimonial_camel(row) for row in rows]
 
+    def find_testimonial_by_id(self, testimonial_id: str) -> Optional[Dict[str, Any]]:
+        """Fetches a single testimonial by id."""
+        query = """
+            SELECT id, author, role, company, location, avatar, quote,
+                   rating, project_type
+            FROM testimonials
+            WHERE id = %s
+            LIMIT 1
+        """
+        row = self.fetch_one(query, (testimonial_id,))
+        return self.to_testimonial_camel(row) if row else None
+
     def upsert_resource(self, data: Dict[str, Any]) -> Dict[str, Any]:
         """Creates or updates a resource record."""
         import json

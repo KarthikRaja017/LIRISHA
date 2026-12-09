@@ -7,6 +7,7 @@ from app.schemas.user import UserUpdateSchema
 from app.services.auth_service import AuthService
 from app.services.user_service import UserService
 from app.utils.response import success_response, created_response
+from app.utils.audit import record_audit_log
 from app.middleware.auth_middleware import jwt_required
 from app.errors.exceptions import AuthorizationError
 
@@ -56,6 +57,19 @@ def update_current_user():
         del update_data["role"]
 
     service = UserService()
+    bdata = None
+    try:
+        bdata = service.get_user_by_id(user_id)
+    except Exception:
+        pass
     updated = service.update_user(user_id, update_data)
+    record_audit_log(
+        entity_type="user",
+        entity_id=str(user_id),
+        action="UPDATE",
+        bdata=bdata,
+        adata={**(updated or {}), "password_changed": "password" in update_data},
+        summary=f"Updated own account profile/credentials '{(updated or {}).get('email', user_id)}'",
+    )
 
     return success_response(data=updated, message="Credentials updated successfully")

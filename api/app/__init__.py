@@ -34,6 +34,11 @@ def create_app(config_object=None) -> Flask:
     init_db(app)
     init_cors(app)
 
+    # Ensure audit_logs table exists on startup
+    from app.repositories.audit_log_repository import AuditLogRepository
+    with app.app_context():
+        AuditLogRepository().ensure_table()
+
     # Register error handlers
     register_error_handlers(app)
 
@@ -50,6 +55,7 @@ def create_app(config_object=None) -> Flask:
     from app.routes.pages import pages_bp
     from app.routes.settings import settings_bp
     from app.routes.dropbox import dropbox_bp
+    from app.routes.logs import logs_bp
 
     app.register_blueprint(health_bp, url_prefix="/api/v1/health")
     app.register_blueprint(auth_bp, url_prefix="/api/v1/auth")
@@ -60,6 +66,7 @@ def create_app(config_object=None) -> Flask:
     app.register_blueprint(pages_bp, url_prefix="/api/v1/pages")
     app.register_blueprint(settings_bp, url_prefix="/api/v1/settings")
     app.register_blueprint(dropbox_bp, url_prefix="/api/v1/dropbox")
+    app.register_blueprint(logs_bp, url_prefix="/api/v1/logs")
 
 
     # Teardown database connection pool on app context teardown

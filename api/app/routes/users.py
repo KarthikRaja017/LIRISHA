@@ -7,6 +7,7 @@ from app.schemas.user import UserCreateSchema, UserUpdateSchema
 from app.schemas.pagination import PaginationQuerySchema
 from app.services.user_service import UserService
 from app.utils.response import success_response, created_response, no_content_response
+from app.utils.audit import record_audit_log
 from app.middleware.auth_middleware import jwt_required
 from app.errors.exceptions import AuthorizationError
 
@@ -53,6 +54,14 @@ def create_user():
 
     service = UserService()
     created = service.create_user(validated.model_dump())
+    record_audit_log(
+        entity_type="user",
+        entity_id=str(created.get("id", created.get("email", "new"))),
+        action="CREATE",
+        bdata=None,
+        adata=created,
+        summary=f"Created user account '{created.get('email', '')}'",
+    )
 
     return created_response(data=created, message="User created successfully")
 
@@ -71,7 +80,20 @@ def update_user(user_id: int):
     update_data = validated.model_dump(exclude_unset=True)
 
     service = UserService()
+    bdata = None
+    try:
+        bdata = service.get_user_by_id(user_id)
+    except Exception:
+        pass
     updated = service.update_user(user_id, update_data)
+    record_audit_log(
+        entity_type="user",
+        entity_id=str(user_id),
+        action="UPDATE",
+        bdata=bdata,
+        adata=updated,
+        summary=f"Updated user account '{(updated or {}).get('email', user_id)}'",
+    )
 
     return success_response(data=updated, message="User updated successfully")
 
@@ -86,6 +108,19 @@ def delete_user(user_id: int):
         raise AuthorizationError("You cannot delete your own active administrator account.")
 
     service = UserService()
+    bdata = None
+    try:
+        bdata = service.get_user_by_id(user_id)
+    except Exception:
+        pass
     service.delete_user(user_id)
+    record_audit_log(
+        entity_type="user",
+        entity_id=str(user_id),
+        action="DELETE",
+        bdata=bdata,
+        adata=None,
+        summary=f"Deleted user account '{(bdata or {}).get('email', user_id)}'",
+    )
 
     return no_content_response()

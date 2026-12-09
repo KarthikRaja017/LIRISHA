@@ -119,3 +119,31 @@ export interface SiteSettingItem {
 
 export type SiteSettingsMap = Record<string, SiteSettingItem>;
 
+export interface AuditLogItem {
+  id: number;
+  entityType: string;
+  entityId: string;
+  action: "CREATE" | "UPDATE" | "DELETE" | "BULK_UPDATE" | "UPLOAD" | string;
+  summary: string;
+  bdata: any;
+  adata: any;
+  changedByUserId: number | null;
+  changedByEmail: string;
+  changedByName: string;
+  changedByRole: string;
+  ipAddress: string;
+  forwardedFor: string;
+  userAgent: string;
+  requestMethod: string;
+  requestPath: string;
+  createdAt: string;
+}
+
+export interface AuditLogListResponse {
+  items: AuditLogItem[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+

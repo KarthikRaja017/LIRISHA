@@ -5,6 +5,7 @@ Provides dynamic REST endpoints for page-by-page content and sections.
 from flask import Blueprint, request
 from app.repositories.page_repository import PageRepository
 from app.utils.response import success_response, created_response
+from app.utils.audit import record_audit_log
 from app.errors.exceptions import NotFoundError, ValidationError
 
 pages_bp = Blueprint("pages", __name__)
@@ -48,11 +49,20 @@ def upsert_page(slug: str):
     hero = body.get("hero", {})
     sections = body.get("sections", [])
 
+    bdata = page_repo.find_by_slug(slug)
     updated_page = page_repo.upsert_page(
         slug=slug,
         title=title,
         meta_description=meta_description,
         hero=hero,
         sections=sections
+    )
+    record_audit_log(
+        entity_type="page",
+        entity_id=slug,
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=updated_page,
+        summary=f"{'Updated' if bdata else 'Created'} page '/{slug}' ({title})",
     )
     return success_response(data=updated_page, message="Page content saved successfully")

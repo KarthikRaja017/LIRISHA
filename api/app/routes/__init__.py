@@ -8,6 +8,7 @@ from app.routes.services import services_bp
 from app.routes.resources import resources_bp
 from app.routes.gallery import gallery_bp
 from app.routes.pages import pages_bp
+from app.routes.logs import logs_bp
 
 __all__ = [
     "health_bp",
@@ -17,5 +18,6 @@ __all__ = [
     "resources_bp",
     "gallery_bp",
     "pages_bp",
+    "logs_bp",
 ]
 

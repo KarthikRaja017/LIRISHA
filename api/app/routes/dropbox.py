@@ -16,6 +16,7 @@ from flask import Blueprint, request
 from werkzeug.utils import secure_filename
 from app.services.dropbox_service import DropboxService
 from app.utils.response import success_response
+from app.utils.audit import record_audit_log
 from app.errors.exceptions import ValidationError
 
 dropbox_bp = Blueprint("dropbox", __name__)
@@ -84,6 +85,14 @@ def upload_file():
         filename=filename,
         file_bytes=file_bytes
     )
+    record_audit_log(
+        entity_type="dropbox",
+        entity_id=f"{folder_path.rstrip('/')}/{filename}",
+        action="UPLOAD",
+        bdata=None,
+        adata=uploaded,
+        summary=f"Uploaded file '{filename}' to Dropbox folder '{folder_path}'",
+    )
 
     return success_response(
         data=uploaded,
@@ -103,6 +112,14 @@ def create_folder():
         raise ValidationError(message="'path' is required to create a folder")
 
     created = dropbox_service.create_folder(path)
+    record_audit_log(
+        entity_type="dropbox",
+        entity_id=path,
+        action="CREATE",
+        bdata=None,
+        adata=created,
+        summary=f"Created Dropbox folder '{path}'",
+    )
     return success_response(data=created, message="Folder created successfully in Dropbox")
 
 
@@ -116,6 +133,14 @@ def delete_item():
         raise ValidationError(message="'path' query parameter is required")
 
     deleted = dropbox_service.delete_item(path)
+    record_audit_log(
+        entity_type="dropbox",
+        entity_id=path,
+        action="DELETE",
+        bdata={"path": path},
+        adata=None,
+        summary=f"Deleted Dropbox item '{path}'",
+    )
     return success_response(data={"deleted": deleted, "path": path}, message="Item deleted successfully")
 
 

@@ -30,6 +30,10 @@ export const ENDPOINTS = {
     BASE: "/settings",
     BY_KEY: (key: string) => `/settings/${key}`,
   },
+  LOGS: {
+    BASE: "/logs",
+    BY_ID: (id: number) => `/logs/${id}`,
+  },
   DROPBOX: {
     BROWSE: "/dropbox/browse",
     FOLDERS: "/dropbox/folders",

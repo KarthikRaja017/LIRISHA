@@ -5,6 +5,7 @@ Provides dynamic REST endpoints for website branding, logos, favicons, contact d
 from flask import Blueprint, request
 from app.repositories.settings_repository import SettingsRepository
 from app.utils.response import success_response
+from app.utils.audit import record_audit_log
 from app.errors.exceptions import ValidationError
 
 settings_bp = Blueprint("settings", __name__)
@@ -45,7 +46,19 @@ def update_settings():
     if not isinstance(items, dict):
         raise ValidationError(message="Settings payload must be a JSON object")
 
+    bdata = settings_repo.get_all()
     updated = settings_repo.bulk_upsert(items)
+    changed_keys = list(items.keys())
+    before_subset = {k: bdata.get(k) for k in changed_keys if k in bdata}
+    after_subset = {k: updated.get(k) for k in changed_keys if k in updated}
+    record_audit_log(
+        entity_type="setting",
+        entity_id=", ".join(changed_keys)[:250] or "bulk_settings",
+        action="BULK_UPDATE",
+        bdata=before_subset,
+        adata=after_subset,
+        summary=f"Updated {len(changed_keys)} site setting(s): {', '.join(changed_keys[:6])}{'...' if len(changed_keys) > 6 else ''}",
+    )
     return success_response(data=updated, message="Settings updated successfully")
 
 
@@ -58,5 +71,14 @@ def update_single_setting(key: str):
     body = request.get_json() or {}
     value = body.get("value", "")
     metadata = body.get("metadata", {})
+    bdata = settings_repo.get_by_key(key)
     setting = settings_repo.upsert(key=key, value=value, metadata=metadata)
+    record_audit_log(
+        entity_type="setting",
+        entity_id=key,
+        action="UPDATE" if bdata else "CREATE",
+        bdata=bdata,
+        adata=setting,
+        summary=f"{'Updated' if bdata else 'Created'} site setting '{key}'",
+    )
     return success_response(data=setting, message=f"Setting '{key}' updated successfully")
