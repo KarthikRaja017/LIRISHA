@@ -3,14 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay, EffectCreative, EffectCoverflow, Navigation } from "swiper/modules";
+import { Pagination, Autoplay, EffectCreative, EffectCoverflow } from "swiper/modules";
 
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/effect-creative";
 import "swiper/css/effect-coverflow";
-import "swiper/css/navigation";
 
 interface SlideData {
   id: number;
@@ -105,10 +104,10 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
       : defaultTrustBadges;
 
   return (
-    <div className="relative overflow-hidden w-full bg-slate-950 group">
+    <div className="relative overflow-hidden w-full bg-slate-950">
       <Swiper
         key={transitionEffect}
-        modules={[Pagination, Autoplay, EffectCreative, EffectCoverflow, Navigation]}
+        modules={[Pagination, Autoplay, EffectCreative, EffectCoverflow]}
         effect={transitionEffect}
         grabCursor={true}
         creativeEffect={
@@ -147,10 +146,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
           el: ".hero-custom-pagination",
           bulletClass: "swiper-pagination-bullet",
           bulletActiveClass: "swiper-pagination-bullet-active",
-        }}
-        navigation={{
-          prevEl: ".hero-slider-prev-btn",
-          nextEl: ".hero-slider-next-btn",
         }}
         className="slide-swiper relative w-full"
       >
@@ -235,27 +230,6 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
             </SwiperSlide>
           );
         })}
-
-        {/* Desktop Navigation Arrows */}
-        <button
-          type="button"
-          className="hero-slider-prev-btn absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-slate-950/60 hover:bg-blue-600 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all duration-300 hover:scale-110 shadow-2xl opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
-          aria-label="Previous slide"
-        >
-          <svg className="w-5 h-5 -translate-x-0.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-
-        <button
-          type="button"
-          className="hero-slider-next-btn absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-slate-950/60 hover:bg-blue-600 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all duration-300 hover:scale-110 shadow-2xl opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
-          aria-label="Next slide"
-        >
-          <svg className="w-5 h-5 translate-x-0.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
 
         {/* Bottom Floating Glass Dock Pagination */}
         <div className="hero-custom-pagination swiper-pagination swiper-pagination-bullets z-30 pointer-events-auto"></div>
