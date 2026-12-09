@@ -33,26 +33,26 @@ const defaultReviews: HomeReviewItem[] = [
   {
     id: 1,
     quote:
-      "Their retouches are always sharp, authentic, and delivered right on schedule. They quickly grasped our luxury jewelry guidelines and made our production line completely frictionless.",
-    authorRole: "Senior Brand Director",
-    authorCompany: "Jewelry & Luxury Goods, UK",
-    avatar: "/images/homepage/testi-user1.webp",
+      "Sending 400+ bracketed property shoots a night used to bottleneck our entire MLS calendar. One Nine blends clean window pulls, natural skies, and true-to-life interiors before our agents wake up.",
+    authorRole: "Director of Property Media",
+    authorCompany: "Harborline Architectural Visuals, USA",
+    avatar: "/images/homepage/client-avatar-1.jpg",
   },
   {
     id: 2,
     quote:
-      "One Nine always nails our architectural and real estate edits. Color accuracy, window pull masks, and sky blending look flawless. They feel like a natural extension of our local studio.",
-    authorRole: "Lead Photography Director",
-    authorCompany: "Commercial Studio, Australia",
-    avatar: "/images/homepage/testi-user2.webp",
+      "Every ghost mannequin curve, jewelry highlight, and color match arrives catalog-ready. Across 8,000 seasonal SKUs, our internal QA team barely had to flag a single revision.",
+    authorRole: "Head of Studio Production",
+    authorCompany: "Kensington Apparel Group, UK",
+    avatar: "/images/homepage/client-avatar-2.jpg",
   },
   {
     id: 3,
     quote:
-      "Our seasonal catalog turned out exponentially better than previous outsourcing vendors. Fast turnaround, proactive communication, and zero quality variance across 5,000+ SKUs.",
-    authorRole: "Head of Digital Marketing",
-    authorCompany: "Apparel & Retail, Singapore",
-    avatar: "/images/homepage/testi-user3.webp",
+      "Their colorists matched our custom Lightroom profiles down to skin-tone warmth and shadow roll-off. Getting 1,500 culled and graded wedding frames back in 24 hours gave us our weekends back.",
+    authorRole: "Principal Photographer",
+    authorCompany: "Lumina Event Collective, Canada",
+    avatar: "/images/homepage/client-avatar-3.jpg",
   },
 ];
 
@@ -138,7 +138,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       const target = e.currentTarget;
-                      target.src = "/images/homepage/testi-user1.webp";
+                      target.src = "/images/homepage/client-avatar-1.jpg";
                     }}
                   />
                 </div>

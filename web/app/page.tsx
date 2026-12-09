@@ -6,7 +6,6 @@ import { AboutSection } from "@/components/smartphoto/AboutSection";
 import { GetStartedCTA } from "@/components/smartphoto/GetStartedCTA";
 import { ServicesScroll } from "@/components/smartphoto/ServicesScroll";
 import { TestimonialsSection } from "@/components/smartphoto/TestimonialsSection";
-import { CaseStudySection } from "@/components/smartphoto/CaseStudySection";
 import { FAQSection } from "@/components/smartphoto/FAQSection";
 import { EnquiryForm } from "@/components/smartphoto/EnquiryForm";
 import { FadeInObserver } from "@/components/smartphoto/FadeInObserver";
@@ -33,7 +32,6 @@ export default async function HomePage() {
   const ctaSection = pageData?.sections?.find((s: any) => s.type === "get_started_cta");
   const servicesScrollSection = pageData?.sections?.find((s: any) => s.type === "services_showcase");
   const homeTestimonialsSection = pageData?.sections?.find((s: any) => s.type === "home_testimonials");
-  const caseStudiesSection = pageData?.sections?.find((s: any) => s.type === "case_studies" || s.type === "success_stories");
   const faqSection = pageData?.sections?.find((s: any) => s.type === "faqs");
   const enquirySection = pageData?.sections?.find((s: any) => s.type === "enquiry_form");
 
@@ -56,9 +54,6 @@ export default async function HomePage() {
 
       {/* Testimonials Section */}
       <TestimonialsSection initialData={homeTestimonialsSection as any} />
-
-      {/* Case Studies / Success Stories Section */}
-      <CaseStudySection initialData={caseStudiesSection as any} />
 
       {/* FAQ Accordion Section */}
       <FAQSection

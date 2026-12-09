@@ -392,28 +392,28 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
     {
       id: 1,
       quote:
-        "Their edits are always sharp and on point. They really get our style, and their quick responses make the whole process so much easier.",
-      authorRole: "Brand Manager",
-      authorCompany: "Jewelry Company, UK",
-      avatar: "/images/homepage/testi-user1.webp",
+        "Sending 400+ bracketed property shoots a night used to bottleneck our entire MLS calendar. One Nine blends clean window pulls, natural skies, and true-to-life interiors before our agents wake up.",
+      authorRole: "Director of Property Media",
+      authorCompany: "Harborline Architectural Visuals, USA",
+      avatar: "/images/homepage/client-avatar-1.jpg",
       boxStyle: "dark",
     },
     {
       id: 2,
       quote:
-        "They always nail the edits, and the results look fantastic. Super easy to work with, and their support feels genuinely helpful — not just professional, but like our extended team.",
-      authorRole: "Photography Lead",
-      authorCompany: "Interior Design Studio, Australia",
-      avatar: "/images/homepage/testi-user2.webp",
+        "Every ghost mannequin curve, jewelry highlight, and color match arrives catalog-ready. Across 8,000 seasonal SKUs, our internal QA team barely had to flag a single revision.",
+      authorRole: "Head of Studio Production",
+      authorCompany: "Kensington Apparel Group, UK",
+      avatar: "/images/homepage/client-avatar-2.jpg",
       boxStyle: "white",
     },
     {
       id: 3,
       quote:
-        "Our visuals turned out way better than we imagined. They're quick with tweaks, really know their stuff, and we genuinely trust them to get it right every time.",
-      authorRole: "Digital Marketing Manager",
-      authorCompany: "Travel & Hospitality, Singapore",
-      avatar: "/images/homepage/testi-user3.webp",
+        "Their colorists matched our custom Lightroom profiles down to skin-tone warmth and shadow roll-off. Getting 1,500 culled and graded wedding frames back in 24 hours gave us our weekends back.",
+      authorRole: "Principal Photographer",
+      authorCompany: "Lumina Event Collective, Canada",
+      avatar: "/images/homepage/client-avatar-3.jpg",
       boxStyle: "dark",
     },
   ];

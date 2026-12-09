@@ -99,29 +99,26 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
               <span>{badge}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.14]">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
               {heading}
             </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              {para1}
-            </p>
-
-            <p className="text-sm sm:text-base text-slate-500 leading-relaxed">
-              {para2}
-            </p>
+            <div className="space-y-4 text-base text-slate-600 leading-relaxed">
+              <p>{para1}</p>
+              <p>{para2}</p>
+            </div>
 
             {/* Studio Assurance Strip */}
-            <div className="grid grid-cols-3 gap-3 py-4 px-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
+            <div className="grid grid-cols-3 gap-3 py-4 px-5 rounded-2xl bg-slate-50/90 border border-slate-200/80">
               {assuranceStats.map((st, sIdx) => (
                 <div
                   key={sIdx}
-                  className={sIdx === 1 ? "border-x border-slate-200/80 px-3" : sIdx === 2 ? "pl-1" : ""}
+                  className={sIdx === 1 ? "border-x border-slate-200/80 px-4" : sIdx === 2 ? "pl-2" : ""}
                 >
-                  <div className={`text-lg sm:text-xl font-extrabold tabular-nums ${sIdx === 1 ? "text-blue-600" : "text-slate-900"}`}>
+                  <div className={`text-xl sm:text-2xl font-extrabold tracking-tight tabular-nums ${sIdx === 1 ? "text-blue-600" : "text-slate-900"}`}>
                     {st.value}
                   </div>
-                  <div className="text-[11px] font-semibold text-slate-500">{st.label}</div>
+                  <div className="text-xs font-semibold text-slate-500 mt-0.5">{st.label}</div>
                 </div>
               ))}
             </div>
@@ -157,7 +154,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ initialData }) => {
                 <h3 className="text-base font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition-colors">
                   {pillar.title}
                 </h3>
-                <p className="text-xs sm:text-[13px] text-slate-500 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {pillar.desc}
                 </p>
               </div>
