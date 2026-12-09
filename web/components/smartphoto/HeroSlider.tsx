@@ -3,12 +3,13 @@
 import React from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay, EffectFade, Navigation } from "swiper/modules";
+import { Pagination, Autoplay, EffectCreative, EffectCoverflow, Navigation } from "swiper/modules";
 
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/pagination";
-import "swiper/css/effect-fade";
+import "swiper/css/effect-creative";
+import "swiper/css/effect-coverflow";
 import "swiper/css/navigation";
 
 interface SlideData {
@@ -69,6 +70,8 @@ export interface HeroTrustBadge {
   text: string;
 }
 
+export type HeroTransitionEffect = "creative" | "slide" | "coverflow";
+
 export interface HeroSliderProps {
   initialSlides?: SlideData[];
   heroConfig?: {
@@ -76,6 +79,7 @@ export interface HeroSliderProps {
     primaryCtaLink?: string;
     primaryCtaIcon?: string;
     secondaryCtaText?: string;
+    transitionEffect?: HeroTransitionEffect;
     trustBadges?: HeroTrustBadge[];
   };
 }
@@ -92,6 +96,9 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
   const primaryCtaLink = heroConfig?.primaryCtaLink || "/contact-us";
   const primaryCtaIcon = heroConfig?.primaryCtaIcon || "fa-solid fa-arrow-right";
   const secondaryCtaText = heroConfig?.secondaryCtaText || "Explore Services";
+  const rawEffect = heroConfig?.transitionEffect as string | undefined;
+  const transitionEffect: HeroTransitionEffect =
+    rawEffect === "slide" || rawEffect === "coverflow" ? rawEffect : "creative";
   const trustBadges =
     heroConfig?.trustBadges && heroConfig.trustBadges.length > 0
       ? heroConfig.trustBadges
@@ -100,11 +107,38 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
   return (
     <div className="relative overflow-hidden w-full bg-slate-950 group">
       <Swiper
-        modules={[Pagination, Autoplay, EffectFade, Navigation]}
-        effect="fade"
-        speed={1200}
+        key={transitionEffect}
+        modules={[Pagination, Autoplay, EffectCreative, EffectCoverflow, Navigation]}
+        effect={transitionEffect}
+        grabCursor={true}
+        creativeEffect={
+          transitionEffect === "creative"
+            ? {
+                prev: {
+                  shadow: true,
+                  translate: ["-25%", 0, -1],
+                  opacity: 0.65,
+                },
+                next: {
+                  translate: ["100%", 0, 0],
+                },
+              }
+            : undefined
+        }
+        coverflowEffect={
+          transitionEffect === "coverflow"
+            ? {
+                rotate: 25,
+                stretch: 0,
+                depth: 140,
+                modifier: 1,
+                slideShadows: true,
+              }
+            : undefined
+        }
+        speed={850}
         autoplay={{
-          delay: 5500,
+          delay: 5000,
           disableOnInteraction: false,
         }}
         loop={true}

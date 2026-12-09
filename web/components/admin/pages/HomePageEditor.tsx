@@ -101,6 +101,9 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   const [heroSecondaryCtaText, setHeroSecondaryCtaText] = useState(
     (page?.hero as any)?.secondaryCtaText || "Explore Services"
   );
+  const [heroTransitionEffect, setHeroTransitionEffect] = useState<string>(
+    (page?.hero as any)?.transitionEffect || "creative"
+  );
   const [heroTrustBadges, setHeroTrustBadges] = useState<any[]>(
     (page?.hero as any)?.trustBadges || [
       { icon: "fa-solid fa-bolt", text: "12–24h Rush Turnaround" },
@@ -555,6 +558,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       if ((page.hero as any)?.primaryCtaLink) setHeroPrimaryCtaLink((page.hero as any).primaryCtaLink);
       if ((page.hero as any)?.primaryCtaIcon) setHeroPrimaryCtaIcon((page.hero as any).primaryCtaIcon);
       if ((page.hero as any)?.secondaryCtaText) setHeroSecondaryCtaText((page.hero as any).secondaryCtaText);
+      if ((page.hero as any)?.transitionEffect) setHeroTransitionEffect((page.hero as any).transitionEffect);
       if ((page.hero as any)?.trustBadges) setHeroTrustBadges((page.hero as any).trustBadges);
       const cnt = page.sections?.find((s: any) => s.type === "counters");
       if (cnt?.items) setCounters(cnt.items);
@@ -654,6 +658,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           primaryCtaLink: heroPrimaryCtaLink,
           primaryCtaIcon: heroPrimaryCtaIcon,
           secondaryCtaText: heroSecondaryCtaText,
+          transitionEffect: heroTransitionEffect,
           trustBadges: heroTrustBadges,
         } as any,
         sections: [
@@ -1100,7 +1105,19 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
               <h4 className="text-sm font-black text-slate-900">Hero CTA Buttons &amp; Trust Badges</h4>
               <p className="text-[11px] text-slate-500">Shared across all hero slides on the homepage.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1">Slide Transition Style</label>
+                <select
+                  value={heroTransitionEffect}
+                  onChange={(e) => setHeroTransitionEffect(e.target.value)}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none cursor-pointer"
+                >
+                  <option value="creative">Parallax Wipe / Swipe</option>
+                  <option value="slide">Smooth Horizontal Swipe</option>
+                  <option value="coverflow">3D Coverflow Swipe</option>
+                </select>
+              </div>
               <div>
                 <label className="block font-bold text-slate-800 mb-1">Primary CTA Text</label>
                 <input
