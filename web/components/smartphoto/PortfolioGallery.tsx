@@ -56,17 +56,14 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
         .catch(() => {});
     };
 
-    if (!initialPage) {
-      fetchPage();
-    }
-
-    if (!initialTabs || initialTabs.length === 0) {
-      setLoading(true);
+    const fetchTabs = () => {
       getGalleryTabs()
         .then(async (data) => {
           if (isMounted && data && data.length > 0) {
             setTabs(data);
-            setActiveTabId(data[0].id);
+            setActiveTabId((prev) =>
+              prev && data.some((t) => t.id === prev) ? prev : data[0].id
+            );
           } else {
             try {
               const res = await fetch("/sample_gallery_clean.json");
@@ -85,11 +82,23 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
         .finally(() => {
           if (isMounted) setLoading(false);
         });
+    };
+
+    if (!initialPage) {
+      fetchPage();
+    }
+
+    if (!initialTabs || initialTabs.length === 0) {
+      setLoading(true);
+      fetchTabs();
     }
 
     const handleCmsUpdate = (e: any) => {
       if (!e.detail || e.detail.type === "pages") {
         fetchPage();
+      }
+      if (!e.detail || e.detail.type === "gallery") {
+        fetchTabs();
       }
     };
     window.addEventListener("lirisha_cms_update", handleCmsUpdate);
@@ -106,18 +115,63 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
 
   const totalComparisons = tabs.reduce((sum, t) => sum + (t.items?.length || 0), 0);
 
-  // Extract dynamic hero, tab icons & CTA from sample-images page record
+  // Extract dynamic hero, summary stats, gallery UI labels, tab icons/descriptions & CTA from sample-images page record
   const heroBadge = pageData?.hero?.badge || "Retouching Portfolio & Deliverables";
   const heroIcon = pageData?.hero?.icon || "fa-solid fa-images";
   const heroTitle = pageData?.hero?.title || "Sample Image Gallery";
   const heroSubtitle =
     pageData?.hero?.tagline ||
     "Explore side-by-side interactive before-and-after comparisons across our professional post-production specialties.";
+  const breadcrumbHomeLabel = pageData?.hero?.breadcrumbHomeLabel || "Home";
+  const breadcrumbCurrentLabel =
+    pageData?.hero?.breadcrumbCurrentLabel || "Sample Images & Portfolio";
+
+  const summaryStatsSec = pageData?.sections?.find((s: any) => s.type === "summary_stats");
+  const showSummaryStats = summaryStatsSec?.visible !== false;
+  const stat1Value = summaryStatsSec?.stat1Value?.trim()
+    ? summaryStatsSec.stat1Value
+    : String(tabs.length || 9);
+  const stat1Label = summaryStatsSec?.stat1Label || "Specialties";
+  const stat2Value = summaryStatsSec?.stat2Value?.trim()
+    ? summaryStatsSec.stat2Value
+    : String(totalComparisons || "30+");
+  const stat2Label = summaryStatsSec?.stat2Label || "Comparisons";
+  const stat3Value = summaryStatsSec?.stat3Value || "12–24h";
+  const stat3Label = summaryStatsSec?.stat3Label || "Turnaround";
 
   const tabIconsSection = pageData?.sections?.find((s: any) => s.type === "tab_icons");
   const customTabIcons: Record<string, string> = tabIconsSection?.icons || {};
 
+  const tabDescriptionsSection = pageData?.sections?.find(
+    (s: any) => s.type === "tab_descriptions"
+  );
+  const customTabDescriptions: Record<string, string> =
+    tabDescriptionsSection?.descriptions || {};
+
+  const gallerySettingsSec = pageData?.sections?.find(
+    (s: any) => s.type === "gallery_settings"
+  );
+  const defaultCategorySubtitle =
+    gallerySettingsSec?.categorySubtitle ||
+    "Drag the horizontal handle on any card below to inspect Before vs. After precision";
+  const categoryCtaText =
+    gallerySettingsSec?.categoryCtaText || "Request Free Sample Edit";
+  const categoryCtaLink = gallerySettingsSec?.categoryCtaLink || "/contact-us";
+  const cardCompareLabel =
+    gallerySettingsSec?.cardCompareLabel || "⇄ Slide to Compare";
+  const beforeBadgeLabel = gallerySettingsSec?.beforeLabel || "BEFORE";
+  const afterBadgeLabel = gallerySettingsSec?.afterLabel || "AFTER";
+  const defaultCardCtaText = gallerySettingsSec?.cardCtaText || "Try Free";
+  const defaultCardCtaLink = gallerySettingsSec?.cardCtaLink || "/contact-us";
+  const emptyStateMessage =
+    gallerySettingsSec?.emptyStateMessage ||
+    "No sample comparison items found for this service category.";
+
+  const activeCategorySubtitle =
+    customTabDescriptions[activeTab.id]?.trim() || defaultCategorySubtitle;
+
   const ctaSection = pageData?.sections?.find((s: any) => s.type === "cta");
+  const showCta = ctaSection?.visible !== false;
   const ctaBadge = ctaSection?.badge || "Free Pilot Assessment";
   const ctaBadgeIcon = ctaSection?.badgeIcon || "fa-solid fa-sparkles";
   const ctaTitle = ctaSection?.title || "Want to Test Our Quality on Your Own Images?";
@@ -164,42 +218,44 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                 <ol className="flex items-center gap-2 text-sm text-slate-600 list-none p-0 m-0">
                   <li>
                     <Link href="/" className="text-[#1265E8] hover:underline font-semibold">
-                      Home
+                      {breadcrumbHomeLabel}
                     </Link>
                   </li>
                   <li className="text-slate-400">&gt;</li>
-                  <li className="text-slate-900 font-semibold">Sample Images &amp; Portfolio</li>
+                  <li className="text-slate-900 font-semibold">{breadcrumbCurrentLabel}</li>
                 </ol>
               </nav>
             </div>
 
             {/* Right-aligned Portfolio Summary Strip */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-4 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm shrink-0">
-              <div className="px-2 sm:px-3 text-center">
-                <div className="text-xl sm:text-2xl font-black text-[#1265E8] tabular-nums">
-                  {tabs.length || 9}
+            {showSummaryStats && (
+              <div className="grid grid-cols-3 gap-3 sm:gap-4 bg-white/90 backdrop-blur-md border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm shrink-0">
+                <div className="px-2 sm:px-3 text-center">
+                  <div className="text-xl sm:text-2xl font-black text-[#1265E8] tabular-nums">
+                    {stat1Value}
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
+                    {stat1Label}
+                  </div>
                 </div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
-                  Specialties
+                <div className="px-2 sm:px-3 border-x border-slate-200 text-center">
+                  <div className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums">
+                    {stat2Value}
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
+                    {stat2Label}
+                  </div>
+                </div>
+                <div className="px-2 sm:px-3 text-center">
+                  <div className="text-xl sm:text-2xl font-black text-emerald-600 tabular-nums">
+                    {stat3Value}
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
+                    {stat3Label}
+                  </div>
                 </div>
               </div>
-              <div className="px-2 sm:px-3 border-x border-slate-200 text-center">
-                <div className="text-xl sm:text-2xl font-black text-slate-900 tabular-nums">
-                  {totalComparisons || "30+"}
-                </div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
-                  Comparisons
-                </div>
-              </div>
-              <div className="px-2 sm:px-3 text-center">
-                <div className="text-xl sm:text-2xl font-black text-emerald-600 tabular-nums">
-                  12–24h
-                </div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mt-0.5">
-                  Turnaround
-                </div>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
@@ -265,15 +321,15 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                         {activeTab.name}
                       </h2>
                       <p className="text-xs text-slate-500 !mb-0">
-                        Drag the horizontal handle on any card below to inspect Before vs. After precision
+                        {activeCategorySubtitle}
                       </p>
                     </div>
                   </div>
                   <Link
-                    href="/contact-us"
+                    href={categoryCtaLink}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-[#1265E8] bg-blue-50 hover:bg-[#1265E8] hover:text-white border border-blue-200 transition-all self-start sm:self-auto"
                   >
-                    <span>Request Free Sample Edit</span>
+                    <span>{categoryCtaText}</span>
                     <i className="fa-solid fa-arrow-right text-[10px]"></i>
                   </Link>
                 </div>
@@ -293,29 +349,33 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                           <span className="truncate max-w-[140px]">{activeTab.name}</span>
                         </span>
                         <span className="text-[10.5px] font-semibold text-slate-400">
-                          ⇄ Slide to Compare
+                          {cardCompareLabel}
                         </span>
                       </div>
 
-                      <div className="w-full mb-4 rounded-2xl overflow-hidden border border-slate-100">
+                      <div className="w-full mb-4 rounded-2xl overflow-hidden border border-slate-200/70">
                         <ImageComparisonSlider
                           beforeSrc={item.beforeSrc}
                           afterSrc={item.afterSrc}
                           beforeAlt={item.beforeAlt || `${item.title} Before`}
                           afterAlt={item.afterAlt || `${item.title} After`}
-                          title={item.title}
+                          beforeLabel={beforeBadgeLabel}
+                          afterLabel={afterBadgeLabel}
                         />
                       </div>
 
                       <div className="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
-                        <h3 className="text-slate-900 font-bold text-sm md:text-[15px] leading-snug !mb-0 truncate">
+                        <h3
+                          className="text-slate-900 font-bold text-sm md:text-[15px] leading-snug !mb-0 truncate"
+                          title={item.title}
+                        >
                           {item.title}
                         </h3>
                         <Link
-                          href="/contact-us"
+                          href={item.ctaLink || defaultCardCtaLink}
                           className="text-xs font-bold text-[#1265E8] hover:text-blue-800 whitespace-nowrap shrink-0 inline-flex items-center gap-1"
                         >
-                          <span>Try Free</span>
+                          <span>{item.ctaText || defaultCardCtaText}</span>
                           <i className="fa-solid fa-arrow-right text-[10px]"></i>
                         </Link>
                       </div>
@@ -326,7 +386,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                 <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 text-slate-500">
                   <i className="fa-regular fa-images text-3xl text-slate-300 mb-3 block"></i>
                   <p className="text-sm font-medium">
-                    No sample comparison items found for this service category.
+                    {emptyStateMessage}
                   </p>
                 </div>
               )}
@@ -336,6 +396,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
       </section>
 
       {/* 3. BOTTOM CTA SECTION */}
+      {showCta && (
       <section className="section cta-section py-16 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
@@ -371,6 +432,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 };

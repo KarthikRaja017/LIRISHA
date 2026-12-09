@@ -11,6 +11,7 @@ interface GalleryPageEditorProps {
   sampleImagesPage?: PageContent;
   onSaveTab: (tab: GalleryTab) => Promise<void>;
   onDeleteTab: (id: string) => Promise<void>;
+  onReorderTabs?: (items: { id: string; displayOrder: number }[]) => Promise<void>;
   onSavePage?: (page: PageContent) => Promise<void>;
   showToast: (message: string, type?: "success" | "error") => void;
 }
@@ -20,15 +21,17 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
   sampleImagesPage,
   onSaveTab,
   onDeleteTab,
+  onReorderTabs,
   onSavePage,
   showToast,
 }) => {
-  const [mode, setMode] = useState<"tabs" | "page_settings">("tabs");
+  const [mode, setMode] = useState<"tabs" | "page_settings" | "tab_order">("tabs");
   const [selectedTabId, setSelectedTabId] = useState<string>(
     galleryTabs[0]?.id || ""
   );
   const [saving, setSaving] = useState(false);
   const [savingPage, setSavingPage] = useState(false);
+  const [orderedTabs, setOrderedTabs] = useState<GalleryTab[]>(galleryTabs);
 
   const activeTab =
     galleryTabs.find((t) => t.id === selectedTabId) || galleryTabs[0];
@@ -37,7 +40,16 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     activeTab ? { ...activeTab } : null
   );
 
-  // Page-level settings (Hero Banner, Tab Icons, Bottom CTA) stored in `pages` table slug="sample-images"
+  // SEO Metadata
+  const [seoTitle, setSeoTitle] = useState(
+    sampleImagesPage?.title || "Sample Images & Portfolio Gallery | One Nine"
+  );
+  const [seoDescription, setSeoDescription] = useState(
+    sampleImagesPage?.metaDescription ||
+      "Sample images for image clipping, image manipulation, Panorama 360, photo restoration, portrait and real estate imaging services from One Nine."
+  );
+
+  // Hero Banner & Breadcrumb
   const [heroBadge, setHeroBadge] = useState(
     sampleImagesPage?.hero?.badge || "Retouching Portfolio & Deliverables"
   );
@@ -51,7 +63,70 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     sampleImagesPage?.hero?.tagline ||
       "Explore side-by-side interactive before-and-after comparisons across our professional post-production specialties."
   );
+  const [breadcrumbHomeLabel, setBreadcrumbHomeLabel] = useState(
+    sampleImagesPage?.hero?.breadcrumbHomeLabel || "Home"
+  );
+  const [breadcrumbCurrentLabel, setBreadcrumbCurrentLabel] = useState(
+    sampleImagesPage?.hero?.breadcrumbCurrentLabel || "Sample Images & Portfolio"
+  );
 
+  // Summary Stats Strip
+  const initialStatsSec = sampleImagesPage?.sections?.find(
+    (s: any) => s.type === "summary_stats"
+  );
+  const [showSummaryStats, setShowSummaryStats] = useState<boolean>(
+    initialStatsSec?.visible !== false
+  );
+  const [stat1Value, setStat1Value] = useState(initialStatsSec?.stat1Value || "");
+  const [stat1Label, setStat1Label] = useState(
+    initialStatsSec?.stat1Label || "Specialties"
+  );
+  const [stat2Value, setStat2Value] = useState(initialStatsSec?.stat2Value || "");
+  const [stat2Label, setStat2Label] = useState(
+    initialStatsSec?.stat2Label || "Comparisons"
+  );
+  const [stat3Value, setStat3Value] = useState(
+    initialStatsSec?.stat3Value || "12–24h"
+  );
+  const [stat3Label, setStat3Label] = useState(
+    initialStatsSec?.stat3Label || "Turnaround"
+  );
+
+  // Gallery UI Labels & Card Defaults
+  const initialGallerySec = sampleImagesPage?.sections?.find(
+    (s: any) => s.type === "gallery_settings"
+  );
+  const [defaultCategorySubtitle, setDefaultCategorySubtitle] = useState(
+    initialGallerySec?.categorySubtitle ||
+      "Drag the horizontal handle on any card below to inspect Before vs. After precision"
+  );
+  const [categoryCtaText, setCategoryCtaText] = useState(
+    initialGallerySec?.categoryCtaText || "Request Free Sample Edit"
+  );
+  const [categoryCtaLink, setCategoryCtaLink] = useState(
+    initialGallerySec?.categoryCtaLink || "/contact-us"
+  );
+  const [cardCompareLabel, setCardCompareLabel] = useState(
+    initialGallerySec?.cardCompareLabel || "⇄ Slide to Compare"
+  );
+  const [beforeBadgeLabel, setBeforeBadgeLabel] = useState(
+    initialGallerySec?.beforeLabel || "BEFORE"
+  );
+  const [afterBadgeLabel, setAfterBadgeLabel] = useState(
+    initialGallerySec?.afterLabel || "AFTER"
+  );
+  const [defaultCardCtaText, setDefaultCardCtaText] = useState(
+    initialGallerySec?.cardCtaText || "Try Free"
+  );
+  const [defaultCardCtaLink, setDefaultCardCtaLink] = useState(
+    initialGallerySec?.cardCtaLink || "/contact-us"
+  );
+  const [emptyStateMessage, setEmptyStateMessage] = useState(
+    initialGallerySec?.emptyStateMessage ||
+      "No sample comparison items found for this service category."
+  );
+
+  // Category Icons & Custom Descriptions
   const initialTabIconsSec = sampleImagesPage?.sections?.find(
     (s: any) => s.type === "tab_icons"
   );
@@ -59,9 +134,18 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     initialTabIconsSec?.icons || {}
   );
 
+  const initialTabDescSec = sampleImagesPage?.sections?.find(
+    (s: any) => s.type === "tab_descriptions"
+  );
+  const [tabDescriptions, setTabDescriptions] = useState<Record<string, string>>(
+    initialTabDescSec?.descriptions || {}
+  );
+
+  // Bottom CTA Section
   const initialCtaSec = sampleImagesPage?.sections?.find(
     (s: any) => s.type === "cta"
   );
+  const [showCta, setShowCta] = useState<boolean>(initialCtaSec?.visible !== false);
   const [ctaBadge, setCtaBadge] = useState(
     initialCtaSec?.badge || "Free Pilot Assessment"
   );
@@ -95,15 +179,59 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
   }, [selectedTabId, galleryTabs]);
 
   useEffect(() => {
+    setOrderedTabs(galleryTabs);
+  }, [galleryTabs]);
+
+  useEffect(() => {
     if (sampleImagesPage) {
+      if (sampleImagesPage.title) setSeoTitle(sampleImagesPage.title);
+      if (sampleImagesPage.metaDescription !== undefined) {
+        setSeoDescription(sampleImagesPage.metaDescription);
+      }
       if (sampleImagesPage.hero?.badge) setHeroBadge(sampleImagesPage.hero.badge);
       if (sampleImagesPage.hero?.icon) setHeroIcon(sampleImagesPage.hero.icon);
       if (sampleImagesPage.hero?.title) setHeroTitle(sampleImagesPage.hero.title);
       if (sampleImagesPage.hero?.tagline) setHeroSubtitle(sampleImagesPage.hero.tagline);
+      if (sampleImagesPage.hero?.breadcrumbHomeLabel) {
+        setBreadcrumbHomeLabel(sampleImagesPage.hero.breadcrumbHomeLabel);
+      }
+      if (sampleImagesPage.hero?.breadcrumbCurrentLabel) {
+        setBreadcrumbCurrentLabel(sampleImagesPage.hero.breadcrumbCurrentLabel);
+      }
+
+      const ss = sampleImagesPage.sections?.find((s: any) => s.type === "summary_stats");
+      if (ss) {
+        setShowSummaryStats(ss.visible !== false);
+        setStat1Value(ss.stat1Value || "");
+        if (ss.stat1Label) setStat1Label(ss.stat1Label);
+        setStat2Value(ss.stat2Value || "");
+        if (ss.stat2Label) setStat2Label(ss.stat2Label);
+        if (ss.stat3Value) setStat3Value(ss.stat3Value);
+        if (ss.stat3Label) setStat3Label(ss.stat3Label);
+      }
+
+      const gs = sampleImagesPage.sections?.find((s: any) => s.type === "gallery_settings");
+      if (gs) {
+        if (gs.categorySubtitle) setDefaultCategorySubtitle(gs.categorySubtitle);
+        if (gs.categoryCtaText) setCategoryCtaText(gs.categoryCtaText);
+        if (gs.categoryCtaLink) setCategoryCtaLink(gs.categoryCtaLink);
+        if (gs.cardCompareLabel) setCardCompareLabel(gs.cardCompareLabel);
+        if (gs.beforeLabel) setBeforeBadgeLabel(gs.beforeLabel);
+        if (gs.afterLabel) setAfterBadgeLabel(gs.afterLabel);
+        if (gs.cardCtaText) setDefaultCardCtaText(gs.cardCtaText);
+        if (gs.cardCtaLink) setDefaultCardCtaLink(gs.cardCtaLink);
+        if (gs.emptyStateMessage) setEmptyStateMessage(gs.emptyStateMessage);
+      }
+
       const ti = sampleImagesPage.sections?.find((s: any) => s.type === "tab_icons");
       if (ti?.icons) setTabIcons(ti.icons);
+
+      const td = sampleImagesPage.sections?.find((s: any) => s.type === "tab_descriptions");
+      if (td?.descriptions) setTabDescriptions(td.descriptions);
+
       const ct = sampleImagesPage.sections?.find((s: any) => s.type === "cta");
       if (ct) {
+        setShowCta(ct.visible !== false);
         if (ct.badge) setCtaBadge(ct.badge);
         if (ct.badgeIcon) setCtaBadgeIcon(ct.badgeIcon);
         if (ct.title) setCtaTitle(ct.title);
@@ -121,6 +249,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     const newTab: GalleryTab = {
       id: newId,
       name: "New Gallery Category",
+      displayOrder: galleryTabs.length,
       items: [
         {
           id: `item-${Date.now()}`,
@@ -157,21 +286,50 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     try {
       const payload: PageContent = {
         slug: "sample-images",
-        title: "Sample Images & Portfolio Gallery | One Nine",
-        metaDescription: heroSubtitle,
+        title: seoTitle.trim() || "Sample Images & Portfolio Gallery | One Nine",
+        metaDescription: seoDescription,
         hero: {
           badge: heroBadge,
           icon: heroIcon,
           title: heroTitle,
           tagline: heroSubtitle,
+          breadcrumbHomeLabel,
+          breadcrumbCurrentLabel,
         },
         sections: [
+          {
+            type: "summary_stats",
+            visible: showSummaryStats,
+            stat1Value,
+            stat1Label,
+            stat2Value,
+            stat2Label,
+            stat3Value,
+            stat3Label,
+          },
+          {
+            type: "gallery_settings",
+            categorySubtitle: defaultCategorySubtitle,
+            categoryCtaText,
+            categoryCtaLink,
+            cardCompareLabel,
+            beforeLabel: beforeBadgeLabel,
+            afterLabel: afterBadgeLabel,
+            cardCtaText: defaultCardCtaText,
+            cardCtaLink: defaultCardCtaLink,
+            emptyStateMessage,
+          },
           {
             type: "tab_icons",
             icons: tabIcons,
           },
           {
+            type: "tab_descriptions",
+            descriptions: tabDescriptions,
+          },
+          {
             type: "cta",
+            visible: showCta,
             badge: ctaBadge,
             badgeIcon: ctaBadgeIcon,
             title: ctaTitle,
@@ -184,11 +342,33 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
         ],
       };
       await onSavePage(payload);
-      showToast("Portfolio Banner, Icons & CTA saved to database!");
+      showToast("Portfolio page content, stats, icons & SEO saved!");
     } catch (err: any) {
       showToast(err.message || "Failed to save portfolio page settings", "error");
     } finally {
       setSavingPage(false);
+    }
+  };
+
+  const handleSaveTabOrder = async () => {
+    setSaving(true);
+    try {
+      const payload = orderedTabs.map((t, idx) => ({
+        id: t.id,
+        displayOrder: idx,
+      }));
+      if (onReorderTabs) {
+        await onReorderTabs(payload);
+      } else {
+        for (let i = 0; i < orderedTabs.length; i++) {
+          await onSaveTab({ ...orderedTabs[i], displayOrder: i });
+        }
+      }
+      showToast("Portfolio category tab order saved!");
+    } catch (err: any) {
+      showToast(err.message || "Failed to save category order", "error");
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -209,6 +389,25 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     }
   };
 
+  const moveItemInTab = (idx: number, direction: -1 | 1) => {
+    if (!tabForm) return;
+    const target = idx + direction;
+    if (target < 0 || target >= tabForm.items.length) return;
+    const updated = [...tabForm.items];
+    const [moved] = updated.splice(idx, 1);
+    updated.splice(target, 0, moved);
+    setTabForm({ ...tabForm, items: updated });
+  };
+
+  const moveCategoryInOrder = (idx: number, direction: -1 | 1) => {
+    const target = idx + direction;
+    if (target < 0 || target >= orderedTabs.length) return;
+    const next = [...orderedTabs];
+    const [moved] = next.splice(idx, 1);
+    next.splice(target, 0, moved);
+    setOrderedTabs(next);
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
@@ -219,13 +418,15 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Sample Images &amp; Portfolio Studio</h2>
+              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+                Portfolio &amp; Sample Images Studio
+              </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold whitespace-nowrap shrink-0">
                 Route: /sample-images
               </span>
             </div>
             <p className="text-xs text-gray-500 mt-0.5 truncate sm:whitespace-normal">
-              Manage portfolio hero banner, category tab icons, CTA section, and before/after photo comparisons.
+              Complete control over portfolio hero, summary stats, category tabs &amp; order, card labels, comparisons, CTA, and SEO.
             </p>
           </div>
         </div>
@@ -237,7 +438,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
             <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
-            <span>View Live Gallery</span>
+            <span>View Live Portfolio</span>
           </Link>
           {mode === "tabs" ? (
             <>
@@ -258,6 +459,16 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 <span>{saving ? "Saving..." : "Save Gallery Tab"}</span>
               </button>
             </>
+          ) : mode === "tab_order" ? (
+            <button
+              type="button"
+              onClick={handleSaveTabOrder}
+              disabled={saving}
+              className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            >
+              <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+              <span>{saving ? "Saving Order..." : "Save Category Order"}</span>
+            </button>
           ) : (
             <button
               type="button"
@@ -266,47 +477,123 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               className="px-5 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <i className={`fa-solid ${savingPage ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
-              <span>{savingPage ? "Saving..." : "Save Banner & Icons"}</span>
+              <span>{savingPage ? "Saving..." : "Save All Page Settings"}</span>
             </button>
           )}
         </div>
       </div>
 
       {/* Mode Switcher */}
-      <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
+      <div className="flex items-center gap-2 border-b border-slate-200 pb-2 overflow-x-auto scrollbar-none">
         <button
           type="button"
           onClick={() => setMode("tabs")}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             mode === "tabs"
               ? "bg-[#1c2a5a] text-white shadow-md"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
           <i className="fa-solid fa-layer-group"></i>
-          <span>Gallery Categories &amp; Comparisons ({galleryTabs.length})</span>
+          <span>1. Categories &amp; Comparisons ({galleryTabs.length})</span>
         </button>
         <button
           type="button"
           onClick={() => setMode("page_settings")}
-          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all ${
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             mode === "page_settings"
               ? "bg-[#1c2a5a] text-white shadow-md"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
-          <i className="fa-solid fa-icons"></i>
-          <span>Hero Banner, Category Icons &amp; CTA</span>
+          <i className="fa-solid fa-sliders"></i>
+          <span>2. Hero, Stats, Labels, CTA &amp; SEO</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMode("tab_order")}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
+            mode === "tab_order"
+              ? "bg-[#1c2a5a] text-white shadow-md"
+              : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
+          }`}
+        >
+          <i className="fa-solid fa-arrow-up-down text-emerald-400"></i>
+          <span>3. Category Tab Order</span>
         </button>
       </div>
 
-      {mode === "page_settings" ? (
+      {mode === "tab_order" ? (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5 text-xs">
+          <div>
+            <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+              <i className="fa-solid fa-arrow-up-down text-[#ff5b0a]"></i>
+              <span>Portfolio Category Tabs Display Order</span>
+            </h3>
+            <p className="text-slate-500 mt-1">
+              Control the left-to-right order of category tabs shown on the Portfolio page.
+            </p>
+          </div>
+          <div className="space-y-2.5">
+            {orderedTabs.map((tab, idx) => (
+              <div
+                key={tab.id}
+                className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-7 h-7 rounded-lg bg-[#1c2a5a] text-white font-black flex items-center justify-center shrink-0">
+                    {idx + 1}
+                  </span>
+                  <i className={`${tabIcons[tab.id] || "fa-solid fa-images"} text-[#1265E8] shrink-0`}></i>
+                  <span className="font-extrabold text-sm text-slate-900 truncate">
+                    {tab.name}
+                  </span>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-500">
+                    {tab.items?.length || 0} comparisons
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => moveCategoryInOrder(idx, -1)}
+                    disabled={idx === 0}
+                    className="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35"
+                    title="Move Up"
+                  >
+                    <i className="fa-solid fa-arrow-up"></i>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => moveCategoryInOrder(idx, 1)}
+                    disabled={idx === orderedTabs.length - 1}
+                    className="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35"
+                    title="Move Down"
+                  >
+                    <i className="fa-solid fa-arrow-down"></i>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="pt-3 border-t border-slate-100 flex justify-end">
+            <button
+              type="button"
+              onClick={handleSaveTabOrder}
+              disabled={saving}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 text-white font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+            >
+              <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+              <span>{saving ? "Saving Order..." : "Save Category Order"}</span>
+            </button>
+          </div>
+        </div>
+      ) : mode === "page_settings" ? (
         <div className="space-y-6 text-xs">
-          {/* Hero Banner Config */}
+          {/* Hero Banner & Breadcrumb Config */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
               <i className="fa-solid fa-heading text-[#1265E8]"></i>
-              <span>Portfolio Hero Banner &amp; Icon</span>
+              <span>Portfolio Hero Banner, Icon &amp; Breadcrumb</span>
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -346,28 +633,248 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
               />
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">Breadcrumb Home Label</label>
+                <input
+                  type="text"
+                  value={breadcrumbHomeLabel}
+                  onChange={(e) => setBreadcrumbHomeLabel(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">Breadcrumb Current Page Label</label>
+                <input
+                  type="text"
+                  value={breadcrumbCurrentLabel}
+                  onChange={(e) => setBreadcrumbCurrentLabel(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                />
+              </div>
+            </div>
           </div>
 
-          {/* Category Tab Icons */}
+          {/* Summary Strip (3 Metrics Cards) */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
+              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i className="fa-solid fa-chart-simple text-emerald-600"></i>
+                <span>Hero Summary Stats Strip (3 Metric Boxes)</span>
+              </h3>
+              <label className="inline-flex items-center gap-2 cursor-pointer font-bold text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={showSummaryStats}
+                  onChange={(e) => setShowSummaryStats(e.target.checked)}
+                  className="rounded border-slate-300 text-[#1265E8]"
+                />
+                <span>Show Summary Strip</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <span className="font-bold text-slate-800 block">Metric #1 (Specialties)</span>
+                <input
+                  type="text"
+                  value={stat1Value}
+                  onChange={(e) => setStat1Value(e.target.value)}
+                  placeholder={`Auto (${galleryTabs.length || 9}) — leave blank for auto`}
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
+                />
+                <input
+                  type="text"
+                  value={stat1Label}
+                  onChange={(e) => setStat1Label(e.target.value)}
+                  placeholder="Specialties"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-700 outline-none"
+                />
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <span className="font-bold text-slate-800 block">Metric #2 (Comparisons)</span>
+                <input
+                  type="text"
+                  value={stat2Value}
+                  onChange={(e) => setStat2Value(e.target.value)}
+                  placeholder="Auto total — leave blank for auto"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
+                />
+                <input
+                  type="text"
+                  value={stat2Label}
+                  onChange={(e) => setStat2Label(e.target.value)}
+                  placeholder="Comparisons"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-700 outline-none"
+                />
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <span className="font-bold text-slate-800 block">Metric #3 (Turnaround)</span>
+                <input
+                  type="text"
+                  value={stat3Value}
+                  onChange={(e) => setStat3Value(e.target.value)}
+                  placeholder="12–24h"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
+                />
+                <input
+                  type="text"
+                  value={stat3Label}
+                  onChange={(e) => setStat3Label(e.target.value)}
+                  placeholder="Turnaround"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-semibold text-slate-700 outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Gallery Bar & Card Labels */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+            <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+              <i className="fa-solid fa-tags text-[#ff5b0a]"></i>
+              <span>Category Header Bar &amp; Card Labels</span>
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="md:col-span-2">
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Default Category Header Instruction Text
+                </label>
+                <input
+                  type="text"
+                  value={defaultCategorySubtitle}
+                  onChange={(e) => setDefaultCategorySubtitle(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Category Bar CTA Button Text
+                </label>
+                <input
+                  type="text"
+                  value={categoryCtaText}
+                  onChange={(e) => setCategoryCtaText(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Category Bar CTA Link
+                </label>
+                <input
+                  type="text"
+                  value={categoryCtaLink}
+                  onChange={(e) => setCategoryCtaLink(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-mono border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Card Top-Right Helper Text
+                </label>
+                <input
+                  type="text"
+                  value={cardCompareLabel}
+                  onChange={(e) => setCardCompareLabel(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block font-bold text-slate-800 mb-1.5">Before Image Badge</label>
+                  <input
+                    type="text"
+                    value={beforeBadgeLabel}
+                    onChange={(e) => setBeforeBadgeLabel(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-800 mb-1.5">After Image Badge</label>
+                  <input
+                    type="text"
+                    value={afterBadgeLabel}
+                    onChange={(e) => setAfterBadgeLabel(e.target.value)}
+                    className="w-full px-3 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl outline-none"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Default Card Action Text
+                </label>
+                <input
+                  type="text"
+                  value={defaultCardCtaText}
+                  onChange={(e) => setDefaultCardCtaText(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Default Card Action Link
+                </label>
+                <input
+                  type="text"
+                  value={defaultCardCtaLink}
+                  onChange={(e) => setDefaultCardCtaLink(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-mono border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block font-bold text-slate-800 mb-1.5">
+                  Empty Category State Message
+                </label>
+                <input
+                  type="text"
+                  value={emptyStateMessage}
+                  onChange={(e) => setEmptyStateMessage(e.target.value)}
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Category Tab Icons & Per-Category Subtitles */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
               <i className="fa-solid fa-icons text-[#ff5b0a]"></i>
-              <span>Category Tab Icons ({galleryTabs.length})</span>
+              <span>Category Tab Icons &amp; Custom Descriptions ({galleryTabs.length})</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {galleryTabs.map((tab) => (
-                <div key={tab.id} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                <div key={tab.id} className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-900">{tab.name}</span>
                     <span className="text-[10px] font-mono text-slate-500">{tab.id}</span>
                   </div>
                   <IconPicker
+                    label="Category Icon"
                     value={tabIcons[tab.id] || ""}
                     onChange={(val) =>
                       setTabIcons((prev) => ({ ...prev, [tab.id]: val }))
                     }
                     placeholder="fa-solid fa-images"
                   />
+                  <div>
+                    <label className="block font-bold text-slate-700 mb-1">
+                      Custom Category Subtitle (optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={tabDescriptions[tab.id] || ""}
+                      onChange={(e) =>
+                        setTabDescriptions((prev) => ({
+                          ...prev,
+                          [tab.id]: e.target.value,
+                        }))
+                      }
+                      placeholder="Leave blank to use default category instruction"
+                      className="w-full px-3 py-2 bg-white text-slate-800 border border-slate-300 rounded-xl outline-none"
+                    />
+                  </div>
                 </div>
               ))}
             </div>
@@ -375,10 +882,21 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
 
           {/* Bottom CTA */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
-            <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <i className="fa-solid fa-bullhorn text-emerald-600"></i>
-              <span>Bottom Call-to-Action Card</span>
-            </h3>
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3 flex-wrap gap-2">
+              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i className="fa-solid fa-bullhorn text-emerald-600"></i>
+                <span>Bottom Call-to-Action Card</span>
+              </h3>
+              <label className="inline-flex items-center gap-2 cursor-pointer font-bold text-slate-700">
+                <input
+                  type="checkbox"
+                  checked={showCta}
+                  onChange={(e) => setShowCta(e.target.checked)}
+                  className="rounded border-slate-300 text-[#1265E8]"
+                />
+                <span>Show Bottom CTA Section</span>
+              </label>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block font-bold text-slate-800 mb-1.5">CTA Badge Text</label>
@@ -453,12 +971,49 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               </div>
             </div>
           </div>
+
+          {/* SEO & Metadata */}
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
+            <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+              <i className="fa-solid fa-magnifying-glass text-indigo-600"></i>
+              <span>SEO Title &amp; Meta Description</span>
+            </h3>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">SEO Page Title</label>
+              <input
+                type="text"
+                value={seoTitle}
+                onChange={(e) => setSeoTitle(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-slate-800 mb-1.5">SEO Meta Description</label>
+              <textarea
+                rows={2}
+                value={seoDescription}
+                onChange={(e) => setSeoDescription(e.target.value)}
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none"
+              />
+            </div>
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={handleSavePageSettings}
+                disabled={savingPage}
+                className="px-6 py-3 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+              >
+                <i className={`fa-solid ${savingPage ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+                <span>{savingPage ? "Saving..." : "Save All Page Settings"}</span>
+              </button>
+            </div>
+          </div>
         </div>
       ) : (
         <>
           {/* Tabs Selector */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-            {galleryTabs.map((tab) => {
+            {galleryTabs.map((tab, tIdx) => {
               const isSelected = tab.id === (tabForm?.id || selectedTabId);
               return (
                 <button
@@ -474,6 +1029,9 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                       : "bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 shadow-sm"
                   }`}
                 >
+                  <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
+                    #{tIdx + 1}
+                  </span>
                   <i className={`${tabIcons[tab.id] || "fa-solid fa-folder-open"} ${isSelected ? "text-[#ff5b0a]" : "text-slate-400"}`}></i>
                   <span>{tab.name}</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
@@ -539,9 +1097,9 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                     key={item.id || idx}
                     className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
                   >
-                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3">
+                    <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-7 h-7 rounded-lg bg-pink-500 text-white flex items-center justify-center text-xs font-bold shadow-xs">
+                        <span className="w-7 h-7 rounded-lg bg-pink-500 text-white flex items-center justify-center text-xs font-bold shadow-xs shrink-0">
                           {idx + 1}
                         </span>
                         <input
@@ -552,22 +1110,42 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                             updated[idx].title = e.target.value;
                             setTabForm({ ...tabForm, items: updated });
                           }}
-                          className="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 w-72 focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                          className="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 w-64 sm:w-72 focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
                           placeholder="Comparison Title"
                         />
                       </div>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setTabForm({
-                            ...tabForm,
-                            items: tabForm.items.filter((_, i) => i !== idx),
-                          })
-                        }
-                        className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 transition-colors"
-                      >
-                        <i className="fa-solid fa-trash-can"></i> Remove
-                      </button>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => moveItemInTab(idx, -1)}
+                          disabled={idx === 0}
+                          className="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35"
+                          title="Move Up"
+                        >
+                          <i className="fa-solid fa-arrow-up text-[10px]"></i>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => moveItemInTab(idx, 1)}
+                          disabled={idx === tabForm.items.length - 1}
+                          className="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35"
+                          title="Move Down"
+                        >
+                          <i className="fa-solid fa-arrow-down text-[10px]"></i>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setTabForm({
+                              ...tabForm,
+                              items: tabForm.items.filter((_, i) => i !== idx),
+                            })
+                          }
+                          className="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1 ml-1 transition-colors"
+                        >
+                          <i className="fa-solid fa-trash-can"></i> Remove
+                        </button>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
@@ -590,7 +1168,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                         </div>
                         <div className="w-full aspect-video min-h-[140px] max-h-52 bg-slate-900 border border-slate-300 rounded-xl overflow-hidden flex items-center justify-center p-2 shadow-inner">
                           {item.beforeSrc ? (
-                            <img src={item.beforeSrc} alt="Before" className="max-h-full max-w-full object-contain" />
+                            <img src={item.beforeSrc} alt={item.beforeAlt || "Before"} className="max-h-full max-w-full object-contain" />
                           ) : (
                             <span className="text-slate-400 font-medium">No Image</span>
                           )}
@@ -605,6 +1183,17 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                           }}
                           className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
                           placeholder="Before Image URL"
+                        />
+                        <input
+                          type="text"
+                          value={item.beforeAlt || ""}
+                          onChange={(e) => {
+                            const updated = [...tabForm.items];
+                            updated[idx].beforeAlt = e.target.value;
+                            setTabForm({ ...tabForm, items: updated });
+                          }}
+                          className="w-full px-3 py-2 bg-slate-50 text-slate-800 font-medium border border-slate-200 rounded-xl outline-none"
+                          placeholder="Before Image Alt Text"
                         />
                       </div>
 
@@ -627,7 +1216,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                         </div>
                         <div className="w-full aspect-video min-h-[140px] max-h-52 bg-slate-900 border border-slate-300 rounded-xl overflow-hidden flex items-center justify-center p-2 shadow-inner">
                           {item.afterSrc ? (
-                            <img src={item.afterSrc} alt="After" className="max-h-full max-w-full object-contain" />
+                            <img src={item.afterSrc} alt={item.afterAlt || "After"} className="max-h-full max-w-full object-contain" />
                           ) : (
                             <span className="text-slate-400 font-medium">No Image</span>
                           )}
@@ -642,6 +1231,53 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                           }}
                           className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
                           placeholder="After Image URL"
+                        />
+                        <input
+                          type="text"
+                          value={item.afterAlt || ""}
+                          onChange={(e) => {
+                            const updated = [...tabForm.items];
+                            updated[idx].afterAlt = e.target.value;
+                            setTabForm({ ...tabForm, items: updated });
+                          }}
+                          className="w-full px-3 py-2 bg-slate-50 text-slate-800 font-medium border border-slate-200 rounded-xl outline-none"
+                          placeholder="After Image Alt Text"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Optional per-card CTA override */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">
+                          Card CTA Button Text (optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={item.ctaText || ""}
+                          onChange={(e) => {
+                            const updated = [...tabForm.items];
+                            updated[idx].ctaText = e.target.value;
+                            setTabForm({ ...tabForm, items: updated });
+                          }}
+                          placeholder={`Default: "${defaultCardCtaText}"`}
+                          className="w-full px-3 py-2 bg-white text-slate-900 font-medium border border-slate-200 rounded-xl outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-bold text-slate-700 mb-1">
+                          Card CTA Link (optional)
+                        </label>
+                        <input
+                          type="text"
+                          value={item.ctaLink || ""}
+                          onChange={(e) => {
+                            const updated = [...tabForm.items];
+                            updated[idx].ctaLink = e.target.value;
+                            setTabForm({ ...tabForm, items: updated });
+                          }}
+                          placeholder={`Default: "${defaultCardCtaLink}"`}
+                          className="w-full px-3 py-2 bg-white text-slate-900 font-mono border border-slate-200 rounded-xl outline-none"
                         />
                       </div>
                     </div>

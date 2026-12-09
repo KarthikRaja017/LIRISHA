@@ -27,6 +27,7 @@ export interface ServiceCategory {
   turnaroundTime: string;
   deliverables: string[];
   keyBenefits: string[];
+  displayOrder?: number;
 }
 
 export interface ResourceArticle {
@@ -72,12 +73,15 @@ export interface GalleryItem {
   beforeAlt: string;
   afterSrc: string;
   afterAlt: string;
+  ctaText?: string;
+  ctaLink?: string;
 }
 
 export interface GalleryTab {
   id: string;
   name: string;
   items: GalleryItem[];
+  displayOrder?: number;
 }
 
 export interface PageHero {

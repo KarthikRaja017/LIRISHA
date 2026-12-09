@@ -11,6 +11,7 @@ export const ENDPOINTS = {
   },
   SERVICES: {
     BASE: "/services",
+    REORDER: "/services/reorder",
     BY_SLUG: (slug: string) => `/services/${slug}`,
   },
   RESOURCES: {
@@ -20,6 +21,7 @@ export const ENDPOINTS = {
   },
   GALLERY: {
     BASE: "/gallery",
+    REORDER: "/gallery/reorder",
     BY_ID: (id: string) => `/gallery/${id}`,
   },
   PAGES: {

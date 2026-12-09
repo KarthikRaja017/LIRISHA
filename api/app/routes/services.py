@@ -6,7 +6,7 @@ from flask import Blueprint, request
 from app.repositories.service_repository import ServiceRepository
 from app.utils.response import success_response
 from app.utils.audit import record_audit_log
-from app.errors.exceptions import NotFoundError
+from app.errors.exceptions import NotFoundError, ValidationError
 
 services_bp = Blueprint("services", __name__)
 service_repo = ServiceRepository()
@@ -20,6 +20,30 @@ def get_services():
     """
     services = service_repo.find_all()
     return success_response(data=services, message="Services retrieved successfully")
+
+
+@services_bp.route("/reorder", methods=["PUT"])
+def reorder_services():
+    """
+    PUT /api/v1/services/reorder
+    Bulk updates displayOrder of services.
+    Accepts { items: [{ id, displayOrder }] } or { order: [id1, id2, ...] }.
+    """
+    body = request.get_json() or {}
+    items = body.get("items") or body.get("order")
+    if not isinstance(items, list) or len(items) == 0:
+        raise ValidationError(message="A non-empty 'items' or 'order' list is required")
+    bdata = service_repo.find_all()
+    updated = service_repo.reorder(items)
+    record_audit_log(
+        entity_type="service",
+        entity_id="reorder",
+        action="BULK_UPDATE",
+        bdata=[{"id": s["id"], "displayOrder": s.get("displayOrder", 0)} for s in bdata],
+        adata=[{"id": s["id"], "displayOrder": s.get("displayOrder", 0)} for s in updated],
+        summary=f"Reordered {len(updated)} services",
+    )
+    return success_response(data=updated, message="Services reordered successfully")
 
 
 @services_bp.route("/<identifier>", methods=["GET"])
@@ -59,6 +83,8 @@ def update_service(identifier: str):
     body = request.get_json() or {}
     bdata = service_repo.find_by_slug_or_id(identifier)
     body["id"] = identifier
+    if "displayOrder" not in body and "display_order" not in body and bdata:
+        body["displayOrder"] = bdata.get("displayOrder", 0)
     updated = service_repo.upsert(body)
     record_audit_log(
         entity_type="service",

@@ -14,6 +14,7 @@ import {
   getServices,
   saveService,
   deleteService,
+  reorderServices,
   getResources,
   saveResource,
   deleteResource,
@@ -23,6 +24,7 @@ import {
   getGalleryTabs,
   saveGalleryTab,
   deleteGalleryTab,
+  reorderGalleryTabs,
   getPages,
   savePageContent,
   getSettings,
@@ -186,6 +188,17 @@ export default function AdminDashboard() {
     await loadAllData();
   };
 
+  const handleReorderServices = async (
+    items: { id: string; displayOrder: number }[],
+  ) => {
+    const updated = await reorderServices(items);
+    if (updated && updated.length > 0) {
+      setServices(updated);
+    } else {
+      await loadAllData();
+    }
+  };
+
   const handleSaveResource = async (resource: ResourceArticle) => {
     await saveResource(resource);
     await loadAllData();
@@ -214,6 +227,17 @@ export default function AdminDashboard() {
   const handleDeleteGalleryTab = async (id: string) => {
     await deleteGalleryTab(id);
     await loadAllData();
+  };
+
+  const handleReorderGalleryTabs = async (
+    items: { id: string; displayOrder: number }[],
+  ) => {
+    const updated = await reorderGalleryTabs(items);
+    if (updated && updated.length > 0) {
+      setGallery(updated);
+    } else {
+      await loadAllData();
+    }
   };
 
   const handleSaveSettings = async (
@@ -260,7 +284,7 @@ export default function AdminDashboard() {
     },
     {
       id: 'sample-images',
-      label: 'Sample Images & Gallery',
+      label: 'Portfolio & Gallery',
       route: '/sample-images',
       icon: 'fa-images',
       badge: `${gallery.length} Tabs`,
@@ -713,8 +737,10 @@ export default function AdminDashboard() {
                     <ServicesPageEditor
                       services={services}
                       servicesPage={pages.find((p) => p.slug === 'services')}
+                      homePage={pages.find((p) => p.slug === 'home')}
                       onSaveService={handleSaveService}
                       onDeleteService={handleDeleteService}
+                      onReorderServices={handleReorderServices}
                       onSavePage={handleSavePageContent}
                       showToast={showToast}
                     />
@@ -750,6 +776,7 @@ export default function AdminDashboard() {
                       sampleImagesPage={pages.find((p) => p.slug === 'sample-images')}
                       onSaveTab={handleSaveGalleryTab}
                       onDeleteTab={handleDeleteGalleryTab}
+                      onReorderTabs={handleReorderGalleryTabs}
                       onSavePage={handleSavePageContent}
                       showToast={showToast}
                     />

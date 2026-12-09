@@ -28,7 +28,8 @@ class ServiceRepository(BaseRepository):
             "turnaroundTime": row.get("turnaround_time") or "",
             "deliverables": row.get("deliverables") or [],
             "keyBenefits": row.get("key_benefits") or [],
-            "subServices": row.get("sub_services") or []
+            "subServices": row.get("sub_services") or [],
+            "displayOrder": row.get("display_order") if row.get("display_order") is not None else 0,
         }
 
     def find_all(self, active_only: bool = True) -> List[Dict[str, Any]]:
@@ -36,7 +37,8 @@ class ServiceRepository(BaseRepository):
         query = """
             SELECT id, slug, name, tagline, short_desc, full_desc, icon_class,
                    hero_image, before_src, after_src, before_alt, after_alt,
-                   turnaround_time, deliverables, key_benefits, sub_services
+                   turnaround_time, deliverables, key_benefits, sub_services,
+                   display_order
             FROM services
         """
         if active_only:
@@ -51,7 +53,8 @@ class ServiceRepository(BaseRepository):
         query = """
             SELECT id, slug, name, tagline, short_desc, full_desc, icon_class,
                    hero_image, before_src, after_src, before_alt, after_alt,
-                   turnaround_time, deliverables, key_benefits, sub_services
+                   turnaround_time, deliverables, key_benefits, sub_services,
+                   display_order
             FROM services
             WHERE (slug = %s OR id = %s) AND is_active = TRUE
             LIMIT 1
@@ -95,7 +98,8 @@ class ServiceRepository(BaseRepository):
                 updated_at = CURRENT_TIMESTAMP
             RETURNING id, slug, name, tagline, short_desc, full_desc, icon_class,
                       hero_image, before_src, after_src, before_alt, after_alt,
-                      turnaround_time, deliverables, key_benefits, sub_services
+                      turnaround_time, deliverables, key_benefits, sub_services,
+                      display_order
         """
         row = self.execute_returning(
             query,
@@ -121,6 +125,23 @@ class ServiceRepository(BaseRepository):
             )
         )
         return self.to_camel_case(row)
+
+    def reorder(self, items: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Updates display_order for services in bulk and returns updated ordered list."""
+        for idx, item in enumerate(items):
+            service_id = item.get("id") if isinstance(item, dict) else item
+            if not service_id:
+                continue
+            order_val = (
+                item.get("displayOrder", item.get("display_order", idx))
+                if isinstance(item, dict)
+                else idx
+            )
+            self.execute(
+                "UPDATE services SET display_order = %s, updated_at = CURRENT_TIMESTAMP WHERE id = %s",
+                (int(order_val), str(service_id)),
+            )
+        return self.find_all()
 
     def delete(self, service_id: str) -> bool:
         """Deletes a service by id."""

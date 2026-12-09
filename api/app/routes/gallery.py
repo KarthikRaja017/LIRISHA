@@ -2,11 +2,11 @@
 Gallery Blueprint.
 Provides dynamic REST endpoints for portfolio gallery tabs and before/after comparisons.
 """
-from flask import Blueprint
+from flask import Blueprint, request
 from app.repositories.gallery_repository import GalleryRepository
 from app.utils.response import success_response
 from app.utils.audit import record_audit_log
-from app.errors.exceptions import NotFoundError
+from app.errors.exceptions import NotFoundError, ValidationError
 
 gallery_bp = Blueprint("gallery", __name__)
 gallery_repo = GalleryRepository()
@@ -20,6 +20,29 @@ def get_gallery_tabs():
     """
     tabs = gallery_repo.find_all_tabs()
     return success_response(data=tabs, message="Gallery tabs retrieved successfully")
+
+
+@gallery_bp.route("/reorder", methods=["PUT"])
+def reorder_gallery_tabs():
+    """
+    PUT /api/v1/gallery/reorder
+    Bulk updates displayOrder of portfolio gallery tabs.
+    """
+    body = request.get_json() or {}
+    items = body.get("items") or body.get("order")
+    if not isinstance(items, list) or len(items) == 0:
+        raise ValidationError(message="A non-empty 'items' or 'order' list is required")
+    bdata = gallery_repo.find_all_tabs()
+    updated = gallery_repo.reorder(items)
+    record_audit_log(
+        entity_type="gallery_tab",
+        entity_id="reorder",
+        action="BULK_UPDATE",
+        bdata=[{"id": t["id"], "displayOrder": t.get("displayOrder", 0)} for t in bdata],
+        adata=[{"id": t["id"], "displayOrder": t.get("displayOrder", 0)} for t in updated],
+        summary=f"Reordered {len(updated)} portfolio gallery categories",
+    )
+    return success_response(data=updated, message="Gallery tabs reordered successfully")
 
 
 @gallery_bp.route("/<tab_id>", methods=["GET"])
@@ -57,10 +80,11 @@ def create_gallery_tab():
 @gallery_bp.route("/<tab_id>", methods=["PUT"])
 def update_gallery_tab(tab_id: str):
     """PUT /api/v1/gallery/<tab_id>"""
-    from flask import request
     body = request.get_json() or {}
     bdata = gallery_repo.find_tab_by_id(tab_id)
     body["id"] = tab_id
+    if "displayOrder" not in body and "display_order" not in body and bdata:
+        body["displayOrder"] = bdata.get("displayOrder", 0)
     updated = gallery_repo.upsert(body)
     record_audit_log(
         entity_type="gallery_tab",

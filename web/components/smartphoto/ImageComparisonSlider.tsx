@@ -7,6 +7,8 @@ interface ImageComparisonSliderProps {
   afterSrc: string;
   beforeAlt?: string;
   afterAlt?: string;
+  beforeLabel?: string;
+  afterLabel?: string;
   title?: string;
 }
 
@@ -15,6 +17,8 @@ export const ImageComparisonSlider: React.FC<ImageComparisonSliderProps> = ({
   afterSrc,
   beforeAlt = "Before",
   afterAlt = "After",
+  beforeLabel = "BEFORE",
+  afterLabel = "AFTER",
   title,
 }) => {
   const [sliderPosition, setSliderPosition] = useState(50);
@@ -128,10 +132,10 @@ export const ImageComparisonSlider: React.FC<ImageComparisonSliderProps> = ({
 
         {/* Floating Tag Labels */}
         <span className="absolute top-3 left-3 bg-black/60 text-white text-xs font-semibold px-2.5 py-1 rounded backdrop-blur-sm pointer-events-none z-10">
-          BEFORE
+          {beforeLabel}
         </span>
         <span className="absolute top-3 right-3 bg-black/60 text-white text-xs font-semibold px-2.5 py-1 rounded backdrop-blur-sm pointer-events-none z-10">
-          AFTER
+          {afterLabel}
         </span>
 
         {/* Divider Handle */}

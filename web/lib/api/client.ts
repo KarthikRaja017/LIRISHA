@@ -67,6 +67,7 @@ class ApiClient {
         headers,
         body: isFormData ? (body as any) : (body ? JSON.stringify(body) : undefined),
         signal: controller.signal,
+        ...(method === "GET" && !("cache" in rest) ? { cache: "no-store" as RequestCache } : {}),
         ...rest,
       });
 

@@ -9,8 +9,10 @@ import { IconPicker } from "@/components/admin/IconPicker";
 interface ServicesPageEditorProps {
   services: ServiceCategory[];
   servicesPage?: PageContent;
+  homePage?: PageContent;
   onSaveService: (service: ServiceCategory) => Promise<void>;
   onDeleteService: (id: string) => Promise<void>;
+  onReorderServices?: (items: { id: string; displayOrder: number }[]) => Promise<void>;
   onSavePage?: (updatedPage: PageContent) => Promise<void>;
   showToast: (message: string, type?: "success" | "error") => void;
 }
@@ -18,17 +20,23 @@ interface ServicesPageEditorProps {
 export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
   services,
   servicesPage,
+  homePage,
   onSaveService,
   onDeleteService,
+  onReorderServices,
   onSavePage,
   showToast,
 }) => {
-  const [editorMode, setEditorMode] = useState<"service_pages" | "hub_page">("service_pages");
+  const [editorMode, setEditorMode] = useState<"service_pages" | "hub_page" | "display_order">("service_pages");
   const [selectedServiceId, setSelectedServiceId] = useState<string>(
     services[0]?.id || ""
   );
   const [saving, setSaving] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [orderedServices, setOrderedServices] = useState<ServiceCategory[]>(services);
+  const [expandedOrderServiceId, setExpandedOrderServiceId] = useState<string | null>(null);
+  const [dirtySubOrderIds, setDirtySubOrderIds] = useState<Record<string, boolean>>({});
+  const [syncHomeOrder, setSyncHomeOrder] = useState(true);
 
   // --- HUB PAGE (/services) STATES ---
   const [hubTitle, setHubTitle] = useState(
@@ -228,6 +236,101 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
     }
   }, [selectedServiceId, services]);
 
+  React.useEffect(() => {
+    setOrderedServices(services);
+    setDirtySubOrderIds({});
+  }, [services]);
+
+  const moveServiceInOrder = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= orderedServices.length) return;
+    const next = [...orderedServices];
+    const [moved] = next.splice(index, 1);
+    next.splice(target, 0, moved);
+    setOrderedServices(next);
+  };
+
+  const moveSubServiceInOrder = (serviceId: string, subIndex: number, direction: -1 | 1) => {
+    setOrderedServices((prev) =>
+      prev.map((srv) => {
+        if (srv.id !== serviceId) return srv;
+        const subs = [...(srv.subServices || [])];
+        const target = subIndex + direction;
+        if (target < 0 || target >= subs.length) return srv;
+        const [moved] = subs.splice(subIndex, 1);
+        subs.splice(target, 0, moved);
+        return { ...srv, subServices: subs };
+      })
+    );
+    setDirtySubOrderIds((prev) => ({ ...prev, [serviceId]: true }));
+  };
+
+  const handleSaveOrder = async () => {
+    setSaving(true);
+    try {
+      // 1. Save any services whose sub-services were reordered
+      const dirtyIds = Object.keys(dirtySubOrderIds).filter((id) => dirtySubOrderIds[id]);
+      for (const srvId of dirtyIds) {
+        const srv = orderedServices.find((s) => s.id === srvId);
+        if (srv) {
+          const orderIdx = orderedServices.findIndex((s) => s.id === srvId);
+          await onSaveService({ ...srv, displayOrder: orderIdx });
+        }
+      }
+
+      // 2. Save global services order
+      const payload = orderedServices.map((s, idx) => ({
+        id: s.id,
+        displayOrder: idx,
+      }));
+      if (onReorderServices) {
+        await onReorderServices(payload);
+      } else {
+        for (let i = 0; i < orderedServices.length; i++) {
+          await onSaveService({ ...orderedServices[i], displayOrder: i });
+        }
+      }
+
+      // 3. Optionally sync Homepage Services Showcase cards order to match
+      if (syncHomeOrder && homePage && onSavePage) {
+        const showcaseIdx = homePage.sections?.findIndex(
+          (s: any) => s.type === "services_showcase"
+        );
+        if (showcaseIdx !== undefined && showcaseIdx >= 0 && homePage.sections) {
+          const showcaseSec = homePage.sections[showcaseIdx];
+          const existingCards: any[] = Array.isArray(showcaseSec.items)
+            ? showcaseSec.items
+            : [];
+          if (existingCards.length > 0) {
+            const rankMap = new Map<string, number>();
+            orderedServices.forEach((s, idx) => {
+              rankMap.set(s.id, idx);
+              rankMap.set(s.slug, idx);
+              rankMap.set(`/${s.slug}`, idx);
+            });
+            const sortedCards = [...existingCards].sort((a, b) => {
+              const cleanLinkA = (a.link || "").replace(/^\//, "").replace(/\/$/, "");
+              const cleanLinkB = (b.link || "").replace(/^\//, "").replace(/\/$/, "");
+              const rankA = rankMap.get(String(a.id)) ?? rankMap.get(cleanLinkA) ?? 9999;
+              const rankB = rankMap.get(String(b.id)) ?? rankMap.get(cleanLinkB) ?? 9999;
+              return rankA - rankB;
+            });
+            const updatedSections = [...homePage.sections];
+            updatedSections[showcaseIdx] = { ...showcaseSec, items: sortedCards };
+            await onSavePage({ ...homePage, sections: updatedSections });
+          }
+        }
+      }
+
+      setDirtySubOrderIds({});
+      showToast("Services & sub-menu display order saved!");
+    } catch (err: any) {
+      showToast(err.message || "Failed to save services order", "error");
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleCreateNewService = () => {
     const newId = `service-${Date.now()}`;
     const newService: ServiceCategory = {
@@ -247,6 +350,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
       deliverables: ["High-Res JPEG", "Layered PSD"],
       keyBenefits: ["100% Quality Output", "Dedicated Senior Artists"],
       subServices: [],
+      displayOrder: services.length,
     };
     setServiceForm(newService);
     setSelectedServiceId(newId);
@@ -311,7 +415,27 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap">
-          {editorMode === "hub_page" ? (
+          {editorMode === "display_order" ? (
+            <>
+              <Link
+                href="/services"
+                target="_blank"
+                className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
+              >
+                <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+                <span>View /services</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleSaveOrder}
+                disabled={saving}
+                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              >
+                <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+                <span>{saving ? "Saving Order..." : "Save Menu & Page Order"}</span>
+              </button>
+            </>
+          ) : editorMode === "hub_page" ? (
             <>
               <Link
                 href="/services"
@@ -391,9 +515,193 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           <i className="fa-solid fa-table-cells-large text-[#00C8F8]"></i>
           <span>2. /services Hub Banner, Workflow, Advantage Icons &amp; FAQs</span>
         </button>
+        <button
+          type="button"
+          onClick={() => setEditorMode("display_order")}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
+            editorMode === "display_order"
+              ? "bg-[#1c2a5a] text-white shadow-md"
+              : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
+          }`}
+        >
+          <i className="fa-solid fa-arrow-up-down text-emerald-400"></i>
+          <span>3. Menu, Sub-Menu &amp; Page Order</span>
+        </button>
       </div>
 
-      {editorMode === "hub_page" ? (
+      {editorMode === "display_order" ? (
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+            <div>
+              <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
+                <i className="fa-solid fa-arrow-up-down text-[#ff5b0a]"></i>
+                <span>Control Service Order in Navbar Menu, Sub-Menu &amp; Inside Pages</span>
+              </h3>
+              <p className="text-slate-500 mt-1">
+                Arrange the order of main services (header dropdown, mobile menu, /services hub) and expand any service to reorder its sub-menu &amp; sub-service cards.
+              </p>
+            </div>
+            <label className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none shrink-0">
+              <input
+                type="checkbox"
+                checked={syncHomeOrder}
+                onChange={(e) => setSyncHomeOrder(e.target.checked)}
+                className="rounded border-slate-300 text-[#ff5b0a] focus:ring-[#ff5b0a]"
+              />
+              <span className="font-bold text-slate-700">Also sync Homepage Showcase card order</span>
+            </label>
+          </div>
+
+          <div className="space-y-3">
+            {orderedServices.map((srv, idx) => {
+              const isExpanded = expandedOrderServiceId === srv.id;
+              const subs = srv.subServices || [];
+              return (
+                <div
+                  key={srv.id}
+                  className="border border-slate-200 rounded-2xl bg-slate-50/70 overflow-hidden transition-all"
+                >
+                  <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span className="w-8 h-8 rounded-xl bg-[#1c2a5a] text-white font-black flex items-center justify-center shrink-0">
+                        {idx + 1}
+                      </span>
+                      <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 flex items-center justify-center shrink-0">
+                        <i className={srv.iconClass || "fa-solid fa-wand-magic-sparkles"}></i>
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-extrabold text-sm text-slate-900 truncate">
+                            {srv.name}
+                          </span>
+                          <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600">
+                            /{srv.slug}
+                          </span>
+                          {dirtySubOrderIds[srv.id] && (
+                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                              Sub-menu modified
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-[11px] text-slate-500 mt-0.5">
+                          {subs.length} sub-service{subs.length === 1 ? "" : "s"} in sub-menu &amp; service page
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0 flex-wrap">
+                      {subs.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setExpandedOrderServiceId(isExpanded ? null : srv.id)
+                          }
+                          className={`px-3 py-2 rounded-xl border font-bold flex items-center gap-1.5 transition-all ${
+                            isExpanded
+                              ? "bg-blue-600 text-white border-blue-600"
+                              : "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
+                          }`}
+                        >
+                          <i className="fa-solid fa-sitemap"></i>
+                          <span>Sub-Menu Order ({subs.length})</span>
+                          <i
+                            className={`fa-solid fa-chevron-down text-[10px] transition-transform ${
+                              isExpanded ? "rotate-180" : ""
+                            }`}
+                          ></i>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => moveServiceInOrder(idx, -1)}
+                        disabled={idx === 0}
+                        className="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35 transition-all"
+                        title="Move Service Up"
+                      >
+                        <i className="fa-solid fa-arrow-up"></i>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveServiceInOrder(idx, 1)}
+                        disabled={idx === orderedServices.length - 1}
+                        className="w-8 h-8 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35 transition-all"
+                        title="Move Service Down"
+                      >
+                        <i className="fa-solid fa-arrow-down"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  {isExpanded && subs.length > 0 && (
+                    <div className="p-4 border-t border-slate-200 bg-slate-50/90 space-y-2">
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        Sub-Menu &amp; Inside Page Order for {srv.name}
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        {subs.map((sub, sIdx) => (
+                          <div
+                            key={sub.id || sIdx}
+                            className="flex items-center justify-between gap-2 p-2.5 bg-white border border-slate-200 rounded-xl shadow-2xs"
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <span className="w-6 h-6 rounded-lg bg-blue-50 text-blue-700 font-black flex items-center justify-center text-[11px] shrink-0">
+                                {sIdx + 1}
+                              </span>
+                              <i
+                                className={`${
+                                  sub.iconClass || "fa-solid fa-wand-magic-sparkles"
+                                } text-slate-400 text-xs shrink-0`}
+                              ></i>
+                              <span className="font-bold text-slate-800 truncate">
+                                {sub.name}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => moveSubServiceInOrder(srv.id, sIdx, -1)}
+                                disabled={sIdx === 0}
+                                className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35"
+                                title="Move Earlier"
+                              >
+                                <i className="fa-solid fa-arrow-up text-[10px]"></i>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => moveSubServiceInOrder(srv.id, sIdx, 1)}
+                                disabled={sIdx === subs.length - 1}
+                                className="w-7 h-7 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35"
+                                title="Move Later"
+                              >
+                                <i className="fa-solid fa-arrow-down text-[10px]"></i>
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3 flex-wrap">
+            <span className="text-slate-500">
+              Updates apply immediately to the Navbar Services menu, Sub-menu, /services hub, and individual service pages.
+            </span>
+            <button
+              type="button"
+              onClick={handleSaveOrder}
+              disabled={saving}
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+            >
+              <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
+              <span>{saving ? "Saving Order..." : "Save Menu & Page Order"}</span>
+            </button>
+          </div>
+        </div>
+      ) : editorMode === "hub_page" ? (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-8 text-xs">
           {/* Hub Hero */}
           <div className="space-y-4">
@@ -804,6 +1112,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
           {filteredServices.map((service) => {
             const isSelected = service.id === (serviceForm?.id || selectedServiceId);
+            const globalIdx = services.findIndex((s) => s.id === service.id);
             return (
               <button
                 key={service.id}
@@ -818,6 +1127,9 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                     : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200"
                 }`}
               >
+                <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}`}>
+                  #{globalIdx >= 0 ? globalIdx + 1 : 1}
+                </span>
                 <i className={`${service.iconClass || "fa-solid fa-wand-magic-sparkles"} ${isSelected ? "text-[#ff5b0a]" : "text-slate-400"} text-xs`}></i>
                 <span>{service.name}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-200/70 text-slate-600"}`}>
@@ -1134,7 +1446,35 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 <div key={sub.id || idx} className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm">
                   <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
                     <span className="font-extrabold text-slate-900 truncate pr-2">#{idx + 1} {sub.name}</span>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => {
+                          const updated = [...serviceForm.subServices];
+                          const [moved] = updated.splice(idx, 1);
+                          updated.splice(idx - 1, 0, moved);
+                          setServiceForm({ ...serviceForm, subServices: updated });
+                        }}
+                        className="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35 transition-colors"
+                        title="Move Earlier"
+                      >
+                        <i className="fa-solid fa-arrow-up text-[10px]"></i>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === (serviceForm.subServices?.length || 0) - 1}
+                        onClick={() => {
+                          const updated = [...serviceForm.subServices];
+                          const [moved] = updated.splice(idx, 1);
+                          updated.splice(idx + 1, 0, moved);
+                          setServiceForm({ ...serviceForm, subServices: updated });
+                        }}
+                        className="w-7 h-7 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 flex items-center justify-center disabled:opacity-35 transition-colors"
+                        title="Move Later"
+                      >
+                        <i className="fa-solid fa-arrow-down text-[10px]"></i>
+                      </button>
                       {sub.link && (
                         <Link
                           href={sub.link.replace(/\.php$/, "")}

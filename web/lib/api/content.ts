@@ -11,7 +11,7 @@ import {
   AuditLogListResponse,
 } from "@/types/content";
 
-export function notifyCmsUpdate(type: "services" | "pages" | "settings") {
+export function notifyCmsUpdate(type: "services" | "pages" | "settings" | "gallery") {
   if (typeof window !== "undefined") {
     try {
       window.dispatchEvent(new CustomEvent("lirisha_cms_update", { detail: { type } }));
@@ -50,6 +50,14 @@ export async function deleteService(id: string): Promise<{ id: string }> {
   const res = await apiClient.delete<{ id: string }>(ENDPOINTS.SERVICES.BY_SLUG(id));
   notifyCmsUpdate("services");
   return res;
+}
+
+export async function reorderServices(
+  items: { id: string; displayOrder: number }[]
+): Promise<ServiceCategory[]> {
+  const updated = await apiClient.put<ServiceCategory[]>(ENDPOINTS.SERVICES.REORDER, { items });
+  notifyCmsUpdate("services");
+  return Array.isArray(updated) ? updated : [];
 }
 
 /**
@@ -117,11 +125,23 @@ export async function getGalleryTabs(): Promise<GalleryTab[]> {
 }
 
 export async function saveGalleryTab(tab: GalleryTab): Promise<GalleryTab> {
-  return await apiClient.put<GalleryTab>(ENDPOINTS.GALLERY.BY_ID(tab.id), tab);
+  const saved = await apiClient.put<GalleryTab>(ENDPOINTS.GALLERY.BY_ID(tab.id), tab);
+  notifyCmsUpdate("gallery");
+  return saved;
 }
 
 export async function deleteGalleryTab(id: string): Promise<{ id: string }> {
-  return await apiClient.delete<{ id: string }>(ENDPOINTS.GALLERY.BY_ID(id));
+  const res = await apiClient.delete<{ id: string }>(ENDPOINTS.GALLERY.BY_ID(id));
+  notifyCmsUpdate("gallery");
+  return res;
+}
+
+export async function reorderGalleryTabs(
+  items: { id: string; displayOrder: number }[]
+): Promise<GalleryTab[]> {
+  const updated = await apiClient.put<GalleryTab[]>(ENDPOINTS.GALLERY.REORDER, { items });
+  notifyCmsUpdate("gallery");
+  return Array.isArray(updated) ? updated : [];
 }
 
 /**
