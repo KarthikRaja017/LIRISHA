@@ -4,8 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { getServices } from "@/lib/api/content";
-import { FALLBACK_SERVICES } from "@/lib/api/fallbackServices";
+import { getPageContent } from "@/lib/api/content";
 
 export interface ServiceCardItem {
   id?: string | number;
@@ -28,96 +27,19 @@ interface ServicesScrollProps {
   initialData?: ServicesScrollData;
 }
 
-const defaultCards: ServiceCardItem[] = [
-  {
-    id: "real-estate",
-    title: "Real Estate Image Editing",
-    link: "/real-estate",
-    image: "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg",
-    alt: "Real Estate Image Editing Services",
-    tagline: "High-impact MLS HDR bracket blending, twilight & virtual staging",
-    iconClass: "fa-solid fa-house-chimney",
-    subServices: [
-      "Image Enhancement",
-      "HDR Blending",
-      "Aerial Editing",
-      "360 Panorama & Tours",
-      "Day to Dusk Conversion",
-      "Floor Plans (2D, 3D, Site Plan)",
-    ],
-  },
-  {
-    id: "ecommerce",
-    title: "E-Commerce Product Image Editing",
-    link: "/ecommerce",
-    image: "/images/homepage/banner-3.webp",
-    alt: "E-Commerce Product Image Editing Services",
-    tagline: "Amazon & Shopify compliant pure white backgrounds, shadows & defect cleanup",
-    iconClass: "fa-solid fa-cart-shopping",
-    subServices: [
-      "Pure White Background (#FFFFFF)",
-      "Product Shadow & Reflection Creation",
-      "Product Defect & Scratch Cleanup",
-      "Apparel & Ghost Mannequin Editing",
-    ],
-  },
-  {
-    id: "image-clipping",
-    title: "Image Clipping Services",
-    link: "/image-clipping",
-    image: "/Portfolio/CLipping/1_2.jpg",
-    alt: "Image Clipping Services",
-    tagline: "Handcrafted Photoshop pen tool clipping paths & background removal",
-    iconClass: "fa-solid fa-scissors",
-    subServices: [
-      "Background Removal Services",
-      "Handcrafted Vector Paths",
-      "Hair Masking & Alpha Channel",
-      "Pure White #FFFFFF Amazon Backgrounds",
-    ],
-  },
-  {
-    id: "portrait",
-    title: "Portrait Editing Services",
-    link: "/portrait",
-    image: "/Portfolio/Portrait Editing/1a.jpg",
-    alt: "Portrait Editing Services",
-    tagline: "Magazine-grade skin retouching that preserves authentic pore texture",
-    iconClass: "fa-solid fa-user-check",
-    subServices: [
-      "Skin Retouching & Frequency Separation",
-      "High-End Beauty Retouching",
-      "Corporate Headshot Grooming",
-      "Blemish, Teeth & Eye Sparkle",
-    ],
-  },
-  {
-    id: "wedding",
-    title: "Wedding Photo Post Processing",
-    link: "/wedding-photo-post-processing",
-    image: "/Portfolio/Portrait Editing/DSC_5619_1.jpg",
-    alt: "Wedding Photo Post Processing",
-    tagline: "High-volume RAW culling, custom Lightroom presets & hero retouching",
-    iconClass: "fa-solid fa-camera-retro",
-    subServices: [
-      "High-Volume RAW Culling",
-      "Custom Lightroom Preset Calibration",
-      "Ceremony & Reception Tone Balance",
-      "Hero Bride & Groom Retouching",
-    ],
-  },
-];
-
 export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const [cards, setCards] = useState<ServiceCardItem[]>(() => {
-    if (initialData?.items && initialData.items.length > 0) {
-      return initialData.items;
-    }
-    return defaultCards;
+    return initialData?.items && Array.isArray(initialData.items) ? initialData.items : [];
   });
+  const [heading1, setHeading1] = useState<string>(
+    initialData?.headingLine1 || "Our Professional"
+  );
+  const [heading2, setHeading2] = useState<string>(
+    initialData?.headingLine2 || "Image Editing Services"
+  );
 
   // Mobile / Tablet interactive state
   const [activeMobileIdx, setActiveMobileIdx] = useState(0);
@@ -127,135 +49,43 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
   const touchStartX = useRef<number | null>(null);
   const touchEndX = useRef<number | null>(null);
 
-  const syncCards = (liveServices: any[]) => {
-    if (!liveServices || liveServices.length === 0) return;
-
-    const defaultImgs = [
-      "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg",
-      "/images/homepage/ecommerce-image-editing.webp",
-      "/Portfolio/CLipping/1_2.jpg",
-      "/Portfolio/Portrait Editing/1a.jpg",
-      "/Portfolio/Portrait Editing/DSC_5619_1.jpg",
-    ];
-
-    const initialItems = initialData?.items || [];
-    const matchedServiceIds = new Set<string>();
-    const mergedCards: ServiceCardItem[] = [];
-
-    // 1. Process initialData items
-    initialItems.forEach((item, idx) => {
-      const cleanLink = (item.link || "").replace(/^\/+|\/+$/g, "");
-      const match = liveServices.find(
-        (s) =>
-          s.id === item.id ||
-          s.slug === cleanLink ||
-          s.id === cleanLink ||
-          s.name.toLowerCase() === (item.title || "").toLowerCase()
-      );
-
-      // Skip legacy dummy cards that don't match any active live service
-      if (!match && !String(item.id).startsWith("service-")) {
-        return;
-      }
-
-      if (match) {
-        matchedServiceIds.add(match.id);
-        matchedServiceIds.add(match.slug);
-      }
-
-      mergedCards.push({
-        id: item.id || match?.id || `card-${idx}`,
-        title: item.title || match?.name || "Image Editing Service",
-        link: item.link || (match ? `/${match.slug}` : "/services"),
-        image: item.image || match?.heroImage || defaultImgs[idx % defaultImgs.length],
-        alt: item.alt || item.title || match?.name || "Image Editing",
-        tagline: item.tagline || match?.tagline || match?.shortDesc || "",
-        iconClass: item.iconClass || match?.iconClass || "fa-solid fa-wand-magic-sparkles",
-        subServices:
-          item.subServices && item.subServices.length > 0
-            ? item.subServices
-            : match?.subServices?.map((sub: any) =>
-                typeof sub === "string" ? sub : sub.name
-              ) || ["Professional Quality", "12-24h Delivery"],
-      });
-    });
-
-    // 2. Add any live services (including newly added services) not yet in initialItems
-    liveServices.forEach((s, idx) => {
-      if (!matchedServiceIds.has(s.id) && !matchedServiceIds.has(s.slug)) {
-        let img = s.heroImage || s.afterSrc || s.beforeSrc;
-        if (!img || img.includes("placeholder") || img.includes("banner-bg")) {
-          img = defaultImgs[idx % defaultImgs.length];
-        }
-
-        const targetLink =
-          s.id === "wedding" || s.slug === "wedding-photo-post-processing"
-            ? "/wedding-photo-post-processing"
-            : s.slug?.startsWith("/")
-            ? s.slug
-            : `/${s.slug || s.id}`;
-
-        const subs = Array.isArray(s.subServices)
-          ? s.subServices
-              .map((sub: any) =>
-                typeof sub === "string" ? sub : sub.name || sub.title
-              )
-              .filter(Boolean)
-          : [];
-
-        mergedCards.push({
-          id: s.id,
-          title: s.name,
-          link: targetLink,
-          image: img,
-          alt: s.name,
-          tagline: s.tagline || s.shortDesc || "",
-          iconClass: s.iconClass || "fa-solid fa-wand-magic-sparkles",
-          subServices:
-            subs.length > 0
-              ? subs.slice(0, 6)
-              : ["100% Handcrafted", "12-24h Delivery", "Dedicated Artists"],
-        });
-      }
-    });
-
-    if (mergedCards.length > 0) {
-      setCards(mergedCards);
-    }
-  };
-
-  // Dynamic fetch to synchronize with live database services and newly added ones
+  // Synchronize strictly from backend home page services_showcase data
   useEffect(() => {
     let isMounted = true;
-    const fetchAndSync = () => {
-      getServices()
-        .then((data) => {
-          if (!isMounted || !data || data.length === 0) return;
-          syncCards(data);
+    const syncFromBackend = () => {
+      getPageContent("home")
+        .then((pageData) => {
+          if (!isMounted || !pageData) return;
+          const showcase = pageData.sections?.find(
+            (s: any) => s.type === "services_showcase"
+          );
+          if (showcase) {
+            if (Array.isArray(showcase.items)) {
+              setCards(showcase.items);
+            }
+            if (showcase.headingLine1) setHeading1(showcase.headingLine1);
+            if (showcase.headingLine2) setHeading2(showcase.headingLine2);
+          }
         })
         .catch(() => {});
     };
 
-    fetchAndSync();
+    if (!initialData?.items) {
+      syncFromBackend();
+    }
 
     const handleCmsUpdate = (e: any) => {
-      if (!e.detail || e.detail.type === "services" || e.detail.type === "pages") {
-        fetchAndSync();
+      if (!e.detail || e.detail.type === "pages" || e.detail.scope === "pages") {
+        syncFromBackend();
       }
     };
 
     window.addEventListener("lirisha_cms_update", handleCmsUpdate);
-    window.addEventListener("storage", fetchAndSync);
-
     return () => {
       isMounted = false;
       window.removeEventListener("lirisha_cms_update", handleCmsUpdate);
-      window.removeEventListener("storage", fetchAndSync);
     };
   }, [initialData]);
-
-  const heading1 = initialData?.headingLine1 || "Our Professional";
-  const heading2 = initialData?.headingLine2 || "Image Editing Services";
 
   // Group cards into pairs of 2 for desktop GSAP overlapping deck
   const cardPairs: ServiceCardItem[][] = [];
@@ -349,6 +179,8 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
     touchStartX.current = null;
     touchEndX.current = null;
   };
+
+  if (cards.length === 0) return null;
 
   const activeCard = cards[activeMobileIdx] || cards[0];
 
@@ -559,9 +391,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
                 <div className="space-y-6">
                   {cards.map((card, idx) => {
                     const cleanLink = card.link ? card.link.replace(/\.php$/, "") : "/services";
-                    const defaultCardImg =
-                      defaultCards[idx % defaultCards.length]?.image ||
-                      "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
+                    const defaultCardImg = "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
 
                     return (
                       <div
@@ -646,9 +476,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
                     <div className="grid grid-cols-2 gap-6 items-stretch justify-center max-w-5xl mx-auto w-full px-2">
                       {pair.map((card, cIdx) => {
                         const cleanLink = card.link ? card.link.replace(/\.php$/, "") : "/services";
-                        const defaultCardImg =
-                          defaultCards[(pIdx * 2 + cIdx) % defaultCards.length]?.image ||
-                          "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
+                        const defaultCardImg = "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
 
                         return (
                           <div key={cIdx} className="flex h-full">

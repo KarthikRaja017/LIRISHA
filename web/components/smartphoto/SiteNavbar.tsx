@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { useSettings } from '@/context/SettingsContext';
 import { ServiceCategory } from '@/types/content';
 import { getServices } from '@/lib/api/content';
-import { FALLBACK_SERVICES } from '@/lib/api/fallbackServices';
 
 export const SiteNavbar: React.FC = () => {
   const { getSettingValue } = useSettings();
@@ -14,12 +13,9 @@ export const SiteNavbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'services' | null>(null);
-  const [activeServiceTab, setActiveServiceTab] = useState<string>('real-estate');
-  const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(
-    'real-estate',
-  );
-  const [services, setServices] =
-    useState<ServiceCategory[]>(FALLBACK_SERVICES);
+  const [activeServiceTab, setActiveServiceTab] = useState<string>('');
+  const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
+  const [services, setServices] = useState<ServiceCategory[]>([]);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const rawLogo = getSettingValue('site_logo', '');
@@ -42,14 +38,21 @@ export const SiteNavbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Fetch dynamic CMS services and synchronize in real-time
+  // Fetch dynamic CMS services directly from backend database
   useEffect(() => {
     let isMounted = true;
     const fetchServices = () => {
       getServices()
         .then((data) => {
-          if (isMounted && data && Array.isArray(data) && data.length > 0) {
+          if (isMounted && Array.isArray(data)) {
             setServices(data);
+            if (data.length > 0) {
+              setActiveServiceTab((prev) =>
+                prev && data.some((s) => s.id === prev || s.slug === prev)
+                  ? prev
+                  : data[0].id
+              );
+            }
           }
         })
         .catch(() => {});
@@ -77,7 +80,7 @@ export const SiteNavbar: React.FC = () => {
   useEffect(() => {
     setIsOpen(false);
     setActiveDropdown(null);
-    setMobileExpandedCat('real-estate');
+    setMobileExpandedCat(null);
   }, [pathname]);
 
   const handleMouseEnter = (name: 'services') => {
@@ -284,455 +287,28 @@ export const SiteNavbar: React.FC = () => {
                         })}
                       </div>
 
-                      {/* Right Detail Pane: Dynamic Based on Active Tab */}
+                      {/* Right Detail Pane: Strictly driven by backend ServiceCategory */}
                       <div className="col-span-8 pl-1">
-                        {/* 1. REAL ESTATE VIEW */}
-                        {activeServiceTab === 'real-estate' && (
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                                  Real Estate Services
-                                </span>
-                                <span className="text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
-                                  All 12 Services + Floor Plans
-                                </span>
-                              </div>
-                              <Link
-                                href="/real-estate"
-                                className="text-xs font-semibold text-blue-600 hover:underline">
-                                View Real Estate Hub &rarr;
-                              </Link>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-x-3 gap-y-1">
-                              <Link
-                                href="/real-estate/image-enhancement"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  Image Enhancement
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/hdr-blending"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  HDR Blending
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/aerial-editing"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  Aerial Editing
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/360-panorama"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  360 Panorama
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/360-image-enhancement"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  360 Image Enhancement
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/digital-declutter-item-removal"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  Digital Declutter / Item Removal
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/day-to-dusk-conversion"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-amber-600 truncate">
-                                  Day to Dusk Conversion (Virtual Twilight)
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/sky-replacement-services"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-blue-600 truncate">
-                                  Sky Replacement Services
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/virtual-staging-and-renovation"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-indigo-600 truncate">
-                                  Virtual Staging and Renovation
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/360-virtual-tours"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors">
-                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-indigo-600 truncate">
-                                  360 Virtual Tours
-                                </span>
-                              </Link>
-                              <Link
-                                href="/real-estate/real-estate-video-editing"
-                                className="group/item flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 transition-colors col-span-2">
-                                <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-                                <span className="text-xs font-medium text-slate-800 group-hover/item:text-rose-600 truncate">
-                                  Real Estate Video Editing
-                                </span>
-                              </Link>
-                            </div>
-
-                            {/* Sub-group: Floor Plans with Sub-services */}
-                            <div className="mt-2 pt-2.5 border-t border-slate-100 bg-gradient-to-r from-blue-50/60 to-slate-50 p-2.5 rounded-xl border border-blue-100/70">
-                              <div className="flex items-center justify-between mb-1.5">
-                                <Link
-                                  href="/real-estate/floor-plans"
-                                  className="text-xs font-bold text-slate-900 hover:text-blue-600 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-ruler-combined text-blue-600 text-[11px]" />
-                                  <span>Floor Plans (with sub-services):</span>
-                                </Link>
-                                <span className="text-[10px] text-blue-600 font-semibold">
-                                  CAD &amp; 3D Drafting
-                                </span>
-                              </div>
-                              <div className="grid grid-cols-3 gap-2">
-                                <Link
-                                  href="/real-estate/floor-plans/2d-floor-plan"
-                                  className="text-[11.5px] font-medium text-slate-700 hover:text-blue-600 bg-white px-2 py-1 rounded-md border border-slate-200/80 shadow-2xs hover:border-blue-300">
-                                  • 2D Floor Plan
-                                </Link>
-                                <Link
-                                  href="/real-estate/floor-plans/3d-floor-plan"
-                                  className="text-[11.5px] font-medium text-slate-700 hover:text-blue-600 bg-white px-2 py-1 rounded-md border border-slate-200/80 shadow-2xs hover:border-blue-300">
-                                  • 3D Floor Plan
-                                </Link>
-                                <Link
-                                  href="/real-estate/floor-plans/site-plan"
-                                  className="text-[11.5px] font-medium text-slate-700 hover:text-blue-600 bg-white px-2 py-1 rounded-md border border-slate-200/80 shadow-2xs hover:border-blue-300">
-                                  • Site Plan
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 2. E-COMMERCE PHOTO EDITING VIEW */}
-                        {activeServiceTab === 'ecommerce' && (
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                                  E-Commerce Product Photo Editing
-                                </span>
-                                <span className="text-[10px] font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">
-                                  Amazon &amp; Shopify Ready
-                                </span>
-                              </div>
-                              <Link
-                                href="/ecommerce"
-                                onClick={() => setActiveDropdown(null)}
-                                className="text-xs font-semibold text-blue-600 hover:underline">
-                                View E-Commerce Hub &rarr;
-                              </Link>
-                            </div>
-
-                            <div className="grid grid-cols-1 gap-2">
-                              <Link
-                                href="/ecommerce/pure-white-background"
-                                onClick={() => setActiveDropdown(null)}
-                                className="group flex items-start gap-3 p-3 rounded-xl bg-blue-50/50 hover:bg-blue-50 border border-blue-100 transition-all">
-                                <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
-                                  <i className="fa-solid fa-eraser" />
-                                </div>
-                                <div>
-                                  <div className="text-[13.5px] font-bold text-slate-900 group-hover:text-blue-600">
-                                    Pure White Background (#FFFFFF)
-                                  </div>
-                                  <div className="text-xs text-slate-600 mt-0.5 leading-snug">
-                                    Amazon 85% frame rule compliance, halo elimination, and multi-format WebP/JPG/PNG exports.
-                                  </div>
-                                </div>
-                              </Link>
-
-                              <div className="grid grid-cols-2 gap-2">
-                                <Link
-                                  href="/ecommerce/shadow-reflection-creation"
-                                  onClick={() => setActiveDropdown(null)}
-                                  className="group flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
-                                  <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
-                                    <i className="fa-solid fa-circle-half-stroke" />
-                                  </div>
-                                  <div>
-                                    <div className="text-[12.5px] font-bold text-slate-800 group-hover:text-blue-600">
-                                      Shadow &amp; Reflection
-                                    </div>
-                                    <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                                      Cast, drop &amp; mirror reflections.
-                                    </div>
-                                  </div>
-                                </Link>
-
-                                <Link
-                                  href="/ecommerce/product-defect-cleanup"
-                                  onClick={() => setActiveDropdown(null)}
-                                  className="group flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
-                                  <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
-                                    <i className="fa-solid fa-wand-magic-sparkles" />
-                                  </div>
-                                  <div>
-                                    <div className="text-[12.5px] font-bold text-slate-800 group-hover:text-blue-600">
-                                      Defect &amp; Scratch Cleanup
-                                    </div>
-                                    <div className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-                                      Lint, dust &amp; polish retouching.
-                                    </div>
-                                  </div>
-                                </Link>
-                              </div>
-
-                              <Link
-                                href="/ecommerce/ghost-mannequin-editing"
-                                onClick={() => setActiveDropdown(null)}
-                                className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
-                                <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-sm shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
-                                  <i className="fa-solid fa-shirt" />
-                                </div>
-                                <div>
-                                  <div className="text-[13px] font-bold text-slate-800 group-hover:text-blue-600">
-                                    Apparel &amp; Ghost Mannequin Editing
-                                  </div>
-                                  <div className="text-xs text-slate-500 mt-0.5 leading-snug">
-                                    Invisible 3D hollow mannequin stitching with symmetrical hem alignment.
-                                  </div>
-                                </div>
-                              </Link>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 2. IMAGE CLIPPING VIEW */}
-                        {activeServiceTab === 'image-clipping' && (
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                                Image Clipping Services (Dropdown)
-                              </span>
-                              <Link
-                                href="/image-clipping"
-                                className="text-xs font-semibold text-blue-600 hover:underline">
-                                View Clipping Hub &rarr;
-                              </Link>
-                            </div>
-
-                            <div className="space-y-2">
-                              {/* Dedicated requested item: Background Removal Services */}
-                              <Link
-                                href="/image-clipping/background-removal-services"
-                                className="group flex items-start gap-3 p-3 rounded-xl bg-blue-50/50 hover:bg-blue-50 border border-blue-100 transition-all">
-                                <div className="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm shrink-0 shadow-xs">
-                                  <i className="fa-solid fa-eraser" />
-                                </div>
-                                <div>
-                                  <div className="text-[13.5px] font-bold text-slate-900 group-hover:text-blue-600">
-                                    Background Removal Services
-                                  </div>
-                                  <div className="text-xs text-slate-600 mt-0.5 leading-snug">
-                                    Handcrafted pen tool clipping paths, pure
-                                    white #FFFFFF Amazon backgrounds, and soft
-                                    commercial drop shadow creation.
-                                  </div>
-                                </div>
-                              </Link>
-
-                              <Link
-                                href="/image-clipping/clipping-path-services"
-                                className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
-                                <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-sm shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
-                                  <i className="fa-solid fa-bezier-curve" />
-                                </div>
-                                <div>
-                                  <div className="text-[13px] font-bold text-slate-800 group-hover:text-blue-600">
-                                    Handcrafted Vector Clipping Paths
-                                  </div>
-                                  <div className="text-xs text-slate-500 mt-0.5 leading-snug">
-                                    Sub-pixel vector pen paths embedded directly
-                                    into PSD layers for print and packaging.
-                                  </div>
-                                </div>
-                              </Link>
-
-                              <Link
-                                href="/image-clipping/hair-masking"
-                                className="group flex items-start gap-3 p-3 rounded-xl hover:bg-slate-50 border border-slate-100 transition-all">
-                                <div className="w-9 h-9 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-sm shrink-0 group-hover:bg-blue-50 group-hover:text-blue-600">
-                                  <i className="fa-solid fa-mask" />
-                                </div>
-                                <div>
-                                  <div className="text-[13px] font-bold text-slate-800 group-hover:text-blue-600">
-                                    Hair Masking &amp; Alpha Channels
-                                  </div>
-                                  <div className="text-xs text-slate-500 mt-0.5 leading-snug">
-                                    Complex isolation for fine flyaway hair,
-                                    fur, transparent glass, and intricate edges.
-                                  </div>
-                                </div>
-                              </Link>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 3. PORTRAIT EDITING VIEW */}
-                        {activeServiceTab === 'portrait' && (
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                                Portrait Editing Services (Dedicated Menu &amp;
-                                Page)
-                              </span>
-                              <Link
-                                href="/portrait"
-                                className="text-xs font-semibold text-blue-600 hover:underline">
-                                Go to Portrait Page &rarr;
-                              </Link>
-                            </div>
-
-                            <div className="p-4 rounded-xl bg-gradient-to-br from-blue-50/80 to-slate-50 border border-blue-100 space-y-3">
-                              <div className="flex items-start gap-3.5">
-                                <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
-                                  <i className="fa-solid fa-user-check" />
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-bold text-slate-900">
-                                    Natural, Magazine-Grade Portrait Retouching
-                                  </h4>
-                                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                                    Preserves 100% authentic skin pore texture
-                                    using advanced Frequency Separation and
-                                    micro Dodge &amp; Burn. Never plastic or
-                                    over-processed.
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-blue-100/80">
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-blue-600 text-[10px]" />
-                                  <span>Frequency Separation</span>
-                                </div>
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-blue-600 text-[10px]" />
-                                  <span>Corporate Headshot Grooming</span>
-                                </div>
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-blue-600 text-[10px]" />
-                                  <span>Teeth &amp; Eye Sparkle</span>
-                                </div>
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-blue-600 text-[10px]" />
-                                  <span>Stray Hair &amp; Lint Cleanup</span>
-                                </div>
-                              </div>
-
-                              <div className="pt-2">
-                                <Link
-                                  href="/portrait"
-                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs">
-                                  <span>Open Dedicated Portrait Page</span>
-                                  <i className="fa-solid fa-arrow-right text-[10px]" />
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 4. WEDDING PHOTO POST PROCESSING VIEW */}
-                        {activeServiceTab === 'wedding' && (
-                          <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                              <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
-                                Wedding Photo Post Processing (Dedicated Menu
-                                &amp; Page)
-                              </span>
-                              <Link
-                                href="/wedding-photo-post-processing"
-                                className="text-xs font-semibold text-blue-600 hover:underline">
-                                Go to Wedding Page &rarr;
-                              </Link>
-                            </div>
-
-                            <div className="p-4 rounded-xl bg-gradient-to-br from-indigo-50/80 to-slate-50 border border-indigo-100 space-y-3">
-                              <div className="flex items-start gap-3.5">
-                                <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
-                                  <i className="fa-solid fa-camera-retro" />
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-bold text-slate-900">
-                                    High-Volume Wedding RAW Culling &amp; Color
-                                    Grading
-                                  </h4>
-                                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                                    Dedicated backend post-production studio for
-                                    wedding photographers. We calibrate to your
-                                    exact Lightroom presets, balance erratic
-                                    lighting, and deliver ready-to-print albums.
-                                  </p>
-                                </div>
-                              </div>
-
-                              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-indigo-100/80">
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-indigo-600 text-[10px]" />
-                                  <span>Lightroom Preset Calibration</span>
-                                </div>
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-indigo-600 text-[10px]" />
-                                  <span>Smart 3,000+ RAW Culling</span>
-                                </div>
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-indigo-600 text-[10px]" />
-                                  <span>Church &amp; Sunset Tone Harmonization</span>
-                                </div>
-                                <div className="text-xs text-slate-700 flex items-center gap-1.5">
-                                  <i className="fa-solid fa-check text-indigo-600 text-[10px]" />
-                                  <span>Hero Bride &amp; Groom Retouching</span>
-                                </div>
-                              </div>
-
-                              <div className="pt-2">
-                                <Link
-                                  href="/wedding-photo-post-processing"
-                                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-all shadow-xs">
-                                  <span>Open Dedicated Wedding Page</span>
-                                  <i className="fa-solid fa-arrow-right text-[10px]" />
-                                </Link>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-
-                        {/* 5. Dynamic View for All Other / Newly Added Services */}
-                        {!['real-estate', 'ecommerce', 'image-clipping', 'portrait', 'wedding'].includes(activeServiceTab) && (() => {
+                        {(() => {
                           const selectedSrv =
-                            services.find((s) => s.id === activeServiceTab || s.slug === activeServiceTab) ||
-                            services[0];
-                          if (!selectedSrv) return null;
+                            services.find(
+                              (s) =>
+                                s.id === activeServiceTab ||
+                                s.slug === activeServiceTab
+                            ) || services[0];
+                          if (!selectedSrv) {
+                            return (
+                              <div className="p-6 text-xs text-slate-400">
+                                Loading services from database...
+                              </div>
+                            );
+                          }
 
                           const targetLink =
-                            selectedSrv.slug?.startsWith('/')
+                            selectedSrv.id === 'wedding' ||
+                            selectedSrv.slug === 'wedding-photo-post-processing'
+                              ? '/wedding-photo-post-processing'
+                              : selectedSrv.slug?.startsWith('/')
                               ? selectedSrv.slug
                               : `/${selectedSrv.slug || selectedSrv.id}`;
                           const subList = selectedSrv.subServices || [];
@@ -744,15 +320,17 @@ export const SiteNavbar: React.FC = () => {
                                   <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
                                     {selectedSrv.name}
                                   </span>
-                                  <span className="text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
-                                    {selectedSrv.turnaroundTime || '12-24h Rush Delivery'}
-                                  </span>
+                                  {selectedSrv.turnaroundTime && (
+                                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                                      {selectedSrv.turnaroundTime}
+                                    </span>
+                                  )}
                                 </div>
                                 <Link
                                   href={targetLink}
                                   onClick={() => setActiveDropdown(null)}
                                   className="text-xs font-semibold text-blue-600 hover:underline">
-                                  View Live Screen &rarr;
+                                  View {selectedSrv.name} &rarr;
                                 </Link>
                               </div>
 
@@ -770,34 +348,35 @@ export const SiteNavbar: React.FC = () => {
                                     <h4 className="text-sm font-bold text-slate-900">
                                       {selectedSrv.tagline || selectedSrv.name}
                                     </h4>
-                                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                                      {selectedSrv.shortDesc ||
-                                        selectedSrv.fullDesc ||
-                                        'High-precision professional post-production and digital image retouching.'}
-                                    </p>
+                                    {(selectedSrv.shortDesc || selectedSrv.fullDesc) && (
+                                      <p className="text-xs text-slate-600 mt-1 leading-relaxed line-clamp-2">
+                                        {selectedSrv.shortDesc || selectedSrv.fullDesc}
+                                      </p>
+                                    )}
                                   </div>
                                 </div>
 
                                 {subList.length > 0 && (
-                                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-blue-100/80">
-                                    {subList.slice(0, 6).map((sub: any, sIdx: number) => {
+                                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-blue-100/80 max-h-[220px] overflow-y-auto">
+                                    {subList.map((sub: any, sIdx: number) => {
                                       const subTitle =
                                         typeof sub === 'string'
                                           ? sub
                                           : sub.name || sub.title;
-                                      const subSlug =
-                                        typeof sub === 'string' ? '' : sub.slug;
-                                      const subUrl = subSlug
-                                        ? `/${selectedSrv.slug}/${subSlug}`
-                                        : targetLink;
+                                      const rawSubLink =
+                                        typeof sub === 'object' && sub.link
+                                          ? sub.link.replace(/\.php$/, '')
+                                          : typeof sub === 'object' && (sub.slug || sub.id)
+                                          ? `${targetLink}/${sub.slug || sub.id}`
+                                          : targetLink;
                                       return (
                                         <Link
                                           key={sIdx}
-                                          href={subUrl}
+                                          href={rawSubLink}
                                           onClick={() => setActiveDropdown(null)}
-                                          className="text-xs text-slate-700 hover:text-blue-600 flex items-center gap-1.5 truncate">
-                                          <i className="fa-solid fa-check text-blue-600 text-[10px] shrink-0" />
-                                          <span className="truncate">{subTitle}</span>
+                                          className="text-xs text-slate-700 hover:text-blue-600 flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-white/80 truncate transition-colors">
+                                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
+                                          <span className="truncate font-medium">{subTitle}</span>
                                         </Link>
                                       );
                                     })}
@@ -824,9 +403,7 @@ export const SiteNavbar: React.FC = () => {
                                     href={targetLink}
                                     onClick={() => setActiveDropdown(null)}
                                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs">
-                                    <span>
-                                      Open Dedicated {selectedSrv.name} Screen
-                                    </span>
+                                    <span>Open {selectedSrv.name}</span>
                                     <i className="fa-solid fa-arrow-right text-[10px]" />
                                   </Link>
                                 </div>
@@ -947,255 +524,75 @@ export const SiteNavbar: React.FC = () => {
                 </Link>
               </div>
 
-              {/* 1. Real Estate Image Editing Accordion */}
-              <div>
-                <div className="flex items-center justify-between px-3 py-2 rounded-xl font-bold text-slate-900 hover:bg-slate-50">
-                  <Link
-                    href="/real-estate"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-2 text-slate-900 flex-1 min-w-0">
-                    <i className="fa-solid fa-house-chimney text-blue-600 text-sm shrink-0" />
-                    <span className="truncate">Real Estate Image Editing</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileExpandedCat(
-                        mobileExpandedCat === 'real-estate' ? null : 'real-estate'
-                      )
-                    }
-                    className="p-1 text-slate-400 hover:text-slate-600 shrink-0">
-                    <i
-                      className={`fa-solid fa-chevron-down text-xs transition-transform ${
-                        mobileExpandedCat === 'real-estate' ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                </div>
+              {/* Backend Services Mobile Accordions */}
+              {services.map((srv) => {
+                const targetLink =
+                  srv.id === 'wedding' || srv.slug === 'wedding-photo-post-processing'
+                    ? '/wedding-photo-post-processing'
+                    : srv.slug?.startsWith('/')
+                    ? srv.slug
+                    : `/${srv.slug || srv.id}`;
+                const subList = srv.subServices || [];
+                const isExpanded = mobileExpandedCat === srv.id;
 
-                {mobileExpandedCat === 'real-estate' && (
-                  <div className="pl-6 py-1 space-y-1 bg-slate-50/70 rounded-xl my-1 border-l-2 border-blue-200">
-                    <Link
-                      href="/real-estate/image-enhancement"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Image Enhancement
-                    </Link>
-                    <Link
-                      href="/real-estate/hdr-blending"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      HDR Blending
-                    </Link>
-                    <Link
-                      href="/real-estate/aerial-editing"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Aerial Editing
-                    </Link>
-                    <Link
-                      href="/real-estate/360-panorama"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      360 Panorama
-                    </Link>
-                    <Link
-                      href="/real-estate/360-image-enhancement"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      360 Image Enhancement
-                    </Link>
-                    <Link
-                      href="/real-estate/digital-declutter-item-removal"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Digital Declutter / Item Removal
-                    </Link>
-                    <Link
-                      href="/real-estate/day-to-dusk-conversion"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Day to Dusk Conversion (Virtual Twilight)
-                    </Link>
-                    <Link
-                      href="/real-estate/sky-replacement-services"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Sky Replacement Services
-                    </Link>
-                    <Link
-                      href="/real-estate/virtual-staging-and-renovation"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Virtual Staging and Renovation
-                    </Link>
-                    <Link
-                      href="/real-estate/360-virtual-tours"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      360 Virtual Tours
-                    </Link>
-                    <Link
-                      href="/real-estate/real-estate-video-editing"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Real Estate Video Editing
-                    </Link>
-                    <div className="pt-1 mt-1 border-t border-slate-200">
+                return (
+                  <div key={srv.id}>
+                    <div className="flex items-center justify-between px-3 py-2 rounded-xl font-bold text-slate-900 hover:bg-slate-50">
                       <Link
-                        href="/real-estate/floor-plans"
+                        href={targetLink}
                         onClick={closeMobileMenu}
-                        className="block py-1 text-xs font-bold text-blue-600 hover:text-blue-700">
-                        Floor Plans
+                        className="flex items-center gap-2 text-slate-900 flex-1 min-w-0">
+                        <i
+                          className={`${
+                            srv.iconClass || 'fa-solid fa-wand-magic-sparkles'
+                          } text-blue-600 text-sm shrink-0`}
+                        />
+                        <span className="truncate">{srv.name}</span>
                       </Link>
-                      <div className="pl-3 space-y-0.5">
-                        <Link
-                          href="/real-estate/floor-plans/2d-floor-plan"
-                          onClick={closeMobileMenu}
-                          className="block py-0.5 text-[11px] text-slate-600 hover:text-blue-600">
-                          • 2D Floor Plan
-                        </Link>
-                        <Link
-                          href="/real-estate/floor-plans/3d-floor-plan"
-                          onClick={closeMobileMenu}
-                          className="block py-0.5 text-[11px] text-slate-600 hover:text-blue-600">
-                          • 3D Floor Plan
-                        </Link>
-                        <Link
-                          href="/real-estate/floor-plans/site-plan"
-                          onClick={closeMobileMenu}
-                          className="block py-0.5 text-[11px] text-slate-600 hover:text-blue-600">
-                          • Site Plan
-                        </Link>
-                      </div>
+                      {subList.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setMobileExpandedCat(isExpanded ? null : srv.id)
+                          }
+                          className="p-1 text-slate-400 hover:text-slate-600 shrink-0">
+                          <i
+                            className={`fa-solid fa-chevron-down text-xs transition-transform ${
+                              isExpanded ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
                     </div>
+
+                    {isExpanded && subList.length > 0 && (
+                      <div className="pl-6 py-1 space-y-1 bg-slate-50/70 rounded-xl my-1 border-l-2 border-blue-200">
+                        {subList.map((sub: any, sIdx: number) => {
+                          const subTitle =
+                            typeof sub === 'string'
+                              ? sub
+                              : sub.name || sub.title;
+                          const rawSubLink =
+                            typeof sub === 'object' && sub.link
+                              ? sub.link.replace(/\.php$/, '')
+                              : typeof sub === 'object' && (sub.slug || sub.id)
+                              ? `${targetLink}/${sub.slug || sub.id}`
+                              : targetLink;
+                          return (
+                            <Link
+                              key={sIdx}
+                              href={rawSubLink}
+                              onClick={closeMobileMenu}
+                              className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
+                              {subTitle}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-
-              {/* 2. E-Commerce Product Image Editing Accordion */}
-              <div>
-                <div className="flex items-center justify-between px-3 py-2 rounded-xl font-bold text-slate-900 hover:bg-slate-50">
-                  <Link
-                    href="/ecommerce"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-2 text-slate-900 flex-1 min-w-0">
-                    <i className="fa-solid fa-cart-shopping text-blue-600 text-sm shrink-0" />
-                    <span className="truncate">E-Commerce Photo Editing</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileExpandedCat(
-                        mobileExpandedCat === 'ecommerce' ? null : 'ecommerce'
-                      )
-                    }
-                    className="p-1 text-slate-400 hover:text-slate-600 shrink-0">
-                    <i
-                      className={`fa-solid fa-chevron-down text-xs transition-transform ${
-                        mobileExpandedCat === 'ecommerce' ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                </div>
-
-                {mobileExpandedCat === 'ecommerce' && (
-                  <div className="pl-6 py-1 space-y-1 bg-slate-50/70 rounded-xl my-1 border-l-2 border-blue-200">
-                    <Link
-                      href="/ecommerce/pure-white-background"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Pure White Background (#FFFFFF)
-                    </Link>
-                    <Link
-                      href="/ecommerce/shadow-reflection-creation"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Product Shadow &amp; Reflection Creation
-                    </Link>
-                    <Link
-                      href="/ecommerce/product-defect-cleanup"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Product Defect &amp; Scratch Cleanup
-                    </Link>
-                    <Link
-                      href="/ecommerce/ghost-mannequin-editing"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Apparel &amp; Ghost Mannequin Editing
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              {/* 3. Image Clipping Services Accordion */}
-              <div>
-                <div className="flex items-center justify-between px-3 py-2 rounded-xl font-bold text-slate-900 hover:bg-slate-50">
-                  <Link
-                    href="/image-clipping"
-                    onClick={closeMobileMenu}
-                    className="flex items-center gap-2 text-slate-900 flex-1 min-w-0">
-                    <i className="fa-solid fa-scissors text-blue-600 text-sm shrink-0" />
-                    <span className="truncate">Image Clipping Services</span>
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setMobileExpandedCat(
-                        mobileExpandedCat === 'image-clipping' ? null : 'image-clipping'
-                      )
-                    }
-                    className="p-1 text-slate-400 hover:text-slate-600 shrink-0">
-                    <i
-                      className={`fa-solid fa-chevron-down text-xs transition-transform ${
-                        mobileExpandedCat === 'image-clipping' ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </button>
-                </div>
-
-                {mobileExpandedCat === 'image-clipping' && (
-                  <div className="pl-6 py-1 space-y-1 bg-slate-50/70 rounded-xl my-1 border-l-2 border-blue-200">
-                    <Link
-                      href="/image-clipping/background-removal-services"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Background Removal Services
-                    </Link>
-                    <Link
-                      href="/image-clipping/clipping-path-services"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Handcrafted Vector Clipping Paths
-                    </Link>
-                    <Link
-                      href="/image-clipping/hair-masking"
-                      onClick={closeMobileMenu}
-                      className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
-                      Hair Masking &amp; Alpha Channels
-                    </Link>
-                  </div>
-                )}
-              </div>
-
-              {/* 3. Portrait Editing Services: Dedicated card linking directly to its dedicated page */}
-              <Link
-                href="/portrait"
-                onClick={closeMobileMenu}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-xl font-bold text-slate-900 hover:bg-slate-50 transition-colors">
-                <i className="fa-solid fa-user-check text-blue-600 text-sm shrink-0" />
-                <span>Portrait Editing Services</span>
-              </Link>
-
-              {/* 4. Wedding Photo Post Processing: Dedicated card linking directly to its dedicated page */}
-              <Link
-                href="/wedding-photo-post-processing"
-                onClick={closeMobileMenu}
-                className="flex items-center gap-2 px-3 py-2.5 rounded-xl font-bold text-slate-900 hover:bg-slate-50 transition-colors">
-                <i className="fa-solid fa-camera-retro text-blue-600 text-sm shrink-0" />
-                <span>Wedding Photo Post Processing</span>
-              </Link>
+                );
+              })}
             </div>
 
               {/* Standard Links */}

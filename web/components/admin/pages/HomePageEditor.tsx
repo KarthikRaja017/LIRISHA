@@ -268,21 +268,6 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       ],
     },
     {
-      id: "ecommerce",
-      title: "E-Commerce Photo Editing",
-      link: "/ecommerce",
-      image: "/images/homepage/ecommerce-image-editing.webp",
-      alt: "E-Commerce Photo Editing Services",
-      tagline: "Marketplace-ready pure white backgrounds, ghost mannequin & product retouching",
-      iconClass: "fa-solid fa-cart-shopping",
-      subServices: [
-        "Pure White (#FFFFFF) Background",
-        "Drop Shadow & Natural Reflection",
-        "Ghost Mannequin / Neck Joint",
-        "Product Color & Defect Cleanup",
-      ],
-    },
-    {
       id: "image-clipping",
       title: "Image Clipping Services",
       link: "/image-clipping",
