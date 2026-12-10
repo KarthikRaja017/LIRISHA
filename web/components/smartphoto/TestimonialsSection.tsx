@@ -74,20 +74,20 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
     initialData?.items && initialData.items.length > 0 ? initialData.items : defaultReviews;
 
   return (
-    <section className="py-24 bg-[#F7F1F8] text-[#1B0B1E] relative overflow-hidden border-y border-[#E5DCE8]">
+    <section className="py-12 sm:py-16 lg:py-24 bg-[#F7F1F8] text-[#1B0B1E] relative overflow-hidden border-y border-[#E5DCE8]">
       {/* Subtle Ambient Accent Glows */}
       <div className="absolute top-0 right-1/4 w-[460px] h-[460px] bg-[#331638]/[0.05] rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/4 w-[380px] h-[380px] bg-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-header">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-14 reveal-header">
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#331638] bg-white border border-[#DFC7E5] shadow-sm mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
               <span>{badge}</span>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+            <h2 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
               {heading1}{" "}
               <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
                 {heading2}
@@ -97,7 +97,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
 
           <Link
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
             <i className={`${normalizeFaIcon(ctaIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
@@ -105,11 +105,11 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
         </div>
 
         {/* Testimonials 3-Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 reveal-group">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-7 reveal-group">
           {reviews.map((rev, idx) => (
             <div
               key={rev.id || idx}
-              className="group relative bg-white border border-[#E2DAE6] rounded-2xl p-7 lg:p-8 flex flex-col justify-between shadow-[0_10px_32px_-14px_rgba(27,11,30,0.12)] hover:shadow-[0_22px_48px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/50 transition-all duration-300 hover:-translate-y-1 reveal-card"
+              className="group relative bg-white border border-[#E2DAE6] rounded-2xl p-5 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_10px_32px_-14px_rgba(27,11,30,0.12)] hover:shadow-[0_22px_48px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/50 transition-all duration-300 hover:-translate-y-1 reveal-card"
             >
               <div>
                 {/* 5 Stars + Verified Badge */}
@@ -143,7 +143,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
                     }}
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4 className="text-sm font-bold text-[#1B0B1E] group-hover:text-[#331638] transition-colors">
                     {rev.authorRole}
                   </h4>

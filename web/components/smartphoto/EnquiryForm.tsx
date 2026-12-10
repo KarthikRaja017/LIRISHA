@@ -86,14 +86,14 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
   };
 
   return (
-    <section id="enquiry" className="py-12 lg:py-16 bg-white relative overflow-hidden">
+    <section id="enquiry" className="py-10 sm:py-12 lg:py-16 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Stand-Out Two-Tone Obsidian-Plum Compact Intake Console */}
-        <div className="relative overflow-hidden rounded-2xl bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border border-[#331638] shadow-[0_28px_70px_-18px_rgba(27,11,30,0.42)] p-6 sm:p-8 lg:p-10 reveal">
+        <div className="relative overflow-hidden rounded-2xl bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border border-[#331638] shadow-[0_28px_70px_-18px_rgba(27,11,30,0.42)] p-4 sm:p-8 lg:p-10 reveal">
           <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
           <div className="absolute -top-28 -right-24 w-96 h-96 bg-[#A855F7]/15 rounded-full blur-3xl pointer-events-none" />
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 lg:gap-9 items-center">
             {/* LEFT PANEL (5 COLS): Compact Editorial + Pilot Workflow Specs */}
             <div className="lg:col-span-5 text-white space-y-5">
               <div className="flex items-center justify-between gap-2">
@@ -178,7 +178,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
               ) : (
                 <form
                   onSubmit={handleSubmit}
-                  className="bg-white rounded-xl p-5 sm:p-6 shadow-xl border border-white/20 space-y-4"
+                  className="bg-white rounded-xl p-4 sm:p-6 shadow-xl border border-white/20 space-y-4"
                 >
                   {/* Row 1: Compact 3-Column Identity Strip */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

@@ -24,15 +24,15 @@ export default function DropboxGalleryPage() {
     <main className="min-h-screen bg-gray-50">
 
       {/* ── Hero Banner ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] text-white pt-28 pb-11 sm:pt-32 sm:pb-12 px-4 text-center">
+      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] text-white pt-28 pb-10 sm:pt-36 sm:pb-12 px-4 text-center">
         <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
         <div className="relative z-10">
-          <h1 className="font-display text-4xl md:text-5xl font-extrabold mb-3 text-white">
+          <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-white">
             Dropbox Photo Gallery
           </h1>
-          <p className="text-[#EADDF0] text-base sm:text-lg max-w-xl mx-auto">
+          <p className="text-[#EADDF0] text-sm sm:text-lg max-w-xl mx-auto">
             Images fetched live from Dropbox — cached for performance.
-            Upload images to <code className="bg-white/10 px-2 py-0.5 rounded text-sm">/lirisha-media/</code> in your Dropbox to see them here.
+            Upload images to <code className="bg-white/10 px-2 py-0.5 rounded text-xs sm:text-sm break-all">/lirisha-media/</code> in your Dropbox to see them here.
           </p>
         </div>
       </section>

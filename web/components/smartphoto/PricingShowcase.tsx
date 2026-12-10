@@ -135,7 +135,7 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
             return (
               <div
                 key={tIdx}
-                className={`group industrial-card relative rounded-2xl p-6 border transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between ${
+                className={`group industrial-card relative rounded-2xl p-5 sm:p-6 border transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between ${
                   isFeatured
                     ? "bg-[#160819] bg-gradient-to-br from-[#160819] via-[#240F29] to-[#331638] text-white border-[#8B3FA0]/50 shadow-[0_22px_50px_-14px_rgba(51,22,56,0.45)]"
                     : "bg-[#FAF8FB] hover:bg-white text-[#1B0B1E] border-[#E2DAE6] hover:border-[#331638]/55 shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)]"
@@ -261,7 +261,7 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
       <div className="bg-white rounded-2xl border border-[#E2DAE6] shadow-[0_18px_48px_-18px_rgba(27,11,30,0.12)] overflow-hidden">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Configuration Panel */}
-          <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-7 p-4 sm:p-8 space-y-5 sm:space-y-6">
             <div>
               <span className="font-mono text-[10.5px] font-bold uppercase tracking-widest text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] px-2.5 py-1 rounded-md">
                 INTERACTIVE // VOLUME ESTIMATOR
@@ -367,7 +367,7 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
           </div>
 
           {/* Right Live Quote Summary */}
-          <div className="lg:col-span-5 bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] text-white p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-5 bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] text-white p-5 sm:p-8 flex flex-col justify-between relative overflow-hidden">
             <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
             <div className="relative z-10 space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
@@ -399,7 +399,7 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
                 </div>
               </div>
 
-              <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/25 px-4 py-3 flex items-center justify-between">
+              <div className="rounded-xl bg-emerald-500/15 border border-emerald-400/25 px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-emerald-200">
                   Est. Monthly Savings vs In-House
                 </span>
@@ -426,7 +426,7 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
       </div>
 
       {/* 3. INCLUDED IN EVERY PLAN BAR */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {[
           { icon: "fa-solid fa-wand-magic-sparkles", title: "5 Free Pilot Edits", desc: "Validate quality on your raw images first" },
           { icon: "fa-solid fa-check-double", title: "3-Stage QC Audit", desc: "Independent supervisor check per batch" },
@@ -435,7 +435,7 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
         ].map((perk, idx) => (
           <div
             key={idx}
-            className="group industrial-card bg-[#FAF8FB] hover:bg-white rounded-2xl p-5 border border-[#E2DAE6] hover:border-[#331638]/50 transition-all"
+            className="group industrial-card bg-[#FAF8FB] hover:bg-white rounded-2xl p-4 sm:p-5 border border-[#E2DAE6] hover:border-[#331638]/50 transition-all"
           >
             <div className="industrial-icon-socket w-10 h-10 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-base mb-3 transition-colors">
               <i className={`${perk.icon} text-[#331638] group-hover:text-white transition-colors`} />

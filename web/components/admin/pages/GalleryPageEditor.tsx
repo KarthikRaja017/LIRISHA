@@ -86,7 +86,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     initialStatsSec?.stat2Label || "Comparisons"
   );
   const [stat3Value, setStat3Value] = useState(
-    initialStatsSec?.stat3Value || "12–24h"
+    initialStatsSec?.stat3Value || "12â€“24h"
   );
   const [stat3Label, setStat3Label] = useState(
     initialStatsSec?.stat3Label || "Turnaround"
@@ -107,7 +107,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     initialGallerySec?.categoryCtaLink || "/contact-us"
   );
   const [cardCompareLabel, setCardCompareLabel] = useState(
-    initialGallerySec?.cardCompareLabel || "⇄ Slide to Compare"
+    initialGallerySec?.cardCompareLabel || "â‡„ Slide to Compare"
   );
   const [beforeBadgeLabel, setBeforeBadgeLabel] = useState(
     initialGallerySec?.beforeLabel || "BEFORE"
@@ -418,7 +418,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">
                 Portfolio &amp; Sample Images Studio
               </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 font-bold whitespace-nowrap shrink-0">
@@ -681,7 +681,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={stat1Value}
                   onChange={(e) => setStat1Value(e.target.value)}
-                  placeholder={`Auto (${galleryTabs.length || 9}) — leave blank for auto`}
+                  placeholder={`Auto (${galleryTabs.length || 9}) â€” leave blank for auto`}
                   className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
                 />
                 <input
@@ -698,7 +698,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={stat2Value}
                   onChange={(e) => setStat2Value(e.target.value)}
-                  placeholder="Auto total — leave blank for auto"
+                  placeholder="Auto total â€” leave blank for auto"
                   className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
                 />
                 <input
@@ -715,7 +715,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={stat3Value}
                   onChange={(e) => setStat3Value(e.target.value)}
-                  placeholder="12–24h"
+                  placeholder="12â€“24h"
                   className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-slate-900 outline-none"
                 />
                 <input

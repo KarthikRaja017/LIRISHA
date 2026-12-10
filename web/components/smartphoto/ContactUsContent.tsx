@@ -301,9 +301,9 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
     <div className="contact-page-inner bg-[#FAF8FB]">
       {/* Toast Notification */}
       {copyToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#160819] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold border-l-4 border-[#331638] animate-bounce">
-          <i className="fa-solid fa-circle-check text-[#D8B4FE] text-lg"></i>
-          <span>{copyToast}</span>
+        <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 bg-[#160819] text-white px-4 sm:px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-semibold border-l-4 border-[#331638] animate-bounce">
+          <i className="fa-solid fa-circle-check text-[#D8B4FE] text-lg shrink-0"></i>
+          <span className="break-words">{copyToast}</span>
         </div>
       )}
 
@@ -319,18 +319,18 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all cursor-pointer max-w-full"
             >
-              <i className="fa-regular fa-envelope text-[#D8B4FE]" />
-              <span>{email}</span>
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/15 text-[#E9D5FF]">
+              <i className="fa-regular fa-envelope text-[#D8B4FE] shrink-0" />
+              <span className="truncate">{email}</span>
+              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/15 text-[#E9D5FF] shrink-0">
                 Copy
               </span>
             </button>
 
             <a
               href={`tel:${phone.replace(/[^0-9+]/g, '')}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all"
             >
               <i className="fa-solid fa-phone text-[#D8B4FE]" />
               <span>{phone}</span>
@@ -339,7 +339,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
             <button
               type="button"
               onClick={handleChatClick}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer"
             >
               <i className="fa-regular fa-comment-dots" />
               <span>Live Concierge</span>
@@ -349,24 +349,24 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       />
 
       {/* 2. MAIN FORM & LOCATION SHOWCASE (ALIGNED EQUAL-HEIGHT COLUMNS) */}
-      <section className="py-14 sm:py-16">
+      <section className="py-10 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7 lg:gap-8 items-stretch">
             {/* LEFT COLUMN: THE FORM (7 COLS) */}
             <div className="lg:col-span-7 flex">
               <div className="w-full bg-white rounded-2xl border border-[#E2DAE6] shadow-[0_18px_50px_-20px_rgba(27,11,30,0.12)] overflow-hidden flex flex-col">
                 {/* Industrial Card Top Header Strip */}
-                <div className="bg-[#1B0B1E] text-white px-6 sm:px-8 py-3.5 flex items-center justify-between border-b border-[#331638]">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF]">
+                <div className="bg-[#1B0B1E] text-white px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#331638]">
+                  <span className="font-mono text-[10.5px] sm:text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF]">
                     {quoteBadge} // INTAKE
                   </span>
-                  <span className="font-mono text-[10px] font-bold text-emerald-400 flex items-center gap-1.5">
+                  <span className="font-mono text-[10px] font-bold text-emerald-400 flex items-center gap-1.5 shrink-0">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     RESPONSE &lt; 2H
                   </span>
                 </div>
 
-                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                <div className="p-4 sm:p-8 flex-1 flex flex-col justify-between">
                   <div className="mb-6">
                     <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1B0B1E] tracking-tight mb-1.5">
                       {quoteTitle}
@@ -601,9 +601,9 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                             <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] group-hover:bg-[#331638] group-hover:border-[#331638] text-[#331638] group-hover:text-white flex items-center justify-center mx-auto text-lg mb-2 transition-all duration-200 shadow-sm">
                               <i className="fa-solid fa-cloud-arrow-up text-[#331638] group-hover:text-white transition-colors"></i>
                             </div>
-                            <p className="text-sm font-bold text-[#1B0B1E] mb-0.5">
+                            <p className="text-sm font-bold text-[#1B0B1E] mb-0.5 break-words">
                               {selectedFiles.length > 0 ? (
-                                <span className="text-[#331638]">
+                                <span className="text-[#331638] break-all">
                                   {selectedFiles.length} file(s) attached:{' '}
                                   {selectedFiles.map((f) => f.name).join(', ')}
                                 </span>
@@ -687,8 +687,8 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                     <div
                       key={loc.id}
                       className="p-4 rounded-xl bg-[#FAF8FB] border border-[#E2DAE6] hover:border-[#331638]/40 transition-all">
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-2 min-w-0">
                           <span className="w-2 h-2 rounded-full bg-[#331638] shrink-0"></span>
                           <h4 className="font-display text-sm font-bold text-[#1B0B1E] mb-0">
                             {loc.title}
@@ -753,7 +753,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                     ))}
                   </div>
                 </div>
-                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between font-mono text-[10.5px] text-[#E9D5FF]/90">
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] text-[#E9D5FF]/90">
                   <span>ENCRYPTED SFTP &amp; CLOUD PIPELINE</span>
                   <span className="text-emerald-400 font-bold">VERIFIED</span>
                 </div>

@@ -449,7 +449,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       )}
 
       {/* 3. MAIN CONTENT BODY */}
-      <section className="py-16 bg-white border-b border-[#E5DCE8]">
+      <section className="py-10 sm:py-16 bg-white border-b border-[#E5DCE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {pageType === "sitemap" ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -511,9 +511,9 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 {current.sections.map((sec: any, idx: number) => (
                   <div
                     key={idx}
-                    className="group industrial-card bg-[#FAF8FB] hover:bg-white p-6 sm:p-7 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/45 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.16)] transition-all"
+                    className="group industrial-card bg-[#FAF8FB] hover:bg-white p-5 sm:p-7 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/45 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.16)] transition-all"
                   >
-                    <div className="flex items-start gap-4">
+                    <div className="flex flex-col sm:flex-row items-start gap-3 sm:gap-4">
                       <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg shrink-0 mt-0.5 transition-all duration-200 shadow-sm">
                         <i className={`${normalizeFaIcon(sec.icon || current.icon)} text-[#331638] group-hover:text-white transition-colors`}></i>
                       </div>
@@ -600,21 +600,21 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 </div>
               )}
 
-              <div className="grid grid-cols-1 gap-5">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5">
                 {current.sections.map((sec: any, idx: number) => (
                   <div
                     key={idx}
-                    className="group industrial-card bg-[#FAF8FB] hover:bg-white p-7 sm:p-8 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/45 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.16)] transition-all"
+                    className="group industrial-card bg-[#FAF8FB] hover:bg-white p-5 sm:p-8 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/45 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.16)] transition-all"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg shrink-0 mt-0.5 transition-all duration-200 shadow-sm">
+                    <div className="flex flex-col sm:flex-row items-start gap-3.5 sm:gap-4">
+                      <div className="industrial-icon-socket w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-base sm:text-lg shrink-0 mt-0.5 transition-all duration-200 shadow-sm">
                         <i className={`${normalizeFaIcon(sec.icon || current.icon)} text-[#331638] group-hover:text-white transition-colors`}></i>
                       </div>
-                      <div className="flex-1">
-                        <h3 className="text-xl md:text-2xl font-bold text-[#1B0B1E] mb-2.5">
+                      <div className="flex-1 min-w-0">
+                        <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-[#1B0B1E] mb-2">
                           {sec.title}
                         </h3>
-                        <p className="text-[#5C4D61] text-base leading-relaxed mb-0">
+                        <p className="text-[#5C4D61] text-sm sm:text-base leading-relaxed mb-0">
                           {sec.content}
                         </p>
                       </div>

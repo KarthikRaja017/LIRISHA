@@ -122,7 +122,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
   const [copyright, setCopyright] = useState(
     getInitial(
       "footer_copyright",
-      `© ${currentYear} One Nine. All Rights Reserved.`
+      `Â© ${currentYear} One Nine. All Rights Reserved.`
     )
   );
   const [facebook, setFacebook] = useState(
@@ -286,7 +286,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">
                 Website Footer Studio
               </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 font-bold whitespace-nowrap shrink-0">

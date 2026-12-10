@@ -90,7 +90,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Case Studies & Articles Studio</h2>
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">Case Studies & Articles Studio</h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 font-bold whitespace-nowrap shrink-0">
                 Route: /case-study ({resources.length} Published)
               </span>
@@ -189,7 +189,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
 
             <div className="p-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between">
               <span className="text-[10px] text-slate-500 font-medium">
-                {item.date} • {item.readTime}
+                {item.date} â€¢ {item.readTime}
               </span>
               <div className="flex items-center gap-1.5">
                 <button

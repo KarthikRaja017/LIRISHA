@@ -65,7 +65,7 @@ function summarizeUserAgent(ua: string): string {
 }
 
 function formatVal(val: any): string {
-  if (val === undefined) return "— (not set)";
+  if (val === undefined) return "â€” (not set)";
   if (val === null) return "null";
   if (typeof val === "string") return val;
   return JSON.stringify(val);
@@ -147,7 +147,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">
                 Audit &amp; Activity Logs
               </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#FAF5FB] text-[#331638] font-bold whitespace-nowrap shrink-0">

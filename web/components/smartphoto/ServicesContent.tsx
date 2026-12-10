@@ -224,9 +224,9 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       </div>
 
       {/* 3. CATEGORY FILTER TABS */}
-      <section className="py-5 bg-white/95 border-b border-[#E5DCE8] sticky top-[76px] sm:top-[84px] z-20 backdrop-blur-md">
+      <section className="py-3.5 sm:py-5 bg-white/95 border-b border-[#E5DCE8] sticky top-[82px] sm:top-[98px] lg:top-[106px] z-20 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-start lg:justify-center overflow-x-auto lg:flex-wrap gap-2 scrollbar-none pb-1 lg:pb-0">
+          <div className="flex items-center justify-start lg:justify-center overflow-x-auto touch-pan-x lg:flex-wrap gap-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 lg:pb-0">
             {categories.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
@@ -248,27 +248,27 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       </section>
 
       {/* 4. MAIN SERVICES GRID */}
-      <section className="py-16 bg-white">
+      <section className="py-10 sm:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#1B0B1E] mb-4">
+          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1B0B1E] mb-3 sm:mb-4">
               Comprehensive Post-Production Capabilities
             </h2>
-            <p className="text-base text-[#5C4D61] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#5C4D61] leading-relaxed">
               Whether you require high-speed clipping paths for 5,000 product SKUs, delicate high-end portrait retouching, or multi-exposure real estate HDR enhancements, our dedicated production teams are structured to scale with your demand.
             </p>
           </div>
 
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {filteredServices.map((service, index) => {
               const isEven = index % 2 === 0;
               return (
                 <div
                   key={service.id}
                   id={service.id}
-                  className="bg-[#FAF8FB] rounded-3xl p-6 md:p-10 border border-[#E5DCE8] shadow-xs hover:shadow-[0_20px_50px_-15px_rgba(51,22,56,0.14)] hover:border-[#331638]/35 transition-all"
+                  className="bg-[#FAF8FB] rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-10 border border-[#E5DCE8] shadow-xs hover:shadow-[0_20px_50px_-15px_rgba(51,22,56,0.14)] hover:border-[#331638]/35 transition-all"
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
                     {/* Left/Right Text Column */}
                     <div className={`lg:col-span-6 ${isEven ? "" : "lg:order-2"}`}>
                       <div className="flex items-center gap-3 mb-3">
@@ -324,17 +324,17 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
                       </div>
 
                       {/* Action CTA */}
-                      <div className="flex flex-wrap items-center gap-3">
+                      <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
                         <Link
                           href={`/${service.slug}`}
-                          className="btn-brand-primary font-medium px-5 py-2.5 rounded-full text-sm inline-flex items-center gap-2"
+                          className="btn-brand-primary font-medium px-5 py-2.5 rounded-full text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                         >
                           Explore {service.name}
                           <i className="fa-solid fa-arrow-right text-xs"></i>
                         </Link>
                         <Link
                           href="/contact-us"
-                          className="btn-brand-secondary font-medium px-5 py-2.5 rounded-full text-sm inline-flex items-center gap-2"
+                          className="btn-brand-secondary font-medium px-5 py-2.5 rounded-full text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                         >
                           Request Free Quote
                         </Link>
@@ -353,7 +353,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
                             title={service.name}
                           />
                         </div>
-                        <div className="flex justify-between w-full mt-3 text-xs text-[#5C4D61] px-2 font-medium">
+                        <div className="flex justify-between w-full mt-3 text-[11px] sm:text-xs text-[#5C4D61] px-1 sm:px-2 font-medium gap-2">
                           <span>&#9664; Slide Left: BEFORE</span>
                           <span>Slide Right: AFTER &#9654;</span>
                         </div>

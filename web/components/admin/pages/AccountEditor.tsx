@@ -115,9 +115,9 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
       ``,
       `Your account credentials for One Nine are ready:`,
       ``,
-      `• Sign-In URL: ${loginUrl}`,
-      `• Email Address: ${email}`,
-      password ? `• Secure Password: ${password}` : `• Password: (Use your assigned password)`,
+      `â€¢ Sign-In URL: ${loginUrl}`,
+      `â€¢ Email Address: ${email}`,
+      password ? `â€¢ Secure Password: ${password}` : `â€¢ Password: (Use your assigned password)`,
       ``,
       `Sign in with your email and password to access your deliverables or account dashboard.`,
     ].join("\n");
@@ -263,7 +263,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
             <i className="fa-solid fa-users-gear"></i>
           </div>
           <div className="min-w-0">
-            <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+            <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">
               Security, Credentials &amp; User Accounts
             </h2>
             <p className="text-xs text-gray-500 mt-0.5 truncate sm:whitespace-normal">
@@ -392,7 +392,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     value={adminNewPassword}
                     onChange={(e) => setAdminNewPassword(e.target.value)}
                     className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
-                    placeholder="••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   />
                 </div>
                 <div>
@@ -404,7 +404,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     value={adminConfirmPassword}
                     onChange={(e) => setAdminConfirmPassword(e.target.value)}
                     className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
-                    placeholder="••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                   />
                 </div>
               </div>
@@ -614,7 +614,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     type={showNewPasswordText ? "text" : "password"}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    placeholder="••••••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     minLength={8}
                     className="w-full pl-3 pr-10 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#331638] font-mono text-xs"
                     required

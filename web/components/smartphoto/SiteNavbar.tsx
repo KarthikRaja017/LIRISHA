@@ -28,6 +28,14 @@ export const SiteNavbar: React.FC = () => {
 
   const isTransparentTop = !isScrolled && activeDropdown === null && !isOpen;
 
+  // Preload scrolled/cloud logo so scroll transition is instantaneous
+  useEffect(() => {
+    if (logoUrl && typeof window !== 'undefined') {
+      const preload = new window.Image();
+      preload.src = logoUrl;
+    }
+  }, [logoUrl]);
+
   // Track scroll position for dynamic glassmorphic elevation
   useEffect(() => {
     const handleScroll = () => {
@@ -108,9 +116,9 @@ export const SiteNavbar: React.FC = () => {
           : '!bg-gradient-to-b from-[#160819]/75 via-[#160819]/30 to-transparent !border-b !border-white/10 shadow-none'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[80px] sm:h-[88px] gap-4">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[82px] sm:h-[98px] lg:h-[106px] gap-3 sm:gap-4">
           {/* Logo & Brand */}
-          <div className="flex items-center shrink-0 lg:justify-self-start">
+          <div className="flex items-center shrink-0 lg:justify-self-start min-w-0">
             <Link
               href="/"
               onClick={closeMobileMenu}
@@ -119,7 +127,7 @@ export const SiteNavbar: React.FC = () => {
               <img
                 src={isTransparentTop ? '/images/logo-white.png?v=2' : logoUrl}
                 alt={siteName}
-                className="h-14 sm:h-16 lg:h-[68px] w-auto max-w-[240px] sm:max-w-[290px] object-contain transition-all duration-300"
+                className="h-[70px] sm:h-[84px] lg:h-[90px] w-auto max-w-[240px] sm:max-w-[340px] lg:max-w-[380px] object-contain transition-all duration-300"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (target.src !== '/images/lirisha-logo-header.png') {
@@ -512,8 +520,8 @@ export const SiteNavbar: React.FC = () => {
 
       {/* Mobile Drawer Accordion Menu */}
       {isOpen && (
-        <div className="lg:hidden border-t border-slate-200/80 bg-white shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-80px)] overflow-y-auto pb-28">
-          <div className="px-4 py-6 space-y-4">
+        <div className="lg:hidden border-t border-slate-200/80 bg-white shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-82px)] overflow-y-auto overscroll-contain pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">
+          <div className="px-4 py-5 space-y-4">
             <div className="space-y-1">
               {/* Services Mobile Category */}
               <div className="flex items-center justify-between px-3 py-1">
@@ -559,7 +567,8 @@ export const SiteNavbar: React.FC = () => {
                           onClick={() =>
                             setMobileExpandedCat(isExpanded ? null : srv.id)
                           }
-                          className="p-1 text-slate-400 hover:text-slate-600 shrink-0">
+                          aria-label={`Toggle ${srv.name} sub-services`}
+                          className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 shrink-0">
                           <i
                             className={`fa-solid fa-chevron-down text-xs transition-transform ${
                               isExpanded ? 'rotate-180' : ''
@@ -570,7 +579,7 @@ export const SiteNavbar: React.FC = () => {
                     </div>
 
                     {isExpanded && subList.length > 0 && (
-                      <div className="pl-6 py-1 space-y-1 bg-[#FAF8FB] rounded-xl my-1 border-l-2 border-[#331638]/30">
+                      <div className="pl-5 pr-2 py-1.5 space-y-0.5 bg-[#FAF8FB] rounded-xl my-1 border-l-2 border-[#331638]/30">
                         {subList.map((sub: any, sIdx: number) => {
                           const subTitle =
                             typeof sub === 'string'
@@ -587,7 +596,7 @@ export const SiteNavbar: React.FC = () => {
                               key={sIdx}
                               href={rawSubLink}
                               onClick={closeMobileMenu}
-                              className="block py-1 text-xs text-slate-700 hover:text-[#331638] truncate">
+                              className="block py-2 px-2 rounded-lg text-[13px] font-medium text-slate-700 hover:text-[#331638] hover:bg-white truncate">
                               {subTitle}
                             </Link>
                           );

@@ -68,7 +68,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white p-8 sm:p-10 border border-slate-200 rounded-3xl shadow-2xl space-y-6">
+    <div className="w-full max-w-md bg-white p-5 sm:p-10 border border-slate-200 rounded-2xl sm:rounded-3xl shadow-2xl space-y-5 sm:space-y-6">
       {/* Brand Header */}
       <div className="text-center space-y-3">
         <Link href="/" className="inline-flex items-center justify-center group">
@@ -181,7 +181,7 @@ function LoginForm() {
       </div>
 
       {/* Footer Navigation */}
-      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+      <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <Link
           href="/"
           className="hover:text-[#331638] transition-colors inline-flex items-center gap-1.5"
@@ -203,7 +203,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center px-4 py-12 bg-slate-50 text-slate-900">
+    <div className="min-h-screen min-h-[100dvh] w-full flex items-center justify-center px-4 py-8 sm:py-12 bg-slate-50 text-slate-900">
       <Suspense
         fallback={
           <div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl text-center space-y-4">

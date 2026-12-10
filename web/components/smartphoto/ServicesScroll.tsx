@@ -86,7 +86,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
       : cards.filter((c, idx) => String(c.id || idx) === selectedFilter);
 
   return (
-    <section className="py-16 lg:py-22 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
+    <section className="py-12 sm:py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
       {/* Subtle Architectural Ambient Glows */}
       <div className="absolute -top-24 right-0 w-[400px] h-[400px] bg-[#331638]/[0.04] rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-24 left-0 w-[380px] h-[380px] bg-[#6B3278]/[0.04] rounded-full blur-3xl pointer-events-none" />
@@ -100,7 +100,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
               <span>Specialized Service Lines</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
               {heading1}{" "}
               <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
                 {heading2}
@@ -111,10 +111,10 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span>All Services Hub</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -124,7 +124,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
 
         {/* Interactive Quick-Filter Bar */}
         {cards.length > 2 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-7 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto touch-pan-x -mx-4 px-4 sm:mx-0 sm:px-0 pb-2 mb-6 sm:mb-7 scrollbar-none">
             <button
               type="button"
               onClick={() => setSelectedFilter("all")}
@@ -215,7 +215,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
                 </div>
 
                 {/* Compact Card Body */}
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 sm:gap-4">
                   <div>
                     <h3 className="font-display text-lg font-extrabold text-[#1B0B1E] group-hover:text-[#331638] tracking-tight leading-snug mb-1.5 transition-colors">
                       {card.title}

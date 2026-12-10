@@ -89,14 +89,14 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
           <>
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/25 transition-all hover:-translate-y-0.5 active:scale-[0.97]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/25 transition-all hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span>Order Free Sample Edit</span>
               <i className="fa-solid fa-arrow-right text-[11px]" />
             </Link>
             <Link
               href="/sample-images"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all hover:-translate-y-0.5 active:scale-[0.97]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span>Sample Gallery</span>
             </Link>
@@ -105,9 +105,9 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
       />
 
       {/* 2. MAIN CONTENT & BEFORE/AFTER */}
-      <section className="py-16 bg-white border-b border-[#E5DCE8]/70">
+      <section className="py-10 sm:py-16 bg-white border-b border-[#E5DCE8]/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6">
               <span className="text-[#331638] text-xs font-bold uppercase tracking-widest">
                 Service Overview
@@ -115,7 +115,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
               <h2 className="text-2xl md:text-4xl font-extrabold text-[#1B0B1E] mt-1.5 mb-4 leading-tight">
                 High-Quality, Consistent {resolvedTitle} Solutions
               </h2>
-              <p className="text-[#5C4D61] text-base leading-relaxed mb-4">
+              <p className="text-[#5C4D61] text-sm sm:text-base leading-relaxed mb-4">
                 {resolvedDescription}
               </p>
               <p className="text-[#6B5B70] text-sm leading-relaxed mb-6">
@@ -140,17 +140,17 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
               )}
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap gap-3 mt-6">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-3 mt-6">
                 <Link
                   href="/contact-us"
-                  className="btn-brand-primary px-6 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2 shadow-md"
+                  className="btn-brand-primary px-6 py-3 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 shadow-md w-full sm:w-auto"
                 >
                   Order Free Sample Edit
                   <i className="fa-solid fa-arrow-right text-xs"></i>
                 </Link>
                 <Link
                   href="/sample-images"
-                  className="btn-brand-secondary px-6 py-3 rounded-full font-semibold text-sm inline-flex items-center gap-2"
+                  className="btn-brand-secondary px-6 py-3 rounded-full font-semibold text-sm inline-flex items-center justify-center gap-2 w-full sm:w-auto"
                 >
                   View Sample Gallery
                 </Link>
@@ -159,7 +159,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
 
             {/* Comparison Slider */}
             <div className="lg:col-span-6">
-              <div className="bg-[#FAF8FB] p-4 rounded-3xl border border-[#E5DCE8] shadow-sm flex flex-col items-center">
+              <div className="bg-[#FAF8FB] p-3 sm:p-4 rounded-2xl sm:rounded-3xl border border-[#E5DCE8] shadow-sm flex flex-col items-center">
                 <div className="w-full max-w-[520px]">
                   <ImageComparisonSlider
                     beforeSrc={defaultBefore}
@@ -169,7 +169,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
                     title={resolvedTitle}
                   />
                 </div>
-                <div className="flex justify-between w-full mt-3 text-xs text-[#5C4D61] px-2 font-medium">
+                <div className="flex justify-between w-full mt-3 text-[11px] sm:text-xs text-[#5C4D61] px-1 sm:px-2 font-medium gap-2">
                   <span>&#9664; Slide Left: BEFORE</span>
                   <span>Slide Right: AFTER &#9654;</span>
                 </div>
@@ -180,7 +180,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
       </section>
 
       {/* 3. RELATED SIBLING SUB-SERVICES */}
-      <section className="py-14 bg-[#FAF8FB] border-b border-[#E5DCE8]">
+      <section className="py-10 sm:py-14 bg-[#FAF8FB] border-b border-[#E5DCE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8 flex-wrap gap-3">
             <div>

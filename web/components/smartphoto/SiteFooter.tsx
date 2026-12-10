@@ -199,13 +199,13 @@ export const SiteFooter: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#0F0E13] text-slate-300 border-t-4 border-[#331638] pt-16 pb-12 relative overflow-hidden">
+    <footer className="bg-[#0F0E13] text-slate-300 border-t-4 border-[#331638] pt-12 sm:pt-16 pb-10 sm:pb-12 relative overflow-hidden">
       {/* Subtle bottom plum accent */}
       <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#331638]/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Brand Banner Top */}
-        <div className="flex flex-col md:flex-row items-center justify-between pb-12 mb-12 border-b border-white/10 gap-6 reveal">
+        <div className="flex flex-col md:flex-row items-center justify-between pb-8 mb-8 sm:pb-12 sm:mb-12 border-b border-white/10 gap-5 sm:gap-6 reveal">
           <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
             <Link href="/" className="inline-block transition-transform hover:scale-105">
               <img
@@ -229,10 +229,10 @@ export const SiteFooter: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="w-full sm:w-auto flex items-center gap-3 shrink-0">
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] border border-white/15 shadow-md shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] border border-white/15 shadow-md shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Get Free Trial</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -241,7 +241,7 @@ export const SiteFooter: React.FC = () => {
         </div>
 
         {/* 4-Column Navigation Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10 reveal-group">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 pb-10 sm:pb-12 border-b border-white/10 reveal-group">
           {/* Col 1: Quick Links */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
@@ -322,7 +322,7 @@ export const SiteFooter: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="text-white hover:text-[#E9D5FF] font-semibold flex items-center gap-2 text-left"
+                  className="text-white hover:text-[#E9D5FF] font-semibold flex items-center gap-2 text-left break-all"
                 >
                   <span>{contactEmail}</span>
                   <i

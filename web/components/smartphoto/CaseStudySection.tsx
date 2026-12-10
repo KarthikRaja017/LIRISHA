@@ -66,23 +66,23 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
     initialData?.items && initialData.items.length > 0 ? initialData.items : defaultCaseStudies;
 
   return (
-    <section className="py-20 lg:py-28 bg-white">
+    <section className="py-12 sm:py-16 lg:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-header">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-14 reveal-header">
           <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
               <span>{badge}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+            <h2 className="text-2xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
               {heading}
             </h2>
           </div>
 
           <Link
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] hover:bg-[#331638] hover:text-white hover:border-[#331638] transition-all duration-200 active:scale-[0.97] shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] hover:bg-[#331638] hover:text-white hover:border-[#331638] transition-all duration-200 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
             <i className={`${normalizeFaIcon(ctaIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
@@ -90,7 +90,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
         </div>
 
         {/* 3-Column Modern Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-8 reveal-group">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 lg:gap-8 reveal-group">
           {caseStudies.map((study, idx) => {
             const rawLink = study.link ? study.link.replace(/\.php$/, "") : "/sample-images";
             const cleanLink = rawLink.includes("case-study") ? "/sample-images" : rawLink;
@@ -98,7 +98,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
             return (
               <div
                 key={study.id || idx}
-                className="group flex flex-col justify-between bg-white rounded-3xl p-5 border border-[#E5DCE8] shadow-[0_6px_24px_-8px_rgba(51,22,56,0.06)] hover:shadow-[0_22px_45px_-12px_rgba(51,22,56,0.18)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1 reveal-card"
+                className="group flex flex-col justify-between bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-[#E5DCE8] shadow-[0_6px_24px_-8px_rgba(51,22,56,0.06)] hover:shadow-[0_22px_45px_-12px_rgba(51,22,56,0.18)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1 reveal-card"
               >
                 <div>
                   <div className="relative overflow-hidden rounded-2xl aspect-[16/10] bg-slate-100 mb-5 shadow-inner img-reveal-container">

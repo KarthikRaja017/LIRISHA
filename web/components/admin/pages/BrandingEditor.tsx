@@ -61,7 +61,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
             <i className="fa-solid fa-gear"></i>
           </div>
           <div className="min-w-0">
-            <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Website Branding & Global Logos</h2>
+            <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">Website Branding & Global Logos</h2>
             <p className="text-xs text-gray-500 mt-0.5 truncate sm:whitespace-normal">
               Control the navbar logo, dark footer logo, browser favicon, and site-wide contact credentials.
             </p>
@@ -230,10 +230,10 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
             </label>
             <input
               type="text"
-              value={getValue("footer_copyright", "© 2026 One Nine. All rights reserved.")}
+              value={getValue("footer_copyright", "Â© 2026 One Nine. All rights reserved.")}
               onChange={(e) => setValue("footer_copyright", e.target.value)}
               className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
-              placeholder="© 2026 One Nine. All rights reserved."
+              placeholder="Â© 2026 One Nine. All rights reserved."
             />
           </div>
         </div>

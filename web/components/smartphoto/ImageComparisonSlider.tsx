@@ -92,7 +92,7 @@ export const ImageComparisonSlider: React.FC<ImageComparisonSliderProps> = ({
     <div className="w-full">
       <div
         ref={containerRef}
-        className="twentytwenty-container relative overflow-hidden rounded-2xl shadow-md select-none cursor-ew-resize bg-gray-100 aspect-[4/3] w-full"
+        className="twentytwenty-container relative overflow-hidden rounded-2xl shadow-md select-none cursor-ew-resize touch-pan-y bg-gray-100 aspect-[4/3] w-full"
         onMouseDown={(e) => {
           setIsDragging(true);
           handleMove(e.clientX);
@@ -131,10 +131,10 @@ export const ImageComparisonSlider: React.FC<ImageComparisonSliderProps> = ({
         </div>
 
         {/* Floating Tag Labels */}
-        <span className="absolute top-3 left-3 bg-black/60 text-white text-xs font-semibold px-2.5 py-1 rounded backdrop-blur-sm pointer-events-none z-10">
+        <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 bg-black/65 text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded backdrop-blur-sm pointer-events-none z-10">
           {beforeLabel}
         </span>
-        <span className="absolute top-3 right-3 bg-black/60 text-white text-xs font-semibold px-2.5 py-1 rounded backdrop-blur-sm pointer-events-none z-10">
+        <span className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-black/65 text-white text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded backdrop-blur-sm pointer-events-none z-10">
           {afterLabel}
         </span>
 

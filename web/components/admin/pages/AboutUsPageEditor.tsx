@@ -65,7 +65,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [heroTagline, setHeroTagline] = useState(
     page?.hero?.tagline ||
-      "One Nine Image Editing Services is your dedicated off-site post-production partner—combining specialist retouchers, color scientists, and structured studio pipelines.\n\nFrom daily real estate HDR batches and pixel-accurate e-commerce cutouts to high-volume agency campaigns, we turn raw captures into publication-ready imagery in 12 to 24 hours."
+      "One Nine Image Editing Services is your dedicated off-site post-production partnerâ€”combining specialist retouchers, color scientists, and structured studio pipelines.\n\nFrom daily real estate HDR batches and pixel-accurate e-commerce cutouts to high-volume agency campaigns, we turn raw captures into publication-ready imagery in 12 to 24 hours."
   );
   const [heroImage, setHeroImage] = useState(
     page?.hero?.image || "/images/about/about-banner-540x671.webp"
@@ -110,9 +110,9 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
     automationSection?.image || "/images/about/country-info-1000x250.webp"
   );
   const defaultAutomationParagraphs = [
-    "At One Nine Image Editing Services, every file enters a structured studio pipeline designed around visual accuracy—never blind one-click presets.",
+    "At One Nine Image Editing Services, every file enters a structured studio pipeline designed around visual accuracyâ€”never blind one-click presets.",
     "Our production engineers leverage intelligent triage for lens corrections, white-balance normalization, and RAW ingestion while senior Adobe-certified specialists execute hand-drawn clipping paths, natural window pulls, skin texture preservation, and multi-exposure blending.",
-    "Before any folder returns to your desk, dedicated Quality Control leads audit lighting continuity, crop margins, color profiles, and naming rules against your style guide—delivering speed you can scale without sacrificing studio polish.",
+    "Before any folder returns to your desk, dedicated Quality Control leads audit lighting continuity, crop margins, color profiles, and naming rules against your style guideâ€”delivering speed you can scale without sacrificing studio polish.",
   ];
   const [automationParagraphs, setAutomationParagraphs] = useState<string[]>(
     automationSection?.paragraphs && automationSection.paragraphs.length > 0
@@ -128,7 +128,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [scaleDescription, setScaleDescription] = useState(
     scaleSection?.description ||
-      "Whether you shoot twenty properties a month or upload tens of thousands of seasonal SKUs, One Nine Image Editing Services assigns a calibrated pod to learn your lookbook, lighting preferences, and export specs. Operating across continuous global shifts from our Bangalore studio headquarters, we absorb seasonal spikes effortlessly with guaranteed 12–24 hour delivery and dedicated account coordinators."
+      "Whether you shoot twenty properties a month or upload tens of thousands of seasonal SKUs, One Nine Image Editing Services assigns a calibrated pod to learn your lookbook, lighting preferences, and export specs. Operating across continuous global shifts from our Bangalore studio headquarters, we absorb seasonal spikes effortlessly with guaranteed 12â€“24 hour delivery and dedicated account coordinators."
   );
   const [scaleImage, setScaleImage] = useState(
     scaleSection?.image || "/images/about/professionals-1.webp"
@@ -137,7 +137,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   // 5. Why Businesses Choose One Nine
   const defaultWhyChooseItems = [
     {
-      title: "12–24 Hour Turnaround SLA",
+      title: "12â€“24 Hour Turnaround SLA",
       description:
         "Continuous production shifts ensure tonight's RAW shoots arrive fully retouched, color-matched, and ready to publish by morning.",
       icon: DEFAULT_WHY_ICONS[0],
@@ -179,7 +179,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [whyChooseDescription, setWhyChooseDescription] = useState(
     whyChooseSection?.description ||
-      "We replace unpredictable freelance turnaround with an audited studio operation—combining dedicated creative pods, enterprise security, and predictable per-image economics."
+      "We replace unpredictable freelance turnaround with an audited studio operationâ€”combining dedicated creative pods, enterprise security, and predictable per-image economics."
   );
   const [whyChooseItems, setWhyChooseItems] = useState<any[]>(
     whyChooseSection?.items && whyChooseSection.items.length > 0
@@ -266,7 +266,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
   );
   const [ctaDescription, setCtaDescription] = useState(
     ctaSection?.description ||
-      "Send up to 5 sample RAW or JPEG files to One Nine Image Editing Services and benchmark our color accuracy, masking detail, and 12–24 hour delivery with zero commitment."
+      "Send up to 5 sample RAW or JPEG files to One Nine Image Editing Services and benchmark our color accuracy, masking detail, and 12â€“24 hour delivery with zero commitment."
   );
   const [ctaBtnText, setCtaBtnText] = useState(
     ctaSection?.buttonText || "Start Free Trial"
@@ -500,7 +500,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">
                 About Us Page Studio
               </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">

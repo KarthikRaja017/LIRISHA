@@ -214,24 +214,24 @@ export default function ClientPortalPage() {
   const inReviewCount = clientScopedItems.filter((i) => i.status === "In Review").length;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
+    <div className="min-h-screen min-h-[100dvh] bg-slate-50 text-slate-900 flex flex-col font-sans">
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-xs font-bold shadow-xl flex items-center gap-3 animate-slideDown">
-          <i className="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+        <div className="fixed top-4 left-4 right-4 sm:left-auto sm:top-6 sm:right-6 z-50 px-4 sm:px-5 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 text-xs font-bold shadow-xl flex items-center gap-3 animate-slideDown">
+          <i className="fa-solid fa-circle-check text-emerald-600 text-sm shrink-0"></i>
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Portal Top Header (Light Theme) */}
       <header className="bg-white/95 border-b border-slate-200 backdrop-blur-md sticky top-0 z-40 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-3 group">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+            <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
               <img
                 src={headerLogoUrl}
                 alt="One Nine"
-                className="h-10 sm:h-11 w-auto max-w-[160px] object-contain transition-transform group-hover:scale-[1.03]"
+                className="h-9 sm:h-11 w-auto max-w-[115px] sm:max-w-[160px] object-contain transition-transform group-hover:scale-[1.03] shrink-0"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (target.src !== "/images/lirisha-logo-header.png" && !target.src.endsWith("/images/lirisha-logo-header.png")) {
@@ -240,7 +240,7 @@ export default function ClientPortalPage() {
                 }}
               />
               <span className="hidden sm:inline-block h-6 w-px bg-slate-200" />
-              <span className="text-[10px] text-[#331638] font-bold uppercase tracking-wider">
+              <span className="text-[9.5px] sm:text-[10px] text-[#331638] font-bold uppercase tracking-wider truncate">
                 Client Deliverables Portal
               </span>
             </Link>
@@ -298,7 +298,7 @@ export default function ClientPortalPage() {
               <select
                 value={previewClientEmail}
                 onChange={(e) => setPreviewClientEmail(e.target.value)}
-                className="bg-white border border-purple-300 text-purple-950 rounded-xl px-3 py-1.5 focus:outline-none focus:border-purple-500 font-medium shadow-xs"
+                className="w-full sm:w-auto max-w-full bg-white border border-purple-300 text-purple-950 rounded-xl px-3 py-1.5 focus:outline-none focus:border-purple-500 font-medium shadow-xs"
               >
                 <option value="">All Clients (Master Admin View - {deliverables.length} Sets)</option>
                 {allClientEmails.map((email) => {
@@ -429,7 +429,7 @@ export default function ClientPortalPage() {
               ))}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
               <div className="relative flex-1 sm:w-64">
                 <span className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
                   <i className="fa-solid fa-magnifying-glass text-xs"></i>
@@ -675,26 +675,26 @@ export default function ClientPortalPage() {
 
       {/* Batch Lightbox / Multi-File Viewer (High contrast photo canvas + light specs panel) */}
       {activeLightbox && (
-        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
-          <div className="relative w-full max-w-6xl max-h-[95vh] bg-white border border-slate-200 rounded-3xl overflow-hidden flex flex-col lg:flex-row shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-6 animate-fadeIn">
+          <div className="relative w-full max-w-6xl max-h-[92dvh] bg-white border border-slate-200 rounded-2xl sm:rounded-3xl overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row shadow-2xl">
             {/* Close Button */}
             <button
               onClick={() => setActiveLightbox(null)}
-              className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-slate-900/80 border border-slate-700 text-white hover:bg-rose-600 hover:border-rose-500 transition-all flex items-center justify-center shadow-lg"
+              className="absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-900/80 border border-slate-700 text-white hover:bg-rose-600 hover:border-rose-500 transition-all flex items-center justify-center shadow-lg"
               title="Close viewer"
             >
               <i className="fa-solid fa-xmark text-base"></i>
             </button>
 
             {/* Left Column: Image Canvas with Navigation */}
-            <div className="flex-1 bg-slate-950 flex flex-col justify-between overflow-hidden relative min-h-[50vh] lg:min-h-[75vh]">
+            <div className="flex-1 bg-slate-950 flex flex-col justify-between overflow-hidden relative min-h-[38dvh] sm:min-h-[48dvh] lg:min-h-[75vh] shrink-0">
               {/* Top Bar inside Canvas */}
-              <div className="p-4 flex items-center justify-between text-xs text-slate-300 z-10 bg-gradient-to-b from-black/80 to-transparent">
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 bg-[#4A2052]/20 text-[#E9D5FF] rounded-md font-bold font-mono text-[11px] border border-[#D8B4FE]/30">
+              <div className="p-3 sm:p-4 pr-14 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300 z-10 bg-gradient-to-b from-black/80 to-transparent">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="px-2 sm:px-2.5 py-1 bg-[#4A2052]/20 text-[#E9D5FF] rounded-md font-bold font-mono text-[10.5px] sm:text-[11px] border border-[#D8B4FE]/30 shrink-0">
                     Photo {activeLightbox.fileIndex + 1} of {activeLightbox.item.files.length}
                   </span>
-                  <span className="text-white font-semibold truncate max-w-xs">
+                  <span className="text-white font-semibold truncate max-w-[140px] sm:max-w-xs">
                     {activeLightbox.item.files[activeLightbox.fileIndex]?.name}
                   </span>
                 </div>
@@ -787,7 +787,7 @@ export default function ClientPortalPage() {
             </div>
 
             {/* Right Column: Batch & Photo Specifications (Light Theme) */}
-            <div className="w-full lg:w-96 bg-white p-6 border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col justify-between overflow-y-auto space-y-6 text-slate-900">
+            <div className="w-full lg:w-96 bg-white p-4 sm:p-6 border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col justify-between lg:overflow-y-auto space-y-5 sm:space-y-6 text-slate-900">
               <div className="space-y-4">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8]">
@@ -905,8 +905,8 @@ export default function ClientPortalPage() {
 
       {/* Request New Batch Modal (Light Theme) */}
       {isRequestModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl text-slate-900">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-8 space-y-5 shadow-2xl text-slate-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#FAF5FB] text-[#331638] flex items-center justify-center text-lg">

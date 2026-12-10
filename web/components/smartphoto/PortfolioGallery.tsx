@@ -217,18 +217,18 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
       />
 
       {/* 2. MAIN GALLERY TABS & COMPARISON GRID */}
-      <section className="py-12 md:py-16 min-h-[600px]">
+      <section className="py-8 sm:py-12 md:py-16 min-h-[500px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
             <div className="py-20 flex justify-center">
               <BrandLoader size="lg" message="Loading sample galleries..." />
             </div>
           ) : (
-            <div className="space-y-10">
+            <div className="space-y-7 sm:space-y-10">
               {/* Interactive Category Pill Tabs */}
               {tabs.length > 0 && (
-                <div className="bg-white rounded-2xl p-2.5 border border-[#E5DCE8] shadow-sm">
-                  <div className="flex items-center justify-start lg:justify-center flex-nowrap lg:flex-wrap gap-2 overflow-x-auto scrollbar-none pb-1 lg:pb-0">
+                <div className="bg-white rounded-2xl p-2 sm:p-2.5 border border-[#E5DCE8] shadow-sm">
+                  <div className="flex items-center justify-start lg:justify-center flex-nowrap lg:flex-wrap gap-2 overflow-x-auto touch-pan-x scrollbar-none pb-1 lg:pb-0">
                     {tabs.map((tab) => {
                       const isActive = tab.id === activeTab.id;
                       const tabIcon = resolveTabIcon(tab, customTabIcons);
@@ -283,7 +283,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                   </div>
                   <Link
                     href={categoryCtaLink}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-[#331638] bg-[#F7F1F8] hover:bg-[#331638] hover:text-white border border-[#E5D4E8] transition-all self-start sm:self-auto"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-full text-xs font-bold text-[#331638] bg-[#F7F1F8] hover:bg-[#331638] hover:text-white border border-[#E5D4E8] transition-all"
                   >
                     <span>{categoryCtaText}</span>
                     <i className="fa-solid fa-arrow-right text-[10px]"></i>
@@ -293,18 +293,18 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
 
               {/* Gallery Grid */}
               {activeTab && activeTab.items && activeTab.items.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
                   {activeTab.items.map((item, index) => (
                     <div
                       key={item.id || index}
-                      className="group bg-white p-4 sm:p-5 rounded-3xl border border-[#E5DCE8] shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col"
+                      className="group bg-white p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-[#E5DCE8] shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1 flex flex-col"
                     >
-                      <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF8FB] text-[#331638] border border-[#E5DCE8] text-[10.5px] font-bold">
-                          <i className={`${resolveTabIcon(activeTab, customTabIcons)} text-[#331638] text-[10px]`}></i>
-                          <span className="truncate max-w-[140px]">{activeTab.name}</span>
+                      <div className="flex items-center justify-between gap-2 mb-3 min-w-0">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FAF8FB] text-[#331638] border border-[#E5DCE8] text-[10.5px] font-bold min-w-0">
+                          <i className={`${resolveTabIcon(activeTab, customTabIcons)} text-[#331638] text-[10px] shrink-0`}></i>
+                          <span className="truncate max-w-[130px] sm:max-w-[140px]">{activeTab.name}</span>
                         </span>
-                        <span className="text-[10.5px] font-semibold text-[#6B5B70]">
+                        <span className="text-[10.5px] font-semibold text-[#6B5B70] shrink-0">
                           {cardCompareLabel}
                         </span>
                       </div>

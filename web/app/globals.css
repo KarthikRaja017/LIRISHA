@@ -66,6 +66,30 @@
 /* ===== UNIVERSAL INDUSTRIAL TYPOGRAPHY: SPACE GROTESK (HEADINGS), MANROPE (UI/BODY), JETBRAINS MONO (SPECS) ===== */
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+button,
+a,
+[role="button"],
+.tappable {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
 }
 
 ::selection {
@@ -112,28 +136,30 @@ samp,
 }
 
 /* Industrial Icon Socket: Guarantees high-contrast vector glyphs in normal & hovered card states */
-.industrial-card:hover .industrial-icon-socket {
-  background-color: #331638 !important;
-  border-color: #331638 !important;
-  color: #ffffff !important;
-  box-shadow: 0 8px 20px -6px rgba(51, 22, 56, 0.45) !important;
-}
-.industrial-card:hover .industrial-icon-socket i,
-.industrial-card:hover .industrial-icon-socket svg {
-  color: #ffffff !important;
-}
-.industrial-card:hover .industrial-icon-socket img {
-  filter: brightness(0) invert(1);
-}
-.industrial-card:hover .industrial-icon-socket-light {
-  background-color: #ffffff !important;
-  border-color: #ffffff !important;
-  color: #331638 !important;
-  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35) !important;
-}
-.industrial-card:hover .industrial-icon-socket-light i,
-.industrial-card:hover .industrial-icon-socket-light svg {
-  color: #331638 !important;
+@media (hover: hover) and (pointer: fine) {
+  .industrial-card:hover .industrial-icon-socket {
+    background-color: #331638 !important;
+    border-color: #331638 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px -6px rgba(51, 22, 56, 0.45) !important;
+  }
+  .industrial-card:hover .industrial-icon-socket i,
+  .industrial-card:hover .industrial-icon-socket svg {
+    color: #ffffff !important;
+  }
+  .industrial-card:hover .industrial-icon-socket img {
+    filter: brightness(0) invert(1);
+  }
+  .industrial-card:hover .industrial-icon-socket-light {
+    background-color: #ffffff !important;
+    border-color: #ffffff !important;
+    color: #331638 !important;
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.35) !important;
+  }
+  .industrial-card:hover .industrial-icon-socket-light i,
+  .industrial-card:hover .industrial-icon-socket-light svg {
+    color: #331638 !important;
+  }
 }
 
 /* Subtle Architectural Grid Overlay */
@@ -233,12 +259,14 @@ button:active {
   border: none !important;
 }
 
-.round-button:hover,
-.btn-brand:hover,
-.banner-highlights:hover {
-  background: linear-gradient(115deg, #4A2052 0%, #331638 100%) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(51, 22, 56, 0.32) !important;
+@media (hover: hover) and (pointer: fine) {
+  .round-button:hover,
+  .btn-brand:hover,
+  .banner-highlights:hover {
+    background: linear-gradient(115deg, #4A2052 0%, #331638 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(51, 22, 56, 0.32) !important;
+  }
 }
 
 .counter-section .box,
@@ -271,21 +299,23 @@ a.btn.btn-primary {
   cursor: pointer;
 }
 
-.btn-brand-primary:hover,
-a.btn-brand-primary:hover,
-button.btn-brand-primary:hover,
-.btn.bg-\[\#1265E8\]:hover,
-a.btn.bg-\[\#1265E8\]:hover,
-.btn.btn-primary:hover,
-a.btn.btn-primary:hover,
-.btn.hover\:bg-\[\#00C8F8\]:hover,
-a.btn.hover\:bg-\[\#00C8F8\]:hover {
-  background: #4A2052 !important;
-  background-color: #4A2052 !important;
-  border-color: #4A2052 !important;
-  color: #ffffff !important;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(51, 22, 56, 0.38) !important;
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand-primary:hover,
+  a.btn-brand-primary:hover,
+  button.btn-brand-primary:hover,
+  .btn.bg-\[\#1265E8\]:hover,
+  a.btn.bg-\[\#1265E8\]:hover,
+  .btn.btn-primary:hover,
+  a.btn.btn-primary:hover,
+  .btn.hover\:bg-\[\#00C8F8\]:hover,
+  a.btn.hover\:bg-\[\#00C8F8\]:hover {
+    background: #4A2052 !important;
+    background-color: #4A2052 !important;
+    border-color: #4A2052 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(51, 22, 56, 0.38) !important;
+  }
 }
 
 .btn-brand-secondary,
@@ -304,12 +334,14 @@ a.btn-brand-secondary {
   transition: all 0.2s ease !important;
 }
 
-.btn-brand-secondary:hover,
-a.btn-brand-secondary:hover {
-  background: #FAF5FB !important;
-  border-color: #331638 !important;
-  color: #331638 !important;
-  box-shadow: 0 6px 16px rgba(51, 22, 56, 0.14) !important;
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand-secondary:hover,
+  a.btn-brand-secondary:hover {
+    background: #FAF5FB !important;
+    border-color: #331638 !important;
+    color: #331638 !important;
+    box-shadow: 0 6px 16px rgba(51, 22, 56, 0.14) !important;
+  }
 }
 
 /* ===== HIGH CONVERSION CTA SECTION (REFINED #331638 ARCHITECTURE) ===== */
@@ -519,7 +551,7 @@ body {
   font-size: 15px;
   font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 25px;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   background-color: #fff;
   color: #212529;
@@ -1034,7 +1066,8 @@ img { vertical-align: middle; border-style: none; }
   font-weight: 400 !important;
   color: #212529 !important;
   text-align: inherit !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
+  max-width: 100% !important;
   background-color: transparent !important;
   border: 0 !important;
   font-size: 14px !important;
@@ -1653,7 +1686,7 @@ footer a:hover { color: #E9D5FF; }
     width: auto !important;
     height: auto !important;
     position: absolute !important;
-    bottom: 56px !important;
+    bottom: 48px !important;
     top: auto !important;
     left: 50% !important;
     right: auto !important;
@@ -1816,7 +1849,8 @@ footer a:hover { color: #E9D5FF; }
   color: #331638 !important;
   border: 1px solid rgba(51, 22, 56, 0.22) !important;
   box-shadow: 0 2px 8px rgba(51, 22, 56, 0.06) !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
+  max-width: 100% !important;
   margin-bottom: 0.75rem !important;
   transition: all 0.25s ease-in-out !important;
 }

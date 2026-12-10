@@ -255,14 +255,14 @@ export const AboutUsContent: React.FC = () => {
           <>
             <Link
               href={ctaLink}
-              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span>{ctaText}</span>
               <i className="fa-solid fa-arrow-right text-[11px]" />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span>Explore Services</span>
             </Link>
@@ -271,27 +271,27 @@ export const AboutUsContent: React.FC = () => {
       />
 
       {/* 2. MILESTONE STATISTICS GRID */}
-      <section className="py-12 lg:py-16 bg-white">
+      <section className="py-10 sm:py-12 lg:py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {statsItems.map((stat: any, idx: number) => {
               const statIcon =
                 stat.icon || defaultStatIcons[idx % defaultStatIcons.length];
               return (
                 <div
                   key={idx}
-                  className="group industrial-card relative overflow-hidden bg-white border border-[#E2DAE6] rounded-2xl p-5 sm:p-6 shadow-[0_10px_30px_-10px_rgba(27,11,30,0.1)] hover:shadow-[0_20px_44px_-12px_rgba(51,22,56,0.2)] hover:border-[#331638]/55 transition-all duration-200 hover:-translate-y-1"
+                  className="group industrial-card relative overflow-hidden bg-white border border-[#E2DAE6] rounded-2xl p-3.5 sm:p-6 shadow-[0_10px_30px_-10px_rgba(27,11,30,0.1)] hover:shadow-[0_20px_44px_-12px_rgba(51,22,56,0.2)] hover:border-[#331638]/55 transition-all duration-200 hover:-translate-y-1"
                 >
                   <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#331638] via-[#5B2866] to-[#9333EA] opacity-85 group-hover:opacity-100 transition-opacity" />
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight tabular-nums text-[#1B0B1E] group-hover:text-[#331638] transition-colors">
+                  <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
+                    <span className="font-display text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight tabular-nums text-[#1B0B1E] group-hover:text-[#331638] transition-colors">
                       {stat.value}
                     </span>
-                    <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-base transition-all duration-200 shadow-sm shrink-0">
+                    <div className="industrial-icon-socket w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-sm sm:text-base transition-all duration-200 shadow-sm shrink-0">
                       <i className={`${normalizeFaIcon(statIcon)} text-[#331638] group-hover:text-white transition-colors`} />
                     </div>
                   </div>
-                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5C4D61] !mb-0">
+                  <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#5C4D61] !mb-0 leading-snug">
                     {stat.label}
                   </p>
                 </div>
@@ -302,7 +302,7 @@ export const AboutUsContent: React.FC = () => {
       </section>
 
       {/* 3. HUMAN-IN-THE-LOOP & AUTOMATION SECTION */}
-      <section className="py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
@@ -348,7 +348,7 @@ export const AboutUsContent: React.FC = () => {
       </section>
 
       {/* 4. SCALE WITH YOU SECTION */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-12 sm:py-16 lg:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -398,7 +398,7 @@ export const AboutUsContent: React.FC = () => {
       </section>
 
       {/* 5. WHY BUSINESSES CHOOSE ONE NINE */}
-      <section className="py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80">
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
@@ -447,7 +447,7 @@ export const AboutUsContent: React.FC = () => {
       </section>
 
       {/* 6. STUDIO PILLARS (SECURITY, QUALITY, PRICING, BENEFITS) */}
-      <section className="py-16 lg:py-20 bg-white">
+      <section className="py-12 sm:py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1B0B1E] tracking-tight mb-2">
@@ -490,18 +490,18 @@ export const AboutUsContent: React.FC = () => {
       </section>
 
       {/* 7. CLIENT TESTIMONIALS SECTION */}
-      <section className="py-20 lg:py-24 bg-[#F7F1F8] text-[#1B0B1E] relative overflow-hidden border-y border-[#E5DCE8]">
+      <section className="py-12 sm:py-16 lg:py-24 bg-[#F7F1F8] text-[#1B0B1E] relative overflow-hidden border-y border-[#E5DCE8]">
         <div className="absolute top-0 right-1/4 w-[420px] h-[420px] bg-[#331638]/[0.05] rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/4 w-[360px] h-[360px] bg-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
             <div className="max-w-xl">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-white border border-[#DFC7E5] shadow-2xs mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
                 <span>Client Testimonials</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
                 {testimonialsHeading}{" "}
                 <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
                   {testimonialsHighlight}
@@ -511,18 +511,18 @@ export const AboutUsContent: React.FC = () => {
 
             <Link
               href={testimonialsCtaLink}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all shrink-0"
             >
               <span>{testimonialsCtaText}</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
             {testimonialItems.map((item: any, idx: number) => (
               <div
                 key={idx}
-                className="group bg-white border border-[#E5DCE8] rounded-3xl p-7 flex flex-col justify-between shadow-[0_12px_36px_-14px_rgba(51,22,56,0.12)] hover:shadow-[0_24px_50px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1"
+                className="group bg-white border border-[#E5DCE8] rounded-2xl sm:rounded-3xl p-5 sm:p-7 flex flex-col justify-between shadow-[0_12px_36px_-14px_rgba(51,22,56,0.12)] hover:shadow-[0_24px_50px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">

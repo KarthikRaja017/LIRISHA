@@ -46,7 +46,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
 
   // Pricing Tiers
   const defaultTiers = [
-    { name: "Handcrafted Clipping", price: "From $0.45 / img", turnaround: "12–24 Hours", icon: "fa-solid fa-scissors", description: "Pixel-accurate vector pen paths, #FFFFFF marketplace backgrounds, natural drop shadows, and alpha hair masking." },
+    { name: "Handcrafted Clipping", price: "From $0.45 / img", turnaround: "12â€“24 Hours", icon: "fa-solid fa-scissors", description: "Pixel-accurate vector pen paths, #FFFFFF marketplace backgrounds, natural drop shadows, and alpha hair masking." },
     { name: "Real Estate HDR", price: "From $0.80 / img", turnaround: "12 Hours", icon: "fa-solid fa-house-chimney", description: "Multi-exposure HDR blending, vertical alignment, bright sky swaps, and virtual twilight for MLS listings." },
     { name: "Portrait & Fashion", price: "From $1.50 / img", turnaround: "24 Hours", icon: "fa-solid fa-user-check", description: "Magazine-grade frequency separation, natural pore texture retention, flyaway hair cleanup, and color grading." },
     { name: "Dedicated Studio FTE", price: "Custom Retainer", turnaround: "Dedicated Shift", icon: "fa-solid fa-users", featured: true, description: "Assign dedicated Adobe-certified artists trained on your presets with guaranteed daily throughput quotas." },
@@ -60,7 +60,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
     ctaSection?.heading || "Need Custom Volume Pricing?"
   );
   const [bottomCtaText, setBottomCtaText] = useState(
-    ctaSection?.text || "Send us 3–5 sample RAW files and receive a bespoke quote and free trial edit within 12 hours."
+    ctaSection?.text || "Send us 3â€“5 sample RAW files and receive a bespoke quote and free trial edit within 12 hours."
   );
   const [bottomCtaBtnText, setBottomCtaBtnText] = useState(
     ctaSection?.buttonText || "Request Custom Quote"
@@ -148,7 +148,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Pricing Page Studio</h2>
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">Pricing Page Studio</h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /pricing
               </span>

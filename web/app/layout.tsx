@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/hooks/useAuth";
 import { SiteShell } from "@/components/layout/SiteShell";
@@ -7,6 +7,13 @@ import { FadeInObserver } from "@/components/smartphoto/FadeInObserver";
 import { SEO_KEYWORDS } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#160819",
+};
 
 export const metadata: Metadata = {
   title: "Outsource Image Editing Services | Photo Editing Services Company - One Nine",

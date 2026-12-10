@@ -66,7 +66,7 @@ export function DropboxFolderTabs({
 
       {/* ── Section title ─────────────────────────────────────────────── */}
       {title && (
-        <h2 className="text-3xl font-bold text-center mb-8 text-gray-800">
+        <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-gray-800">
           {title}
         </h2>
       )}
@@ -75,7 +75,7 @@ export function DropboxFolderTabs({
       <div
         role="tablist"
         aria-label={title ?? "Gallery tabs"}
-        className="flex flex-wrap gap-2 justify-center mb-8"
+        className="flex flex-nowrap sm:flex-wrap gap-2 justify-start sm:justify-center overflow-x-auto touch-pan-x scrollbar-none pb-2 sm:pb-0 mb-6 sm:mb-8"
       >
         {tabs.map((tab, index) => {
           const isActive = activeTab === index;
@@ -88,7 +88,7 @@ export function DropboxFolderTabs({
               id={`dropbox-tab-${index}`}
               onClick={() => setActiveTab(index)}
               className={`
-                px-5 py-2 rounded-full text-sm font-medium
+                px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0
                 transition-all duration-200 focus:outline-none
                 focus-visible:ring-2 focus-visible:ring-[#331638]
                 ${isActive

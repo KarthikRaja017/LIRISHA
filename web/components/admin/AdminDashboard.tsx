@@ -524,11 +524,11 @@ export default function AdminDashboard() {
             </button>
 
             {/* Brand Header Logo */}
-            <Link href="/" className="flex items-center shrink-0 pr-1 hover:opacity-90 transition-opacity" title="View Website">
+            <Link href="/" className="flex items-center shrink-0 pr-0.5 sm:pr-1 hover:opacity-90 transition-opacity" title="View Website">
               <img
                 src={darkHeaderLogoUrl}
                 alt="One Nine"
-                className="h-8 sm:h-9 w-auto max-w-[130px] object-contain"
+                className="h-7 sm:h-9 w-auto max-w-[90px] sm:max-w-[130px] object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (target.src !== '/images/logo-white.png' && !target.src.endsWith('/images/logo-white.png')) {
@@ -538,20 +538,20 @@ export default function AdminDashboard() {
               />
             </Link>
 
-            <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-              <span className="font-extrabold text-sm sm:text-base tracking-wide text-white whitespace-nowrap font-heading">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+              <span className="hidden sm:inline font-extrabold text-sm sm:text-base tracking-wide text-white whitespace-nowrap font-heading">
                 Admin Mode
               </span>
 
               {/* Dynamic Active Page Indicator in Top Bar */}
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <span className="text-[#A692AC] font-bold text-xs sm:text-sm">
+                <span className="hidden sm:inline text-[#A692AC] font-bold text-xs sm:text-sm">
                   |
                 </span>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#331638] border border-[#D8B4FE]/30 text-[#E9D5FF] font-bold text-xs shadow-sm min-w-0">
+                <div className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg bg-[#331638] border border-[#D8B4FE]/30 text-[#E9D5FF] font-bold text-[11px] sm:text-xs shadow-sm min-w-0">
                   <i
                     className={`fa-solid ${activeItem?.icon || 'fa-file'} text-[#D8B4FE] text-[11px] shrink-0`}></i>
-                  <span className="truncate max-w-[120px] sm:max-w-none text-white">
+                  <span className="truncate max-w-[100px] sm:max-w-none text-white">
                     {activeItem?.label || 'Home Page'}
                   </span>
                   {activePageItem?.route && (

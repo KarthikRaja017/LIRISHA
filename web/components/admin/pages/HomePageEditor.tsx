@@ -106,7 +106,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   );
   const [heroTrustBadges, setHeroTrustBadges] = useState<any[]>(
     (page?.hero as any)?.trustBadges || [
-      { icon: "fa-solid fa-bolt", text: "12–24h Rush Turnaround" },
+      { icon: "fa-solid fa-bolt", text: "12â€“24h Rush Turnaround" },
       { icon: "fa-solid fa-shield-halved", text: "Bilateral NDA" },
       { icon: "fa-solid fa-users", text: "50+ Adobe Certified Artists" },
     ]
@@ -166,7 +166,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
   );
   const [aboutPillars, setAboutPillars] = useState<any[]>(
     aboutSection?.pillars || [
-      { icon: "fa-solid fa-bolt", title: "12–24h Overnight Delivery", desc: "Shoot by day, have high-resolution retouched files ready on your desk the next morning." },
+      { icon: "fa-solid fa-bolt", title: "12â€“24h Overnight Delivery", desc: "Shoot by day, have high-resolution retouched files ready on your desk the next morning." },
       { icon: "fa-solid fa-award", title: "200+ Certified Artists", desc: "Specialized teams for clipping, high-end skin retouching, jewelry, and architecture." },
       { icon: "fa-solid fa-shield-halved", title: "Bilateral NDA & SFTP", desc: "Bank-grade data security with biometrically restricted terminals and zero data leakage." },
       { icon: "fa-solid fa-sliders", title: "Custom Style Calibration", desc: "We adapt directly to your presets, color profiles, layer conventions, and delivery formats." },
@@ -232,7 +232,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
     },
     {
       question:
-        "What file formats do you accept and return — can you work with RAW, TIFF, PSD, and JPEG files?",
+        "What file formats do you accept and return â€” can you work with RAW, TIFF, PSD, and JPEG files?",
       answer:
         "We accept RAW, TIFF, PSD, and JPEG formats and deliver outputs in required formats, optimized for web, print, or marketplace-specific needs.",
     },
@@ -763,7 +763,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Home Page Studio</h2>
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">Home Page Studio</h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /
               </span>
@@ -1981,7 +1981,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                               key={sIdx}
                               className="text-[11px] font-semibold bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] px-2.5 py-0.5 rounded-full"
                             >
-                              • {sub}
+                              â€¢ {sub}
                             </span>
                           ))}
                         </div>
@@ -2113,7 +2113,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                       {idx + 1}
                     </span>
                     <span className="font-extrabold text-sm text-slate-900 truncate">
-                      {rev.authorRole} • {rev.authorCompany}
+                      {rev.authorRole} â€¢ {rev.authorCompany}
                     </span>
                   </div>
 

@@ -36,9 +36,9 @@ export const PageCTA: React.FC<PageCTAProps> = ({
   trustItems = defaultTrustItems,
 }) => {
   return (
-    <section className="py-14 lg:py-20 bg-white relative overflow-hidden">
+    <section className="py-10 sm:py-14 lg:py-20 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] border border-[#8B3FA0]/35 shadow-[0_26px_64px_-16px_rgba(51,22,56,0.42)] p-8 sm:p-10 lg:p-14 text-white">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] border border-[#8B3FA0]/35 shadow-[0_26px_64px_-16px_rgba(51,22,56,0.42)] p-5 sm:p-10 lg:p-14 text-white">
           {/* Subtle Architectural Grid & Ambient Highlights */}
           <div
             className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -79,10 +79,10 @@ export const PageCTA: React.FC<PageCTAProps> = ({
             </div>
 
             {/* Right Action Stack */}
-            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
+            <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3 sm:gap-3.5 shrink-0">
               <Link
                 href={buttonLink}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] text-center sm:whitespace-nowrap"
               >
                 <span>{buttonText}</span>
                 <i className={`${normalizeFaIcon(buttonIcon, "fa-solid fa-arrow-right")} text-[11px]`} />
@@ -91,7 +91,7 @@ export const PageCTA: React.FC<PageCTAProps> = ({
               {secondaryButtonText && secondaryButtonLink && (
                 <Link
                   href={secondaryButtonLink}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/12 hover:bg-white/22 text-white border border-white/30 font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-white/12 hover:bg-white/22 text-white border border-white/30 font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] text-center sm:whitespace-nowrap"
                 >
                   <span>{secondaryButtonText}</span>
                 </Link>

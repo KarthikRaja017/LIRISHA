@@ -176,9 +176,9 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
       ``,
       `Your private photo deliverables portal credentials for One Nine are ready:`,
       ``,
-      `• Portal Sign-In URL: ${loginUrl}`,
-      `• Email Address: ${email}`,
-      password ? `• Secure Password: ${password}` : `• Password: (Use your assigned password)`,
+      `â€¢ Portal Sign-In URL: ${loginUrl}`,
+      `â€¢ Email Address: ${email}`,
+      password ? `â€¢ Secure Password: ${password}` : `â€¢ Password: (Use your assigned password)`,
       ``,
       `Once logged in, you can review retouched batches, inspect high-resolution photos, and download your deliverables.`,
     ].join("\n");
@@ -478,7 +478,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">
                 Dropbox &amp; Client Deliverables Studio
               </h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
@@ -945,7 +945,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                           <span className="px-2 py-0.5 bg-[#FAF5FB] text-[#331638] rounded-md font-semibold font-sans">
                             {fileCount} Files Set
                           </span>
-                          <span>•</span>
+                          <span>â€¢</span>
                           <span>{normalized.resolution || "Full High-Res"}</span>
                         </div>
                       </div>
@@ -1092,7 +1092,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     onChange={(e) => setClientPassword(e.target.value)}
                     required
                     minLength={8}
-                    placeholder="••••••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     className="w-full pl-3 pr-10 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#331638] outline-none text-gray-900 font-mono text-xs"
                   />
                   <button

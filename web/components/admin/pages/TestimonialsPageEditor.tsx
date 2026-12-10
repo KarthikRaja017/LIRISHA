@@ -78,7 +78,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Testimonials Page Studio</h2>
+              <h2 className="text-lg sm:text-xl font-black text-gray-900 sm:whitespace-nowrap">Testimonials Page Studio</h2>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /testimonials ({testimonials.length} Reviews)
               </span>
@@ -162,7 +162,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                 <div className="truncate">
                   <h4 className="font-extrabold text-slate-900 text-xs truncate">{item.author}</h4>
                   <p className="text-[10px] text-slate-500 font-medium truncate">
-                    {item.role} {item.company ? `• ${item.company}` : ""}
+                    {item.role} {item.company ? `â€¢ ${item.company}` : ""}
                   </p>
                 </div>
               </div>
