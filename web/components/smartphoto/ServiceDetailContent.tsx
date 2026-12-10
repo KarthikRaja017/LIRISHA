@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ServiceCategory } from "@/types/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { PageCTA } from "./PageCTA";
+import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
 
 
@@ -16,49 +17,65 @@ interface ServiceDetailProps {
 export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) => {
   return (
     <div className="service-detail-page bg-white">
-      {/* 1. MODERN HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
-        <div
-          className="absolute inset-0 opacity-[0.045] pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(#331638 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="banner-title-block mb-3">
-              <div className="banner-badge-attractive">
-                <span className="banner-badge-dot"></span>
-                <i className={service.iconClass}></i>
-                <span>Professional Image Editing</span>
+      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      <InnerPageHero
+        parentBreadcrumb={{ label: "Services", href: "/services" }}
+        breadcrumbCurrent={service.name}
+        badge="Professional Image Editing"
+        badgeIcon={service.iconClass}
+        title={service.name}
+        description={service.tagline}
+        actions={
+          <>
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/25 transition-all hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>Request Free Pilot Trial</span>
+              <i className="fa-solid fa-arrow-right text-[11px]" />
+            </Link>
+            <Link
+              href="/sample-images"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>Sample Gallery</span>
+            </Link>
+          </>
+        }
+        rightSlot={
+          <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3 backdrop-blur-xl">
+            <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
+                  SERVICE // SPECIFICATIONS
+                </span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-[#1B0B1E] leading-tight mb-3">
-                {service.name}
-              </h1>
-              <p className="text-base md:text-lg text-[#5C4D61] mt-2 max-w-2xl leading-relaxed">
-                {service.tagline}
-              </p>
+              <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
+                ACTIVE LINE
+              </span>
             </div>
-            <ul className="flex items-center gap-2 text-sm text-[#5C4D61] mt-4 list-none p-0 flex-wrap">
-              <li>
-                <Link href="/" className="text-[#331638] hover:underline font-semibold">
-                  Home
-                </Link>
-              </li>
-              <li className="text-[#A692AC]">&gt;</li>
-              <li>
-                <Link href="/services" className="text-[#331638] hover:underline font-semibold">
-                  Services
-                </Link>
-              </li>
-              <li className="text-[#A692AC]">&gt;</li>
-              <li className="text-[#1B0B1E] font-semibold">{service.name}</li>
-            </ul>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Turnaround</div>
+                <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5">{service.turnaroundTime || "12–24 Hours"}</div>
+              </div>
+              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Specialties</div>
+                <div className="font-display text-sm sm:text-base font-bold text-[#E9D5FF] mt-0.5">{service.subServices?.length || 0} Modules</div>
+              </div>
+              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Quality SLA</div>
+                <div className="font-display text-sm sm:text-base font-bold text-emerald-400 mt-0.5">99.4% Pass</div>
+              </div>
+              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
+                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Deliverables</div>
+                <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5">PSD / TIFF / JPG</div>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 2. OVERVIEW & BEFORE/AFTER SHOWCASE */}
       <section className="py-16 bg-white border-b border-[#E5DCE8]/70">

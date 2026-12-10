@@ -26,8 +26,7 @@ export const SiteNavbar: React.FC = () => {
       : '/images/lirisha-logo-header.png';
   const siteName = getSettingValue('site_name', 'One Nine');
 
-  const isHome = pathname === '/';
-  const isTransparentTop = isHome && !isScrolled && activeDropdown === null && !isOpen;
+  const isTransparentTop = !isScrolled && activeDropdown === null && !isOpen;
 
   // Track scroll position for dynamic glassmorphic elevation
   useEffect(() => {
@@ -103,14 +102,10 @@ export const SiteNavbar: React.FC = () => {
 
   return (
     <header
-      className={`${
-        isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
-      } z-50 w-full !p-0 !m-0 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 w-full !p-0 !m-0 transition-all duration-300 ${
         isScrolled || activeDropdown !== null || isOpen
           ? '!bg-white/95 backdrop-blur-xl !border-b !border-[#E5DCE8] shadow-[0_4px_24px_-4px_rgba(51,22,56,0.08)]'
-          : isHome
-          ? '!bg-gradient-to-b from-[#160819]/75 via-[#160819]/30 to-transparent !border-b !border-white/10 shadow-none'
-          : '!bg-transparent !border-b !border-transparent shadow-none'
+          : '!bg-gradient-to-b from-[#160819]/75 via-[#160819]/30 to-transparent !border-b !border-white/10 shadow-none'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[76px] sm:h-[84px] gap-4">
@@ -487,7 +482,11 @@ export const SiteNavbar: React.FC = () => {
           <div className="flex lg:hidden items-center gap-2.5">
             <Link
               href="/contact-us"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] shadow-md shadow-[#331638]/25 whitespace-nowrap">
+              className={`hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all whitespace-nowrap ${
+                isTransparentTop
+                  ? 'bg-white/15 hover:bg-white text-white hover:text-[#331638] border border-white/35 backdrop-blur-md'
+                  : 'text-white bg-[#331638] shadow-md shadow-[#331638]/25'
+              }`}>
               <span>Free Quote</span>
             </Link>
 

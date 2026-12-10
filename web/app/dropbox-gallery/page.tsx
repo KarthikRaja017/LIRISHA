@@ -24,14 +24,17 @@ export default function DropboxGalleryPage() {
     <main className="min-h-screen bg-gray-50">
 
       {/* ── Hero Banner ─────────────────────────────────────────────── */}
-      <section className="bg-[#1B0B1E] text-white py-14 px-4 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold mb-3">
-          📦 Dropbox Photo Gallery
-        </h1>
-        <p className="text-gray-300 text-lg max-w-xl mx-auto">
-          Images fetched live from Dropbox — cached for performance.
-          Upload images to <code className="bg-white/10 px-2 py-0.5 rounded text-sm">/lirisha-media/</code> in your Dropbox to see them here.
-        </p>
+      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 px-4 text-center">
+        <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
+        <div className="relative z-10">
+          <h1 className="font-display text-4xl md:text-5xl font-extrabold mb-3 text-white">
+            Dropbox Photo Gallery
+          </h1>
+          <p className="text-[#EADDF0] text-base sm:text-lg max-w-xl mx-auto">
+            Images fetched live from Dropbox — cached for performance.
+            Upload images to <code className="bg-white/10 px-2 py-0.5 rounded text-sm">/lirisha-media/</code> in your Dropbox to see them here.
+          </p>
+        </div>
       </section>
 
       {/* ── Gallery Tabs (Portrait, Real Estate, etc.) ──────────────── */}

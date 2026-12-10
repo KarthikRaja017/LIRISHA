@@ -307,7 +307,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       )}
 
       {/* 1. MODERN INDUSTRIAL HERO BANNER */}
-      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] py-14 md:py-20 text-white">
+      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 text-white">
         <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
         <div className="absolute -top-28 right-0 w-[440px] h-[440px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />
 

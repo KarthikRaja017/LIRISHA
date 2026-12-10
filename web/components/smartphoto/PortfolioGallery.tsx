@@ -7,6 +7,7 @@ import { getGalleryTabs, getPageContent } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { PageCTA } from "./PageCTA";
+import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
 
 interface PortfolioGalleryProps {
@@ -187,79 +188,57 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
 
   return (
     <div className="portfolio-page bg-[#FAF8FB]">
-      {/* 1. MODERN HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
-        <div
-          className="absolute inset-0 opacity-[0.045] pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(#331638 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="banner-badge-attractive">
-                <span className="banner-badge-dot"></span>
-                <i className={`${heroIcon} text-[#331638]`}></i>
-                <span>{heroBadge}</span>
+      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      <InnerPageHero
+        breadcrumbCurrent={breadcrumbCurrentLabel}
+        badge={heroBadge}
+        badgeIcon={heroIcon}
+        title={heroTitle}
+        description={heroSubtitle}
+        rightSlot={
+          showSummaryStats ? (
+            <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3 backdrop-blur-xl">
+              <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
+                    PORTFOLIO // BEFORE &amp; AFTER ARCHIVE
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
+                  CALIBRATED
+                </span>
               </div>
-
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1B0B1E] tracking-tight leading-[1.12] mt-2 !mb-3">
-                {heroTitle}
-              </h1>
-
-              <p className="text-sm sm:text-base lg:text-lg text-[#5C4D61] leading-relaxed !mb-4">
-                {heroSubtitle}
-              </p>
-
-              <nav aria-label="Breadcrumb">
-                <ol className="flex items-center gap-2 text-sm text-[#5C4D61] list-none p-0 m-0">
-                  <li>
-                    <Link href="/" className="text-[#331638] hover:underline font-semibold">
-                      {breadcrumbHomeLabel}
-                    </Link>
-                  </li>
-                  <li className="text-[#A692AC]">&gt;</li>
-                  <li className="text-[#1B0B1E] font-semibold">{breadcrumbCurrentLabel}</li>
-                </ol>
-              </nav>
-            </div>
-
-            {/* Right-aligned Portfolio Summary Strip */}
-            {showSummaryStats && (
-              <div className="grid grid-cols-3 gap-3 sm:gap-4 bg-white/95 backdrop-blur-md border border-[#E5DCE8] rounded-2xl p-4 sm:p-5 shadow-sm shrink-0">
-                <div className="px-2 sm:px-3 text-center">
-                  <div className="text-xl sm:text-2xl font-black text-[#331638] tabular-nums">
+              <div className="grid grid-cols-3 gap-2.5 text-center">
+                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-3">
+                  <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums">
                     {stat1Value}
                   </div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#5C4D61] mt-0.5">
+                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#C7B3CC] mt-0.5">
                     {stat1Label}
                   </div>
                 </div>
-                <div className="px-2 sm:px-3 border-x border-[#E5DCE8] text-center">
-                  <div className="text-xl sm:text-2xl font-black text-[#1B0B1E] tabular-nums">
+                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-3">
+                  <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums">
                     {stat2Value}
                   </div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#5C4D61] mt-0.5">
+                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#C7B3CC] mt-0.5">
                     {stat2Label}
                   </div>
                 </div>
-                <div className="px-2 sm:px-3 text-center">
-                  <div className="text-xl sm:text-2xl font-black text-[#6B3278] tabular-nums">
+                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-3">
+                  <div className="font-display text-xl sm:text-2xl font-extrabold text-[#E9D5FF] tabular-nums">
                     {stat3Value}
                   </div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#5C4D61] mt-0.5">
+                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#C7B3CC] mt-0.5">
                     {stat3Label}
                   </div>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
-      </section>
+            </div>
+          ) : undefined
+        }
+      />
 
       {/* 2. MAIN GALLERY TABS & COMPARISON GRID */}
       <section className="py-12 md:py-16 min-h-[600px]">

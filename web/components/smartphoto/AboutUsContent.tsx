@@ -249,7 +249,7 @@ export const AboutUsContent: React.FC = () => {
   return (
     <div className="bg-white">
       {/* 1. MODERN INDUSTRIAL ARCHITECTURAL HERO BANNER */}
-      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] py-16 md:py-24 text-white">
+      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 text-white">
         {/* Architectural grid & atmospheric depth */}
         <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
         <div className="absolute -top-32 right-0 w-[460px] h-[460px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />

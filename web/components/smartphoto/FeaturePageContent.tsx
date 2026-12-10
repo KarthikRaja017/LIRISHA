@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
 import { PageCTA } from "./PageCTA";
+import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
 
 export interface FeaturePageProps {
@@ -378,43 +379,14 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
 
   return (
     <div className="feature-page-inner bg-white">
-      {/* 1. MODERN HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
-        <div
-          className="absolute inset-0 opacity-[0.045] pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(#331638 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="banner-title-block mb-3">
-              <div className="banner-badge-attractive">
-                <span className="banner-badge-dot"></span>
-                <i className={current.icon}></i>
-                <span>{current.badge}</span>
-              </div>
-              <h1 className="text-3xl md:text-5xl font-black text-[#1B0B1E] leading-tight mb-3">
-                {current.title}
-              </h1>
-              <p className="text-base md:text-lg text-[#5C4D61] mt-2 max-w-2xl leading-relaxed">
-                {current.description}
-              </p>
-            </div>
-            <ul className="flex items-center gap-2 text-sm text-[#5C4D61] mt-4 list-none p-0 flex-wrap">
-              <li>
-                <Link href="/" className="text-[#331638] hover:underline font-semibold">
-                  Home
-                </Link>
-              </li>
-              <li className="text-[#A692AC]">&gt;</li>
-              <li className="text-[#1B0B1E] font-semibold">{current.title}</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      <InnerPageHero
+        breadcrumbCurrent={current.title}
+        badge={current.badge}
+        badgeIcon={current.icon}
+        title={current.title}
+        description={current.description}
+      />
 
       {/* 2. QUALITY PROCESS STAGES (If Quality Page) */}
       {resolvedStages && resolvedStages.length > 0 && (

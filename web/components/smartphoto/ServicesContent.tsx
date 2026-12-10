@@ -9,6 +9,7 @@ import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { PageCTA } from "./PageCTA";
 import { FAQSection } from "./FAQSection";
+import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
 
 interface ServicesContentProps {
@@ -191,46 +192,47 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
   return (
     <div className="services-page-inner bg-white">
-      {/* 1. MODERN HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
-        <div
-          className="absolute inset-0 opacity-[0.045] pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(#331638 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="banner-title-block mb-3">
-              <div className="banner-badge-attractive">
-                {heroIcon ? (
-                  <i className={`${heroIcon} text-[#331638] text-xs`}></i>
-                ) : (
-                  <span className="banner-badge-dot"></span>
-                )}
-                <span>{heroBadge}</span>
+      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      <InnerPageHero
+        breadcrumbCurrent="Services"
+        badge={heroBadge}
+        badgeIcon={heroIcon || "fa-solid fa-layer-group"}
+        title={heroTitle}
+        description={heroTagline}
+        rightSlot={
+          <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3 backdrop-blur-xl">
+            <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
+                  CATALOG // {services.length} SERVICE PILLARS
+                </span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-[#1B0B1E] leading-tight mb-3">
-                {heroTitle}
-              </h1>
-              <p className="text-base md:text-lg text-[#5C4D61] mt-2 max-w-2xl leading-relaxed">
-                {heroTagline}
-              </p>
+              <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
+                ISO 9001
+              </span>
             </div>
-            <ul className="flex items-center gap-2 text-sm text-[#5C4D61] mt-4 list-none p-0 flex-wrap">
-              <li>
-                <Link href="/" className="text-[#331638] hover:underline font-semibold">
-                  Home
-                </Link>
-              </li>
-              <li className="text-[#A692AC]">&gt;</li>
-              <li className="text-[#1B0B1E] font-semibold">Services</li>
-            </ul>
+            <div className="grid grid-cols-2 gap-2.5">
+              {statsList.slice(0, 4).map((stat, sIdx) => (
+                <div
+                  key={sIdx}
+                  className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3"
+                >
+                  <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC] truncate">
+                    {stat.label}
+                  </div>
+                  <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5 flex items-center gap-2">
+                    {stat.icon && (
+                      <i className={`${normalizeFaIcon(stat.icon)} text-xs text-[#D8B4FE]`} />
+                    )}
+                    <span>{stat.value}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 2. STATS BAR */}
       <div className="py-8 bg-white border-b border-[#E5DCE8]">
@@ -255,7 +257,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       </div>
 
       {/* 3. CATEGORY FILTER TABS */}
-      <section className="py-5 bg-white/95 border-b border-[#E5DCE8] sticky top-[76px] z-20 backdrop-blur-md">
+      <section className="py-5 bg-white/95 border-b border-[#E5DCE8] sticky top-[76px] sm:top-[84px] z-20 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-start lg:justify-center overflow-x-auto lg:flex-wrap gap-2 scrollbar-none pb-1 lg:pb-0">
             {categories.map((cat) => {
