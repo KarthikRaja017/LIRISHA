@@ -192,11 +192,15 @@ export async function getSetting(key: string): Promise<string> {
 }
 
 export async function saveSettings(settings: Record<string, any>): Promise<SiteSettingsMap> {
-  return await apiClient.put<SiteSettingsMap>(ENDPOINTS.SETTINGS.BASE, { settings });
+  const saved = await apiClient.put<SiteSettingsMap>(ENDPOINTS.SETTINGS.BASE, { settings });
+  notifyCmsUpdate("settings");
+  return saved;
 }
 
 export async function saveSingleSetting(key: string, value: string, metadata?: any): Promise<any> {
-  return await apiClient.put<any>(ENDPOINTS.SETTINGS.BY_KEY(key), { value, metadata });
+  const saved = await apiClient.put<any>(ENDPOINTS.SETTINGS.BY_KEY(key), { value, metadata });
+  notifyCmsUpdate("settings");
+  return saved;
 }
 
 /**

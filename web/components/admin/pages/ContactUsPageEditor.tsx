@@ -71,7 +71,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   const [email, setEmail] = useState(
     contactSection?.email ||
       siteSettings?.contact_email?.value ||
-      "info@smartphotoeditors.com"
+      "info@imageeditingagency.com"
   );
   const [address, setAddress] = useState(
     contactSection?.address || "116 Village Blvd, Suite 220, Princeton, NJ 08540"
@@ -390,7 +390,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
             </div>
             <div>
               <label className="block font-bold text-slate-800 mb-1.5">
-                <i className="fa-regular fa-comment-dots text-indigo-500 mr-1.5"></i>
+                <i className="fa-regular fa-comment-dots text-[#331638] mr-1.5"></i>
                 Banner Tagline
               </label>
               <input
@@ -458,7 +458,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="info@smartphotoeditors.com"
+                placeholder="info@imageeditingagency.com"
                 className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>

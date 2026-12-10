@@ -314,11 +314,11 @@ export const AboutUsContent: React.FC = () => {
             </h2>
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E5DCE8] shadow-[0_14px_38px_-14px_rgba(51,22,56,0.12)] mb-8 overflow-hidden">
+          <div className="mb-10">
             <img
               alt="One Nine Image Editing Services Studio Workflow"
               src={automationImage}
-              className="w-full h-auto max-h-[580px] object-cover object-center block"
+              className="w-full h-auto max-h-[540px] object-contain mx-auto block mix-blend-multiply"
               onError={(e) => {
                 const target = e.currentTarget;
                 target.src = "/images/about/country-info-1000x250.webp";
@@ -383,17 +383,15 @@ export const AboutUsContent: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-3xl bg-white border border-[#E5DCE8] shadow-[0_20px_50px_-15px_rgba(51,22,56,0.14)] overflow-hidden">
-                <img
-                  alt="One Nine Image Editing Services Retouching Team"
-                  src={scaleImage}
-                  className="w-full h-auto max-h-[520px] object-cover object-center block"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    target.src = "/images/about/professionals-1.webp";
-                  }}
-                />
-              </div>
+              <img
+                alt="One Nine Image Editing Services Retouching Team"
+                src={scaleImage}
+                className="w-full h-auto max-h-[520px] object-contain mx-auto block mix-blend-multiply"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  target.src = "/images/about/professionals-1.webp";
+                }}
+              />
             </div>
           </div>
         </div>

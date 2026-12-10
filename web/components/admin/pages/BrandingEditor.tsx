@@ -124,7 +124,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
             {/* Footer Logo */}
             <div className="p-4 border-2 border-slate-200 rounded-2xl bg-slate-50/70 space-y-3 shadow-sm hover:border-slate-300 transition-all">
               <label className="block font-bold text-slate-900 text-xs flex items-center gap-2">
-                <i className="fa-solid fa-moon text-indigo-500"></i> Footer Logo (Dark Theme)
+                <i className="fa-solid fa-moon text-[#331638]"></i> Footer Logo (Dark Theme)
               </label>
               <div className="h-24 bg-slate-950 border-2 border-slate-800 rounded-xl flex items-center justify-center p-3 overflow-hidden shadow-inner">
                 {getValue("site_footer_logo") ? (
@@ -216,10 +216,10 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
               </label>
               <input
                 type="email"
-                value={getValue("contact_email", "info@smartphotoeditors.com")}
+                value={getValue("contact_email", "info@imageeditingagency.com")}
                 onChange={(e) => setValue("contact_email", e.target.value)}
                 className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
-                placeholder="e.g. info@smartphotoeditors.com"
+                placeholder="e.g. info@imageeditingagency.com"
               />
             </div>
           </div>

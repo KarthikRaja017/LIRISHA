@@ -114,7 +114,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
 
   // 4. Contact & Support
   const [phone, setPhone] = useState(getInitial("contact_phone", "1-855-924-0830"));
-  const [email, setEmail] = useState(getInitial("contact_email", "info@smartphotoeditors.com"));
+  const [email, setEmail] = useState(getInitial("contact_email", "info@imageeditingagency.com"));
   const [chatText, setChatText] = useState(getInitial("footer_chat_text", "Live Chat"));
 
   // 5. Copyright & Socials
@@ -126,16 +126,16 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
     )
   );
   const [facebook, setFacebook] = useState(
-    getInitial("footer_social_facebook", "https://www.facebook.com/SmartPHOTOeditors/")
+    getInitial("footer_social_facebook", "")
   );
   const [twitter, setTwitter] = useState(
-    getInitial("footer_social_twitter", "https://twitter.com/smartphotoedits")
+    getInitial("footer_social_twitter", "")
   );
   const [linkedin, setLinkedin] = useState(
-    getInitial("footer_social_linkedin", "https://www.linkedin.com/company/smart-photo-editors/")
+    getInitial("footer_social_linkedin", "")
   );
   const [pinterest, setPinterest] = useState(
-    getInitial("footer_social_pinterest", "https://pinterest.com/smartphotoedits/")
+    getInitial("footer_social_pinterest", "")
   );
 
   useEffect(() => {
@@ -146,10 +146,10 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
       if (siteSettings.contact_email?.value) setEmail(siteSettings.contact_email.value);
       if (siteSettings.footer_chat_text?.value) setChatText(siteSettings.footer_chat_text.value);
       if (siteSettings.footer_copyright?.value) setCopyright(siteSettings.footer_copyright.value);
-      if (siteSettings.footer_social_facebook?.value) setFacebook(siteSettings.footer_social_facebook.value);
-      if (siteSettings.footer_social_twitter?.value) setTwitter(siteSettings.footer_social_twitter.value);
-      if (siteSettings.footer_social_linkedin?.value) setLinkedin(siteSettings.footer_social_linkedin.value);
-      if (siteSettings.footer_social_pinterest?.value) setPinterest(siteSettings.footer_social_pinterest.value);
+      if (siteSettings.footer_social_facebook?.value !== undefined) setFacebook(siteSettings.footer_social_facebook.value);
+      if (siteSettings.footer_social_twitter?.value !== undefined) setTwitter(siteSettings.footer_social_twitter.value);
+      if (siteSettings.footer_social_linkedin?.value !== undefined) setLinkedin(siteSettings.footer_social_linkedin.value);
+      if (siteSettings.footer_social_pinterest?.value !== undefined) setPinterest(siteSettings.footer_social_pinterest.value);
 
       if (siteSettings.footer_locations_json?.value) {
         try {
@@ -242,10 +242,10 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
         contact_email: email,
         footer_chat_text: chatText,
         footer_copyright: copyright,
-        footer_social_facebook: facebook,
-        footer_social_twitter: twitter,
-        footer_social_linkedin: linkedin,
-        footer_social_pinterest: pinterest,
+        footer_social_facebook: facebook.trim(),
+        footer_social_twitter: twitter.trim(),
+        footer_social_linkedin: linkedin.trim(),
+        footer_social_pinterest: pinterest.trim(),
       };
 
       // Also sync legacy keys so external or existing templates remain consistent
@@ -276,7 +276,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-slate-800 to-indigo-900 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#5B2866] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-shoe-prints rotate-90"></i>
           </div>
           <div className="min-w-0">
@@ -311,7 +311,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-gray-200 scrollbar-none text-xs font-bold">
         {[
           { id: "brand", label: "1. Brand & Logo", icon: "fa-palette" },
-          { id: "addresses", label: `2. Office Locations (${locations.length})`, icon: "fa-location-dot" },
+          { id: "addresses", label: `2. Studio Headquarters (${locations.length})`, icon: "fa-location-dot" },
           { id: "links", label: "3. Footer Links", icon: "fa-link" },
           { id: "contact", label: "4. Direct Contact Info", icon: "fa-headset" },
           { id: "social", label: "5. Copyright & Socials", icon: "fa-share-nodes" },
@@ -417,7 +417,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                   <i className="fa-solid fa-location-dot"></i>
                 </span>
-                International Office Locations ({locations.length})
+                Studio Headquarters Locations ({locations.length})
               </h3>
               <p className="text-xs text-gray-500 mt-1">
                 You have full admin control to add, edit, or delete any office. You can delete locations and keep only one, or add as many as needed!
@@ -675,7 +675,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
-                placeholder="info@smartphotoeditors.com"
+                placeholder="info@imageeditingagency.com"
               />
             </div>
             <div>
@@ -705,7 +705,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               Legal Notice &amp; Social Channel Handles
             </h3>
             <p className="text-xs text-gray-500 mt-1">
-              Social icons appear on the right side of the footer; copyright banner spans the bottom edge.
+              Social icons appear on the right side of the footer only when a link is provided. Leave any field empty to hide its icon.
             </p>
           </div>
 
@@ -728,9 +728,10 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 Facebook Page URL
               </label>
               <input
-                type="url"
+                type="text"
                 value={facebook}
                 onChange={(e) => setFacebook(e.target.value)}
+                placeholder="https://facebook.com/yourpage (leave blank to hide)"
                 className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
@@ -740,9 +741,10 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 X / Twitter Profile URL
               </label>
               <input
-                type="url"
+                type="text"
                 value={twitter}
                 onChange={(e) => setTwitter(e.target.value)}
+                placeholder="https://x.com/yourhandle (leave blank to hide)"
                 className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
@@ -752,9 +754,10 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 LinkedIn Profile URL
               </label>
               <input
-                type="url"
+                type="text"
                 value={linkedin}
                 onChange={(e) => setLinkedin(e.target.value)}
+                placeholder="https://linkedin.com/company/yourcompany (leave blank to hide)"
                 className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
@@ -767,6 +770,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 type="text"
                 value={pinterest}
                 onChange={(e) => setPinterest(e.target.value)}
+                placeholder="https://pinterest.com/yourprofile (leave blank to hide)"
                 className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>

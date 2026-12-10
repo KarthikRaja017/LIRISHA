@@ -92,7 +92,7 @@ function filterFooterLinks(items: FooterLinkItem[]): FooterLinkItem[] {
 }
 
 export const SiteFooter: React.FC = () => {
-  const { getSettingValue } = useSettings();
+  const { settings, getSettingValue } = useSettings();
   const currentYear = new Date().getFullYear();
   const [copied, setCopied] = useState(false);
 
@@ -166,10 +166,25 @@ export const SiteFooter: React.FC = () => {
     `© ${currentYear} ${siteName}. All Rights Reserved.`,
   );
 
-  const fbLink = getSettingValue('footer_social_facebook', 'https://www.facebook.com/SmartPHOTOeditors/');
-  const twitterLink = getSettingValue('footer_social_twitter', 'https://twitter.com/smartphotoedits');
-  const linkedinLink = getSettingValue('footer_social_linkedin', 'https://www.linkedin.com/company/smart-photo-editors/');
-  const pinterestLink = getSettingValue('footer_social_pinterest', 'https://pinterest.com/smartphotoedits/');
+  const rawFbLink = settings.footer_social_facebook?.value ?? '';
+  const rawTwitterLink = settings.footer_social_twitter?.value ?? '';
+  const rawLinkedinLink = settings.footer_social_linkedin?.value ?? '';
+  const rawPinterestLink = settings.footer_social_pinterest?.value ?? '';
+
+  const normalizeSocialUrl = (raw?: string): string | null => {
+    const trimmed = (raw || '').trim();
+    if (!trimmed || trimmed === '#') return null;
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return null;
+    return `https://${trimmed.replace(/^\/+/, '')}`;
+  };
+
+  const socialItems = [
+    { key: 'facebook', url: normalizeSocialUrl(rawFbLink), label: 'Facebook', icon: 'fa-brands fa-facebook-f' },
+    { key: 'twitter', url: normalizeSocialUrl(rawTwitterLink), label: 'X Twitter', icon: 'fa-brands fa-x-twitter' },
+    { key: 'linkedin', url: normalizeSocialUrl(rawLinkedinLink), label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
+    { key: 'pinterest', url: normalizeSocialUrl(rawPinterestLink), label: 'Pinterest', icon: 'fa-brands fa-pinterest-p' },
+  ].filter((item): item is { key: string; url: string; label: string; icon: string } => Boolean(item.url));
 
   const handleCopyEmail = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -356,45 +371,24 @@ export const SiteFooter: React.FC = () => {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <span className="text-[11px] text-[#A692AC] mr-1">Social:</span>
-            <a
-              href={fbLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
-              aria-label="Facebook"
-            >
-              <i className="fa-brands fa-facebook-f text-xs" />
-            </a>
-            <a
-              href={twitterLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
-              aria-label="X Twitter"
-            >
-              <i className="fa-brands fa-x-twitter text-xs" />
-            </a>
-            <a
-              href={linkedinLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
-              aria-label="LinkedIn"
-            >
-              <i className="fa-brands fa-linkedin-in text-xs" />
-            </a>
-            <a
-              href={pinterestLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
-              aria-label="Pinterest"
-            >
-              <i className="fa-brands fa-pinterest-p text-xs" />
-            </a>
-          </div>
+          {socialItems.length > 0 && (
+            <div className="flex items-center gap-2.5">
+              <span className="text-[11px] text-[#A692AC] mr-1">Social:</span>
+              {socialItems.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
+                  aria-label={item.label}
+                  title={item.label}
+                >
+                  <i className={`${item.icon} text-xs`} />
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </footer>

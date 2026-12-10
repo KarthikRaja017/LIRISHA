@@ -34,7 +34,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
       excerpt: "Executive overview and operational challenges solved...",
       content: "Comprehensive case study walkthrough and deliverables...",
       date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-      author: "SPE Editorial Team",
+      author: "One Nine Editorial Team",
       readTime: "5 min read",
       image: "/images/resources/sample.webp",
       link: "/case-study",
@@ -133,7 +133,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${
                   isSelected
-                    ? "bg-[#1c2a5a] text-white shadow-md shadow-blue-950/20"
+                    ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
                     : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200"
                 }`}
               >
@@ -171,7 +171,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                     No Featured Image
                   </div>
                 )}
-                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#1c2a5a]/85 backdrop-blur-md text-white text-[10px] font-bold rounded-lg shadow-sm">
+                <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#331638]/90 backdrop-blur-md text-white text-[10px] font-bold rounded-lg shadow-sm">
                   {item.category}
                 </span>
               </div>
@@ -355,7 +355,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all"
                 >
                   {saving ? "Saving..." : "Save Post"}
                 </button>

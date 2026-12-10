@@ -494,7 +494,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Quality Page"}</span>

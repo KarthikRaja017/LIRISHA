@@ -57,6 +57,14 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     fetchSettings();
+    const handleCmsUpdate = (e: Event) => {
+      const custom = e as CustomEvent<{ type?: string }>;
+      if (!custom.detail || custom.detail.type === "settings") {
+        fetchSettings();
+      }
+    };
+    window.addEventListener("lirisha_cms_update", handleCmsUpdate);
+    return () => window.removeEventListener("lirisha_cms_update", handleCmsUpdate);
   }, []);
 
   const getSettingValue = (key: string, fallback: string = ""): string => {

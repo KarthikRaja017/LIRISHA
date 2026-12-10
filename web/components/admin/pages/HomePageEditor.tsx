@@ -464,9 +464,9 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
     {
       id: 2,
       img: "/images/homepage/case-study-2.webp",
-      alt: "Aerial Videography Company in the UK Outsources Drone Imaging Stitching to SmartPHOTOeditor",
+      alt: "Aerial Videography Company in the UK Outsources Drone Imaging Stitching to One Nine",
       title:
-        "Aerial Videography Company in the UK Outsources Drone Imaging Stitching to SmartPHOTOeditor",
+        "Aerial Videography Company in the UK Outsources Drone Imaging Stitching to One Nine",
       desc: "The client is a London, UK based specialist in aerial and ground filming and photography. The company has been in the business for over two decades and",
       link: "/panorama360/drone-image",
     },
@@ -758,7 +758,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       {/* Top Page Header & Action Controls */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-orange-400 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#5B2866] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-house"></i>
           </div>
           <div className="min-w-0">
@@ -769,7 +769,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
               </span>
             </div>
             <p className="text-xs text-gray-500 mt-0.5 truncate sm:whitespace-normal">
-              Full control of Home page slides, statistics, about story, video showcase, CTA bar, and FAQs.
+              Manage Hero slides, statistics counters, One Nine intro story, CTA bar, services cards, reviews, FAQs, and enquiry form.
             </p>
           </div>
         </div>
@@ -800,11 +800,10 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         {[
           { id: "hero", label: `Hero Slider (${slides.length})`, icon: "fa-images" },
           { id: "counters", label: `Stats Counters (${counters.length})`, icon: "fa-calculator" },
-          { id: "about", label: "About SPE Intro", icon: "fa-book-open" },
+          { id: "about", label: "About One Nine Intro", icon: "fa-book-open" },
           { id: "cta", label: "Get Started Bar", icon: "fa-bolt" },
           { id: "services_showcase", label: `Services Cards (${servicesCards.length})`, icon: "fa-wand-magic-sparkles" },
           { id: "home_testimonials", label: `Reviews (${homeReviews.length})`, icon: "fa-comments" },
-          { id: "case_studies", label: `Success Stories (${caseStudies.length})`, icon: "fa-trophy" },
           { id: "faqs", label: `FAQs (${faqs.length})`, icon: "fa-circle-question" },
           { id: "enquiry_form", label: "Enquiry Form", icon: "fa-envelope-open-text" },
         ].map((tab) => {
@@ -816,11 +815,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
               onClick={() => setActiveSection(tab.id as any)}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
                 isActive
-                  ? "bg-[#1c2a5a] text-white shadow-md shadow-blue-950/20"
+                  ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
                   : "bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 shadow-sm"
               }`}
             >
-              <i className={`fa-solid ${tab.icon} ${isActive ? "text-[#331638]" : "text-slate-400"}`}></i>
+              <i className={`fa-solid ${tab.icon} ${isActive ? "text-[#E9D5FF]" : "text-slate-400"}`}></i>
               <span>{tab.label}</span>
             </button>
           );
@@ -1009,7 +1008,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       <div>
                         <label className="block font-bold text-slate-800 mb-1.5">
-                          <i className="fa-solid fa-tag text-purple-500 mr-1.5"></i>
+                          <i className="fa-solid fa-tag text-[#331638] mr-1.5"></i>
                           Category Badge / Subtitle
                         </label>
                         <input
@@ -1063,7 +1062,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
                     <div>
                       <label className="block font-bold text-slate-800 mb-1.5">
-                        <i className="fa-regular fa-comment-dots text-indigo-500 mr-1.5"></i>
+                        <i className="fa-regular fa-comment-dots text-[#331638] mr-1.5"></i>
                         Slide Description / Marketing Copy
                       </label>
                       <textarea
@@ -1282,7 +1281,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         </div>
       )}
 
-      {/* 3. ABOUT SPE INTRO TAB */}
+      {/* 3. ABOUT ONE NINE INTRO TAB */}
       {activeSection === "about" && (
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-5">
@@ -1547,7 +1546,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 value={ctaEmail}
                 onChange={(e) => setCtaEmail(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
-                placeholder="info@smartphotoeditors.com"
+                placeholder="info@imageeditingagency.com"
               />
             </div>
 
@@ -2587,7 +2586,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           type="button"
           onClick={() => handleSaveAll()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Home Page"}</span>

@@ -398,7 +398,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#5B2866] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-layer-group"></i>
           </div>
           <div className="min-w-0">
@@ -496,11 +496,11 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           onClick={() => setEditorMode("service_pages")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             editorMode === "service_pages"
-              ? "bg-[#1c2a5a] text-white shadow-md"
+              ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
               : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
           }`}
         >
-          <i className="fa-solid fa-layer-group text-[#331638]"></i>
+          <i className={`fa-solid fa-layer-group ${editorMode === "service_pages" ? "text-[#E9D5FF]" : "text-[#331638]"}`}></i>
           <span>1. Individual Service Pages ({services.length})</span>
         </button>
         <button
@@ -508,11 +508,11 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           onClick={() => setEditorMode("hub_page")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             editorMode === "hub_page"
-              ? "bg-[#1c2a5a] text-white shadow-md"
+              ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
               : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
           }`}
         >
-          <i className="fa-solid fa-table-cells-large text-[#D8B4FE]"></i>
+          <i className={`fa-solid fa-table-cells-large ${editorMode === "hub_page" ? "text-[#E9D5FF]" : "text-[#331638]"}`}></i>
           <span>2. /services Hub Banner, Workflow, Advantage Icons &amp; FAQs</span>
         </button>
         <button
@@ -520,11 +520,11 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           onClick={() => setEditorMode("display_order")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             editorMode === "display_order"
-              ? "bg-[#1c2a5a] text-white shadow-md"
+              ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
               : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
           }`}
         >
-          <i className="fa-solid fa-arrow-up-down text-emerald-400"></i>
+          <i className={`fa-solid fa-arrow-up-down ${editorMode === "display_order" ? "text-[#E9D5FF]" : "text-[#331638]"}`}></i>
           <span>3. Menu, Sub-Menu &amp; Page Order</span>
         </button>
       </div>
@@ -563,7 +563,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 >
                   <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-8 h-8 rounded-xl bg-[#1c2a5a] text-white font-black flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-xl bg-[#331638] text-white font-black flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
                       <div className="w-9 h-9 rounded-xl bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] flex items-center justify-center shrink-0">
@@ -598,7 +598,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                           }
                           className={`px-3 py-2 rounded-xl border font-bold flex items-center gap-1.5 transition-all ${
                             isExpanded
-                              ? "bg-[#331638] text-white border-blue-600"
+                              ? "bg-[#331638] text-white border-[#331638]"
                               : "bg-[#FAF5FB] text-[#331638] border-[#E5D4E8] hover:bg-[#EBD8F0]"
                           }`}
                         >
@@ -694,7 +694,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               type="button"
               onClick={handleSaveOrder}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-[#331638]/20 disabled:opacity-50"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Order..." : "Save Menu & Page Order"}</span>
@@ -1080,7 +1080,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               type="button"
               onClick={handleSaveHubPage}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center gap-2 shadow-md shadow-[#331638]/20"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving..." : "Save /services Hub Page"}</span>
@@ -1123,14 +1123,14 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 }}
                 className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
                   isSelected
-                    ? "bg-[#1c2a5a] text-white shadow-md shadow-blue-950/20"
+                    ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
                     : "bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200"
                 }`}
               >
                 <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}`}>
                   #{globalIdx >= 0 ? globalIdx + 1 : 1}
                 </span>
-                <i className={`${service.iconClass || "fa-solid fa-wand-magic-sparkles"} ${isSelected ? "text-[#331638]" : "text-slate-400"} text-xs`}></i>
+                <i className={`${service.iconClass || "fa-solid fa-wand-magic-sparkles"} ${isSelected ? "text-[#E9D5FF]" : "text-slate-400"} text-xs`}></i>
                 <span>{service.name}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-200/70 text-slate-600"}`}>
                   /{service.slug}
@@ -1626,7 +1626,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               type="button"
               onClick={() => handleSave()}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Changes..." : `Save ${serviceForm.name}`}</span>

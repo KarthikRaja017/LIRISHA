@@ -31,6 +31,7 @@ import {
   saveSettings,
 } from '@/lib/api/content';
 import { useAuth } from '@/hooks/useAuth';
+import { useSettings } from '@/context/SettingsContext';
 import { BrandLoader } from '@/components/ui/BrandLoader';
 
 // Page Editors
@@ -86,6 +87,17 @@ export default function AdminDashboard() {
     logout,
     updateUser,
   } = useAuth();
+  const { getSettingValue } = useSettings();
+  const rawSiteLogo = getSettingValue('site_logo', '');
+  const headerLogoUrl =
+    rawSiteLogo && !rawSiteLogo.includes('camera-logo')
+      ? rawSiteLogo
+      : '/images/lirisha-logo-header.png';
+  const rawDarkLogo = getSettingValue('site_footer_logo', '');
+  const darkHeaderLogoUrl =
+    rawDarkLogo && !rawDarkLogo.includes('camera-logo')
+      ? rawDarkLogo
+      : '/images/logo-white.png';
   const [activeMenu, setActiveMenu] = useState<PageMenuId>('home');
   const [menuSearch, setMenuSearch] = useState('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -388,14 +400,18 @@ export default function AdminDashboard() {
     return (
       <div className="admin-scope h-screen h-[100dvh] max-h-screen w-screen max-w-full overflow-hidden bg-gradient-to-br from-[#160819] via-[#26102A] to-[#331638] flex items-center justify-center p-3 sm:p-4 font-sans">
         <div className="admin-container w-full max-w-md bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4 sm:space-y-5 border border-[#E5DCE8]">
-          <div className="text-center space-y-2">
-            <div className="w-18 h-18 w-[72px] h-[72px] rounded-2xl bg-[#160819] border border-[#331638] p-2 text-white flex items-center justify-center mx-auto shadow-xl shadow-[#331638]/20">
-              <img
-                src="/images/lirisha-camera-logo.png"
-                alt="One Nine"
-                className="w-full h-full object-contain"
-              />
-            </div>
+          <div className="text-center space-y-2.5">
+            <img
+              src={headerLogoUrl}
+              alt="One Nine"
+              className="h-12 sm:h-14 w-auto max-w-[220px] object-contain mx-auto"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (target.src !== '/images/lirisha-logo-header.png' && !target.src.endsWith('/images/lirisha-logo-header.png')) {
+                  target.src = '/images/lirisha-logo-header.png';
+                }
+              }}
+            />
             <h2 className="text-2xl font-black text-slate-900 tracking-tight font-heading">
               Admin Authentication
             </h2>
@@ -507,14 +523,20 @@ export default function AdminDashboard() {
                 className={`fa-solid ${mobileMenuOpen ? 'fa-xmark' : 'fa-bars'}`}></i>
             </button>
 
-            {/* Logo Icon - Camera Logo */}
-            <div className="w-9 h-9 rounded-xl bg-[#331638] border border-white/15 p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+            {/* Brand Header Logo */}
+            <Link href="/" className="flex items-center shrink-0 pr-1 hover:opacity-90 transition-opacity" title="View Website">
               <img
-                src="/images/lirisha-camera-logo.png"
+                src={darkHeaderLogoUrl}
                 alt="One Nine"
-                className="w-full h-full object-contain"
+                className="h-8 sm:h-9 w-auto max-w-[130px] object-contain"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (target.src !== '/images/logo-white.png' && !target.src.endsWith('/images/logo-white.png')) {
+                    target.src = '/images/logo-white.png';
+                  }
+                }}
               />
-            </div>
+            </Link>
 
             <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
               <span className="font-extrabold text-sm sm:text-base tracking-wide text-white whitespace-nowrap font-heading">

@@ -46,10 +46,10 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
 
   // Pricing Tiers
   const defaultTiers = [
-    { name: "Standard Retouching", price: "From $0.80 / image", turnaround: "24 Hours", icon: "fa-solid fa-wand-magic-sparkles", description: "Consistent exposure, color balance, and cleanup." },
-    { name: "Real Estate HDR", price: "From $1.20 / image", turnaround: "12-24 Hours", icon: "fa-solid fa-house-chimney", description: "Multi-bracket blending, sky swap & perspective fix." },
-    { name: "Clipping Path & Masking", price: "From $0.50 / image", turnaround: "12 Hours", icon: "fa-solid fa-bezier-curve", description: "Hand-drawn vector paths and complex hair masking." },
-    { name: "High-Volume E-Commerce", price: "Volume Retainers Available", turnaround: "Same Day", icon: "fa-solid fa-bag-shopping", description: "Dedicated artist pods with catalog QC." },
+    { name: "Handcrafted Clipping", price: "From $0.45 / img", turnaround: "12–24 Hours", icon: "fa-solid fa-scissors", description: "Pixel-accurate vector pen paths, #FFFFFF marketplace backgrounds, natural drop shadows, and alpha hair masking." },
+    { name: "Real Estate HDR", price: "From $0.80 / img", turnaround: "12 Hours", icon: "fa-solid fa-house-chimney", description: "Multi-exposure HDR blending, vertical alignment, bright sky swaps, and virtual twilight for MLS listings." },
+    { name: "Portrait & Fashion", price: "From $1.50 / img", turnaround: "24 Hours", icon: "fa-solid fa-user-check", description: "Magazine-grade frequency separation, natural pore texture retention, flyaway hair cleanup, and color grading." },
+    { name: "Dedicated Studio FTE", price: "Custom Retainer", turnaround: "Dedicated Shift", icon: "fa-solid fa-users", featured: true, description: "Assign dedicated Adobe-certified artists trained on your presets with guaranteed daily throughput quotas." },
   ];
 
   const tiersSection = page?.sections?.find((s: any) => s.type === "pricing_tiers");
@@ -143,13 +143,13 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#5B2866] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-tag"></i>
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Pricing Page Studio</h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /pricing
               </span>
             </div>
@@ -195,11 +195,11 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
               onClick={() => setActiveTab(tab.id as any)}
               className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
                 isActive
-                  ? "bg-[#1c2a5a] text-white shadow-md shadow-blue-950/20"
+                  ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
                   : "bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 shadow-sm"
               }`}
             >
-              <i className={`fa-solid ${tab.icon} ${isActive ? "text-[#331638]" : "text-slate-400"}`}></i>
+              <i className={`fa-solid ${tab.icon} ${isActive ? "text-[#E9D5FF]" : "text-slate-400"}`}></i>
               <span>{tab.label}</span>
             </button>
           );
@@ -254,7 +254,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
 
           <div>
             <label className="block font-bold text-slate-800 mb-1.5">
-              <i className="fa-regular fa-comment-dots text-indigo-500 mr-1.5"></i>
+              <i className="fa-regular fa-comment-dots text-[#331638] mr-1.5"></i>
               Sub-Headline / Tagline
             </label>
             <textarea
@@ -475,7 +475,7 @@ export const PricingPageEditor: React.FC<PricingPageEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Pricing"}</span>

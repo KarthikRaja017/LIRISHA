@@ -73,13 +73,13 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#5B2866] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-comments"></i>
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Testimonials Page Studio</h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /testimonials ({testimonials.length} Reviews)
               </span>
             </div>
@@ -323,7 +323,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all"
                 >
                   {saving ? "Saving..." : "Save Testimonial"}
                 </button>

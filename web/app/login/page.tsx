@@ -4,6 +4,7 @@ import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { useSettings } from "@/context/SettingsContext";
 
 function LoginForm() {
   const router = useRouter();
@@ -11,6 +12,12 @@ function LoginForm() {
   const explicitRedirect = searchParams.get("redirect");
 
   const { login } = useAuth();
+  const { getSettingValue } = useSettings();
+  const rawLogo = getSettingValue("site_logo", "");
+  const headerLogoUrl =
+    rawLogo && !rawLogo.includes("camera-logo")
+      ? rawLogo
+      : "/images/lirisha-logo-header.png";
 
   // Sign In Fields
   const [email, setEmail] = useState("");
@@ -64,14 +71,18 @@ function LoginForm() {
     <div className="w-full max-w-md bg-white p-8 sm:p-10 border border-slate-200 rounded-3xl shadow-2xl space-y-6">
       {/* Brand Header */}
       <div className="text-center space-y-3">
-        <Link href="/" className="inline-block group">
-          <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 p-2.5 flex items-center justify-center mx-auto shadow-md group-hover:scale-105 transition-transform">
-            <img
-              src="/images/lirisha-camera-logo.png"
-              alt="One Nine"
-              className="w-full h-full object-contain filter drop-shadow-sm"
-            />
-          </div>
+        <Link href="/" className="inline-flex items-center justify-center group">
+          <img
+            src={headerLogoUrl}
+            alt="One Nine"
+            className="h-14 sm:h-16 w-auto max-w-[220px] object-contain mx-auto transition-transform group-hover:scale-[1.03]"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.src !== "/images/lirisha-logo-header.png" && !target.src.endsWith("/images/lirisha-logo-header.png")) {
+                target.src = "/images/lirisha-logo-header.png";
+              }
+            }}
+          />
         </Link>
         <div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 font-heading">

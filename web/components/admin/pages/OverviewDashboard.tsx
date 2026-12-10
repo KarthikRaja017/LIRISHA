@@ -28,7 +28,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       route: "/",
       icon: "fa-house",
       color: "from-[#331638] to-[#331638]",
-      description: "Hero slider (5 slides), statistics counters, SPE narrative, video showcase, and FAQs.",
+      description: "Hero slider, statistics counters, One Nine intro narrative, CTA bar, services cards, reviews, FAQs, and enquiry form.",
       countLabel: "Full Control",
       count: "8 Sections",
     },
@@ -37,8 +37,8 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "About Us Page",
       route: "/about-us",
       icon: "fa-circle-info",
-      color: "from-[#331638] to-[#6B3278]",
-      description: "Company overview story, banner graphics, historical milestones, and mission pledges.",
+      color: "from-[#331638] to-[#5B2866]",
+      description: "Company overview, studio metrics, workflow cards, capacity story, differentiators, and testimonials.",
       countLabel: "Status",
       count: "Published",
     },
@@ -182,7 +182,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </div>
           <div className="bg-white/5 rounded-xl p-2.5 sm:p-3 border border-white/10">
             <span className="text-[10px] font-bold text-slate-400 block uppercase">Services Catalog</span>
-            <span className="text-lg sm:text-xl font-black text-orange-400 mt-0.5 block">{services.length} Pillars</span>
+            <span className="text-lg sm:text-xl font-black text-[#E9D5FF] mt-0.5 block">{services.length} Pillars</span>
           </div>
           <div className="bg-white/5 rounded-xl p-2.5 sm:p-3 border border-white/10">
             <span className="text-[10px] font-bold text-slate-400 block uppercase">Client Reviews</span>

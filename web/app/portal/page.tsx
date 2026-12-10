@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { useSettings } from "@/context/SettingsContext";
 import { getSettings, saveSingleSetting } from "@/lib/api/content";
 import {
   ClientSharedDeliverable,
@@ -16,6 +17,12 @@ import { BrandLoader } from "@/components/ui/BrandLoader";
 export default function ClientPortalPage() {
   const router = useRouter();
   const { user, isAuthenticated, isLoading: authLoading, logout } = useAuth();
+  const { getSettingValue } = useSettings();
+  const rawSiteLogo = getSettingValue("site_logo", "");
+  const headerLogoUrl =
+    rawSiteLogo && !rawSiteLogo.includes("camera-logo")
+      ? rawSiteLogo
+      : "/images/lirisha-logo-header.png";
 
   const [deliverables, setDeliverables] = useState<ClientSharedDeliverable[]>(
     defaultSharedDeliverables.map(normalizeDeliverable)
@@ -220,22 +227,22 @@ export default function ClientPortalPage() {
       <header className="bg-white/95 border-b border-slate-200 backdrop-blur-md sticky top-0 z-40 shadow-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-                <img
-                  src="/images/lirisha-camera-logo.png"
-                  alt="One Nine"
-                  className="w-full h-full object-contain filter drop-shadow-xs"
-                />
-              </div>
-              <div>
-                <span className="font-black text-base sm:text-lg tracking-wider text-slate-900 font-heading block leading-tight">
-                  One Nine
-                </span>
-                <span className="text-[10px] text-[#331638] font-bold uppercase tracking-wider block">
-                  Client Deliverables Portal
-                </span>
-              </div>
+            <Link href="/" className="flex items-center gap-3 group">
+              <img
+                src={headerLogoUrl}
+                alt="One Nine"
+                className="h-10 sm:h-11 w-auto max-w-[160px] object-contain transition-transform group-hover:scale-[1.03]"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (target.src !== "/images/lirisha-logo-header.png" && !target.src.endsWith("/images/lirisha-logo-header.png")) {
+                    target.src = "/images/lirisha-logo-header.png";
+                  }
+                }}
+              />
+              <span className="hidden sm:inline-block h-6 w-px bg-slate-200" />
+              <span className="text-[10px] text-[#331638] font-bold uppercase tracking-wider">
+                Client Deliverables Portal
+              </span>
             </Link>
           </div>
 

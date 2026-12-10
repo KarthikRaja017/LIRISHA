@@ -490,7 +490,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           onClick={() => setMode("tabs")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             mode === "tabs"
-              ? "bg-[#1c2a5a] text-white shadow-md"
+              ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -502,7 +502,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           onClick={() => setMode("page_settings")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             mode === "page_settings"
-              ? "bg-[#1c2a5a] text-white shadow-md"
+              ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
@@ -514,11 +514,11 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           onClick={() => setMode("tab_order")}
           className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
             mode === "tab_order"
-              ? "bg-[#1c2a5a] text-white shadow-md"
+              ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
               : "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50"
           }`}
         >
-          <i className="fa-solid fa-arrow-up-down text-emerald-400"></i>
+          <i className={`fa-solid fa-arrow-up-down ${mode === "tab_order" ? "text-[#E9D5FF]" : "text-[#331638]"}`}></i>
           <span>3. Category Tab Order</span>
         </button>
       </div>
@@ -541,7 +541,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-7 h-7 rounded-lg bg-[#1c2a5a] text-white font-black flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 rounded-lg bg-[#331638] text-white font-black flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
                   <i className={`${tabIcons[tab.id] || "fa-solid fa-images"} text-[#331638] shrink-0`}></i>
@@ -580,7 +580,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               type="button"
               onClick={handleSaveTabOrder}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 text-white font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold flex items-center gap-2 shadow-md shadow-[#331638]/20 disabled:opacity-50"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Order..." : "Save Category Order"}</span>
@@ -1025,14 +1025,14 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   }}
                   className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all ${
                     isSelected
-                      ? "bg-[#1c2a5a] text-white shadow-md shadow-blue-950/20"
+                      ? "bg-[#331638] text-white shadow-md shadow-[#331638]/20"
                       : "bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 shadow-sm"
                   }`}
                 >
                   <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
                     #{tIdx + 1}
                   </span>
-                  <i className={`${tabIcons[tab.id] || "fa-solid fa-folder-open"} ${isSelected ? "text-[#331638]" : "text-slate-400"}`}></i>
+                  <i className={`${tabIcons[tab.id] || "fa-solid fa-folder-open"} ${isSelected ? "text-[#E9D5FF]" : "text-slate-400"}`}></i>
                   <span>{tab.name}</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
                     {tab.items?.length || 0}
@@ -1295,7 +1295,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="button"
                   onClick={() => handleSave()}
                   disabled={saving}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#5B2866] hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
                 >
                   <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                   <span>{saving ? "Saving Changes..." : `Save ${tabForm.name}`}</span>
