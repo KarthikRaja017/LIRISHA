@@ -330,10 +330,10 @@ export const AboutUsContent: React.FC = () => {
             {automationParagraphs.map((para: string, i: number) => (
               <div
                 key={i}
-                className="bg-white rounded-2xl p-6 border border-[#E5DCE8] shadow-xs flex flex-col justify-between"
+                className="bg-white rounded-2xl p-6 border border-[#E5DCE8] shadow-xs flex flex-col justify-start"
               >
-                <div className="flex items-center gap-2.5 mb-3">
-                  <span className="w-7 h-7 rounded-lg bg-[#331638] text-white text-xs font-extrabold flex items-center justify-center">
+                <div className="flex items-center gap-2.5 mb-3.5 pb-3 border-b border-[#EFE9F2]">
+                  <span className="w-7 h-7 rounded-lg bg-[#331638] text-white text-xs font-extrabold flex items-center justify-center shrink-0">
                     0{i + 1}
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#331638]">

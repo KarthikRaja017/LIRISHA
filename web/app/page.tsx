@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "home",
     "Outsource Photo Editing Services Company | One Nine",
-    "One Nine is a premier ISO-certified photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
+    "One Nine is a premier photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
   );
 }
 

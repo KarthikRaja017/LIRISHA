@@ -103,7 +103,7 @@ export const SiteFooter: React.FC = () => {
   );
   const brandDesc = getSettingValue(
     'footer_brand_desc',
-    `${siteName} is a global outsourced image editing studio with 200+ dedicated photo artists, delivering 12–24h turnaround, ISO-certified consistency, and pixel-level accuracy for top commercial photographers and e-commerce brands.`,
+    `${siteName} is a global outsourced image editing studio with 200+ dedicated photo artists, delivering 12–24h turnaround, multi-stage QA consistency, and pixel-level accuracy for top commercial photographers and e-commerce brands.`,
   );
 
   // Dynamic Locations parsing

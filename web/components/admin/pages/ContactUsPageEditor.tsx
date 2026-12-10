@@ -109,7 +109,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
   const defaultSecItems = [
     { label: "100% Bilateral NDA:", text: "All media is covered by legally binding confidentiality agreements.", icon: "fa-solid fa-circle-check" },
     { label: "256-Bit SSL Transfer:", text: "Secure FTP, encrypted cloud pipelines, and automatic file archiving.", icon: "fa-solid fa-circle-check" },
-    { label: "ISO 9001:2015 QA:", text: "Strict 3-stage peer review guarantees zero defect delivery.", icon: "fa-solid fa-circle-check" },
+    { label: "3-Stage Peer QA:", text: "Strict 3-stage peer review guarantees zero defect delivery.", icon: "fa-solid fa-circle-check" },
   ];
   const [securityTitle, setSecurityTitle] = useState(securitySec?.title || "Client Asset & Data Security");
   const [securityIcon, setSecurityIcon] = useState(securitySec?.icon || "fa-solid fa-shield-halved");

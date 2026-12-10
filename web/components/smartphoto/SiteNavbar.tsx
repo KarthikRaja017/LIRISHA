@@ -194,7 +194,7 @@ export const SiteNavbar: React.FC = () => {
                             Professional Photo Editing Services
                           </h3>
                           <span className="hidden sm:inline-block text-[11px] font-medium text-[#5C4D61] bg-[#FAF8FB] px-2.5 py-0.5 rounded-full border border-[#E5DCE8]">
-                            12–24h Rush Delivery • ISO 9001 Certified
+                            12–24h Rush Delivery • Quality Assured
                           </span>
                         </div>
                       </div>

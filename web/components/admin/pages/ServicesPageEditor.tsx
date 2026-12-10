@@ -103,7 +103,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
     hubAdvSec?.items?.length
       ? hubAdvSec.items
       : [
-          { num: "01", title: "ISO Security & NDA Protection", link: "/security", icon: "fa-solid fa-shield-halved" },
+          { num: "01", title: "Data Security & NDA Protection", link: "/security", icon: "fa-solid fa-shield-halved" },
           { num: "02", title: "2-Tier Quality Control", link: "/quality", icon: "fa-solid fa-circle-check" },
           { num: "03", title: "Transparent Volume Pricing", link: "/pricing", icon: "fa-solid fa-tags" },
           { num: "04", title: "24/7 Global Time-Zone Coverage", link: "/benefits", icon: "fa-solid fa-bolt" },

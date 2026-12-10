@@ -85,56 +85,36 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
       ? cards
       : cards.filter((c, idx) => String(c.id || idx) === selectedFilter);
 
-  const isFourGrid = visibleCards.length === 4;
-  const hasFeaturedLead = visibleCards.length > 4 && visibleCards.length % 3 === 1;
-
-  // Pointer-tracking spotlight effect per card (hardware-friendly local radial highlight)
-  const handleCardPointerMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const spotlightEl = e.currentTarget.querySelector<HTMLElement>("[data-spotlight]");
-    if (!spotlightEl) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    spotlightEl.style.background = `radial-gradient(420px circle at ${x}px ${y}px, rgba(216, 180, 254, 0.24), transparent 65%)`;
-  };
-
-  const handleCardPointerLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const spotlightEl = e.currentTarget.querySelector<HTMLElement>("[data-spotlight]");
-    if (spotlightEl) {
-      spotlightEl.style.background = "transparent";
-    }
-  };
-
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
+    <section className="py-16 lg:py-22 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
       {/* Subtle Architectural Ambient Glows */}
-      <div className="absolute -top-24 right-0 w-[440px] h-[440px] bg-[#331638]/[0.04] rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 left-0 w-[420px] h-[420px] bg-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 right-0 w-[400px] h-[400px] bg-[#331638]/[0.04] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-0 w-[380px] h-[380px] bg-[#6B3278]/[0.04] rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 reveal-header">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10 reveal-header">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-3.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
               <span>Specialized Service Lines</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
               {heading1}{" "}
               <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
                 {heading2}
               </span>
             </h2>
-            <p className="text-sm sm:text-base text-[#5C4D61] mt-3 max-w-xl leading-relaxed">
-              Precision post-production tailored to your studio standards. Select any specialty below to explore sample deliverables, specifications, and turnaround options.
+            <p className="text-sm sm:text-base text-[#5C4D61] mt-2.5 max-w-xl leading-relaxed">
+              Precision post-production tailored to your studio standards. Select any specialty below to explore sample deliverables and turnaround options.
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-lg shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
             >
               <span>All Services Hub</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -144,11 +124,11 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
 
         {/* Interactive Quick-Filter Bar */}
         {cards.length > 2 && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-7 scrollbar-none">
             <button
               type="button"
               onClick={() => setSelectedFilter("all")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
                 selectedFilter === "all"
                   ? "bg-[#331638] text-white shadow-md shadow-[#331638]/25"
                   : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E2DAE6] hover:border-[#331638]/40"
@@ -184,123 +164,77 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
           </div>
         )}
 
-        {/* Editorial Visual Bento Grid (Zero Scroll-Jacking, Responsive Spotlight Cards) */}
+        {/* Compact Clean-Image Architectural Cards (Zero Plum Scrim / Zero Tag Clutter) */}
         <div
-          className={`grid gap-6 lg:gap-7 reveal-group ${
+          className={`grid gap-5 sm:gap-6 reveal-group ${
             visibleCards.length === 1
-              ? "grid-cols-1 max-w-4xl mx-auto"
-              : isFourGrid
-              ? "grid-cols-1 md:grid-cols-2"
-              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+              ? "grid-cols-1 max-w-md mx-auto"
+              : visibleCards.length === 2
+              ? "grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto"
+              : visibleCards.length === 4
+              ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+              : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
           }`}
         >
           {visibleCards.map((card, idx) => {
             const cleanLink = card.link ? card.link.replace(/\.php$/, "") : "/services";
             const originalIndex = cards.findIndex((c) => c === card);
             const displayIndex = String((originalIndex >= 0 ? originalIndex : idx) + 1).padStart(2, "0");
-            const isFeatured = (hasFeaturedLead && idx === 0) || visibleCards.length === 1;
-            const subList = card.subServices || [];
 
             return (
               <Link
                 key={card.id || idx}
                 href={cleanLink}
-                onMouseMove={handleCardPointerMove}
-                onMouseLeave={handleCardPointerLeave}
                 title={`Explore ${card.title}`}
-                className={`group industrial-card relative overflow-hidden rounded-[26px] bg-[#160819] border border-[#331638]/20 hover:border-[#D8B4FE]/60 shadow-[0_14px_38px_-14px_rgba(51,22,56,0.28)] hover:shadow-[0_28px_60px_-14px_rgba(51,22,56,0.45)] transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 active:scale-[0.99] flex flex-col justify-between ${
-                  isFeatured
-                    ? "lg:col-span-2 min-h-[380px] sm:min-h-[420px]"
-                    : "min-h-[390px] sm:min-h-[420px]"
-                }`}
+                className="group industrial-card relative overflow-hidden rounded-2xl bg-white border border-[#E2DAE6] hover:border-[#331638]/55 shadow-[0_8px_28px_-12px_rgba(27,11,30,0.12)] hover:shadow-[0_22px_48px_-14px_rgba(51,22,56,0.22)] transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 active:scale-[0.99] flex flex-col"
               >
-                {/* Full-Bleed Background Media */}
-                <img
-                  src={card.image || DEFAULT_FALLBACK_IMG}
-                  alt={card.alt || card.title}
-                  loading="lazy"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (target.src !== DEFAULT_FALLBACK_IMG && !target.src.endsWith(DEFAULT_FALLBACK_IMG)) {
-                      target.src = DEFAULT_FALLBACK_IMG;
-                    }
-                  }}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
-                />
+                {/* Unobstructed Showcase Image Frame (No Primary Color Fade Overlay) */}
+                <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#F4EFF6] shrink-0">
+                  <img
+                    src={card.image || DEFAULT_FALLBACK_IMG}
+                    alt={card.alt || card.title}
+                    loading="lazy"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.src !== DEFAULT_FALLBACK_IMG && !target.src.endsWith(DEFAULT_FALLBACK_IMG)) {
+                        target.src = DEFAULT_FALLBACK_IMG;
+                      }
+                    }}
+                    className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
+                  />
 
-                {/* Layered Plum-Obsidian Atmospheric Scrim for Razor-Sharp Legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#130616] via-[#1E0A22]/75 to-[#160819]/30 transition-opacity duration-300 group-hover:opacity-95" />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#331638]/40 via-transparent to-[#160819]/80 pointer-events-none" />
+                  {/* Compact Corner Index Pill */}
+                  <span className="absolute top-3 left-3 font-mono text-[11px] font-bold tracking-wider px-2.5 py-1 rounded-lg bg-[#160819]/80 text-white backdrop-blur-sm border border-white/15 shadow-sm">
+                    {displayIndex}
+                  </span>
 
-                {/* Interactive Cursor-Tracking Spotlight Layer */}
-                <div
-                  data-spotlight
-                  className="absolute inset-0 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100"
-                />
-
-                {/* Top Floating Bar */}
-                <div className="relative z-10 p-6 sm:p-7 flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/12 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-sm">
-                    <span className="w-6 h-6 rounded-lg bg-[#331638] border border-white/25 flex items-center justify-center text-[11px] text-[#E9D5FF]">
-                      <i className={`${normalizeFaIcon(card.iconClass, "fa-solid fa-camera")} text-[#E9D5FF]`} />
-                    </span>
-                    <span className="tracking-wider font-mono text-[11px] text-[#E9D5FF]">
-                      {displayIndex}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    {subList.length > 0 && (
-                      <span className="font-mono px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90">
-                        {subList.length} Specs
-                      </span>
-                    )}
-                    <span className="industrial-icon-socket-light w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-[#FFFFFF] group-hover:bg-white group-hover:border-white group-hover:text-[#331638] flex items-center justify-center transition-all duration-300">
-                      <i className="fa-solid fa-arrow-right text-xs -rotate-45 group-hover:rotate-0 text-[#FFFFFF] group-hover:text-[#331638] transition-all duration-300" />
-                    </span>
-                  </div>
+                  {/* Compact Corner Icon Badge */}
+                  <span className="industrial-icon-socket absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center shadow-sm transition-all duration-200">
+                    <i className={`${normalizeFaIcon(card.iconClass, "fa-solid fa-camera")} text-xs text-[#331638] group-hover:text-white transition-colors`} />
+                  </span>
                 </div>
 
-                {/* Bottom Glassmorphic Content Dock */}
-                <div className="relative z-10 p-6 sm:p-7 pt-10 mt-auto">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug mb-2 group-hover:text-[#F3E8FF] transition-colors">
-                    {card.title}
-                  </h3>
+                {/* Compact Card Body */}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <h3 className="font-display text-lg font-extrabold text-[#1B0B1E] group-hover:text-[#331638] tracking-tight leading-snug mb-1.5 transition-colors">
+                      {card.title}
+                    </h3>
+                    {card.tagline && (
+                      <p className="text-xs sm:text-[13px] text-[#5C4D61] leading-relaxed line-clamp-2 !mb-0">
+                        {card.tagline}
+                      </p>
+                    )}
+                  </div>
 
-                  {card.tagline && (
-                    <p className="text-xs sm:text-sm text-white/80 leading-relaxed line-clamp-2 mb-4 max-w-xl">
-                      {card.tagline}
-                    </p>
-                  )}
-
-                  {/* Specialty Micro-Chips */}
-                  {subList.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 mb-5">
-                      {subList.slice(0, isFeatured ? 5 : 3).map((subName, sIdx) => (
-                        <span
-                          key={sIdx}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/90 bg-white/10 group-hover:bg-white/15 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-lg transition-colors"
-                        >
-                          <span className="w-1 h-1 rounded-full bg-[#D8B4FE]" />
-                          <span>{subName}</span>
-                        </span>
-                      ))}
-                      {subList.length > (isFeatured ? 5 : 3) && (
-                        <span className="inline-flex items-center text-[11px] font-semibold text-[#E9D5FF] bg-[#331638]/80 border border-[#D8B4FE]/30 px-2.5 py-1 rounded-lg">
-                          +{subList.length - (isFeatured ? 5 : 3)} more
-                        </span>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Action Footer Row */}
-                  <div className="pt-3.5 border-t border-white/15 flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#E9D5FF] group-hover:text-white transition-colors inline-flex items-center gap-2">
+                  {/* Clean Minimal Action Row */}
+                  <div className="pt-3 border-t border-[#EFE9F2] flex items-center justify-between gap-2">
+                    <span className="text-[11.5px] font-bold uppercase tracking-wider text-[#331638] inline-flex items-center gap-1.5">
                       <span>Explore Service</span>
-                      <i className="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1.5" />
+                      <i className="fa-solid fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-1" />
                     </span>
-                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-white/95 transition-colors">
-                      12–24h Turnaround
+                    <span className="font-mono text-[10.5px] font-semibold text-[#7E6E85] group-hover:text-[#331638] transition-colors">
+                      12–24h SLA
                     </span>
                   </div>
                 </div>

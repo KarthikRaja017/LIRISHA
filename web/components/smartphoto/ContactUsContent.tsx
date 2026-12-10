@@ -264,7 +264,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       : [
           { label: '100% Bilateral NDA:', text: 'All media is covered by legally binding confidentiality agreements.', icon: 'fa-solid fa-circle-check' },
           { label: '256-Bit SSL Transfer:', text: 'Secure FTP, encrypted cloud pipelines, and automatic file archiving.', icon: 'fa-solid fa-circle-check' },
-          { label: 'ISO 9001:2015 QA:', text: 'Strict 3-stage peer review guarantees zero defect delivery.', icon: 'fa-solid fa-circle-check' },
+          { label: '3-Stage Peer QA:', text: 'Strict 3-stage peer review guarantees zero defect delivery.', icon: 'fa-solid fa-circle-check' },
         ];
 
   const faqBadge = faqSection?.badge || 'Clear & Transparent';
@@ -740,9 +740,6 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                       <i className={`${securityIcon} text-[#D8B4FE]`}></i>
                       <span>{securityTitle}</span>
                     </h4>
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 text-[#E9D5FF] border border-white/15 shrink-0">
-                      ISO 9001
-                    </span>
                   </div>
                   <div className="space-y-3 text-xs text-[#D7C8DB] leading-relaxed">
                     {securityItems.map((item, idx) => (
