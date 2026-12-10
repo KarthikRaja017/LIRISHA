@@ -167,6 +167,7 @@ export const SiteFooter: React.FC = () => {
   );
 
   const rawFbLink = settings.footer_social_facebook?.value ?? '';
+  const rawInstagramLink = settings.footer_social_instagram?.value ?? '';
   const rawTwitterLink = settings.footer_social_twitter?.value ?? '';
   const rawLinkedinLink = settings.footer_social_linkedin?.value ?? '';
   const rawPinterestLink = settings.footer_social_pinterest?.value ?? '';
@@ -181,6 +182,7 @@ export const SiteFooter: React.FC = () => {
 
   const socialItems = [
     { key: 'facebook', url: normalizeSocialUrl(rawFbLink), label: 'Facebook', icon: 'fa-brands fa-facebook-f' },
+    { key: 'instagram', url: normalizeSocialUrl(rawInstagramLink), label: 'Instagram', icon: 'fa-brands fa-instagram' },
     { key: 'twitter', url: normalizeSocialUrl(rawTwitterLink), label: 'X Twitter', icon: 'fa-brands fa-x-twitter' },
     { key: 'linkedin', url: normalizeSocialUrl(rawLinkedinLink), label: 'LinkedIn', icon: 'fa-brands fa-linkedin-in' },
     { key: 'pinterest', url: normalizeSocialUrl(rawPinterestLink), label: 'Pinterest', icon: 'fa-brands fa-pinterest-p' },
@@ -359,8 +361,20 @@ export const SiteFooter: React.FC = () => {
 
         {/* Bottom Bar: Copyright & Socials */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A692AC]">
-          <div className="flex flex-wrap items-center gap-2 text-center sm:text-left">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-center sm:text-left">
             <span>{copyrightText}</span>
+            <span className="opacity-30">|</span>
+            <span>
+              Built by{' '}
+              <a
+                href="https://www.orynez.com/contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white hover:text-[#E9D5FF] font-semibold transition-colors underline decoration-dotted"
+              >
+                orynez
+              </a>
+            </span>
             <span className="opacity-30">|</span>
             <Link
               href="/login"

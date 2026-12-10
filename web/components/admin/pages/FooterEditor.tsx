@@ -128,6 +128,9 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
   const [facebook, setFacebook] = useState(
     getInitial("footer_social_facebook", "")
   );
+  const [instagram, setInstagram] = useState(
+    getInitial("footer_social_instagram", "")
+  );
   const [twitter, setTwitter] = useState(
     getInitial("footer_social_twitter", "")
   );
@@ -147,6 +150,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
       if (siteSettings.footer_chat_text?.value) setChatText(siteSettings.footer_chat_text.value);
       if (siteSettings.footer_copyright?.value) setCopyright(siteSettings.footer_copyright.value);
       if (siteSettings.footer_social_facebook?.value !== undefined) setFacebook(siteSettings.footer_social_facebook.value);
+      if (siteSettings.footer_social_instagram?.value !== undefined) setInstagram(siteSettings.footer_social_instagram.value);
       if (siteSettings.footer_social_twitter?.value !== undefined) setTwitter(siteSettings.footer_social_twitter.value);
       if (siteSettings.footer_social_linkedin?.value !== undefined) setLinkedin(siteSettings.footer_social_linkedin.value);
       if (siteSettings.footer_social_pinterest?.value !== undefined) setPinterest(siteSettings.footer_social_pinterest.value);
@@ -243,6 +247,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
         footer_chat_text: chatText,
         footer_copyright: copyright,
         footer_social_facebook: facebook.trim(),
+        footer_social_instagram: instagram.trim(),
         footer_social_twitter: twitter.trim(),
         footer_social_linkedin: linkedin.trim(),
         footer_social_pinterest: pinterest.trim(),
@@ -732,6 +737,19 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 value={facebook}
                 onChange={(e) => setFacebook(e.target.value)}
                 placeholder="https://facebook.com/yourpage (leave blank to hide)"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
+              />
+            </div>
+            <div>
+              <label className="block font-bold text-gray-700 mb-1">
+                <i className="fa-brands fa-instagram text-[#331638] mr-1.5"></i>
+                Instagram Profile URL
+              </label>
+              <input
+                type="text"
+                value={instagram}
+                onChange={(e) => setInstagram(e.target.value)}
+                placeholder="https://instagram.com/yourhandle (leave blank to hide)"
                 className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
