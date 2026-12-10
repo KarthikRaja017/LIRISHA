@@ -117,7 +117,7 @@ export const SiteNavbar: React.FC = () => {
               className="flex items-center group transition-transform duration-200 hover:scale-[1.02]"
               aria-label={`${siteName} Homepage`}>
               <img
-                src={isTransparentTop ? '/images/logo-white.png' : logoUrl}
+                src={isTransparentTop ? '/images/logo-white.png?v=2' : logoUrl}
                 alt={siteName}
                 className="h-14 sm:h-16 lg:h-[68px] w-auto max-w-[240px] sm:max-w-[290px] object-contain transition-all duration-300"
                 onError={(e) => {
