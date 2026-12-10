@@ -1,6 +1,39 @@
 import type { Metadata } from "next";
 import { getPageContent, getServiceBySlug } from "./api/content";
 
+export const SEO_KEYWORDS: string[] = [
+  "Outsource Image Editing Services",
+  "outsourcing photo editing services",
+  "Photo Editing Services",
+  "image editing services",
+  "image editing company",
+  "Real estate photo editing",
+  "Real estate Image editing",
+  "Property photo editing",
+  "Real Estate HDR Blending services",
+  "Sky replacement services",
+  "Item Removal",
+  "Digital Declutter",
+  "Day to Twilight",
+  "portrait retouching",
+  "clipping path service",
+  "Image clipping",
+  "photo clipping services",
+  "Background removal",
+  "Background replacement services",
+  "Cut out image",
+  "Ecommerce photo editing",
+  "Product Photo Editing",
+  "360 panorama photo editor",
+  "Virtual Staging services",
+  "Virtual Renovation",
+  "Virtual Home Staging",
+  "Virtual Furniture",
+  "Wedding Photo Editing",
+  "Wedding Image Editing",
+  "Image Enhancement",
+];
+
 function normalizeBrandTitle(title: string): string {
   const normalized = title
     .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine")
@@ -32,6 +65,7 @@ export async function getDynamicPageMetadata(
     return {
       title,
       description,
+      keywords: SEO_KEYWORDS,
       openGraph: {
         title,
         description,
@@ -47,6 +81,7 @@ export async function getDynamicPageMetadata(
     return {
       title: fallbackTitle,
       description: defaultDescription.replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine"),
+      keywords: SEO_KEYWORDS,
     };
   }
 }
@@ -72,6 +107,7 @@ export async function getDynamicServiceMetadata(
       return {
         title,
         description,
+        keywords: SEO_KEYWORDS,
         openGraph: { title, description, type: "website" },
         twitter: { card: "summary_large_image", title, description },
       };
@@ -83,6 +119,7 @@ export async function getDynamicServiceMetadata(
     return {
       title,
       description,
+      keywords: SEO_KEYWORDS,
       openGraph: { title, description, type: "website" },
       twitter: { card: "summary_large_image", title, description },
     };
@@ -90,6 +127,7 @@ export async function getDynamicServiceMetadata(
     return {
       title: fallbackTitle,
       description: cleanDefaultDesc,
+      keywords: SEO_KEYWORDS,
     };
   }
 }

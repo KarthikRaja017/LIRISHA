@@ -33,9 +33,8 @@ const defaultQuickLinks: FooterLinkItem[] = [
   { id: "ql-2", label: "About Us", url: '/about-us' },
   { id: "ql-3", label: "Contact Us", url: '/contact-us' },
   { id: "ql-4", label: "Portfolio", url: '/sample-images' },
-  { id: "ql-5", label: "Sitemap", url: '/sitemap' },
-  { id: "ql-6", label: "Accessories", url: '/accessories' },
-  { id: "ql-7", label: "Privacy Policy", url: '/privacy-policy' },
+  { id: "ql-5", label: "Accessories", url: '/accessories' },
+  { id: "ql-6", label: "Privacy Policy", url: '/privacy-policy' },
 ];
 
 const defaultFeatureLinks: FooterLinkItem[] = [
@@ -43,12 +42,7 @@ const defaultFeatureLinks: FooterLinkItem[] = [
   { id: "fl-2", label: "Quality", url: '/quality' },
   { id: "fl-3", label: "24/7 Coverage", url: '/247-coverage' },
   { id: "fl-4", label: "Pricing", url: '/pricing' },
-  { id: "fl-5", label: "Benefits", url: '/benefits' },
-  { id: "fl-6", label: "Quick Delivery", url: '/turnaround-time' },
-  { id: "fl-7", label: "100% Compliance Software", url: '/compliant-software' },
-  { id: "fl-8", label: "Adobe specialized artists", url: '/adobe-specialized-artists' },
-  { id: "fl-9", label: "Sitemap", url: '/sitemap' },
-  { id: "fl-10", label: "Glossary", url: '/glossary' },
+  { id: "fl-5", label: "Glossary", url: '/glossary' },
 ];
 
 export const FooterEditor: React.FC<FooterEditorProps> = ({

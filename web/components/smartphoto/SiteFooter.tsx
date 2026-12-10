@@ -30,13 +30,47 @@ const defaultFeatureLinks: FooterLinkItem[] = [
   { id: 'fl-1', label: 'Data Security & NDA', url: '/security' },
   { id: 'fl-2', label: 'Quality Guarantee', url: '/quality' },
   { id: 'fl-3', label: '24/7 Global Production', url: '/247-coverage' },
-  { id: 'fl-4', label: '12h Rush Turnaround', url: '/turnaround-time' },
-  { id: 'fl-5', label: 'Outsource Benefits', url: '/benefits' },
-  { id: 'fl-6', label: 'Compliant Software', url: '/compliant-software' },
-  { id: 'fl-7', label: 'Adobe-Certified Artists', url: '/adobe-specialized-artists' },
-  { id: 'fl-8', label: 'Photo Terminology Glossary', url: '/glossary' },
-  { id: 'fl-9', label: 'Sitemap', url: '/sitemap' },
+  { id: 'fl-4', label: 'Photo Terminology Glossary', url: '/glossary' },
 ];
+
+const EXCLUDED_FOOTER_URLS = new Set([
+  '/blog',
+  '/sitemap',
+  '/sitemap.php',
+  '/case-study',
+  '/resources',
+  '/benefits',
+  '/benefits.php',
+  '/turnaround-time',
+  '/turnaround-time.php',
+  '/compliant-software',
+  '/compliant-software.php',
+  '/adobe-specialized-artists',
+  '/adobe-specialized-artists.php',
+]);
+
+const EXCLUDED_FOOTER_LABELS = new Set([
+  'blog',
+  'sitemap',
+  'case studies',
+  'resources',
+  'benefits',
+  'quick delivery',
+  '12h rush turnaround',
+  'outsource benefits',
+  '100% compliance software',
+  'compliant software',
+  'adobe specialized artists',
+  'adobe-certified artists',
+]);
+
+function filterFooterLinks(items: FooterLinkItem[]): FooterLinkItem[] {
+  return items.filter((item) => {
+    const cleanUrl = (item.url || '').trim().toLowerCase().replace(/\/+$/, '');
+    const cleanLabel = (item.label || '').trim().toLowerCase();
+    return !EXCLUDED_FOOTER_URLS.has(cleanUrl) && !EXCLUDED_FOOTER_LABELS.has(cleanLabel);
+  });
+}
 
 export const SiteFooter: React.FC = () => {
   const { getSettingValue } = useSettings();
@@ -91,7 +125,7 @@ export const SiteFooter: React.FC = () => {
   if (quickLinksJson) {
     try {
       const parsed = JSON.parse(quickLinksJson);
-      if (Array.isArray(parsed) && parsed.length > 0) quickLinks = parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) quickLinks = filterFooterLinks(parsed);
     } catch {}
   }
 
@@ -100,7 +134,7 @@ export const SiteFooter: React.FC = () => {
   if (featureLinksJson) {
     try {
       const parsed = JSON.parse(featureLinksJson);
-      if (Array.isArray(parsed) && parsed.length > 0) featureLinks = parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) featureLinks = filterFooterLinks(parsed);
     } catch {}
   }
 
@@ -141,7 +175,7 @@ export const SiteFooter: React.FC = () => {
               <img
                 src={footerLogo || '/images/lirisha-camera-logo.png'}
                 alt={`${siteName} Footer Logo`}
-                className="h-11 w-auto max-w-[170px] object-contain"
+                className="h-14 sm:h-16 w-auto max-w-[230px] object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (
@@ -212,11 +246,11 @@ export const SiteFooter: React.FC = () => {
             </ul>
           </div>
 
-          {/* Col 3: Global Production Hubs */}
+          {/* Col 3: Studio Headquarters */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]" />
-              <span>Global Locations</span>
+              <span>Studio Headquarters</span>
             </h4>
             <div className="space-y-4">
               {locations.length === 0 ? (

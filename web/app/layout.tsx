@@ -4,13 +4,15 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { SettingsProvider } from "@/context/SettingsContext";
 import { FadeInObserver } from "@/components/smartphoto/FadeInObserver";
+import { SEO_KEYWORDS } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Outsource Image Editing Services - One Nine",
+  title: "Outsource Image Editing Services | Photo Editing Services Company - One Nine",
   description:
-    "One Nine provides bulk image editing services globally. We cater particularly to North America, Europe, and Australia.",
+    "One Nine is a trusted image editing company offering outsourcing photo editing services globally: Real estate photo editing, HDR blending, sky replacement, digital declutter, day to twilight, virtual staging, portrait retouching, clipping path service, background removal, ecommerce product photo editing, 360 panorama photo editor, wedding photo editing, and image enhancement.",
+  keywords: SEO_KEYWORDS,
   icons: {
     icon: [
       { url: "/favicon.png?v=2", type: "image/png" },

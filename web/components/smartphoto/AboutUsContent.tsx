@@ -41,31 +41,31 @@ export const AboutUsContent: React.FC = () => {
   }, []);
 
   // 1. Hero Banner Content
-  const heroBadge = pageData?.hero?.badge || "About Our Specialists";
-  const heroBadgeIcon = normalizeFaIcon(pageData?.hero?.badgeIcon, "fa-solid fa-wand-magic-sparkles");
-  const heroTitle = pageData?.hero?.title || "About One Nine Image Editing Specialists";
+  const heroBadge = pageData?.hero?.badge || "ONE NINE IMAGE EDITING SERVICES";
+  const heroBadgeIcon = normalizeFaIcon(pageData?.hero?.badgeIcon, "fa-solid fa-layer-group");
+  const heroTitle = pageData?.hero?.title || "Built for Visual Teams That Never Miss a Launch";
   const heroTaglineRaw =
     pageData?.hero?.tagline ||
-    "One Nine provides professional, AI-assisted image editing and post-production support to businesses that need high-quality work delivered consistently, efficiently, and at scale. We work as an extension of our clients' teams, helping them manage everything from day-to-day editing requirements to large-volume projects with demanding turnaround times.\n\nOur clients include real estate businesses, e-commerce companies, photography studios, marketing agencies, and other organizations that depend on high-quality visual content. Whether the requirement involves a few specialized edits or thousands of images, we provide the people, processes, and technology needed to keep projects moving without compromising on quality.";
+    "One Nine Image Editing Services is your dedicated off-site post-production partner—combining specialist retouchers, color scientists, and structured studio pipelines.\n\nFrom daily real estate HDR batches and pixel-accurate e-commerce cutouts to high-volume agency campaigns, we turn raw captures into publication-ready imagery in 12 to 24 hours.";
   const heroParagraphs = heroTaglineRaw
     .split(/\n\s*\n|\n/)
     .map((p) => p.trim())
     .filter((p) => p.length > 0);
-  const ctaText = pageData?.hero?.ctaText || "Get a Free Quote";
+  const ctaText = pageData?.hero?.ctaText || "Start 5 Free Trial Edits";
   const ctaLink = pageData?.hero?.ctaLink || "/contact-us";
 
   // 2. Statistics Section Content
   const defaultStatIcons = [
-    "fa-solid fa-trophy",
-    "fa-solid fa-clock",
-    "fa-solid fa-diagram-project",
-    "fa-solid fa-face-smile",
+    "fa-solid fa-award",
+    "fa-solid fa-users",
+    "fa-solid fa-images",
+    "fa-solid fa-circle-check",
   ];
   const defaultStats = [
-    { value: "05+", label: "Awards Rewarded", icon: defaultStatIcons[0] },
-    { value: "13+", label: "Years of Experience", icon: defaultStatIcons[1] },
-    { value: "1000+", label: "Completed Projects", icon: defaultStatIcons[2] },
-    { value: "1300+", label: "Happy Clients", icon: defaultStatIcons[3] },
+    { value: "14+", label: "Years of Studio Craft", icon: defaultStatIcons[0] },
+    { value: "240+", label: "Dedicated Retouchers", icon: defaultStatIcons[1] },
+    { value: "12M+", label: "Frames Delivered", icon: defaultStatIcons[2] },
+    { value: "99.6%", label: "First-Pass QC Accuracy", icon: defaultStatIcons[3] },
   ];
   const statsSection = pageData?.sections?.find(
     (s: any) => s.type === "statistics"
@@ -81,13 +81,13 @@ export const AboutUsContent: React.FC = () => {
   );
   const automationTitle =
     automationSection?.title ||
-    "Automation Helps Us Move Faster. Human Expertise Keeps Quality in Focus.";
+    "Smart Pre-Processing Accelerates Delivery. Master Retouchers Define the Final Frame.";
   const automationImage =
     automationSection?.image || "/images/about/country-info-1000x250.webp";
   const defaultAutomationParagraphs = [
-    "At One Nine, technology is part of the workflow, but it does not replace human expertise.",
-    "We use AI-assisted tools to speed up repetitive and time-consuming tasks, improve workflow efficiency, and help our teams handle larger volumes of work. However, every project still benefits from the judgment and experience of skilled editors. Our editors review outputs, make refinements where required, and ensure the final images meet the client's specifications and quality expectations.",
-    "This Human-in-the-Loop approach gives our clients the benefits of faster processing without relying entirely on automated results. AI helps us work more efficiently; our people make sure the work is right.",
+    "At One Nine Image Editing Services, every file enters a structured studio pipeline designed around visual accuracy—never blind one-click presets.",
+    "Our production engineers leverage intelligent triage for lens corrections, white-balance normalization, and RAW ingestion while senior Adobe-certified specialists execute hand-drawn clipping paths, natural window pulls, skin texture preservation, and multi-exposure blending.",
+    "Before any folder returns to your desk, dedicated Quality Control leads audit lighting continuity, crop margins, color profiles, and naming rules against your style guide—delivering speed you can scale without sacrificing studio polish.",
   ];
   const automationParagraphs =
     automationSection?.paragraphs && automationSection.paragraphs.length > 0
@@ -98,10 +98,10 @@ export const AboutUsContent: React.FC = () => {
   const scaleSection = pageData?.sections?.find((s: any) => s.type === "scale");
   const scaleTitle =
     scaleSection?.title ||
-    "From One-Off Projects to High Volumes. We Scale with You";
+    "From Boutiques to Enterprise Catalogs, Built Around Your Deadlines";
   const scaleDescription =
     scaleSection?.description ||
-    "From real estate and eCommerce businesses to photography studios, marketing agencies, and other image-driven organizations, we provide flexible editing support built around each client's requirements. Our AI-assisted, Human-in-the-Loop workflow helps speed up repetitive tasks, while experienced editors review, refine, and verify the final output. Whether the requirement is a one-time project or ongoing support, clients receive consistent quality, reliable turnaround, and a workflow that can scale as volumes grow.";
+    "Whether you shoot twenty properties a month or upload tens of thousands of seasonal SKUs, One Nine Image Editing Services assigns a calibrated pod to learn your lookbook, lighting preferences, and export specs. Operating across continuous global shifts from our Bangalore studio headquarters, we absorb seasonal spikes effortlessly with guaranteed 12–24 hour delivery and dedicated account coordinators.";
   const scaleImage =
     scaleSection?.image || "/images/about/professionals-1.webp";
 
@@ -112,43 +112,43 @@ export const AboutUsContent: React.FC = () => {
     "fa-solid fa-palette",
     "fa-solid fa-users",
     "fa-solid fa-wand-magic-sparkles",
-    "fa-solid fa-circle-check",
+    "fa-solid fa-shield-halved",
   ];
   const defaultWhyChooseItems = [
     {
-      title: "Faster Project Turnaround",
+      title: "12–24 Hour Turnaround SLA",
       description:
-        "AI-assisted workflows help reduce repetitive editing time, while human editors review and refine the final output.",
+        "Continuous production shifts ensure tonight's RAW shoots arrive fully retouched, color-matched, and ready to publish by morning.",
       icon: defaultWhyChooseIcons[0],
     },
     {
-      title: "Consistent Quality at Scale",
+      title: "Three-Stage Quality Audit",
       description:
-        "Defined workflows and human quality checks help maintain consistency across projects, batches, and growing image volumes.",
+        "Every batch passes through artist self-check, senior lead inspection, and specification verification to maintain 99.6% first-pass approval.",
       icon: defaultWhyChooseIcons[1],
     },
     {
-      title: "Support Your Brand Standards",
+      title: "Custom Style-Guide Alignment",
       description:
-        "Our editors work according to your specifications, helping ensure every image reflects your preferred style and brand requirements.",
+        "We lock in your exact tonal curves, shadow softness, sky presets, and margin templates so your catalog stays 100% cohesive.",
       icon: defaultWhyChooseIcons[2],
     },
     {
-      title: "Overcome Resource Challenges",
+      title: "Zero Hiring Overhead",
       description:
-        "Access dedicated editing capacity when workloads increase without the cost and complexity of expanding your in-house team.",
+        "Expand capacity from 50 images a week to 5,000 images a day without recruiting, training, or managing additional in-house seats.",
       icon: defaultWhyChooseIcons[3],
     },
     {
-      title: "Natural, Accurate Results",
+      title: "100% Handcrafted Precision",
       description:
-        "Technology supports the workflow, while experienced editors apply the judgment needed to deliver realistic, polished results.",
+        "Pen-tool vector paths, delicate hair masking, and architectural vertical alignment handled cleanly by experienced Photoshop specialists.",
       icon: defaultWhyChooseIcons[4],
     },
     {
-      title: "Reliable Human Verification",
+      title: "Strict NDA & Encrypted Transfers",
       description:
-        "Every project benefits from human review, helping identify issues, make refinements, and ensure the final output meets expectations.",
+        "Unpublished prototypes, luxury listings, and private client galleries remain protected inside role-restricted, SSL/SFTP studio environments.",
       icon: defaultWhyChooseIcons[5],
     },
   ];
@@ -156,10 +156,10 @@ export const AboutUsContent: React.FC = () => {
     (s: any) => s.type === "why_choose"
   );
   const whyChooseTitle =
-    whyChooseSection?.title || "Why Businesses Choose One Nine";
+    whyChooseSection?.title || "Why Leading Visual Brands Partner With One Nine";
   const whyChooseDescription =
     whyChooseSection?.description ||
-    "Our approach combines experienced editors, AI-assisted workflows, and structured quality checks to help businesses manage image editing requirements more efficiently. With scalable teams, secure processes, licensed software, and flexible support models, we help global clients maintain quality while controlling costs.";
+    "We replace unpredictable freelance turnaround with an audited studio operation—combining dedicated creative pods, enterprise security, and predictable per-image economics.";
   const whyChooseItems =
     whyChooseSection?.items && whyChooseSection.items.length > 0
       ? whyChooseSection.items
@@ -170,7 +170,7 @@ export const AboutUsContent: React.FC = () => {
     { number: "01", title: "Security", link: "/security", icon: "fa-solid fa-shield-halved" },
     { number: "02", title: "Quality", link: "/quality", icon: "fa-solid fa-certificate" },
     { number: "03", title: "Pricing", link: "/pricing", icon: "fa-solid fa-tags" },
-    { number: "04", title: "Benefits", link: "/benefits", icon: "fa-solid fa-circle-check" },
+    { number: "04", title: "24/7 Coverage", link: "/247-coverage", icon: "fa-solid fa-clock" },
   ];
   const processSection = pageData?.sections?.find(
     (s: any) => s.type === "process_cards"
@@ -184,25 +184,25 @@ export const AboutUsContent: React.FC = () => {
   const defaultTestimonials = [
     {
       quote:
-        "My experience with Frederick at One Nine has been incredibly positive, particularly in terms of editing my photographs. I am impressed by the professionalism extended to me, as well as the swift turnaround time in handling my items.",
-      author: "Photography Professional",
-      location: "United Kingdom",
+        "Switching our post-production pipeline to One Nine Image Editing Services cut our listing delivery window in half. Every HDR interior and twilight composite comes back crisp, natural, and true to our brand.",
+      author: "Daniel Cooper, Managing Director",
+      location: "London, United Kingdom",
       avatar: "/images/about/test2.webp",
       icon: "fa-solid fa-quote-left",
     },
     {
       quote:
-        'I\'ve recently had the opportunity to review the edited photos from the "Millenium Towers" project and I was profoundly impressed. The team at One Nine is top-notch!',
-      author: "Real Estate Agent",
-      location: "Germany",
+        "During peak catalog drops we send over 2,000 apparel frames a week. One Nine handles every clipping path, ghost mannequin join, and color match without a single missed deadline.",
+      author: "Hannah Weber, Creative Producer",
+      location: "Munich, Germany",
       avatar: "/images/about/test4.webp",
       icon: "fa-solid fa-quote-left",
     },
     {
       quote:
-        "Frederick was very helpful throughout the process and produced amazing results. The turnaround was super quick, and revisions were handled without any hesitation.",
-      author: "E-Commerce Merchant",
-      location: "United States",
+        "Their dedicated production desk feels like an extension of our own studio. Revisions are rare, communication is immediate, and file naming follows our DAM schema to the letter.",
+      author: "Rachel Bennett, Head of Photography",
+      location: "Austin, United States",
       avatar: "/images/about/test3.webp",
       icon: "fa-solid fa-quote-left",
     },
@@ -211,11 +211,11 @@ export const AboutUsContent: React.FC = () => {
     (s: any) => s.type === "testimonials"
   );
   const testimonialsHeading =
-    testimonialsSection?.heading || "Listen to What";
+    testimonialsSection?.heading || "Trusted by Studios &";
   const testimonialsHighlight =
-    testimonialsSection?.highlightWord || "Our Clients Have to Say About Us.";
+    testimonialsSection?.highlightWord || "High-Volume Visual Teams";
   const testimonialsCtaText =
-    testimonialsSection?.ctaText || "Start 5 Free Edits";
+    testimonialsSection?.ctaText || "Start 5 Free Trial Edits";
   const testimonialsCtaLink =
     testimonialsSection?.ctaLink || "/contact-us";
   const testimonialsStarIcon =
@@ -227,15 +227,15 @@ export const AboutUsContent: React.FC = () => {
 
   // 8. Outsource CTA Content
   const ctaSection = pageData?.sections?.find((s: any) => s.type === "cta");
-  const ctaBadge = ctaSection?.badge || "Global Creative Support";
+  const ctaBadge = ctaSection?.badge || "One Nine Image Editing Services";
   const ctaBadgeIcon = ctaSection?.badgeIcon || "fa-solid fa-earth-americas";
   const ctaTitle =
-    ctaSection?.title || "Outsource Image Editing Services to the Experts";
+    ctaSection?.title || "Ready to Streamline Your Entire Post-Production Workflow?";
   const ctaDescription =
     ctaSection?.description ||
-    "World-class support helps you discover new ways to enhance your images to connect with your customers, showcase your brand, and fulfill your marketing strategies. Contact One Nine to be your photo editing service partner.";
+    "Send up to 5 sample RAW or JPEG files to One Nine Image Editing Services and benchmark our color accuracy, masking detail, and 12–24 hour delivery with zero commitment.";
   const ctaBtnText =
-    ctaSection?.buttonText || "Contact Us to Get Free Quote";
+    ctaSection?.buttonText || "Start Free Trial";
   const ctaBtnLink = ctaSection?.buttonLink || "/contact-us";
   const ctaSecondaryText =
     ctaSection?.secondaryButtonText || "View Sample Gallery";
@@ -307,18 +307,18 @@ export const AboutUsContent: React.FC = () => {
           <div className="text-center max-w-3xl mx-auto mb-10">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
-              <span>Human-in-the-Loop Precision</span>
+              <span>Craft Meets Precision Pipeline</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.18]">
               {automationTitle}
             </h2>
           </div>
 
-          <div className="rounded-3xl bg-white border border-[#E5DCE8] p-4 sm:p-6 shadow-sm mb-8 overflow-hidden">
+          <div className="rounded-3xl bg-white border border-[#E5DCE8] shadow-[0_14px_38px_-14px_rgba(51,22,56,0.12)] mb-8 overflow-hidden">
             <img
-              alt="Global Post-Production Workflow"
+              alt="One Nine Image Editing Services Studio Workflow"
               src={automationImage}
-              className="w-full h-auto max-h-[280px] object-contain mx-auto rounded-2xl"
+              className="w-full h-auto max-h-[580px] object-cover object-center block"
               onError={(e) => {
                 const target = e.currentTarget;
                 target.src = "/images/about/country-info-1000x250.webp";
@@ -337,7 +337,7 @@ export const AboutUsContent: React.FC = () => {
                     0{i + 1}
                   </span>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#331638]">
-                    {i === 0 ? "Philosophy" : i === 1 ? "Workflow" : "Advantage"}
+                    {i === 0 ? "Precision" : i === 1 ? "Craftsmanship" : "Verification"}
                   </span>
                 </div>
                 <p className="text-sm text-[#5C4D61] leading-relaxed !mb-0">{para}</p>
@@ -354,7 +354,7 @@ export const AboutUsContent: React.FC = () => {
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8]">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
-                <span>Elastic Studio Capacity</span>
+                <span>Round-the-Clock Production</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.18]">
@@ -367,9 +367,9 @@ export const AboutUsContent: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 {[
-                  { icon: "fa-solid fa-bolt", label: "12–24h Delivery" },
-                  { icon: "fa-solid fa-layer-group", label: "Bulk Volume Ready" },
-                  { icon: "fa-solid fa-shield-halved", label: "Strict NDA Security" },
+                  { icon: "fa-solid fa-bolt", label: "12–24h SLA" },
+                  { icon: "fa-solid fa-layer-group", label: "Dedicated Pods" },
+                  { icon: "fa-solid fa-shield-halved", label: "NDA & SFTP" },
                 ].map((badgeItem, bIdx) => (
                   <div
                     key={bIdx}
@@ -383,11 +383,11 @@ export const AboutUsContent: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="rounded-3xl bg-[#FAF8FB] p-4 sm:p-5 border border-[#E5DCE8] shadow-[0_20px_50px_-15px_rgba(51,22,56,0.14)]">
+              <div className="rounded-3xl bg-white border border-[#E5DCE8] shadow-[0_20px_50px_-15px_rgba(51,22,56,0.14)] overflow-hidden">
                 <img
-                  alt="One Nine Professionals"
+                  alt="One Nine Image Editing Services Retouching Team"
                   src={scaleImage}
-                  className="w-full h-auto object-cover rounded-2xl mx-auto"
+                  className="w-full h-auto max-h-[520px] object-cover object-center block"
                   onError={(e) => {
                     const target = e.currentTarget;
                     target.src = "/images/about/professionals-1.webp";

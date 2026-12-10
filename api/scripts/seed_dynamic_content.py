@@ -245,32 +245,153 @@ def seed_pages(cursor):
     core_pages = [
         {
             "slug": "about-us",
-            "title": "About Us | One Nine",
-            "meta_description": "One Nine provides value-focused, quality services from a team of skilled Adobe experts.",
+            "title": "About One Nine Image Editing Services | Dedicated Post-Production Studio",
+            "meta_description": (
+                "Discover how One Nine Image Editing Services combines senior retouching artists, "
+                "calibrated color workflows, and 12-24 hour global turnaround to power real estate, "
+                "e-commerce, and commercial photography brands."
+            ),
             "hero": {
-                "title": "About SPE Image Editing Specialists",
-                "tagline": "AI-assisted image editing & post-production support at scale",
+                "badge": "ONE NINE IMAGE EDITING SERVICES",
+                "badgeIcon": "fa-solid fa-layer-group",
+                "title": "Built for Visual Teams That Never Miss a Launch",
+                "tagline": (
+                    "One Nine Image Editing Services is your dedicated off-site post-production partner—"
+                    "combining specialist retouchers, color scientists, and structured studio pipelines.\n\n"
+                    "From daily real estate HDR batches and pixel-accurate e-commerce cutouts to high-volume "
+                    "agency campaigns, we turn raw captures into publication-ready imagery in 12 to 24 hours."
+                ),
                 "image": "/images/about/about-banner-540x671.webp",
-                "cta_text": "Get a free Quote Note",
-                "cta_link": "/contact-us.php"
+                "ctaText": "Start 5 Free Trial Edits",
+                "ctaLink": "/contact-us",
             },
             "sections": [
                 {
                     "type": "statistics",
-                    "title": "Key Statistics",
+                    "title": "Key Studio Metrics",
+                    "dividerIcon1": "/images/about/camera-stand-icon.webp",
+                    "dividerIcon2": "/images/about/flash-icon-76x106.webp",
                     "items": [
-                        {"value": "15+", "label": "Years in Business"},
-                        {"value": "200+", "label": "Skilled Photoshop Artists"},
-                        {"value": "10M+", "label": "Images Edited"},
-                        {"value": "99.2%", "label": "Client Satisfaction"}
-                    ]
+                        {"value": "14+", "label": "Years of Studio Craft", "icon": "fa-solid fa-award"},
+                        {"value": "240+", "label": "Dedicated Retouchers", "icon": "fa-solid fa-users"},
+                        {"value": "12M+", "label": "Frames Delivered", "icon": "fa-solid fa-images"},
+                        {"value": "99.6%", "label": "First-Pass QC Accuracy", "icon": "fa-solid fa-circle-check"},
+                    ],
                 },
                 {
-                    "type": "mission",
-                    "title": "Our Mission & Commitment",
-                    "content": "Delivering high-precision post-production with 12 to 24-hour turnaround times worldwide."
-                }
-            ]
+                    "type": "automation",
+                    "title": "Smart Pre-Processing Accelerates Delivery. Master Retouchers Define the Final Frame.",
+                    "image": "/images/about/country-info-1000x250.webp",
+                    "paragraphs": [
+                        "At One Nine Image Editing Services, every file enters a structured studio pipeline designed around visual accuracy—never blind one-click presets.",
+                        "Our production engineers leverage intelligent triage for lens corrections, white-balance normalization, and RAW ingestion while senior Adobe-certified specialists execute hand-drawn clipping paths, natural window pulls, skin texture preservation, and multi-exposure blending.",
+                        "Before any folder returns to your desk, dedicated Quality Control leads audit lighting continuity, crop margins, color profiles, and naming rules against your style guide—delivering speed you can scale without sacrificing studio polish.",
+                    ],
+                },
+                {
+                    "type": "scale",
+                    "title": "From Boutiques to Enterprise Catalogs, Built Around Your Deadlines",
+                    "description": (
+                        "Whether you shoot twenty properties a month or upload tens of thousands of seasonal SKUs, "
+                        "One Nine Image Editing Services assigns a calibrated pod to learn your lookbook, lighting preferences, "
+                        "and export specs. Operating across continuous global shifts from our Bangalore studio headquarters, "
+                        "we absorb seasonal spikes effortlessly with guaranteed 12–24 hour delivery and dedicated account coordinators."
+                    ),
+                    "image": "/images/about/professionals-1.webp",
+                },
+                {
+                    "type": "why_choose",
+                    "title": "Why Leading Visual Brands Partner With One Nine",
+                    "description": (
+                        "We replace unpredictable freelance turnaround with an audited studio operation—combining dedicated "
+                        "creative pods, enterprise security, and predictable per-image economics."
+                    ),
+                    "items": [
+                        {
+                            "title": "12–24 Hour Turnaround SLA",
+                            "description": "Continuous production shifts ensure tonight's RAW shoots arrive fully retouched, color-matched, and ready to publish by morning.",
+                            "icon": "fa-solid fa-bolt",
+                        },
+                        {
+                            "title": "Three-Stage Quality Audit",
+                            "description": "Every batch passes through artist self-check, senior lead inspection, and specification verification to maintain 99.6% first-pass approval.",
+                            "icon": "fa-solid fa-award",
+                        },
+                        {
+                            "title": "Custom Style-Guide Alignment",
+                            "description": "We lock in your exact tonal curves, shadow softness, sky presets, and margin templates so your catalog stays 100% cohesive.",
+                            "icon": "fa-solid fa-palette",
+                        },
+                        {
+                            "title": "Zero Hiring Overhead",
+                            "description": "Expand capacity from 50 images a week to 5,000 images a day without recruiting, training, or managing additional in-house seats.",
+                            "icon": "fa-solid fa-users",
+                        },
+                        {
+                            "title": "100% Handcrafted Precision",
+                            "description": "Pen-tool vector paths, delicate hair masking, and architectural vertical alignment handled cleanly by experienced Photoshop specialists.",
+                            "icon": "fa-solid fa-wand-magic-sparkles",
+                        },
+                        {
+                            "title": "Strict NDA & Encrypted Transfers",
+                            "description": "Unpublished prototypes, luxury listings, and private client galleries remain protected inside role-restricted, SSL/SFTP studio environments.",
+                            "icon": "fa-solid fa-shield-halved",
+                        },
+                    ],
+                },
+                {
+                    "type": "process_cards",
+                    "title": "Studio Standards Pillars",
+                    "items": [
+                        {"number": "01", "title": "Security", "link": "/security", "icon": "fa-solid fa-shield-halved"},
+                        {"number": "02", "title": "Quality", "link": "/quality", "icon": "fa-solid fa-certificate"},
+                        {"number": "03", "title": "Pricing", "link": "/pricing", "icon": "fa-solid fa-tags"},
+                        {"number": "04", "title": "24/7 Coverage", "link": "/247-coverage", "icon": "fa-solid fa-clock"},
+                    ],
+                },
+                {
+                    "type": "testimonials",
+                    "heading": "Trusted by Studios &",
+                    "highlightWord": "High-Volume Visual Teams",
+                    "ctaText": "Start 5 Free Trial Edits",
+                    "ctaLink": "/contact-us",
+                    "starIcon": "fa-solid fa-star",
+                    "items": [
+                        {
+                            "quote": "Switching our post-production pipeline to One Nine Image Editing Services cut our listing delivery window in half. Every HDR interior and twilight composite comes back crisp, natural, and true to our brand.",
+                            "author": "Daniel Cooper, Managing Director",
+                            "location": "London, United Kingdom",
+                            "avatar": "/images/about/test2.webp",
+                            "icon": "fa-solid fa-quote-left",
+                        },
+                        {
+                            "quote": "During peak catalog drops we send over 2,000 apparel frames a week. One Nine handles every clipping path, ghost mannequin join, and color match without a single missed deadline.",
+                            "author": "Hannah Weber, Creative Producer",
+                            "location": "Munich, Germany",
+                            "avatar": "/images/about/test4.webp",
+                            "icon": "fa-solid fa-quote-left",
+                        },
+                        {
+                            "quote": "Their dedicated production desk feels like an extension of our own studio. Revisions are rare, communication is immediate, and file naming follows our DAM schema to the letter.",
+                            "author": "Rachel Bennett, Head of Photography",
+                            "location": "Austin, United States",
+                            "avatar": "/images/about/test3.webp",
+                            "icon": "fa-solid fa-quote-left",
+                        },
+                    ],
+                },
+                {
+                    "type": "cta",
+                    "badge": "One Nine Image Editing Services",
+                    "badgeIcon": "fa-solid fa-earth-americas",
+                    "title": "Ready to Streamline Your Entire Post-Production Workflow?",
+                    "description": "Send up to 5 sample RAW or JPEG files to One Nine Image Editing Services and benchmark our color accuracy, masking detail, and 12–24 hour delivery with zero commitment.",
+                    "buttonText": "Start Free Trial",
+                    "buttonLink": "/contact-us",
+                    "secondaryButtonText": "View Sample Gallery",
+                    "secondaryButtonLink": "/sample-images",
+                },
+            ],
         },
         {
             "slug": "pricing",

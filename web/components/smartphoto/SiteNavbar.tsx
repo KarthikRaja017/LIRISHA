@@ -108,7 +108,7 @@ export const SiteNavbar: React.FC = () => {
           : '!bg-gradient-to-b from-[#160819]/75 via-[#160819]/30 to-transparent !border-b !border-white/10 shadow-none'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[76px] sm:h-[84px] gap-4">
+        <div className="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] h-[80px] sm:h-[88px] gap-4">
           {/* Logo & Brand */}
           <div className="flex items-center shrink-0 lg:justify-self-start">
             <Link
@@ -119,7 +119,7 @@ export const SiteNavbar: React.FC = () => {
               <img
                 src={isTransparentTop ? '/images/logo-white.png' : logoUrl}
                 alt={siteName}
-                className="h-12 sm:h-14 lg:h-[60px] w-auto max-w-[220px] sm:max-w-[260px] object-contain transition-all duration-300"
+                className="h-14 sm:h-16 lg:h-[68px] w-auto max-w-[240px] sm:max-w-[290px] object-contain transition-all duration-300"
                 onError={(e) => {
                   const target = e.currentTarget;
                   if (target.src !== '/images/lirisha-logo-header.png') {
