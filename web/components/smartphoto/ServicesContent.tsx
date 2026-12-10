@@ -8,6 +8,7 @@ import { getPageContent, getServices } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { PageCTA } from "./PageCTA";
+import { FAQSection } from "./FAQSection";
 import { normalizeFaIcon } from "@/lib/icons";
 
 interface ServicesContentProps {
@@ -20,7 +21,6 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
   const [pageData, setPageData] = useState<PageContent | null>(initialPage || null);
   const [loading, setLoading] = useState(!initialServices || initialServices.length === 0);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -472,50 +472,13 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         </div>
       </section>
 
-      {/* 7. FAQ SECTION */}
-      <section className="py-16 bg-[#FAF8FB] border-t border-[#E5DCE8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-[#1B0B1E] mb-2">
-              {faqHeading}
-            </h2>
-            <p className="text-[#5C4D61] text-sm md:text-base">
-              {faqSubheading}
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-4">
-            {serviceFaqs.map((faq, idx) => {
-              const isOpen = activeFaq === idx;
-              return (
-                <div
-                  key={idx}
-                  className={`bg-white rounded-2xl border overflow-hidden shadow-xs transition-all ${
-                    isOpen ? "border-[#331638]/40 shadow-md" : "border-[#E5DCE8]"
-                  }`}
-                >
-                  <button
-                    onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-5 font-bold text-[#1B0B1E] flex justify-between items-center gap-4 focus:outline-none hover:text-[#331638]"
-                  >
-                    <span>{faq.q}</span>
-                    <i
-                      className={`fa-solid fa-chevron-down text-sm transition-transform duration-200 shrink-0 ${
-                        isOpen ? "rotate-180 text-[#331638]" : "text-[#A692AC]"
-                      }`}
-                    ></i>
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-[#5C4D61] leading-relaxed border-t border-[#E5DCE8]/70 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 7. FAQ SECTION (Matches Home Page FAQ UI) */}
+      <FAQSection
+        initialFaqs={serviceFaqs}
+        badge={faqSec?.badge || "Got Questions?"}
+        heading={faqHeading}
+        subtitle={faqSubheading}
+      />
 
       {/* 8. UNIFIED PROFESSIONAL CTA */}
       <PageCTA

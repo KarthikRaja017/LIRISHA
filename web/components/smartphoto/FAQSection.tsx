@@ -3,8 +3,10 @@
 import React, { useState } from "react";
 
 export interface FAQItem {
-  question: string;
-  answer: string;
+  question?: string;
+  answer?: string;
+  q?: string;
+  a?: string;
 }
 
 export interface FAQSectionProps {
@@ -43,7 +45,11 @@ const defaultFaqs: FAQItem[] = [
 ];
 
 export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, badge, subtitle }) => {
-  const activeFaqs = initialFaqs && initialFaqs.length > 0 ? initialFaqs : defaultFaqs;
+  const rawFaqs = initialFaqs && initialFaqs.length > 0 ? initialFaqs : defaultFaqs;
+  const activeFaqs = rawFaqs.map((item) => ({
+    question: item.question || item.q || "",
+    answer: item.answer || item.a || "",
+  }));
   const activeHeading = heading || "Frequently Asked Questions";
   const activeBadge = badge || "Got Questions?";
   const activeSubtitle =

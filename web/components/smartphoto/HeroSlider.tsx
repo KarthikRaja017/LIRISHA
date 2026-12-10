@@ -155,7 +155,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
             slides[index % slides.length]?.image || "/images/homepage/banner-1.webp";
           return (
             <SwiperSlide key={slide.id || index}>
-              <div className="relative overflow-hidden w-full h-[86dvh] min-h-[620px] sm:h-[84dvh] sm:min-h-[620px] lg:h-[90dvh] lg:min-h-[680px]">
+              <div className="relative overflow-hidden w-full min-h-[660px] h-auto sm:h-[84dvh] sm:min-h-[620px] lg:h-[90dvh] lg:min-h-[680px]">
                 {/* Background Image with Ken Burns zoom */}
                 <img
                   src={slide.image || fallbackBanner}
@@ -182,16 +182,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                 />
 
                 {/* Content Container */}
-                <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-                  <div className="max-w-xl lg:max-w-2xl pt-28 pb-32 sm:pt-32 sm:pb-36 lg:pt-36 lg:pb-36">
-                    {/* Industrial Studio HUD Eyebrow */}
-                    <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#160819]/80 border border-white/20 backdrop-blur-md mb-5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E9D5FF]">
-                        {String(index + 1).padStart(2, "0")} / {String(activeSlides.length).padStart(2, "0")} // {slide.category}
-                      </span>
-                    </div>
-
+                <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-start sm:items-center justify-between">
+                  <div className="max-w-xl lg:max-w-2xl pt-36 pb-28 sm:pt-32 sm:pb-36 lg:pt-36 lg:pb-36">
                     {/* Headline */}
                     <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.65rem] font-extrabold text-white tracking-tight leading-[1.08] mb-4 drop-shadow-md">
                       {slide.title}

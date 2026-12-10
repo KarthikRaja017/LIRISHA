@@ -208,7 +208,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
                 onMouseMove={handleCardPointerMove}
                 onMouseLeave={handleCardPointerLeave}
                 title={`Explore ${card.title}`}
-                className={`group relative overflow-hidden rounded-[26px] bg-[#160819] border border-[#331638]/20 hover:border-[#D8B4FE]/60 shadow-[0_14px_38px_-14px_rgba(51,22,56,0.28)] hover:shadow-[0_28px_60px_-14px_rgba(51,22,56,0.45)] transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 active:scale-[0.99] flex flex-col justify-between ${
+                className={`group industrial-card relative overflow-hidden rounded-[26px] bg-[#160819] border border-[#331638]/20 hover:border-[#D8B4FE]/60 shadow-[0_14px_38px_-14px_rgba(51,22,56,0.28)] hover:shadow-[0_28px_60px_-14px_rgba(51,22,56,0.45)] transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 active:scale-[0.99] flex flex-col justify-between ${
                   isFeatured
                     ? "lg:col-span-2 min-h-[380px] sm:min-h-[420px]"
                     : "min-h-[390px] sm:min-h-[420px]"
@@ -255,8 +255,8 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
                         {subList.length} Specs
                       </span>
                     )}
-                    <span className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white group-hover:bg-white group-hover:border-white group-hover:text-[#331638] flex items-center justify-center transition-all duration-300">
-                      <i className="fa-solid fa-arrow-right text-xs -rotate-45 group-hover:rotate-0 text-white group-hover:text-[#331638] transition-all duration-300" />
+                    <span className="industrial-icon-socket-light w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-[#FFFFFF] group-hover:bg-white group-hover:border-white group-hover:text-[#331638] flex items-center justify-center transition-all duration-300">
+                      <i className="fa-solid fa-arrow-right text-xs -rotate-45 group-hover:rotate-0 text-[#FFFFFF] group-hover:text-[#331638] transition-all duration-300" />
                     </span>
                   </div>
                 </div>

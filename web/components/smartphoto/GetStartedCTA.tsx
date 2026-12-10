@@ -61,7 +61,9 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
   return (
     <section className="py-10 sm:py-14 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] p-8 sm:p-11 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.42)] border border-[#8B3FA0]/35 industrial-grid-dark reveal">
+        <div className="relative overflow-hidden rounded-2xl bg-[#331638] bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] p-8 sm:p-11 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.42)] border border-[#8B3FA0]/35 reveal">
+          {/* Architectural grid overlay on its own layer so gradient background-image stays intact */}
+          <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
           {/* Decorative ambient background mesh */}
           <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D8B4FE]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#160819]/40 rounded-full blur-3xl pointer-events-none" />
@@ -69,7 +71,7 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             {/* Title & Subtitle */}
             <div className="text-center lg:text-left max-w-xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#E9D5FF] bg-white/10 border border-white/15 mb-3.5">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF] bg-white/12 border border-white/20 mb-3.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D8B4FE] animate-pulse" />
                 {badge}
               </span>

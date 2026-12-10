@@ -86,244 +86,269 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
   };
 
   return (
-    <section id="enquiry" className="py-20 lg:py-28 bg-white relative overflow-hidden">
-      {/* Decorative subtle ambient circles */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#331638]/[0.06] to-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
-
+    <section id="enquiry" className="py-12 lg:py-16 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-12 reveal-header">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
-            <span>{badge}</span>
-          </div>
+        {/* Stand-Out Two-Tone Obsidian-Plum Compact Intake Console */}
+        <div className="relative overflow-hidden rounded-2xl bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border border-[#331638] shadow-[0_28px_70px_-18px_rgba(27,11,30,0.42)] p-6 sm:p-8 lg:p-10 reveal">
+          <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
+          <div className="absolute -top-28 -right-24 w-96 h-96 bg-[#A855F7]/15 rounded-full blur-3xl pointer-events-none" />
 
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
-            {heading}
-          </h2>
-
-          <p className="mt-3 text-sm sm:text-base text-[#5C4D61]">
-            {subtitle}
-          </p>
-        </div>
-
-        {/* Lead Capture Card */}
-        <div className="max-w-2xl mx-auto reveal">
-          {submitted ? (
-            <div className="bg-white/95 backdrop-blur-xl border border-emerald-200 rounded-2xl p-10 sm:p-12 shadow-2xl text-center animate-in zoom-in-95 duration-200">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-5 border border-emerald-200 shadow-sm">
-                <i className={normalizeFaIcon(successIcon, "fa-solid fa-check")} />
-              </div>
-
-              <h3 className="text-2xl font-bold text-slate-900 mb-2">
-                {successHeading}
-              </h3>
-
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto mb-8">
-                {successMessage}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSubmitted(false);
-                  setFormData({
-                    fullName: "",
-                    email: "",
-                    phone: "",
-                    requirements: "",
-                  });
-                  setSelectedFile(null);
-                }}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-100 hover:bg-slate-200 transition-colors"
-              >
-                <span>Send Another Enquiry</span>
-              </button>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSubmit}
-              className="bg-white border border-[#E2DAE6] rounded-2xl overflow-hidden shadow-[0_22px_60px_-20px_rgba(27,11,30,0.16)]"
-            >
-              {/* Industrial Telemetry Strip */}
-              <div className="bg-[#1B0B1E] text-white px-6 sm:px-10 py-3.5 flex items-center justify-between border-b border-[#331638]">
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E9D5FF]">
-                  INTAKE // PILOT REQUEST
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+            {/* LEFT PANEL (5 COLS): Compact Editorial + Pilot Workflow Specs */}
+            <div className="lg:col-span-5 text-white space-y-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-lg font-mono text-[10.5px] font-bold uppercase tracking-widest text-[#E9D5FF] bg-white/10 border border-white/15">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{badge}</span>
+                </span>
+                <span className="font-mono text-[10px] font-bold text-emerald-400 hidden sm:inline">
                   12H SLA ACTIVE
                 </span>
               </div>
 
-              <div className="p-8 sm:p-10 space-y-5">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                  Full Name <span className="text-rose-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Sarah Jenkins"
-                  value={formData.fullName}
-                  onChange={(e) =>
-                    setFormData({ ...formData, fullName: e.target.value })
-                  }
-                  className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                    errors.fullName
-                      ? "border-rose-400 focus:ring-rose-200"
-                      : "border-[#E5DCE8] focus:border-[#331638] focus:ring-[#331638]/15"
-                  }`}
-                />
-                {errors.fullName && (
-                  <p className="mt-1.5 text-xs text-rose-500 font-medium">
-                    {errors.fullName}
-                  </p>
-                )}
+                <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold text-white tracking-tight leading-[1.12] mb-2">
+                  {heading}
+                </h2>
+                <p className="text-sm text-[#EADDF0]/85 leading-relaxed mb-0">
+                  {subtitle}
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                    Work Email <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="sarah@studio.com"
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                      errors.email
-                        ? "border-rose-400 focus:ring-rose-200"
-                        : "border-[#E5DCE8] focus:border-[#331638] focus:ring-[#331638]/15"
-                    }`}
-                  />
-                  {errors.email && (
-                    <p className="mt-1.5 text-xs text-rose-500 font-medium">
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                    Phone Number <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="+1 (555) 000-0000"
-                    value={formData.phone}
-                    onChange={(e) =>
-                      setFormData({ ...formData, phone: e.target.value })
-                    }
-                    className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                      errors.phone
-                        ? "border-rose-400 focus:ring-rose-200"
-                        : "border-[#E5DCE8] focus:border-[#331638] focus:ring-[#331638]/15"
-                    }`}
-                  />
-                  {errors.phone && (
-                    <p className="mt-1.5 text-xs text-rose-500 font-medium">
-                      {errors.phone}
-                    </p>
-                  )}
-                </div>
+              {/* Compact 3-Step Pilot Intake Specs */}
+              <div className="space-y-2.5 pt-2 border-t border-white/10">
+                {[
+                  { code: "01", title: "Upload up to 5 raw sample files" },
+                  { code: "02", title: "Style & color-profile calibration" },
+                  { code: "03", title: "Delivery & custom quote in 12–24h" },
+                ].map((step) => (
+                  <div
+                    key={step.code}
+                    className="flex items-center gap-3 px-3 py-2 rounded-xl bg-white/[0.06] border border-white/10"
+                  >
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#331638] border border-[#D8B4FE]/30 text-[#E9D5FF] shrink-0">
+                      {step.code}
+                    </span>
+                    <span className="text-xs font-semibold text-white/95">
+                      {step.title}
+                    </span>
+                  </div>
+                ))}
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                  Project Scope &amp; Requirements
-                </label>
-                <div className="flex flex-wrap gap-1.5 mb-2.5">
-                  {scopeTags.map((tag) => {
-                    const isSelected = formData.requirements.includes(tag);
-                    return (
-                      <button
-                        key={tag}
-                        type="button"
-                        onClick={() =>
-                          setFormData((prev) => ({
-                            ...prev,
-                            requirements: prev.requirements.includes(tag)
-                              ? prev.requirements
-                              : prev.requirements
-                              ? `${prev.requirements}, ${tag}`
-                              : `${tag} — `,
-                          }))
-                        }
-                        className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all active:scale-[0.97] ${
-                          isSelected
-                            ? "bg-[#331638] text-white border-[#331638] shadow-2xs"
-                            : "bg-[#FAF8FB] text-[#5C4D61] border-[#E5DCE8] hover:border-[#331638]/40 hover:text-[#331638]"
-                        }`}
-                      >
-                        + {tag}
-                      </button>
-                    );
-                  })}
-                </div>
-                <textarea
-                  rows={3}
-                  placeholder="e.g. 500 catalog photos/week, pure white background, drop shadow, 24h turnaround..."
-                  value={formData.requirements}
-                  onChange={(e) =>
-                    setFormData({ ...formData, requirements: e.target.value })
-                  }
-                  className="w-full px-4 py-3 rounded-xl border border-[#E5DCE8] text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB]/70 focus:bg-white focus:border-[#331638] focus:outline-none focus:ring-2 focus:ring-[#331638]/15 transition-all resize-none"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
-                  Attach Sample Images (Optional)
-                </label>
-                <label
-                  htmlFor="sample-file"
-                  className="group industrial-card w-full flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-[#E2DAE6] hover:border-[#331638] bg-[#FAF8FB] hover:bg-[#F7F1F8]/60 cursor-pointer transition-all"
-                >
-                  <span className="industrial-icon-socket w-9 h-9 rounded-lg bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
-                    <i className={`${normalizeFaIcon(uploadIcon, "fa-solid fa-cloud-arrow-up")} text-sm text-[#331638] group-hover:text-white transition-colors`} />
-                  </span>
-                  <span className="text-xs font-semibold text-slate-700">
-                    {selectedFile
-                      ? selectedFile.name
-                      : "Drag & drop or browse raw image files (Max 50MB)"}
-                  </span>
-                  <input
-                    id="sample-file"
-                    type="file"
-                    className="hidden"
-                    onChange={(e) => {
-                      if (e.target.files && e.target.files[0]) {
-                        setSelectedFile(e.target.files[0]);
-                      }
-                    }}
-                  />
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:from-[#4A2052] hover:to-[#7B398A] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#331638]/25 hover:shadow-[#331638]/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center justify-center gap-2"
-              >
-                {isSubmitting ? (
-                  <span>Submitting Request...</span>
-                ) : (
-                  <>
-                    <span>{buttonText}</span>
-                    <i className={`${normalizeFaIcon(buttonIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
-                  </>
-                )}
-              </button>
-
-              <p className="text-center text-[11px] font-mono text-slate-500 flex items-center justify-center gap-1.5">
-                <i className="fa-solid fa-lock text-[#331638] text-[10px]" />
+              <p className="font-mono text-[11px] text-[#D7C8DB]/90 flex items-center gap-2 pt-1 mb-0">
+                <i className="fa-solid fa-lock text-[#D8B4FE] text-[10px] shrink-0" />
                 <span>{securityNote}</span>
               </p>
-              </div>
-            </form>
-          )}
+            </div>
+
+            {/* RIGHT PANEL (7 COLS): Compact Form Card */}
+            <div className="lg:col-span-7">
+              {submitted ? (
+                <div className="bg-white rounded-xl p-8 sm:p-10 shadow-xl text-center">
+                  <div className="w-14 h-14 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-4 border border-emerald-200">
+                    <i className={normalizeFaIcon(successIcon, "fa-solid fa-check")} />
+                  </div>
+
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[#1B0B1E] mb-2">
+                    {successHeading}
+                  </h3>
+
+                  <p className="text-sm text-[#5C4D61] leading-relaxed max-w-md mx-auto mb-6">
+                    {successMessage}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFormData({
+                        fullName: "",
+                        email: "",
+                        phone: "",
+                        requirements: "",
+                      });
+                      setSelectedFile(null);
+                    }}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] transition-colors"
+                  >
+                    <span>Send Another Enquiry</span>
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleSubmit}
+                  className="bg-white rounded-xl p-5 sm:p-6 shadow-xl border border-white/20 space-y-4"
+                >
+                  {/* Row 1: Compact 3-Column Identity Strip */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                        Full Name <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="Sarah Jenkins"
+                        value={formData.fullName}
+                        onChange={(e) =>
+                          setFormData({ ...formData, fullName: e.target.value })
+                        }
+                        className={`w-full h-10 px-3.5 rounded-lg border text-xs sm:text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB] focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                          errors.fullName
+                            ? "border-rose-400 focus:ring-rose-200"
+                            : "border-[#E2DAE6] focus:border-[#331638] focus:ring-[#331638]/15"
+                        }`}
+                      />
+                      {errors.fullName && (
+                        <p className="mt-1 text-[11px] text-rose-500 font-medium mb-0">
+                          {errors.fullName}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                        Work Email <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="sarah@studio.com"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        className={`w-full h-10 px-3.5 rounded-lg border text-xs sm:text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB] focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                          errors.email
+                            ? "border-rose-400 focus:ring-rose-200"
+                            : "border-[#E2DAE6] focus:border-[#331638] focus:ring-[#331638]/15"
+                        }`}
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-[11px] text-rose-500 font-medium mb-0">
+                          {errors.email}
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label className="block font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                        Phone <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        placeholder="+1 (555) 000-0000"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                        className={`w-full h-10 px-3.5 rounded-lg border text-xs sm:text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB] focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                          errors.phone
+                            ? "border-rose-400 focus:ring-rose-200"
+                            : "border-[#E2DAE6] focus:border-[#331638] focus:ring-[#331638]/15"
+                        }`}
+                      />
+                      {errors.phone && (
+                        <p className="mt-1 text-[11px] text-rose-500 font-medium mb-0">
+                          {errors.phone}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Row 2: Scope Tags + Compact Requirements */}
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <label className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-slate-700 mb-0">
+                        Project Scope &amp; Volume
+                      </label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {scopeTags.map((tag) => {
+                          const isSelected = formData.requirements.includes(tag);
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              onClick={() =>
+                                setFormData((prev) => ({
+                                  ...prev,
+                                  requirements: prev.requirements.includes(tag)
+                                    ? prev.requirements
+                                    : prev.requirements
+                                    ? `${prev.requirements}, ${tag}`
+                                    : `${tag} — `,
+                                }))
+                              }
+                              className={`px-2 py-0.5 rounded-md text-[10.5px] font-semibold border transition-all active:scale-[0.97] ${
+                                isSelected
+                                  ? "bg-[#331638] text-white border-[#331638]"
+                                  : "bg-[#FAF8FB] text-[#5C4D61] border-[#E2DAE6] hover:border-[#331638]/40 hover:text-[#331638]"
+                              }`}
+                            >
+                              + {tag}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <textarea
+                      rows={2}
+                      placeholder="e.g. 500 catalog photos/week, white background, 24h turnaround..."
+                      value={formData.requirements}
+                      onChange={(e) =>
+                        setFormData({ ...formData, requirements: e.target.value })
+                      }
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2DAE6] text-xs sm:text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB] focus:bg-white focus:border-[#331638] focus:outline-none focus:ring-2 focus:ring-[#331638]/15 transition-all resize-none"
+                    />
+                  </div>
+
+                  {/* Row 3: Compact Upload Dropzone + Submit Button Side-by-Side */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch pt-0.5">
+                    <label
+                      htmlFor="sample-file"
+                      className="sm:col-span-7 group industrial-card flex items-center gap-3 px-3.5 py-2.5 rounded-xl border border-dashed border-[#D6C9DC] hover:border-[#331638] bg-[#FAF8FB] hover:bg-[#F7F1F8]/60 cursor-pointer transition-all mb-0"
+                    >
+                      <span className="industrial-icon-socket w-8 h-8 rounded-lg bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                        <i className={`${normalizeFaIcon(uploadIcon, "fa-solid fa-cloud-arrow-up")} text-xs text-[#331638] group-hover:text-white transition-colors`} />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-[#1B0B1E] truncate">
+                          {selectedFile ? selectedFile.name : "Attach Sample Images (Optional)"}
+                        </div>
+                        <div className="text-[10.5px] text-[#5C4D61] truncate">
+                          RAW, PSD, JPG or ZIP up to 50MB
+                        </div>
+                      </div>
+                      <input
+                        id="sample-file"
+                        type="file"
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files && e.target.files[0]) {
+                            setSelectedFile(e.target.files[0]);
+                          }
+                        }}
+                      />
+                    </label>
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="sm:col-span-5 py-3 px-5 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:from-[#4A2052] hover:to-[#7B398A] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#331638]/25 hover:shadow-[#331638]/40 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      {isSubmitting ? (
+                        <span>Submitting...</span>
+                      ) : (
+                        <>
+                          <span>{buttonText}</span>
+                          <i className={`${normalizeFaIcon(buttonIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

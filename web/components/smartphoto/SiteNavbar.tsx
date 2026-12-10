@@ -239,7 +239,7 @@ export const SiteNavbar: React.FC = () => {
                               href={targetLink}
                               onClick={() => setActiveDropdown(null)}
                               onMouseEnter={() => setActiveServiceTab(srv.id)}
-                              className={`group flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl transition-all duration-150 ${
+                              className={`group industrial-card flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl transition-all duration-150 ${
                                 isSelected
                                   ? 'bg-[#331638] text-white shadow-md shadow-[#331638]/20'
                                   : 'text-[#1B0B1E] hover:bg-white hover:shadow-2xs'
@@ -249,7 +249,7 @@ export const SiteNavbar: React.FC = () => {
                                   className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 transition-colors ${
                                     isSelected
                                       ? 'bg-white/15 text-[#E9D5FF]'
-                                      : 'bg-white border border-[#E2DAE6] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white'
+                                      : 'industrial-icon-socket bg-[#FAF5FB] border border-[#E2DAE6] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white'
                                   }`}>
                                   <i
                                     className={`${normalizeFaIcon(

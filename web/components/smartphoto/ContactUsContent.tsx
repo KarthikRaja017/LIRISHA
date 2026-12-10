@@ -7,6 +7,7 @@ import { getPageContent } from '@/lib/api/content';
 import { PageContent } from '@/types/content';
 import { useSettings } from '@/context/SettingsContext';
 import { PageCTA } from './PageCTA';
+import { FAQSection } from './FAQSection';
 import { normalizeFaIcon } from '@/lib/icons';
 
 interface ContactUsContentProps {
@@ -65,7 +66,6 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [copyToast, setCopyToast] = useState<string | null>(null);
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch page data dynamically if not provided initially and listen for CMS updates
@@ -193,9 +193,8 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
     if (livechatBtn) {
       livechatBtn.click();
     } else {
-      alert(
-        'Our 24/7 live chat agent is connecting. You can also reach us via phone or the inquiry form below.',
-      );
+      setCopyToast(`24/7 studio concierge active — call ${phone} or use the form below.`);
+      setTimeout(() => setCopyToast(null), 3500);
     }
   };
 
@@ -307,380 +306,471 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
         </div>
       )}
 
-      {/* 1. MODERN HERO BANNER */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
-        <div
-          className="absolute inset-0 opacity-[0.045] pointer-events-none"
-          style={{
-            backgroundImage: 'radial-gradient(#331638 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }}
-        />
-        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
+      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] py-14 md:py-20 text-white">
+        <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
+        <div className="absolute -top-28 right-0 w-[440px] h-[440px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <div className="banner-badge-attractive">
-              <span className="banner-badge-dot"></span>
-              <i className={heroIcon}></i>
-              <span>{heroBadge}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <nav aria-label="Breadcrumb">
+                  <ol className="flex items-center gap-2 font-mono text-xs text-[#C7B3CC] list-none p-0 m-0">
+                    <li>
+                      <Link href="/" className="text-[#E9D5FF] hover:text-white transition-colors font-semibold">
+                        Home
+                      </Link>
+                    </li>
+                    <li className="text-[#8E7696]">/</li>
+                    <li className="text-white/90 font-semibold">Contact Us</li>
+                  </ol>
+                </nav>
+                <span className="text-[#6B5474]">•</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF] bg-white/10 border border-white/20 backdrop-blur-sm">
+                  <i className={`${normalizeFaIcon(heroIcon, 'fa-solid fa-headset')} text-[#D8B4FE] text-[10px]`} />
+                  <span>{heroBadge}</span>
+                </div>
+              </div>
+
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.08] mb-0">
+                {heroTitle}
+              </h1>
+
+              <p className="text-sm sm:text-base text-[#EADDF0]/90 leading-relaxed max-w-2xl mb-0">
+                {heroTagline}
+              </p>
             </div>
-            <h1 className="text-3xl md:text-5xl font-black text-[#1B0B1E] leading-tight mb-3 mt-2">
-              {heroTitle}
-            </h1>
-            <p className="text-base md:text-lg text-[#5C4D61] leading-relaxed mb-4">
-              {heroTagline}
-            </p>
-            <ul className="flex items-center gap-2 text-sm text-[#5C4D61] list-none p-0 flex-wrap">
-              <li>
-                <Link
-                  href="/"
-                  className="text-[#331638] hover:underline font-semibold">
-                  Home
-                </Link>
-              </li>
-              <li className="text-[#A692AC]">&gt;</li>
-              <li className="text-[#1B0B1E] font-semibold">Contact Us</li>
-            </ul>
+
+            {/* Direct Channels Console Card */}
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-2.5">
+                <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
+                    DIRECT CHANNELS // 24/7 DESK
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-400 font-bold">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    ONLINE
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-[#331638] border border-white/15 flex items-center justify-center text-[#E9D5FF] shrink-0">
+                      <i className="fa-regular fa-envelope text-sm" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#C7B3CC]">Studio Email</div>
+                      <div className="text-xs sm:text-sm font-bold text-white truncate">{email}</div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-white/10 text-[#E9D5FF] shrink-0">
+                    Copy
+                  </span>
+                </button>
+
+                <a
+                  href={`tel:${phone.replace(/[^0-9+]/g, '')}`}
+                  className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all text-left"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-[#331638] border border-white/15 flex items-center justify-center text-[#E9D5FF] shrink-0">
+                      <i className="fa-solid fa-phone text-sm" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#C7B3CC]">Toll-Free Production Line</div>
+                      <div className="text-xs sm:text-sm font-bold text-white truncate">{phone}</div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-white/10 text-[#E9D5FF] shrink-0">
+                    Call
+                  </span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleChatClick}
+                  className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all text-left cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-9 h-9 rounded-lg bg-[#331638] border border-white/15 flex items-center justify-center text-[#E9D5FF] shrink-0">
+                      <i className="fa-regular fa-comment-dots text-sm" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#C7B3CC]">Live Onboarding Desk</div>
+                      <div className="text-xs sm:text-sm font-bold text-white truncate">Instant Pilot Setup &amp; SLA Quote</div>
+                    </div>
+                  </div>
+                  <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 shrink-0">
+                    12–24H SLA
+                  </span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. THREE QUICK CONTACT CARDS */}
-
-      {/* 3. MAIN FORM & LOCATION SHOWCASE */}
-      <section className="py-16">
+      {/* 2. MAIN FORM & LOCATION SHOWCASE (ALIGNED EQUAL-HEIGHT COLUMNS) */}
+      <section className="py-14 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-stretch">
             {/* LEFT COLUMN: THE FORM (7 COLS) */}
-            <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E5DCE8] shadow-sm">
-                <div className="mb-8">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] px-3 py-1 rounded-full border border-[#DFC7E5] inline-block mb-2">
-                    {quoteBadge}
+            <div className="lg:col-span-7 flex">
+              <div className="w-full bg-white rounded-2xl border border-[#E2DAE6] shadow-[0_18px_50px_-20px_rgba(27,11,30,0.12)] overflow-hidden flex flex-col">
+                {/* Industrial Card Top Header Strip */}
+                <div className="bg-[#1B0B1E] text-white px-6 sm:px-8 py-3.5 flex items-center justify-between border-b border-[#331638]">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF]">
+                    {quoteBadge} // INTAKE
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#1B0B1E]">
-                    {quoteTitle}
-                  </h2>
-                  <p className="text-sm text-[#5C4D61] mt-1 leading-relaxed">
-                    {quoteSubtitle}
-                  </p>
+                  <span className="font-mono text-[10px] font-bold text-emerald-400 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    RESPONSE &lt; 2H
+                  </span>
                 </div>
 
-                {isSubmitted ? (
-                  <div className="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-                    <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl mb-4">
-                      <i className="fa-solid fa-circle-check"></i>
-                    </div>
-                    <h3 className="text-2xl font-bold text-emerald-900 mb-2">
-                      {quoteSuccessTitle}
-                    </h3>
-                    <p className="text-sm text-emerald-800 max-w-md mx-auto mb-6">
-                      {quoteSuccessMessage}
+                <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div className="mb-6">
+                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1B0B1E] tracking-tight mb-1.5">
+                      {quoteTitle}
+                    </h2>
+                    <p className="text-sm text-[#5C4D61] leading-relaxed mb-0">
+                      {quoteSubtitle}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsSubmitted(false);
-                      }}
-                      className="px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-md">
-                      Send Another Request
-                    </button>
                   </div>
-                ) : (
-                  <form
-                    onSubmit={handleSubmit}
-                    noValidate
-                    className="space-y-5">
-                    {/* Full Name */}
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Full Name <span className="text-rose-500">*</span>
-                      </label>
-                      <div className="relative">
-                        <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                          <i className="fa-regular fa-user text-sm"></i>
-                        </span>
-                        <input
-                          type="text"
-                          value={formData.firstName}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              firstName: e.target.value,
-                            })
-                          }
-                          placeholder="e.g. Sarah Jenkins"
-                          className={`w-full pl-10 pr-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all ${
-                            errors.firstName
-                              ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                              : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
-                          }`}
-                        />
+
+                  {isSubmitted ? (
+                    <div className="my-auto p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                      <div className="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl mb-4">
+                        <i className="fa-solid fa-circle-check"></i>
                       </div>
-                      {errors.firstName && (
-                        <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
-                          <i className="fa-solid fa-circle-exclamation"></i>
-                          <span>{errors.firstName}</span>
-                        </p>
-                      )}
+                      <h3 className="font-display text-2xl font-bold text-emerald-900 mb-2">
+                        {quoteSuccessTitle}
+                      </h3>
+                      <p className="text-sm text-emerald-800 max-w-md mx-auto mb-6">
+                        {quoteSuccessMessage}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsSubmitted(false);
+                        }}
+                        className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-md">
+                        Send Another Request
+                      </button>
                     </div>
-
-                    {/* Email and Phone Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      {/* Work Email */}
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Work Email <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                            <i className="fa-regular fa-envelope text-sm"></i>
-                          </span>
-                          <input
-                            type="email"
-                            value={formData.email}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                email: e.target.value,
-                              })
-                            }
-                            placeholder="sarah@company.com"
-                            className={`w-full pl-10 pr-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all ${
-                              errors.email
-                                ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                                : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
-                            }`}
-                          />
-                        </div>
-                        {errors.email && (
-                          <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
-                            <i className="fa-solid fa-circle-exclamation"></i>
-                            <span>{errors.email}</span>
-                          </p>
-                        )}
-                      </div>
-
-                      {/* Phone Number */}
-                      <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                          Phone Number <span className="text-rose-500">*</span>
-                        </label>
-                        <div className="relative">
-                          <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
-                            <i className="fa-solid fa-phone text-sm"></i>
-                          </span>
-                          <input
-                            type="tel"
-                            value={formData.phone}
-                            onChange={(e) =>
-                              setFormData({
-                                ...formData,
-                                phone: e.target.value,
-                              })
-                            }
-                            placeholder="+1 (555) 000-0000"
-                            className={`w-full pl-10 pr-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all ${
-                              errors.phone
-                                ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                                : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
-                            }`}
-                          />
-                        </div>
-                        {errors.phone && (
-                          <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
-                            <i className="fa-solid fa-circle-exclamation"></i>
-                            <span>{errors.phone}</span>
-                          </p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Primary Service Selection */}
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Editing Category / Requirement
-                      </label>
-                      <select
-                        value={formData.service}
-                        onChange={(e) =>
-                          setFormData({ ...formData, service: e.target.value })
-                        }
-                        className="w-full px-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border border-[#E5DCE8] rounded-xl outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15 transition-all cursor-pointer">
-                        <option value="Real Estate HDR">
-                          Real Estate HDR & Day to Dusk
-                        </option>
-                        <option value="Portrait Retouching">
-                          Portrait & High-End Skin Retouching
-                        </option>
-                        <option value="Clipping Path & Masking">
-                          Handcrafted Clipping Path & Hair Masking
-                        </option>
-                        <option value="E-Commerce Product Imagery">
-                          E-Commerce Marketplace Product Editing
-                        </option>
-                        <option value="Jewelry Photo Polish">
-                          High-End Macro Jewelry Retouching
-                        </option>
-                        <option value="Fashion & Ghost Mannequin">
-                          Fashion Ghost Mannequin & Apparel
-                        </option>
-                        <option value="Photoshop Special Effects">
-                          Photoshop Creative & Photo Restoration
-                        </option>
-                        <option value="360 Virtual Tour">
-                          360° Virtual Tour & Panoramas
-                        </option>
-                        <option value="Other Custom Services">
-                          Other Custom Request
-                        </option>
-                      </select>
-                    </div>
-
-                    {/* Description */}
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Project Details / Instructions{' '}
-                        <span className="text-rose-500">*</span>
-                      </label>
-                      <textarea
-                        rows={4}
-                        value={formData.description}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            description: e.target.value,
-                          })
-                        }
-                        placeholder="Tell us about the number of images, preferred turnaround time, styling guidelines, or any specific instructions..."
-                        className={`w-full p-4 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all leading-relaxed ${
-                          errors.description
-                            ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                            : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
-                        }`}></textarea>
-                      {errors.description && (
-                        <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
-                          <i className="fa-solid fa-circle-exclamation"></i>
-                          <span>{errors.description}</span>
-                        </p>
-                      )}
-                    </div>
-
-                    {/* File Upload Box */}
-                    <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
-                        Attach Sample Photos (Optional)
-                      </label>
-                        <div
-                          onClick={() => fileInputRef.current?.click()}
-                          className="industrial-card border-2 border-dashed border-[#E2DAE6] hover:border-[#331638] rounded-2xl p-6 text-center cursor-pointer bg-[#FAF8FB] hover:bg-[#F7F1F8]/50 transition-all group">
-                        <input
-                          ref={fileInputRef}
-                          multiple
-                          type="file"
-                          className="hidden"
-                          onChange={handleFileChange}
-                          accept="image/*,.pdf,.zip,.rar,.psd"
-                        />
-                        <div className="industrial-icon-socket w-12 h-12 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] group-hover:bg-[#331638] group-hover:border-[#331638] text-[#331638] group-hover:text-white flex items-center justify-center mx-auto text-xl mb-2 transition-all duration-200 shadow-sm">
-                          <i className="fa-solid fa-cloud-arrow-up text-[#331638] group-hover:text-white transition-colors"></i>
-                        </div>
-                        <p className="text-sm font-bold text-gray-800">
-                          {selectedFiles.length > 0 ? (
-                            <span className="text-[#331638]">
-                              {selectedFiles.length} file(s) attached:{' '}
-                              {selectedFiles.map((f) => f.name).join(', ')}
+                  ) : (
+                    <form
+                      onSubmit={handleSubmit}
+                      noValidate
+                      className="space-y-5 flex-1 flex flex-col justify-between">
+                      <div className="space-y-4">
+                        {/* Full Name */}
+                        <div>
+                          <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Full Name <span className="text-rose-500">*</span>
+                          </label>
+                          <div className="relative">
+                            <span className="absolute inset-y-0 left-0 w-10 flex items-center justify-center pointer-events-none text-[#7E6E85]">
+                              <i className="fa-regular fa-user text-sm"></i>
                             </span>
-                          ) : (
-                            'Click to browse or drop sample files here'
+                            <input
+                              type="text"
+                              value={formData.firstName}
+                              onChange={(e) =>
+                                setFormData({
+                                  ...formData,
+                                  firstName: e.target.value,
+                                })
+                              }
+                              placeholder="e.g. Sarah Jenkins"
+                              className={`w-full h-11 pl-10 pr-4 bg-[#FAF8FB] focus:bg-white text-[#1B0B1E] text-sm font-medium border rounded-xl outline-none transition-all ${
+                                errors.firstName
+                                  ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
+                                  : 'border-[#E2DAE6] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
+                              }`}
+                            />
+                          </div>
+                          {errors.firstName && (
+                            <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
+                              <i className="fa-solid fa-circle-exclamation"></i>
+                              <span>{errors.firstName}</span>
+                            </p>
                           )}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">
-                          PNG, JPG, RAW, PSD or ZIP up to 25MB. For large
-                          volumes, share a cloud folder link above.
-                        </p>
+                        </div>
+
+                        {/* Email and Phone Grid */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          {/* Work Email */}
+                          <div>
+                            <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                              Work Email <span className="text-rose-500">*</span>
+                            </label>
+                            <div className="relative">
+                              <span className="absolute inset-y-0 left-0 w-10 flex items-center justify-center pointer-events-none text-[#7E6E85]">
+                                <i className="fa-regular fa-envelope text-sm"></i>
+                              </span>
+                              <input
+                                type="email"
+                                value={formData.email}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    email: e.target.value,
+                                  })
+                                }
+                                placeholder="sarah@company.com"
+                                className={`w-full h-11 pl-10 pr-4 bg-[#FAF8FB] focus:bg-white text-[#1B0B1E] text-sm font-medium border rounded-xl outline-none transition-all ${
+                                  errors.email
+                                    ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
+                                    : 'border-[#E2DAE6] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
+                                }`}
+                              />
+                            </div>
+                            {errors.email && (
+                              <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
+                                <i className="fa-solid fa-circle-exclamation"></i>
+                                <span>{errors.email}</span>
+                              </p>
+                            )}
+                          </div>
+
+                          {/* Phone Number */}
+                          <div>
+                            <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                              Phone Number <span className="text-rose-500">*</span>
+                            </label>
+                            <div className="relative">
+                              <span className="absolute inset-y-0 left-0 w-10 flex items-center justify-center pointer-events-none text-[#7E6E85]">
+                                <i className="fa-solid fa-phone text-sm"></i>
+                              </span>
+                              <input
+                                type="tel"
+                                value={formData.phone}
+                                onChange={(e) =>
+                                  setFormData({
+                                    ...formData,
+                                    phone: e.target.value,
+                                  })
+                                }
+                                placeholder="+1 (555) 000-0000"
+                                className={`w-full h-11 pl-10 pr-4 bg-[#FAF8FB] focus:bg-white text-[#1B0B1E] text-sm font-medium border rounded-xl outline-none transition-all ${
+                                  errors.phone
+                                    ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
+                                    : 'border-[#E2DAE6] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
+                                }`}
+                              />
+                            </div>
+                            {errors.phone && (
+                              <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
+                                <i className="fa-solid fa-circle-exclamation"></i>
+                                <span>{errors.phone}</span>
+                              </p>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Primary Service Selection */}
+                        <div>
+                          <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Editing Category / Requirement
+                          </label>
+                          <div className="relative">
+                            <select
+                              value={formData.service}
+                              onChange={(e) =>
+                                setFormData({ ...formData, service: e.target.value })
+                              }
+                              className="w-full h-11 pl-4 pr-10 appearance-none bg-[#FAF8FB] focus:bg-white text-[#1B0B1E] text-sm font-medium border border-[#E2DAE6] rounded-xl outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15 transition-all cursor-pointer">
+                              <option value="Real Estate HDR">
+                                Real Estate HDR &amp; Day to Dusk
+                              </option>
+                              <option value="Portrait Retouching">
+                                Portrait &amp; High-End Skin Retouching
+                              </option>
+                              <option value="Clipping Path & Masking">
+                                Handcrafted Clipping Path &amp; Hair Masking
+                              </option>
+                              <option value="E-Commerce Product Imagery">
+                                E-Commerce Marketplace Product Editing
+                              </option>
+                              <option value="Jewelry Photo Polish">
+                                High-End Macro Jewelry Retouching
+                              </option>
+                              <option value="Fashion & Ghost Mannequin">
+                                Fashion Ghost Mannequin &amp; Apparel
+                              </option>
+                              <option value="Photoshop Special Effects">
+                                Photoshop Creative &amp; Photo Restoration
+                              </option>
+                              <option value="360 Virtual Tour">
+                                360° Virtual Tour &amp; Panoramas
+                              </option>
+                              <option value="Other Custom Services">
+                                Other Custom Request
+                              </option>
+                            </select>
+                            <span className="absolute inset-y-0 right-0 w-10 flex items-center justify-center pointer-events-none text-[#331638]">
+                              <i className="fa-solid fa-chevron-down text-xs" />
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Description */}
+                        <div>
+                          <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Project Details / Instructions{' '}
+                            <span className="text-rose-500">*</span>
+                          </label>
+                          <textarea
+                            rows={4}
+                            value={formData.description}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                description: e.target.value,
+                              })
+                            }
+                            placeholder="Tell us about the number of images, preferred turnaround time, styling guidelines, or any specific instructions..."
+                            className={`w-full p-4 bg-[#FAF8FB] focus:bg-white text-[#1B0B1E] text-sm font-medium border rounded-xl outline-none transition-all leading-relaxed resize-none ${
+                              errors.description
+                                ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
+                                : 'border-[#E2DAE6] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
+                            }`}></textarea>
+                          {errors.description && (
+                            <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
+                              <i className="fa-solid fa-circle-exclamation"></i>
+                              <span>{errors.description}</span>
+                            </p>
+                          )}
+                        </div>
+
+                        {/* File Upload Box */}
+                        <div>
+                          <label className="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+                            Attach Sample Photos (Optional)
+                          </label>
+                          <div
+                            onClick={() => fileInputRef.current?.click()}
+                            className="industrial-card border-2 border-dashed border-[#E2DAE6] hover:border-[#331638] rounded-xl p-5 text-center cursor-pointer bg-[#FAF8FB] hover:bg-[#F7F1F8]/60 transition-all group">
+                            <input
+                              ref={fileInputRef}
+                              multiple
+                              type="file"
+                              className="hidden"
+                              onChange={handleFileChange}
+                              accept="image/*,.pdf,.zip,.rar,.psd"
+                            />
+                            <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] group-hover:bg-[#331638] group-hover:border-[#331638] text-[#331638] group-hover:text-white flex items-center justify-center mx-auto text-lg mb-2 transition-all duration-200 shadow-sm">
+                              <i className="fa-solid fa-cloud-arrow-up text-[#331638] group-hover:text-white transition-colors"></i>
+                            </div>
+                            <p className="text-sm font-bold text-[#1B0B1E] mb-0.5">
+                              {selectedFiles.length > 0 ? (
+                                <span className="text-[#331638]">
+                                  {selectedFiles.length} file(s) attached:{' '}
+                                  {selectedFiles.map((f) => f.name).join(', ')}
+                                </span>
+                              ) : (
+                                'Click to browse or drop sample files here'
+                              )}
+                            </p>
+                            <p className="text-xs text-[#5C4D61] mb-0">
+                              PNG, JPG, RAW, PSD or ZIP up to 25MB. For large volumes, share a cloud folder link above.
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                    </div>
 
-                    {/* Consent Checkbox */}
-                    <div className="flex items-start gap-2.5 pt-1">
-                      <input
-                        type="checkbox"
-                        id="consentSms"
-                        checked={formData.consentSms}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            consentSms: e.target.checked,
-                          })
-                        }
-                        className="mt-1 h-4 w-4 rounded border-gray-300 text-[#331638] focus:ring-[#331638] cursor-pointer"
-                      />
-                      <label
-                        htmlFor="consentSms"
-                        className="text-xs text-gray-500 leading-normal cursor-pointer">
-                        I agree to receive communications regarding my project
-                        quotation and service updates. We respect your privacy
-                        and will never share your email with third parties.
-                      </label>
-                    </div>
+                      <div className="space-y-4 pt-2">
+                        {/* Consent Checkbox */}
+                        <div className="flex items-start gap-2.5">
+                          <input
+                            type="checkbox"
+                            id="consentSms"
+                            checked={formData.consentSms}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                consentSms: e.target.checked,
+                              })
+                            }
+                            className="mt-0.5 h-4 w-4 rounded border-gray-300 accent-[#331638] text-[#331638] focus:ring-[#331638] cursor-pointer shrink-0"
+                          />
+                          <label
+                            htmlFor="consentSms"
+                            className="text-xs text-[#5C4D61] leading-relaxed cursor-pointer">
+                            I agree to receive communications regarding my project quotation and service updates. We respect your privacy and will never share your email with third parties.
+                          </label>
+                        </div>
 
-                    {/* Submit Button */}
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:from-[#4A2052] hover:to-[#7B398A] text-white font-bold text-base shadow-lg shadow-[#331638]/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer">
-                      {isSubmitting ? (
-                        <>
-                          <i className="fa-solid fa-circle-notch fa-spin"></i>
-                          <span>Submitting Request...</span>
-                        </>
-                      ) : (
-                        <>
-                          <i className={quoteIcon}></i>
-                          <span>{quoteButtonText}</span>
-                        </>
-                      )}
-                    </button>
-                  </form>
-                )}
+                        {/* Submit Button */}
+                        <button
+                          type="submit"
+                          disabled={isSubmitting}
+                          className="w-full py-4 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:from-[#4A2052] hover:to-[#7B398A] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#331638]/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer">
+                          {isSubmitting ? (
+                            <>
+                              <i className="fa-solid fa-circle-notch fa-spin"></i>
+                              <span>Submitting Request...</span>
+                            </>
+                          ) : (
+                            <>
+                              <i className={normalizeFaIcon(quoteIcon, 'fa-regular fa-paper-plane')}></i>
+                              <span>{quoteButtonText}</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </form>
+                  )}
+                </div>
               </div>
             </div>
 
-            {/* RIGHT COLUMN: GLOBAL HUBS, MAP & ASSURANCE (5 COLS) */}
-            <div className="lg:col-span-5 space-y-6">
+            {/* RIGHT COLUMN: GLOBAL HUBS, MAP & ASSURANCE (5 COLS, FLUSH ALIGNED) */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
               {/* Global Facilities Card */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DCE8] shadow-sm">
-                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5DCE8]/70">
-                  <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-lg">
-                    <i className={hubsIcon}></i>
+              <div className="bg-white rounded-2xl p-5 sm:p-6 border border-[#E2DAE6] shadow-sm">
+                <div className="flex items-center gap-3 pb-4 mb-4 border-b border-[#EFE9F2]">
+                  <div className="w-10 h-10 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] flex items-center justify-center text-base shrink-0">
+                    <i className={normalizeFaIcon(hubsIcon, 'fa-solid fa-earth-americas')}></i>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-black text-[#1B0B1E]">
+                  <div className="min-w-0">
+                    <h3 className="font-display text-base sm:text-lg font-extrabold text-[#1B0B1E] leading-tight mb-0.5">
                       {hubsTitle}
                     </h3>
-                    <p className="text-xs text-[#5C4D61]">
+                    <p className="text-xs text-[#5C4D61] mb-0">
                       {hubsSubtitle}
                     </p>
                   </div>
                 </div>
 
-                <div className="space-y-5">
-                  {locations.map((loc) => (
+                <div className="space-y-3">
+                  {locations.map((loc, locIdx) => (
                     <div
                       key={loc.id}
-                      className="p-4 rounded-2xl bg-[#FAF8FB] border border-[#E5DCE8] hover:border-[#331638]/35 transition-all">
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#331638]"></span>
-                        <h4 className="text-sm font-bold text-[#1B0B1E]">
-                          {loc.title}
-                        </h4>
+                      className="p-4 rounded-xl bg-[#FAF8FB] border border-[#E2DAE6] hover:border-[#331638]/40 transition-all">
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="w-2 h-2 rounded-full bg-[#331638] shrink-0"></span>
+                          <h4 className="font-display text-sm font-bold text-[#1B0B1E] mb-0">
+                            {loc.title}
+                          </h4>
+                        </div>
+                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-[#E2DAE6] text-[#7E6E85] shrink-0">
+                          HUB // {String(locIdx + 1).padStart(2, '0')}
+                        </span>
                       </div>
-                      <p className="text-xs text-[#5C4D61] leading-relaxed pl-4">
+                      <p className="text-xs text-[#5C4D61] leading-relaxed pl-4 mb-0">
                         {loc.address}
                       </p>
                       {loc.phone && (
-                        <p className="text-xs font-semibold text-[#331638] mt-1 pl-4">
+                        <p className="font-mono text-xs font-semibold text-[#331638] mt-1.5 pl-4 mb-0">
                           Direct: {loc.phone}
                         </p>
                       )}
@@ -690,8 +780,14 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               </div>
 
               {/* Interactive Google Map Card */}
-              <div className="bg-white rounded-3xl p-3 border border-[#E5DCE8] shadow-sm overflow-hidden">
-                <div className="w-full h-64 rounded-2xl overflow-hidden relative">
+              <div className="bg-white rounded-2xl p-3 border border-[#E2DAE6] shadow-sm overflow-hidden">
+                <div className="flex items-center justify-between px-2 pb-2">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#5C4D61]">
+                    STUDIO HQ // LOCATION MAP
+                  </span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                </div>
+                <div className="w-full h-64 sm:h-[268px] rounded-xl overflow-hidden relative border border-[#E2DAE6]">
                   <iframe
                     src={mapEmbedUrl}
                     width="100%"
@@ -704,22 +800,33 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                 </div>
               </div>
 
-              {/* Security & Confidentiality Badges */}
-              <div className="bg-gradient-to-br from-[#160819] to-[#331638] text-white rounded-3xl p-6 sm:p-8 shadow-md border border-white/10">
-                <h4 className="text-base font-black text-white mb-4 flex items-center gap-2">
-                  <i className={`${securityIcon} text-[#D8B4FE]`}></i>
-                  <span>{securityTitle}</span>
-                </h4>
-                <div className="space-y-3.5 text-xs text-[#D7C8DB]">
-                  {securityItems.map((item, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5">
-                      <i className={`${item.icon || 'fa-solid fa-circle-check'} text-[#D8B4FE] mt-0.5 text-xs shrink-0`}></i>
-                      <span>
-                        {item.label && <strong className="text-white">{item.label} </strong>}
-                        {item.text}
-                      </span>
-                    </div>
-                  ))}
+              {/* Security & Confidentiality Badges (Fills remaining column height flush) */}
+              <div className="flex-1 flex flex-col justify-between bg-[#160819] bg-gradient-to-br from-[#160819] to-[#331638] text-white rounded-2xl p-6 shadow-md border border-[#D8B4FE]/20">
+                <div>
+                  <div className="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-white/10">
+                    <h4 className="font-display text-base font-extrabold text-white flex items-center gap-2 mb-0">
+                      <i className={`${securityIcon} text-[#D8B4FE]`}></i>
+                      <span>{securityTitle}</span>
+                    </h4>
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white/10 text-[#E9D5FF] border border-white/15 shrink-0">
+                      ISO 9001
+                    </span>
+                  </div>
+                  <div className="space-y-3 text-xs text-[#D7C8DB] leading-relaxed">
+                    {securityItems.map((item, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5">
+                        <i className={`${normalizeFaIcon(item.icon, 'fa-solid fa-circle-check')} text-[#D8B4FE] mt-1 text-xs shrink-0`}></i>
+                        <span className="leading-relaxed">
+                          {item.label && <strong className="text-white font-bold">{item.label} </strong>}
+                          {item.text}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between font-mono text-[10.5px] text-[#E9D5FF]/90">
+                  <span>ENCRYPTED SFTP &amp; CLOUD PIPELINE</span>
+                  <span className="text-emerald-400 font-bold">VERIFIED</span>
                 </div>
               </div>
             </div>
@@ -727,51 +834,13 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
         </div>
       </section>
 
-      {/* 4. CLIENT FAQ SECTION */}
-      <section className="py-16 bg-white border-t border-[#E5DCE8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase font-extrabold tracking-wider text-[#331638] bg-[#F3E8F6] px-3 py-1 rounded-full border border-[#DFC7E5]">
-              {faqBadge}
-            </span>
-            <h2 className="text-2xl md:text-3xl font-black text-[#1B0B1E] mt-2">
-              {faqTitle}
-            </h2>
-            <p className="text-sm text-[#5C4D61] mt-1">
-              {faqSubtitle}
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-4">
-            {contactFaqs.map((faq, index) => {
-              const isOpen = activeFaq === index;
-              return (
-                <div
-                  key={index}
-                  className="bg-[#FAF8FB] rounded-2xl border border-[#E5DCE8] overflow-hidden transition-all hover:border-[#331638]/40">
-                  <button
-                    type="button"
-                    onClick={() => setActiveFaq(isOpen ? null : index)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-                    <span className="font-bold text-[#1B0B1E] text-sm md:text-base">
-                      {faq.q}
-                    </span>
-                    <i
-                      className={`fa-solid fa-chevron-down text-xs text-[#A692AC] transition-transform duration-200 shrink-0 ${
-                        isOpen ? 'rotate-180 text-[#331638]' : ''
-                      }`}></i>
-                  </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-[#5C4D61] leading-relaxed border-t border-[#E5DCE8]/70 pt-3">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 3. CLIENT FAQ SECTION (Matches Home Page FAQ UI) */}
+      <FAQSection
+        initialFaqs={contactFaqs}
+        badge={faqBadge}
+        heading={faqTitle}
+        subtitle={faqSubtitle}
+      />
 
       {/* 5. UNIFIED PROFESSIONAL CTA */}
       <PageCTA
