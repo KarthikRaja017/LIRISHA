@@ -288,17 +288,19 @@ export const SiteFooter: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]" />
               <span>Studio Headquarters</span>
             </h4>
-            <div className="space-y-4">
+            <div className="space-y-3.5 text-xs">
               {locations.length === 0 ? (
-                <p className="text-slate-500 text-xs">No address locations specified.</p>
+                <div className="text-slate-500 text-xs">No address locations specified.</div>
               ) : (
                 locations.map((loc) => (
                   <div key={loc.id} className="text-xs">
-                    <p className="font-bold text-white mb-1 flex items-center gap-1.5">
+                    <div className="font-bold text-xs text-white mb-1 flex items-center gap-1.5">
                       <i className="fa-solid fa-location-dot text-[#D8B4FE] text-[11px]" />
                       <span>{loc.title}</span>
-                    </p>
-                    <p className="text-[#C7B3CC] leading-relaxed pl-4">{loc.address}</p>
+                    </div>
+                    <div className="text-xs text-[#C7B3CC] leading-relaxed pl-4">
+                      {loc.address}
+                    </div>
                   </div>
                 ))
               )}
