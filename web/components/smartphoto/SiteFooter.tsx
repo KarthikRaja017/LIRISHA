@@ -129,9 +129,9 @@ export const SiteFooter: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#120615] text-[#D7C8DB] border-t border-white/10 pt-16 pb-12 relative overflow-hidden">
-      {/* Decorative ambient background blur */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#331638]/30 rounded-full blur-3xl pointer-events-none" />
+    <footer className="bg-[#0F0E13] text-slate-300 border-t-4 border-[#331638] pt-16 pb-12 relative overflow-hidden">
+      {/* Subtle bottom plum accent */}
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#331638]/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Brand Banner Top */}
@@ -162,7 +162,7 @@ export const SiteFooter: React.FC = () => {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-white hover:bg-[#F3E8FF] shadow-md shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] border border-white/15 shadow-md shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Get Free Trial</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />

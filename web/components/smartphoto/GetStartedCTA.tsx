@@ -60,10 +60,10 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
   return (
     <section className="py-10 sm:py-14 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#160819] via-[#26102B] to-[#331638] p-8 sm:p-12 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.45)] border border-[#D8B4FE]/20 reveal">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] p-8 sm:p-12 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.42)] border border-[#8B3FA0]/30 reveal">
           {/* Decorative ambient background mesh */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#6B3278]/30 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#331638]/60 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D8B4FE]/20 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#160819]/40 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             {/* Title & Subtitle */}

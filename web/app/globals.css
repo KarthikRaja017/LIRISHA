@@ -282,7 +282,7 @@ section.cta-section {
 }
 
 footer {
-  background: var(--background-dark) !important;
+  background: #0F0E13 !important;
   color: var(--text-secondary-dark) !important;
 }
 
@@ -1433,7 +1433,7 @@ img { vertical-align: middle; border-style: none; }
 
 /* ===== FOOTER ===== */
 footer {
-  background-color: #160819;
+  background-color: #0F0E13;
   padding: 50px 0 20px;
   color: #fff;
 }

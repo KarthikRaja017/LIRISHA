@@ -555,20 +555,20 @@ export const AboutUsContent: React.FC = () => {
       </section>
 
       {/* 7. CLIENT TESTIMONIALS SECTION */}
-      <section className="py-20 lg:py-24 bg-[#160819] text-white relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-[420px] h-[420px] bg-[#331638]/45 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/4 w-[360px] h-[360px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />
+      <section className="py-20 lg:py-24 bg-[#F7F1F8] text-[#1B0B1E] relative overflow-hidden border-y border-[#E5DCE8]">
+        <div className="absolute top-0 right-1/4 w-[420px] h-[420px] bg-[#331638]/[0.05] rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[360px] h-[360px] bg-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#E9D5FF] bg-white/10 border border-white/15 mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#D8B4FE] animate-pulse" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-white border border-[#DFC7E5] shadow-2xs mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
                 <span>Client Testimonials</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.15]">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
                 {testimonialsHeading}{" "}
-                <span className="bg-gradient-to-r from-[#E9D5FF] via-[#D8B4FE] to-[#A855F7] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
                   {testimonialsHighlight}
                 </span>
               </h2>
@@ -576,7 +576,7 @@ export const AboutUsContent: React.FC = () => {
 
             <Link
               href={testimonialsCtaLink}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white hover:text-[#331638] border border-white/20 transition-all shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all shrink-0"
             >
               <span>{testimonialsCtaText}</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -587,11 +587,11 @@ export const AboutUsContent: React.FC = () => {
             {testimonialItems.map((item: any, idx: number) => (
               <div
                 key={idx}
-                className="bg-white/[0.05] backdrop-blur-xl border border-white/10 rounded-3xl p-7 flex flex-col justify-between hover:border-[#D8B4FE]/40 hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1"
+                className="group bg-white border border-[#E5DCE8] rounded-3xl p-7 flex flex-col justify-between shadow-[0_12px_36px_-14px_rgba(51,22,56,0.12)] hover:shadow-[0_24px_50px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="w-9 h-9 rounded-xl bg-white/10 text-[#E9D5FF] flex items-center justify-center text-sm">
+                    <span className="w-9 h-9 rounded-xl bg-[#F3E8F6] border border-[#DFC7E5] text-[#331638] flex items-center justify-center text-sm">
                       <i className={item.icon || "fa-solid fa-quote-left"} />
                     </span>
                     <div className="flex items-center gap-0.5 text-amber-400 text-xs">
@@ -600,13 +600,13 @@ export const AboutUsContent: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                  <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-[15px] text-[#3A2B3F] leading-relaxed mb-6">
                     &ldquo;{item.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="flex items-center gap-3.5 pt-5 border-t border-white/10">
-                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/20 shrink-0 bg-[#240F29]">
+                <div className="flex items-center gap-3.5 pt-5 border-t border-[#E5DCE8]">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#E5D4E8] shrink-0 bg-[#FAF5FB]">
                     <img
                       alt={item.author || "Client Testimonial"}
                       src={item.avatar || "/images/about/test2.webp"}
@@ -618,8 +618,8 @@ export const AboutUsContent: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <p className="text-sm font-bold text-white !mb-0">{item.author}</p>
-                    <p className="text-xs text-[#C7B3CC] !mb-0">{item.location}</p>
+                    <p className="text-sm font-bold text-[#1B0B1E] !mb-0">{item.author}</p>
+                    <p className="text-xs text-[#5C4D61] !mb-0">{item.location}</p>
                   </div>
                 </div>
               </div>
