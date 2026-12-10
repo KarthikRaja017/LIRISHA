@@ -7,6 +7,7 @@ import { getGalleryTabs, getPageContent } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { PageCTA } from "./PageCTA";
+import { normalizeFaIcon } from "@/lib/icons";
 
 interface PortfolioGalleryProps {
   initialTabs?: GalleryTab[];
@@ -174,7 +175,7 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
   const ctaSection = pageData?.sections?.find((s: any) => s.type === "cta");
   const showCta = ctaSection?.visible !== false;
   const ctaBadge = ctaSection?.badge || "Free Pilot Assessment";
-  const ctaBadgeIcon = ctaSection?.badgeIcon || "fa-solid fa-sparkles";
+  const ctaBadgeIcon = normalizeFaIcon(ctaSection?.badgeIcon, "fa-solid fa-wand-magic-sparkles");
   const ctaTitle = ctaSection?.title || "Want to Test Our Quality on Your Own Images?";
   const ctaDescription =
     ctaSection?.description ||

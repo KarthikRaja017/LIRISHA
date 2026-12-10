@@ -112,7 +112,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
     { label: "ISO 9001:2015 QA:", text: "Strict 3-stage peer review guarantees zero defect delivery.", icon: "fa-solid fa-circle-check" },
   ];
   const [securityTitle, setSecurityTitle] = useState(securitySec?.title || "Client Asset & Data Security");
-  const [securityIcon, setSecurityIcon] = useState(securitySec?.icon || "fa-solid fa-shield-check");
+  const [securityIcon, setSecurityIcon] = useState(securitySec?.icon || "fa-solid fa-shield-halved");
   const [securityItems, setSecurityItems] = useState<any[]>(
     securitySec?.items && securitySec.items.length > 0 ? securitySec.items : defaultSecItems
   );
@@ -761,7 +761,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 label="Security Card Header Icon"
                 value={securityIcon}
                 onChange={setSecurityIcon}
-                defaultIcon="fa-solid fa-shield-check"
+                defaultIcon="fa-solid fa-shield-halved"
               />
             </div>
 

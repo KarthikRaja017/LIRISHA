@@ -58,7 +58,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
     page?.hero?.badge || "About Our Specialists"
   );
   const [heroBadgeIcon, setHeroBadgeIcon] = useState(
-    page?.hero?.badgeIcon || "fa-solid fa-sparkles"
+    page?.hero?.badgeIcon || "fa-solid fa-wand-magic-sparkles"
   );
   const [heroTitle, setHeroTitle] = useState(
     page?.hero?.title || "About SPE Image Editing Specialists"
@@ -651,7 +651,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               label="Hero Badge Icon"
               value={heroBadgeIcon}
               onChange={setHeroBadgeIcon}
-              defaultIcon="fa-solid fa-sparkles"
+              defaultIcon="fa-solid fa-wand-magic-sparkles"
             />
           </div>
 

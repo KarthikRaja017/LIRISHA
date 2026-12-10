@@ -1,20 +1,22 @@
-/* LIRISHA Universal Typography: Sora (Display & Headings) & DM Sans (Body & UI) */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400..600&family=Sora:wght@400;500;600;700;800&display=swap');
+/* LIRISHA Industrial Typography: Space Grotesk (Display & Headings), Manrope (Body & UI), JetBrains Mono (Specs & Telemetry) */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
-  --font-sora: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-dm-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Aliases */
-  --font-plus-jakarta: var(--font-dm-sans);
-  --font-inter: var(--font-dm-sans);
-  --font-syne: var(--font-sora);
-  --font-heading: var(--font-sora);
-  --font-body: var(--font-dm-sans);
+  /* Compatibility aliases */
+  --font-sora: var(--font-display);
+  --font-dm-sans: var(--font-body);
+  --font-plus-jakarta: var(--font-body);
+  --font-inter: var(--font-body);
+  --font-syne: var(--font-display);
+  --font-heading: var(--font-display);
 }
 
 body, html {
-  font-family: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -25,6 +27,11 @@ h1, h2, h3, h4, h5, h6,
 .font-heading, .font-display,
 .banner-title, .hero-title, .section-title, .heading-title, .page-title,
 .stastic-head, .heading-h2 {
-  font-family: var(--font-sora), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: var(--font-display), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   letter-spacing: -0.025em;
+}
+
+code, pre, kbd, samp, .font-mono {
+  font-family: var(--font-mono) !important;
+  letter-spacing: -0.02em;
 }

@@ -63,7 +63,7 @@ export const CURATED_FA_ICONS: { cls: string; label: string }[] = [
   { cls: "fa-solid fa-sitemap", label: "Sitemap" },
   { cls: "fa-solid fa-scale-balanced", label: "Policy" },
   { cls: "fa-solid fa-file-image", label: "Deliverable" },
-  { cls: "fa-solid fa-sparkles", label: "Sparkles" },
+  { cls: "fa-solid fa-grip", label: "Grid Specs" },
   { cls: "fa-solid fa-arrow-right", label: "Arrow" },
 ];
 

@@ -150,7 +150,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
     initialCtaSec?.badge || "Free Pilot Assessment"
   );
   const [ctaBadgeIcon, setCtaBadgeIcon] = useState(
-    initialCtaSec?.badgeIcon || "fa-solid fa-sparkles"
+    initialCtaSec?.badgeIcon || "fa-solid fa-wand-magic-sparkles"
   );
   const [ctaTitle, setCtaTitle] = useState(
     initialCtaSec?.title || "Want to Test Our Quality on Your Own Images?"
@@ -911,7 +911,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 label="CTA Badge Icon"
                 value={ctaBadgeIcon}
                 onChange={setCtaBadgeIcon}
-                defaultIcon="fa-solid fa-sparkles"
+                defaultIcon="fa-solid fa-wand-magic-sparkles"
               />
             </div>
             <div>

@@ -8,6 +8,7 @@ import { getPageContent, getServices } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
 import { PageCTA } from "./PageCTA";
+import { normalizeFaIcon } from "@/lib/icons";
 
 interface ServicesContentProps {
   initialServices?: ServiceCategory[];
@@ -446,13 +447,13 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
               <Link
                 key={idx}
                 href={pil.link || "/benefits"}
-                className="group bg-[#FAF8FB] hover:bg-white rounded-2xl p-6 border border-[#E5DCE8] hover:border-[#331638]/40 shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all hover:-translate-y-1 flex flex-col justify-between"
+                className="group industrial-card bg-[#FAF8FB] hover:bg-white rounded-2xl p-6 border border-[#E2DAE6] hover:border-[#331638]/55 shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)] transition-all hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-xl transition-colors">
-                    <i className={pil.icon || "fa-solid fa-circle-check"}></i>
+                  <div className="industrial-icon-socket w-12 h-12 rounded-xl bg-white border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-xl shadow-sm transition-all duration-200 shrink-0">
+                    <i className={`${normalizeFaIcon(pil.icon)} text-[#331638] group-hover:text-white transition-colors`}></i>
                   </div>
-                  <span className="text-xs font-extrabold font-mono text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] px-2.5 py-1 rounded-lg">
+                  <span className="text-xs font-extrabold font-mono text-[#331638] bg-[#F4EFF6] border border-[#DFC7E5] px-2.5 py-1 rounded-lg">
                     {pil.num || String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -519,7 +520,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       {/* 8. UNIFIED PROFESSIONAL CTA */}
       <PageCTA
         badge={ctaBadge}
-        badgeIcon="fa-solid fa-sparkles"
+        badgeIcon="fa-solid fa-wand-magic-sparkles"
         title={ctaHeading}
         description={ctaText}
         buttonText={ctaBtnText}

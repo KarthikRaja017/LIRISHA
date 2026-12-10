@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
 import { PageCTA } from "./PageCTA";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export const AboutUsContent: React.FC = () => {
   const [pageData, setPageData] = useState<PageContent | null>(null);
@@ -40,7 +41,7 @@ export const AboutUsContent: React.FC = () => {
 
   // 1. Hero Banner Content
   const heroBadge = pageData?.hero?.badge || "About Our Specialists";
-  const heroBadgeIcon = pageData?.hero?.badgeIcon || "fa-solid fa-sparkles";
+  const heroBadgeIcon = normalizeFaIcon(pageData?.hero?.badgeIcon, "fa-solid fa-wand-magic-sparkles");
   const heroTitle = pageData?.hero?.title || "About One Nine Image Editing Specialists";
   const heroTaglineRaw =
     pageData?.hero?.tagline ||
@@ -348,18 +349,18 @@ export const AboutUsContent: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group relative overflow-hidden bg-white border border-[#E5DCE8] rounded-2xl p-5 sm:p-6 shadow-[0_10px_30px_-10px_rgba(51,22,56,0.1)] hover:shadow-[0_20px_44px_-12px_rgba(51,22,56,0.2)] hover:border-[#331638]/40 transition-all duration-200 hover:-translate-y-1"
+                  className="group industrial-card relative overflow-hidden bg-white border border-[#E2DAE6] rounded-2xl p-5 sm:p-6 shadow-[0_10px_30px_-10px_rgba(27,11,30,0.1)] hover:shadow-[0_20px_44px_-12px_rgba(51,22,56,0.2)] hover:border-[#331638]/55 transition-all duration-200 hover:-translate-y-1"
                 >
-                  <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#331638] via-[#5B2866] to-[#9333EA] opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#331638] via-[#5B2866] to-[#9333EA] opacity-85 group-hover:opacity-100 transition-opacity" />
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-[#1B0B1E] via-[#331638] to-[#6B3278] bg-clip-text text-transparent">
+                    <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight tabular-nums text-[#1B0B1E] group-hover:text-[#331638] transition-colors">
                       {stat.value}
                     </span>
-                    <div className="w-11 h-11 rounded-xl bg-[#F7F1F8] border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-base transition-colors">
-                      <i className={statIcon} />
+                    <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-base transition-all duration-200 shadow-sm shrink-0">
+                      <i className={`${normalizeFaIcon(statIcon)} text-[#331638] group-hover:text-white transition-colors`} />
                     </div>
                   </div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#5C4D61] !mb-0">
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5C4D61] !mb-0">
                     {stat.label}
                   </p>
                 </div>
@@ -491,13 +492,18 @@ export const AboutUsContent: React.FC = () => {
               return (
                 <div
                   key={idx}
-                  className="group p-6 rounded-2xl bg-white border border-[#E5DCE8] shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] hover:border-[#331638]/40 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
+                  className="group industrial-card p-6 rounded-2xl bg-white border border-[#E2DAE6] shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)] hover:border-[#331638]/55 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-xl bg-[#F7F1F8] border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-lg mb-4 transition-colors">
-                      <i className={itemIcon} />
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="industrial-icon-socket w-12 h-12 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg transition-all duration-200 shadow-sm shrink-0">
+                        <i className={`${normalizeFaIcon(itemIcon)} text-[#331638] group-hover:text-white transition-colors`} />
+                      </div>
+                      <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#FAF8FB] border border-[#E2DAE6] text-[#7E6E85] group-hover:text-[#331638] transition-colors">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
                     </div>
-                    <h3 className="text-lg font-bold text-[#1B0B1E] group-hover:text-[#331638] transition-colors mb-2">
+                    <h3 className="font-display text-lg font-bold text-[#1B0B1E] group-hover:text-[#331638] transition-colors mb-2">
                       {item.title}
                     </h3>
                     <p className="text-sm text-[#5C4D61] leading-relaxed !mb-0">
@@ -528,13 +534,13 @@ export const AboutUsContent: React.FC = () => {
               <Link
                 key={idx}
                 href={card.link || "/services"}
-                className="group relative bg-[#FAF8FB] hover:bg-white rounded-2xl p-6 border border-[#E5DCE8] hover:border-[#331638]/45 shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
+                className="group industrial-card relative bg-[#FAF8FB] hover:bg-white rounded-2xl p-6 border border-[#E2DAE6] hover:border-[#331638]/55 shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)] transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-xl shadow-2xs transition-colors">
-                    <i className={card.icon || "fa-solid fa-shield-halved"} />
+                  <div className="industrial-icon-socket w-12 h-12 rounded-xl bg-white border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-xl shadow-sm transition-all duration-200 shrink-0">
+                    <i className={`${normalizeFaIcon(card.icon, "fa-solid fa-shield-halved")} text-[#331638] group-hover:text-white transition-colors`} />
                   </div>
-                  <span className="text-xs font-extrabold font-mono text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] px-2.5 py-1 rounded-lg">
+                  <span className="text-xs font-extrabold font-mono text-[#331638] bg-[#F4EFF6] border border-[#DFC7E5] px-2.5 py-1 rounded-lg">
                     {card.number || String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>

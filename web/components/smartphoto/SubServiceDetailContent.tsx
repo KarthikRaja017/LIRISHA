@@ -246,7 +246,7 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
       {/* 4. UNIFIED PROFESSIONAL CTA */}
       <PageCTA
         badge="Risk-Free Pilot Project"
-        badgeIcon="fa-solid fa-sparkles"
+        badgeIcon="fa-solid fa-wand-magic-sparkles"
         title={`Ready to Get Started with ${resolvedTitle}?`}
         description="Send your raw files today for an instant free sample edit and personalized volume rate estimate."
         buttonText="Get Free Quote & Sample"

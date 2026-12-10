@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export interface CaseStudyItem {
   id?: string | number;
@@ -81,10 +82,10 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
 
           <Link
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] hover:bg-[#331638] hover:text-white transition-all duration-200 active:scale-[0.97] shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] hover:bg-[#331638] hover:text-white hover:border-[#331638] transition-all duration-200 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
-            <i className={`${ctaIcon} text-[10px]`} />
+            <i className={`${normalizeFaIcon(ctaIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
           </Link>
         </div>
 

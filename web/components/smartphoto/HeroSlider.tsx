@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectCreative, EffectCoverflow } from "swiper/modules";
+import { normalizeFaIcon } from "@/lib/icons";
 
 // Import Swiper styles
 import "swiper/css";
@@ -183,8 +184,16 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                 {/* Content Container */}
                 <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
                   <div className="max-w-xl lg:max-w-2xl pt-28 pb-32 sm:pt-32 sm:pb-36 lg:pt-36 lg:pb-36">
+                    {/* Industrial Studio HUD Eyebrow */}
+                    <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-lg bg-[#160819]/80 border border-white/20 backdrop-blur-md mb-5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E9D5FF]">
+                        {String(index + 1).padStart(2, "0")} / {String(activeSlides.length).padStart(2, "0")} // {slide.category}
+                      </span>
+                    </div>
+
                     {/* Headline */}
-                    <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-white tracking-tight leading-[1.1] mb-4 drop-shadow-md">
+                    <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.65rem] font-extrabold text-white tracking-tight leading-[1.08] mb-4 drop-shadow-md">
                       {slide.title}
                     </h1>
 
@@ -197,15 +206,15 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                       <Link
                         href={primaryCtaLink}
-                        className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] border border-white/20 shadow-xl shadow-[#331638]/40 hover:shadow-[#331638]/60 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+                        className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] border border-white/25 shadow-xl shadow-[#331638]/40 hover:shadow-[#331638]/65 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                       >
                         <span>{primaryCtaText}</span>
-                        <i className={`${primaryCtaIcon} text-xs`} />
+                        <i className={`${normalizeFaIcon(primaryCtaIcon, "fa-solid fa-arrow-right")} text-xs`} />
                       </Link>
 
                       <Link
                         href={slide.link}
-                        className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+                        className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                         aria-label={`Explore ${slide.category}`}
                       >
                         <span>{secondaryCtaText}</span>
@@ -213,13 +222,13 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                     </div>
 
                     {/* Trust Badges */}
-                    <div className="flex flex-wrap items-center gap-3 sm:gap-5 pt-4 border-t border-white/15 text-xs font-semibold text-slate-200">
+                    <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-4 border-t border-white/15 text-xs font-semibold text-slate-200">
                       {trustBadges.map((tb, tbIdx) => (
                         <div
                           key={tbIdx}
-                          className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm"
+                          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/[0.07] border border-white/15 backdrop-blur-sm"
                         >
-                          <i className={`${tb.icon || "fa-solid fa-circle-check"} text-[#E9D5FF] text-[11px]`} />
+                          <i className={`${normalizeFaIcon(tb.icon, "fa-solid fa-circle-check")} text-[#E9D5FF] text-[11px]`} />
                           <span>{tb.text}</span>
                         </div>
                       ))}

@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useSettings } from '@/context/SettingsContext';
 import { ServiceCategory } from '@/types/content';
 import { getServices } from '@/lib/api/content';
+import { normalizeFaIcon } from '@/lib/icons';
 
 export const SiteNavbar: React.FC = () => {
   const { getSettingValue } = useSettings();
@@ -248,13 +249,17 @@ export const SiteNavbar: React.FC = () => {
                                   className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 transition-colors ${
                                     isSelected
                                       ? 'bg-white/15 text-[#E9D5FF]'
-                                      : 'bg-white border border-[#E5DCE8] text-[#331638] group-hover:border-[#331638]/30'
+                                      : 'bg-white border border-[#E2DAE6] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white'
                                   }`}>
                                   <i
-                                    className={
-                                      srv.iconClass ||
+                                    className={`${normalizeFaIcon(
+                                      srv.iconClass,
                                       'fa-solid fa-wand-magic-sparkles'
-                                    }
+                                    )} ${
+                                      isSelected
+                                        ? 'text-[#E9D5FF]'
+                                        : 'text-[#331638] group-hover:text-white transition-colors'
+                                    }`}
                                   />
                                 </div>
                                 <div className="min-w-0">
@@ -322,10 +327,10 @@ export const SiteNavbar: React.FC = () => {
                                 <div className="flex items-start gap-3 min-w-0">
                                   <div className="w-10 h-10 rounded-xl bg-[#331638] text-white flex items-center justify-center text-sm shrink-0 shadow-sm">
                                     <i
-                                      className={
-                                        selectedSrv.iconClass ||
+                                      className={`${normalizeFaIcon(
+                                        selectedSrv.iconClass,
                                         'fa-solid fa-wand-magic-sparkles'
-                                      }
+                                      )} text-white`}
                                     />
                                   </div>
                                   <div className="min-w-0">

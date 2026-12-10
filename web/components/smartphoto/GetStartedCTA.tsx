@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export interface GetStartedCTAProps {
   initialData?: {
@@ -60,7 +61,7 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
   return (
     <section className="py-10 sm:py-14 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] p-8 sm:p-12 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.42)] border border-[#8B3FA0]/30 reveal">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] p-8 sm:p-11 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.42)] border border-[#8B3FA0]/35 industrial-grid-dark reveal">
           {/* Decorative ambient background mesh */}
           <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D8B4FE]/20 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#160819]/40 rounded-full blur-3xl pointer-events-none" />
@@ -95,7 +96,7 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-all active:scale-95"
                 title={`Copy ${email}`}
               >
-                <i className={copied ? "fa-regular fa-circle-check text-emerald-400" : `${emailIcon} text-[#E9D5FF]`} />
+                <i className={copied ? "fa-regular fa-circle-check text-emerald-400" : `${normalizeFaIcon(emailIcon, "fa-regular fa-copy")} text-[#E9D5FF]`} />
                 <span>{copied ? "Copied!" : "Email Us"}</span>
               </button>
 
@@ -104,7 +105,7 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-all active:scale-95"
               >
-                <i className={`${phoneIcon} text-[#E9D5FF]`} />
+                <i className={`${normalizeFaIcon(phoneIcon, "fa-solid fa-phone")} text-[#E9D5FF]`} />
                 <span>Call Us</span>
               </a>
 
@@ -114,7 +115,7 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
                 onClick={handleLiveChat}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-all active:scale-95"
               >
-                <i className={`${chatIcon} text-[#E9D5FF]`} />
+                <i className={`${normalizeFaIcon(chatIcon, "fa-regular fa-comment-dots")} text-[#E9D5FF]`} />
                 <span>Live Chat</span>
               </button>
 
@@ -124,7 +125,7 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F3E8FF] text-[#331638] text-xs font-bold uppercase tracking-wider shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
               >
                 <span>{buttonText}</span>
-                <i className={`${buttonIcon} text-[10px]`} />
+                <i className={`${normalizeFaIcon(buttonIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
               </Link>
             </div>
           </div>

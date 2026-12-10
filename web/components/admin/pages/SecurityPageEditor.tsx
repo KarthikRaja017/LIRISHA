@@ -81,7 +81,7 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
     ctaSec?.buttonLink || "/contact-us"
   );
   const [ctaIcon, setCtaIcon] = useState(
-    ctaSec?.icon || "fa-solid fa-shield-check"
+    ctaSec?.icon || "fa-solid fa-shield-halved"
   );
 
   useEffect(() => {
@@ -245,7 +245,7 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
               onClick={() =>
                 setProtocols([
                   ...protocols,
-                  { title: "New Security Protocol", content: "Describe the security safeguard...", icon: "fa-solid fa-shield-check" },
+                  { title: "New Security Protocol", content: "Describe the security safeguard...", icon: "fa-solid fa-shield-halved" },
                 ])
               }
               className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs flex items-center gap-1.5"
@@ -320,7 +320,7 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
               label="CTA Button Icon"
               value={ctaIcon}
               onChange={setCtaIcon}
-              defaultIcon="fa-solid fa-shield-check"
+              defaultIcon="fa-solid fa-shield-halved"
             />
           </div>
           <textarea

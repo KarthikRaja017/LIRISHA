@@ -1314,7 +1314,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 label="Eyebrow Badge Icon (Optional)"
                 value={aboutBadgeIcon}
                 onChange={setAboutBadgeIcon}
-                placeholder="Optional e.g. fa-solid fa-sparkles"
+                placeholder="Optional e.g. fa-solid fa-wand-magic-sparkles"
                 defaultIcon=""
               />
             </div>

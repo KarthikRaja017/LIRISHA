@@ -431,7 +431,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-[#331638] flex items-center gap-2">
-                    <i className="fa-solid fa-shield-check"></i>
+                    <i className="fa-solid fa-shield-halved"></i>
                     Quality Standard #{idx + 1}
                   </span>
                   {sectionsList.length > 1 && (

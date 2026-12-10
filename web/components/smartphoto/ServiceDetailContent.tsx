@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ServiceCategory } from "@/types/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { PageCTA } from "./PageCTA";
+import { normalizeFaIcon } from "@/lib/icons";
 
 
 interface ServiceDetailProps {
@@ -155,11 +156,11 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
               return (
                 <div
                   key={sub.id || sub.name}
-                  className="group bg-white p-6 rounded-2xl border border-[#E5DCE8] shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] hover:border-[#331638]/40 transition-all hover:-translate-y-1 flex flex-col justify-between"
+                  className="group industrial-card bg-white p-6 rounded-2xl border border-[#E2DAE6] shadow-sm hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)] hover:border-[#331638]/55 transition-all hover:-translate-y-1 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-base mb-4 transition-colors">
-                      <i className={sub.iconClass || 'fa-solid fa-wand-magic-sparkles'}></i>
+                    <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-base mb-4 transition-all duration-200 shadow-sm shrink-0">
+                      <i className={`${normalizeFaIcon(sub.iconClass, 'fa-solid fa-wand-magic-sparkles')} text-[#331638] group-hover:text-white transition-colors`}></i>
                     </div>
                     <h3 className="text-lg font-bold text-[#1B0B1E] mb-2">
                       <Link href={subUrl} className="hover:text-[#331638] transition-colors">
@@ -247,7 +248,7 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
       {/* 5. UNIFIED PROFESSIONAL BOTTOM CTA */}
       <PageCTA
         badge="Dedicated Studio Team"
-        badgeIcon="fa-solid fa-sparkles"
+        badgeIcon="fa-solid fa-wand-magic-sparkles"
         title={`Ready to Outsource ${service.name}?`}
         description="Get started with a free sample test edit and dedicated account manager support within 12 hours."
         buttonText="Get Free Quote & Sample"

@@ -56,15 +56,15 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-[#FAF8FB] border-t border-[#E5DCE8]/80">
+    <section className="py-20 lg:py-28 bg-[#FAF8FB] border-t border-[#E2DAE6] industrial-grid-bg">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16 reveal-header">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8] mb-4">
+        <div className="text-center mb-14 reveal-header">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
             <span>{activeBadge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
             {activeHeading}
           </h2>
 
@@ -74,7 +74,7 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
         </div>
 
         {/* FAQ Accordion Stack */}
-        <div className="space-y-3.5 reveal-group">
+        <div className="space-y-3.5">
           {activeFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
@@ -82,39 +82,45 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
                 key={index}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? "bg-white border-[#331638]/40 shadow-md ring-1 ring-[#331638]/10"
-                    : "bg-white border-[#E5DCE8] hover:border-[#331638]/30 shadow-sm"
+                    ? "bg-white border-[#331638]/50 shadow-md ring-1 ring-[#331638]/12"
+                    : "bg-white border-[#E2DAE6] hover:border-[#331638]/35 shadow-sm"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleFAQ(index)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-[#1B0B1E] focus:outline-none"
+                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold bg-transparent text-[#1B0B1E] hover:text-[#331638] focus:outline-none transition-colors"
                   aria-expanded={isOpen}
                 >
-                  <span className="flex items-center gap-3.5 text-base sm:text-lg leading-snug">
-                    <span className="text-xs font-extrabold tabular-nums px-2.5 py-1 rounded-lg bg-[#F7F1F8] text-[#331638] border border-[#E5D4E8] shrink-0">
+                  <span className="flex items-center gap-3.5 text-base sm:text-lg leading-snug text-[#1B0B1E]">
+                    <span
+                      className={`font-mono text-xs font-bold tabular-nums px-2.5 py-1 rounded-lg border shrink-0 transition-colors ${
+                        isOpen
+                          ? "bg-[#331638] text-white border-[#331638]"
+                          : "bg-[#F4EFF6] text-[#331638] border-[#E2D6E7]"
+                      }`}
+                    >
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <span>{faq.question}</span>
+                    <span className="font-display text-[#1B0B1E]">{faq.question}</span>
                   </span>
                   <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+                    className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
                       isOpen
-                        ? "bg-[#331638] text-white"
-                        : "bg-[#F7F1F8] text-[#5C4D61] hover:bg-[#E5D4E8]"
+                        ? "bg-[#331638] border-[#331638] text-white"
+                        : "bg-[#F4EFF6] border-[#E2D6E7] text-[#331638]"
                     }`}
                   >
                     <i
                       className={`fa-solid fa-chevron-down text-xs transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
+                        isOpen ? "rotate-180 text-white" : "text-[#331638]"
                       }`}
                     />
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4 animate-in fade-in duration-150">
+                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm sm:text-base text-[#5C4D61] leading-relaxed border-t border-[#E5DCE8]/70 pt-4">
                     {faq.answer}
                   </div>
                 )}

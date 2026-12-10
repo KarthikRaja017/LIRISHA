@@ -322,14 +322,14 @@ export default function ClientPortalPage() {
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-xs font-bold uppercase tracking-wider">
-                <i className="fa-solid fa-layer-group text-blue-200"></i>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg font-mono bg-white/15 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wider">
+                <i className="fa-solid fa-layer-group text-[#E9D5FF]"></i>
                 <span>Client Orders &amp; Photo Sets</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white font-heading">
                 Welcome, {user?.first_name || (user?.email ? user.email.split("@")[0] : "Client")}!
               </h1>
-              <p className="text-xs sm:text-sm text-blue-50 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#EADDF0] leading-relaxed">
                 Here are your completed photo batches and deliverable sets. Review individual photos, inspect full-resolution files in the lightbox, or download entire sets at once.
               </p>
             </div>
@@ -862,7 +862,7 @@ export default function ClientPortalPage() {
                   onClick={() => handleDownloadAllInBatch(activeLightbox.item)}
                   className="w-full py-2.5 px-4 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
                 >
-                  <i className="fa-solid fa-folder-arrow-down"></i>
+                  <i className="fa-solid fa-file-arrow-down"></i>
                   <span>Download Complete Batch ({activeLightbox.item.files.length} Photos)</span>
                 </button>
 

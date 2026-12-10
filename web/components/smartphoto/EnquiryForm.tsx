@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export interface EnquiryFormProps {
   initialData?: {
@@ -91,16 +92,16 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12 reveal-header">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8] mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
             <span>{badge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
             {heading}
           </h2>
 
-          <p className="mt-3 text-sm sm:text-base text-slate-500">
+          <p className="mt-3 text-sm sm:text-base text-[#5C4D61]">
             {subtitle}
           </p>
         </div>
@@ -108,9 +109,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
         {/* Lead Capture Card */}
         <div className="max-w-2xl mx-auto reveal">
           {submitted ? (
-            <div className="bg-white/95 backdrop-blur-xl border border-emerald-200 rounded-3xl p-10 sm:p-12 shadow-2xl text-center animate-in zoom-in-95 duration-200">
-              <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-500 flex items-center justify-center text-3xl mx-auto mb-5 border border-emerald-200 shadow-sm">
-                <i className={successIcon} />
+            <div className="bg-white/95 backdrop-blur-xl border border-emerald-200 rounded-2xl p-10 sm:p-12 shadow-2xl text-center animate-in zoom-in-95 duration-200">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-5 border border-emerald-200 shadow-sm">
+                <i className={normalizeFaIcon(successIcon, "fa-solid fa-check")} />
               </div>
 
               <h3 className="text-2xl font-bold text-slate-900 mb-2">
@@ -141,8 +142,20 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-5"
+              className="bg-white border border-[#E2DAE6] rounded-2xl overflow-hidden shadow-[0_22px_60px_-20px_rgba(27,11,30,0.16)]"
             >
+              {/* Industrial Telemetry Strip */}
+              <div className="bg-[#1B0B1E] text-white px-6 sm:px-10 py-3.5 flex items-center justify-between border-b border-[#331638]">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#E9D5FF]">
+                  INTAKE // PILOT REQUEST
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  12H SLA ACTIVE
+                </span>
+              </div>
+
+              <div className="p-8 sm:p-10 space-y-5">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
                   Full Name <span className="text-rose-500">*</span>
@@ -266,10 +279,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                 </label>
                 <label
                   htmlFor="sample-file"
-                  className="w-full flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-[#E5DCE8] hover:border-[#331638]/50 bg-[#FAF8FB]/50 hover:bg-[#F7F1F8]/40 cursor-pointer transition-colors"
+                  className="group industrial-card w-full flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-[#E2DAE6] hover:border-[#331638] bg-[#FAF8FB] hover:bg-[#F7F1F8]/60 cursor-pointer transition-all"
                 >
-                  <i className={`${uploadIcon} text-slate-400 text-lg`} />
-                  <span className="text-xs font-semibold text-slate-600">
+                  <span className="industrial-icon-socket w-9 h-9 rounded-lg bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center transition-colors shrink-0">
+                    <i className={`${normalizeFaIcon(uploadIcon, "fa-solid fa-cloud-arrow-up")} text-sm text-[#331638] group-hover:text-white transition-colors`} />
+                  </span>
+                  <span className="text-xs font-semibold text-slate-700">
                     {selectedFile
                       ? selectedFile.name
                       : "Drag & drop or browse raw image files (Max 50MB)"}
@@ -297,15 +312,16 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                 ) : (
                   <>
                     <span>{buttonText}</span>
-                    <i className={`${buttonIcon} text-[10px]`} />
+                    <i className={`${normalizeFaIcon(buttonIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
                   </>
                 )}
               </button>
 
-              <p className="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
-                <i className="fa-solid fa-lock text-slate-400 text-[10px]" />
+              <p className="text-center text-[11px] font-mono text-slate-500 flex items-center justify-center gap-1.5">
+                <i className="fa-solid fa-lock text-[#331638] text-[10px]" />
                 <span>{securityNote}</span>
               </p>
+              </div>
             </form>
           )}
         </div>

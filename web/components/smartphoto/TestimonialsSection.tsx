@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export interface HomeReviewItem {
   id?: string | number;
@@ -81,12 +82,12 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-header">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-white border border-[#DFC7E5] shadow-2xs mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#331638] bg-white border border-[#DFC7E5] shadow-sm mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
               <span>{badge}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
               {heading1}{" "}
               <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
                 {heading2}
@@ -96,30 +97,30 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({ initia
 
           <Link
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-md shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
-            <i className={`${ctaIcon} text-[10px]`} />
+            <i className={`${normalizeFaIcon(ctaIcon, "fa-solid fa-arrow-right")} text-[10px]`} />
           </Link>
         </div>
 
         {/* Testimonials 3-Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 reveal-group">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 reveal-group">
           {reviews.map((rev, idx) => (
             <div
               key={rev.id || idx}
-              className="relative bg-white border border-[#E5DCE8] rounded-3xl p-7 lg:p-8 flex flex-col justify-between shadow-[0_12px_36px_-14px_rgba(51,22,56,0.12)] hover:shadow-[0_24px_50px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1 group reveal-card"
+              className="group relative bg-white border border-[#E2DAE6] rounded-2xl p-7 lg:p-8 flex flex-col justify-between shadow-[0_10px_32px_-14px_rgba(27,11,30,0.12)] hover:shadow-[0_22px_48px_-14px_rgba(51,22,56,0.2)] hover:border-[#331638]/50 transition-all duration-300 hover:-translate-y-1 reveal-card"
             >
               <div>
                 {/* 5 Stars + Verified Badge */}
-                <div className="flex items-center justify-between gap-2 mb-5">
+                <div className="flex items-center justify-between gap-2 mb-5 pb-3 border-b border-[#EFE9F2]">
                   <div className="flex items-center gap-1 text-amber-400 text-xs">
                     {[...Array(5)].map((_, i) => (
-                      <i key={i} className={starIcon} />
+                      <i key={i} className={normalizeFaIcon(starIcon, "fa-solid fa-star")} />
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] px-2.5 py-0.5 rounded-full">
-                    <i className={`${verifiedIcon} text-[9px]`} />
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] px-2.5 py-1 rounded-md">
+                    <i className={`${normalizeFaIcon(verifiedIcon, "fa-solid fa-circle-check")} text-[9px] text-[#331638]`} />
                     {verifiedLabel}
                   </span>
                 </div>

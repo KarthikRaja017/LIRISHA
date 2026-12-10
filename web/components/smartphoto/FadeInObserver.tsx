@@ -49,6 +49,7 @@ export const FadeInObserver: React.FC = () => {
 
           if (entry.isIntersecting) {
             // Forward or reverse scroll enter
+            el.dataset.revealed = "true";
             el.classList.add("is-revealed");
             el.classList.add("visible"); // legacy support for .fadein
 
@@ -65,6 +66,7 @@ export const FadeInObserver: React.FC = () => {
 
             // If it scrolled off the bottom, remove revealed state so that scrolling down again replays the animation!
             if (isBelowViewport) {
+              delete el.dataset.revealed;
               el.classList.remove("is-revealed");
               el.classList.remove("visible");
               el.classList.remove("is-reverse-in");
@@ -143,14 +145,29 @@ export const FadeInObserver: React.FC = () => {
 
     attachObservers();
 
-    // Re-attach after dynamic content or hydration mutations
-    const mutationObserver = new MutationObserver(() => {
-      attachObservers();
+    // Re-attach after dynamic content or hydration mutations & preserve revealed classes across React className updates
+    const mutationObserver = new MutationObserver((mutations) => {
+      let hasChildChange = false;
+      for (const m of mutations) {
+        if (m.type === "attributes" && m.attributeName === "class") {
+          const target = m.target as HTMLElement;
+          if (target.dataset?.revealed === "true" && !target.classList.contains("is-revealed")) {
+            target.classList.add("is-revealed", "visible");
+          }
+        } else if (m.type === "childList") {
+          hasChildChange = true;
+        }
+      }
+      if (hasChildChange) {
+        attachObservers();
+      }
     });
 
     mutationObserver.observe(document.body, {
       childList: true,
       subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
     });
 
     return () => {

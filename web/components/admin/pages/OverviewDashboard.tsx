@@ -141,11 +141,11 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
         <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-[#331638]/20 to-transparent pointer-events-none"></div>
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md text-[#E9D5FF] font-bold text-[10px] uppercase tracking-wider mb-2">
-              <i className="fa-solid fa-sparkles text-[#331638]"></i>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-white/10 backdrop-blur-md text-[#E9D5FF] border border-white/15 font-mono font-bold text-[10px] uppercase tracking-widest mb-2">
+              <i className="fa-solid fa-wand-magic-sparkles text-[#E9D5FF]"></i>
               <span>Universal CMS Control Deck</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+            <h2 className="font-display text-xl sm:text-2xl font-black text-white tracking-tight">
               Page-Wise Content Studio
             </h2>
             <p className="text-slate-300 text-xs mt-1 max-w-2xl leading-relaxed">
@@ -158,16 +158,16 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                 <i className="fa-solid fa-database animate-pulse"></i>
               </div>
               <div>
-                <p className="text-[9px] uppercase font-bold text-slate-400 leading-tight">Database</p>
+                <p className="font-mono text-[9px] uppercase font-bold text-slate-400 leading-tight">Database</p>
                 <p className="text-xs font-bold text-white">PostgreSQL Connected</p>
               </div>
             </div>
             <div className="px-3 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-[#331638]/20 text-[#331638] flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-[#D8B4FE]/20 text-[#E9D5FF] border border-[#D8B4FE]/30 flex items-center justify-center font-bold text-xs">
                 <i className="fa-solid fa-bolt"></i>
               </div>
               <div>
-                <p className="text-[9px] uppercase font-bold text-slate-400 leading-tight">Publish State</p>
+                <p className="font-mono text-[9px] uppercase font-bold text-slate-400 leading-tight">Publish State</p>
                 <p className="text-xs font-bold text-white">Instant Dynamic Sync</p>
               </div>
             </div>
@@ -201,19 +201,19 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           <div
             key={card.id}
             onClick={() => onSelectMenu(card.id)}
-            className="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#331638] transition-all flex flex-col justify-between group transform hover:-translate-y-0.5 duration-150"
+            className="industrial-card cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#331638] transition-all flex flex-col justify-between group transform hover:-translate-y-0.5 duration-150"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <div className={`w-9 h-9 rounded-xl bg-gradient-to-tr ${card.color} text-white flex items-center justify-center text-sm shadow-xs group-hover:scale-105 transition-transform`}>
-                  <i className={`fa-solid ${card.icon}`}></i>
+                <div className={`w-9 h-9 rounded-xl bg-gradient-to-tr ${card.color} text-white flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition-transform`}>
+                  <i className={`fa-solid ${card.icon} text-white`}></i>
                 </div>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap shrink-0">
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 whitespace-nowrap shrink-0">
                   {card.route}
                 </span>
               </div>
 
-              <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#331638] transition-colors truncate">
+              <h3 className="font-display font-bold text-slate-900 text-sm group-hover:text-[#331638] transition-colors truncate">
                 {card.title}
               </h3>
               <p className="text-[11px] text-slate-600 font-medium mt-1 leading-normal line-clamp-2">
@@ -223,13 +223,13 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
 
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
               <div>
-                <span className="text-[9px] text-slate-400 block uppercase font-bold tracking-wider">{card.countLabel}</span>
+                <span className="font-mono text-[9px] text-slate-400 block uppercase font-bold tracking-wider">{card.countLabel}</span>
                 <span className="text-xs font-black text-slate-900">{card.count}</span>
               </div>
 
-              <div className="px-2.5 py-1 rounded-lg bg-[#FAF5FB] group-hover:bg-[#331638] text-[#331638] group-hover:text-white flex items-center gap-1 text-[11px] font-bold transition-all shadow-2xs whitespace-nowrap shrink-0">
+              <div className="industrial-icon-socket px-2.5 py-1 rounded-lg bg-[#FAF5FB] border border-[#E5D4E8] group-hover:bg-[#331638] group-hover:border-[#331638] text-[#331638] group-hover:text-white flex items-center gap-1.5 text-[11px] font-bold transition-all shadow-sm whitespace-nowrap shrink-0">
                 <span>Edit</span>
-                <i className="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
+                <i className="fa-solid fa-arrow-right text-[9px] text-[#331638] group-hover:text-white group-hover:translate-x-0.5 transition-all"></i>
               </div>
             </div>
           </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
 import { PageCTA } from "./PageCTA";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export interface FeaturePageProps {
   pageType:
@@ -536,11 +537,16 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                   {resolvedPricingTiers.map((tier: any, tIdx: number) => (
                     <div
                       key={tIdx}
-                      className="group bg-[#FAF8FB] hover:bg-white p-6 rounded-3xl border border-[#E5DCE8] shadow-xs hover:border-[#331638]/40 hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all hover:-translate-y-1 flex flex-col justify-between"
+                      className="group industrial-card bg-[#FAF8FB] hover:bg-white p-6 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/55 hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)] transition-all hover:-translate-y-1 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="w-11 h-11 rounded-2xl bg-[#F3E8F6] border border-[#DFC7E5] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-lg mb-4 transition-colors">
-                          <i className={tier.icon || "fa-solid fa-tag"}></i>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg transition-all duration-200 shadow-sm shrink-0">
+                            <i className={`${normalizeFaIcon(tier.icon, "fa-solid fa-tag")} text-[#331638] group-hover:text-white transition-colors`}></i>
+                          </div>
+                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-[#E2DAE6] text-[#7E6E85]">
+                            TIER {String(tIdx + 1).padStart(2, "0")}
+                          </span>
                         </div>
                         <h3 className="text-lg font-bold text-[#1B0B1E] mb-2">
                           {tier.name}
@@ -573,14 +579,14 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                   {resolvedSlaTiers.map((sla: any, sIdx: number) => (
                     <div
                       key={sIdx}
-                      className="group bg-[#FAF8FB] hover:bg-white p-6 rounded-3xl border border-[#E5DCE8] shadow-xs hover:border-[#331638]/40 hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all hover:-translate-y-1"
+                      className="group industrial-card bg-[#FAF8FB] hover:bg-white p-6 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/55 hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.18)] transition-all hover:-translate-y-1"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#F3E8F6] text-[#331638] border border-[#DFC7E5]">
+                        <span className="font-mono text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg bg-[#F4EFF6] text-[#331638] border border-[#DFC7E5]">
                           {sla.badge || "SLA Tier"}
                         </span>
-                        <span className="w-9 h-9 rounded-xl bg-white border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-sm transition-colors">
-                          <i className={sla.icon || "fa-solid fa-clock"}></i>
+                        <span className="industrial-icon-socket w-9 h-9 rounded-xl bg-white border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-sm transition-all duration-200 shadow-sm shrink-0">
+                          <i className={`${normalizeFaIcon(sla.icon, "fa-solid fa-clock")} text-[#331638] group-hover:text-white transition-colors`}></i>
                         </span>
                       </div>
                       <h3 className="text-lg font-bold text-[#1B0B1E] mb-2">
@@ -598,11 +604,11 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 {current.sections.map((sec: any, idx: number) => (
                   <div
                     key={idx}
-                    className="group bg-[#FAF8FB] hover:bg-white p-7 sm:p-8 rounded-3xl border border-[#E5DCE8] shadow-xs hover:border-[#331638]/35 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.14)] transition-all"
+                    className="group industrial-card bg-[#FAF8FB] hover:bg-white p-7 sm:p-8 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/45 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.16)] transition-all"
                   >
                     <div className="flex items-start gap-4">
-                      <div className="w-11 h-11 rounded-2xl bg-[#F3E8F6] border border-[#DFC7E5] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-lg shrink-0 mt-0.5 transition-colors">
-                        <i className={sec.icon || current.icon || "fa-solid fa-circle-check"}></i>
+                      <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg shrink-0 mt-0.5 transition-all duration-200 shadow-sm">
+                        <i className={`${normalizeFaIcon(sec.icon || current.icon)} text-[#331638] group-hover:text-white transition-colors`}></i>
                       </div>
                       <div className="flex-1">
                         <h3 className="text-xl md:text-2xl font-bold text-[#1B0B1E] mb-2.5">
@@ -624,7 +630,7 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       {/* 4. UNIFIED PROFESSIONAL CTA */}
       <PageCTA
         badge={ctaObj?.badge || "Enterprise Standards"}
-        badgeIcon={ctaObj?.badgeIcon || "fa-solid fa-sparkles"}
+        badgeIcon={normalizeFaIcon(ctaObj?.badgeIcon, "fa-solid fa-wand-magic-sparkles")}
         title={ctaObj?.title || "Experience the One Nine Standard of Excellence"}
         description={ctaObj?.description || "Send us your trial test images today for an obligation-free pilot and custom quote."}
         buttonText={ctaObj?.buttonText || "Get Started with Free Sample"}

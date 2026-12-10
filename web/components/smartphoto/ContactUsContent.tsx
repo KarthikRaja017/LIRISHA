@@ -7,6 +7,7 @@ import { getPageContent } from '@/lib/api/content';
 import { PageContent } from '@/types/content';
 import { useSettings } from '@/context/SettingsContext';
 import { PageCTA } from './PageCTA';
+import { normalizeFaIcon } from '@/lib/icons';
 
 interface ContactUsContentProps {
   initialPage?: PageContent | null;
@@ -256,7 +257,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
   const hubsIcon = contactSection?.hubsIcon || 'fa-solid fa-earth-americas';
 
   const securityTitle = securitySection?.title || 'Client Asset & Data Security';
-  const securityIcon = securitySection?.icon || 'fa-solid fa-shield-check';
+  const securityIcon = normalizeFaIcon(securitySection?.icon, 'fa-solid fa-shield-halved');
   const securityItems: { label: string; text: string; icon?: string }[] =
     securitySection?.items && Array.isArray(securitySection.items) && securitySection.items.length > 0
       ? securitySection.items
@@ -570,9 +571,9 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                       <label className="block text-xs font-bold uppercase tracking-wider text-gray-700 mb-1.5">
                         Attach Sample Photos (Optional)
                       </label>
-                      <div
-                        onClick={() => fileInputRef.current?.click()}
-                        className="border-2 border-dashed border-[#E5DCE8] hover:border-[#331638] rounded-2xl p-6 text-center cursor-pointer bg-[#FAF8FB] hover:bg-[#F7F1F8]/50 transition-all group">
+                        <div
+                          onClick={() => fileInputRef.current?.click()}
+                          className="industrial-card border-2 border-dashed border-[#E2DAE6] hover:border-[#331638] rounded-2xl p-6 text-center cursor-pointer bg-[#FAF8FB] hover:bg-[#F7F1F8]/50 transition-all group">
                         <input
                           ref={fileInputRef}
                           multiple
@@ -581,8 +582,8 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                           onChange={handleFileChange}
                           accept="image/*,.pdf,.zip,.rar,.psd"
                         />
-                        <div className="w-12 h-12 rounded-full bg-[#F3E8F6] group-hover:bg-[#331638] text-[#331638] group-hover:text-white flex items-center justify-center mx-auto text-xl mb-2 transition-colors">
-                          <i className="fa-solid fa-cloud-arrow-up"></i>
+                        <div className="industrial-icon-socket w-12 h-12 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] group-hover:bg-[#331638] group-hover:border-[#331638] text-[#331638] group-hover:text-white flex items-center justify-center mx-auto text-xl mb-2 transition-all duration-200 shadow-sm">
+                          <i className="fa-solid fa-cloud-arrow-up text-[#331638] group-hover:text-white transition-colors"></i>
                         </div>
                         <p className="text-sm font-bold text-gray-800">
                           {selectedFiles.length > 0 ? (
@@ -775,7 +776,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       {/* 5. UNIFIED PROFESSIONAL CTA */}
       <PageCTA
         badge="24/7 Studio Concierge"
-        badgeIcon="fa-solid fa-sparkles"
+        badgeIcon="fa-solid fa-wand-magic-sparkles"
         title="Ready to Test Our Editing Quality?"
         description="Explore our before-and-after portfolio or browse all specialized image editing services."
         buttonText="View Sample Gallery"

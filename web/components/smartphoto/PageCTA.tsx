@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { normalizeFaIcon } from "@/lib/icons";
 
 export interface PageCTAProps {
   badge?: string;
@@ -24,7 +25,7 @@ const defaultTrustItems = [
 
 export const PageCTA: React.FC<PageCTAProps> = ({
   badge = "Studio Partnership",
-  badgeIcon = "fa-solid fa-sparkles",
+  badgeIcon = "fa-solid fa-wand-magic-sparkles",
   title = "Ready to Elevate Your Post-Production Workflow?",
   description = "Send us up to 5 raw sample images today for a complimentary pilot edit calibrated to your studio guidelines.",
   buttonText = "Get Free Quote & Sample",
@@ -37,7 +38,7 @@ export const PageCTA: React.FC<PageCTAProps> = ({
   return (
     <section className="py-14 lg:py-20 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] border border-[#8B3FA0]/30 shadow-[0_26px_64px_-16px_rgba(51,22,56,0.42)] p-8 sm:p-10 lg:p-14 text-white">
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#331638] via-[#4A2052] to-[#6B3278] border border-[#8B3FA0]/35 shadow-[0_26px_64px_-16px_rgba(51,22,56,0.42)] p-8 sm:p-10 lg:p-14 text-white">
           {/* Subtle Architectural Grid & Ambient Highlights */}
           <div
             className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -53,8 +54,8 @@ export const PageCTA: React.FC<PageCTAProps> = ({
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
             {/* Left Content */}
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-[#F3E8FF] bg-white/12 border border-white/20 backdrop-blur-sm mb-4">
-                <i className={`${badgeIcon} text-[#E9D5FF] text-[10px]`} />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#F3E8FF] bg-white/12 border border-white/20 backdrop-blur-sm mb-4">
+                <i className={`${normalizeFaIcon(badgeIcon, "fa-solid fa-wand-magic-sparkles")} text-[#E9D5FF] text-[10px]`} />
                 <span>{badge}</span>
               </div>
 
@@ -81,16 +82,16 @@ export const PageCTA: React.FC<PageCTAProps> = ({
             <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-3.5 shrink-0">
               <Link
                 href={buttonLink}
-                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-white hover:bg-[#FAF5FB] text-[#331638] font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-black/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] whitespace-nowrap"
               >
                 <span>{buttonText}</span>
-                <i className={`${buttonIcon} text-[11px]`} />
+                <i className={`${normalizeFaIcon(buttonIcon, "fa-solid fa-arrow-right")} text-[11px]`} />
               </Link>
 
               {secondaryButtonText && secondaryButtonLink && (
                 <Link
                   href={secondaryButtonLink}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white/12 hover:bg-white/22 text-white border border-white/30 font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-white/12 hover:bg-white/22 text-white border border-white/30 font-bold text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97] whitespace-nowrap"
                 >
                   <span>{secondaryButtonText}</span>
                 </Link>

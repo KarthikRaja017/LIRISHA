@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { normalizeFaIcon } from "@/lib/icons";
 import { getPageContent } from "@/lib/api/content";
 
 export interface ServiceCardItem {
@@ -147,13 +148,13 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
             <button
               type="button"
               onClick={() => setSelectedFilter("all")}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
                 selectedFilter === "all"
                   ? "bg-[#331638] text-white shadow-md shadow-[#331638]/25"
-                  : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E5DCE8] hover:border-[#331638]/40"
+                  : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E2DAE6] hover:border-[#331638]/40"
               }`}
             >
-              <i className="fa-solid fa-grid-2 text-[11px]" />
+              <i className="fa-solid fa-grip text-[11px]" />
               <span>All Specialties ({cards.length})</span>
             </button>
 
@@ -169,13 +170,13 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
                   key={keyId}
                   type="button"
                   onClick={() => setSelectedFilter(isSelected ? "all" : keyId)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
                     isSelected
                       ? "bg-[#331638] text-white shadow-md shadow-[#331638]/25"
-                      : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E5DCE8] hover:border-[#331638]/40"
+                      : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E2DAE6] hover:border-[#331638]/40"
                   }`}
                 >
-                  <i className={`${c.iconClass || "fa-solid fa-wand-magic-sparkles"} text-[11px]`} />
+                  <i className={`${normalizeFaIcon(c.iconClass, "fa-solid fa-wand-magic-sparkles")} text-[11px]`} />
                   <span>{shortTitle}</span>
                 </button>
               );
@@ -239,9 +240,9 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
 
                 {/* Top Floating Bar */}
                 <div className="relative z-10 p-6 sm:p-7 flex items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-sm">
-                    <span className="w-6 h-6 rounded-full bg-[#331638] border border-white/25 flex items-center justify-center text-[11px] text-[#E9D5FF]">
-                      <i className={card.iconClass || "fa-solid fa-camera"} />
+                  <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-white/12 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-sm">
+                    <span className="w-6 h-6 rounded-lg bg-[#331638] border border-white/25 flex items-center justify-center text-[11px] text-[#E9D5FF]">
+                      <i className={`${normalizeFaIcon(card.iconClass, "fa-solid fa-camera")} text-[#E9D5FF]`} />
                     </span>
                     <span className="tracking-wider font-mono text-[11px] text-[#E9D5FF]">
                       {displayIndex}
@@ -250,12 +251,12 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
 
                   <div className="flex items-center gap-2">
                     {subList.length > 0 && (
-                      <span className="px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90">
-                        {subList.length} Specialties
+                      <span className="font-mono px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90">
+                        {subList.length} Specs
                       </span>
                     )}
-                    <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white group-hover:bg-white group-hover:text-[#331638] flex items-center justify-center transition-all duration-300 group-hover:rotate-45">
-                      <i className="fa-solid fa-arrow-up-right text-xs" />
+                    <span className="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white group-hover:bg-white group-hover:border-white group-hover:text-[#331638] flex items-center justify-center transition-all duration-300">
+                      <i className="fa-solid fa-arrow-right text-xs -rotate-45 group-hover:rotate-0 text-white group-hover:text-[#331638] transition-all duration-300" />
                     </span>
                   </div>
                 </div>
