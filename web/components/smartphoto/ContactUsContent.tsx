@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getPageContent } from '@/lib/api/content';
 import { PageContent } from '@/types/content';
 import { useSettings } from '@/context/SettingsContext';
+import { PageCTA } from './PageCTA';
 
 interface ContactUsContentProps {
   initialPage?: PageContent | null;
@@ -296,47 +297,48 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       : defaultContactFaqs;
 
   return (
-    <div className="contact-page-inner bg-[#F7F9FC]">
+    <div className="contact-page-inner bg-[#FAF8FB]">
       {/* Toast Notification */}
       {copyToast && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#07152F] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold border-l-4 border-[#1265E8] animate-bounce">
-          <i className="fa-solid fa-circle-check text-[#1265E8] text-lg"></i>
+        <div className="fixed bottom-6 right-6 z-50 bg-[#160819] text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold border-l-4 border-[#331638] animate-bounce">
+          <i className="fa-solid fa-circle-check text-[#D8B4FE] text-lg"></i>
           <span>{copyToast}</span>
         </div>
       )}
 
-      {/* 1. HERO BANNER */}
-      <section
-        className="spe-inner-banner py-12 md:py-16 bg-[#f1f5f4] border-b border-gray-200"
-        style={{
-          backgroundImage: "url('/images/banner-bg.webp')",
-          backgroundPosition: 'center right',
-          backgroundRepeat: 'no-repeat',
-          backgroundSize: 'cover',
-        }}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 1. MODERN HERO BANNER */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
+        <div
+          className="absolute inset-0 opacity-[0.045] pointer-events-none"
+          style={{
+            backgroundImage: 'radial-gradient(#331638 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-[#1265E8] text-xs font-bold uppercase tracking-wider mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#1265E8] animate-pulse"></span>
+            <div className="banner-badge-attractive">
+              <span className="banner-badge-dot"></span>
               <i className={heroIcon}></i>
               <span>{heroBadge}</span>
             </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-[#07152F] leading-tight mb-3">
+            <h1 className="text-3xl md:text-5xl font-black text-[#1B0B1E] leading-tight mb-3 mt-2">
               {heroTitle}
             </h1>
-            <p className="text-base md:text-lg text-gray-600 leading-relaxed mb-4">
+            <p className="text-base md:text-lg text-[#5C4D61] leading-relaxed mb-4">
               {heroTagline}
             </p>
-            <ul className="flex items-center gap-2 text-sm text-gray-600 list-none p-0 flex-wrap">
+            <ul className="flex items-center gap-2 text-sm text-[#5C4D61] list-none p-0 flex-wrap">
               <li>
                 <Link
                   href="/"
-                  className="text-[#1265E8] hover:underline font-medium">
+                  className="text-[#331638] hover:underline font-semibold">
                   Home
                 </Link>
               </li>
-              <li className="text-gray-400">&gt;</li>
-              <li className="text-gray-800 font-semibold">Contact Us</li>
+              <li className="text-[#A692AC]">&gt;</li>
+              <li className="text-[#1B0B1E] font-semibold">Contact Us</li>
             </ul>
           </div>
         </div>
@@ -350,15 +352,15 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* LEFT COLUMN: THE FORM (7 COLS) */}
             <div className="lg:col-span-7">
-              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200 shadow-sm">
+              <div className="bg-white rounded-3xl p-6 sm:p-10 border border-[#E5DCE8] shadow-sm">
                 <div className="mb-8">
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#1265E8] bg-blue-50 px-3 py-1 rounded-full border border-blue-100 inline-block mb-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] px-3 py-1 rounded-full border border-[#DFC7E5] inline-block mb-2">
                     {quoteBadge}
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#07152F]">
+                  <h2 className="text-2xl sm:text-3xl font-black text-[#1B0B1E]">
                     {quoteTitle}
                   </h2>
-                  <p className="text-sm text-gray-600 mt-1 leading-relaxed">
+                  <p className="text-sm text-[#5C4D61] mt-1 leading-relaxed">
                     {quoteSubtitle}
                   </p>
                 </div>
@@ -410,7 +412,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                           className={`w-full pl-10 pr-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all ${
                             errors.firstName
                               ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                              : 'border-gray-200 focus:border-[#1265E8] focus:ring-2 focus:ring-blue-100'
+                              : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
                           }`}
                         />
                       </div>
@@ -446,7 +448,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                             className={`w-full pl-10 pr-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all ${
                               errors.email
                                 ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                                : 'border-gray-200 focus:border-[#1265E8] focus:ring-2 focus:ring-blue-100'
+                                : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
                             }`}
                           />
                         </div>
@@ -480,7 +482,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                             className={`w-full pl-10 pr-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all ${
                               errors.phone
                                 ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                                : 'border-gray-200 focus:border-[#1265E8] focus:ring-2 focus:ring-blue-100'
+                                : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
                             }`}
                           />
                         </div>
@@ -503,7 +505,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                         onChange={(e) =>
                           setFormData({ ...formData, service: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border border-gray-200 rounded-xl outline-none focus:border-[#1265E8] focus:ring-2 focus:ring-blue-100 transition-all cursor-pointer">
+                        className="w-full px-4 py-3 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border border-[#E5DCE8] rounded-xl outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15 transition-all cursor-pointer">
                         <option value="Real Estate HDR">
                           Real Estate HDR & Day to Dusk
                         </option>
@@ -553,7 +555,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                         className={`w-full p-4 bg-[#fafafa] focus:bg-white text-gray-900 text-sm font-medium border rounded-xl outline-none transition-all leading-relaxed ${
                           errors.description
                             ? 'border-rose-400 focus:ring-2 focus:ring-rose-200'
-                            : 'border-gray-200 focus:border-[#1265E8] focus:ring-2 focus:ring-blue-100'
+                            : 'border-[#E5DCE8] focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15'
                         }`}></textarea>
                       {errors.description && (
                         <p className="text-xs text-rose-500 mt-1 font-medium flex items-center gap-1">
@@ -570,7 +572,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                       </label>
                       <div
                         onClick={() => fileInputRef.current?.click()}
-                        className="border-2 border-dashed border-gray-200 hover:border-[#1265E8] rounded-2xl p-6 text-center cursor-pointer bg-slate-50/50 hover:bg-blue-50/20 transition-all group">
+                        className="border-2 border-dashed border-[#E5DCE8] hover:border-[#331638] rounded-2xl p-6 text-center cursor-pointer bg-[#FAF8FB] hover:bg-[#F7F1F8]/50 transition-all group">
                         <input
                           ref={fileInputRef}
                           multiple
@@ -579,12 +581,12 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                           onChange={handleFileChange}
                           accept="image/*,.pdf,.zip,.rar,.psd"
                         />
-                        <div className="w-12 h-12 rounded-full bg-blue-50 group-hover:bg-blue-100 text-[#1265E8] flex items-center justify-center mx-auto text-xl mb-2 transition-colors">
+                        <div className="w-12 h-12 rounded-full bg-[#F3E8F6] group-hover:bg-[#331638] text-[#331638] group-hover:text-white flex items-center justify-center mx-auto text-xl mb-2 transition-colors">
                           <i className="fa-solid fa-cloud-arrow-up"></i>
                         </div>
                         <p className="text-sm font-bold text-gray-800">
                           {selectedFiles.length > 0 ? (
-                            <span className="text-[#1265E8]">
+                            <span className="text-[#331638]">
                               {selectedFiles.length} file(s) attached:{' '}
                               {selectedFiles.map((f) => f.name).join(', ')}
                             </span>
@@ -611,7 +613,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                             consentSms: e.target.checked,
                           })
                         }
-                        className="mt-1 h-4 w-4 rounded border-gray-300 text-[#1265E8] focus:ring-blue-500 cursor-pointer"
+                        className="mt-1 h-4 w-4 rounded border-gray-300 text-[#331638] focus:ring-[#331638] cursor-pointer"
                       />
                       <label
                         htmlFor="consentSms"
@@ -626,7 +628,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#1265E8] to-[#00C8F8] hover:from-blue-700 hover:to-cyan-600 text-white font-bold text-base shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer">
+                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:from-[#4A2052] hover:to-[#7B398A] text-white font-bold text-base shadow-lg shadow-[#331638]/25 transition-all flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer">
                       {isSubmitting ? (
                         <>
                           <i className="fa-solid fa-circle-notch fa-spin"></i>
@@ -647,16 +649,16 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
             {/* RIGHT COLUMN: GLOBAL HUBS, MAP & ASSURANCE (5 COLS) */}
             <div className="lg:col-span-5 space-y-6">
               {/* Global Facilities Card */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm">
-                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-gray-100">
-                  <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-lg">
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E5DCE8] shadow-sm">
+                <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[#E5DCE8]/70">
+                  <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-lg">
                     <i className={hubsIcon}></i>
                   </div>
                   <div>
-                    <h3 className="text-lg font-black text-[#07152F]">
+                    <h3 className="text-lg font-black text-[#1B0B1E]">
                       {hubsTitle}
                     </h3>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-[#5C4D61]">
                       {hubsSubtitle}
                     </p>
                   </div>
@@ -666,18 +668,18 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                   {locations.map((loc) => (
                     <div
                       key={loc.id}
-                      className="p-4 rounded-2xl bg-[#fafafa] border border-gray-100 hover:border-gray-300 transition-all">
+                      className="p-4 rounded-2xl bg-[#FAF8FB] border border-[#E5DCE8] hover:border-[#331638]/35 transition-all">
                       <div className="flex items-center gap-2 mb-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#1265E8]"></span>
-                        <h4 className="text-sm font-bold text-[#07152F]">
+                        <span className="w-2 h-2 rounded-full bg-[#331638]"></span>
+                        <h4 className="text-sm font-bold text-[#1B0B1E]">
                           {loc.title}
                         </h4>
                       </div>
-                      <p className="text-xs text-gray-600 leading-relaxed pl-4">
+                      <p className="text-xs text-[#5C4D61] leading-relaxed pl-4">
                         {loc.address}
                       </p>
                       {loc.phone && (
-                        <p className="text-xs font-semibold text-[#1265E8] mt-1 pl-4">
+                        <p className="text-xs font-semibold text-[#331638] mt-1 pl-4">
                           Direct: {loc.phone}
                         </p>
                       )}
@@ -687,7 +689,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               </div>
 
               {/* Interactive Google Map Card */}
-              <div className="bg-white rounded-3xl p-3 border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-white rounded-3xl p-3 border border-[#E5DCE8] shadow-sm overflow-hidden">
                 <div className="w-full h-64 rounded-2xl overflow-hidden relative">
                   <iframe
                     src={mapEmbedUrl}
@@ -702,15 +704,15 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               </div>
 
               {/* Security & Confidentiality Badges */}
-              <div className="bg-[#07152F] text-white rounded-3xl p-6 sm:p-8 shadow-md">
+              <div className="bg-gradient-to-br from-[#160819] to-[#331638] text-white rounded-3xl p-6 sm:p-8 shadow-md border border-white/10">
                 <h4 className="text-base font-black text-white mb-4 flex items-center gap-2">
-                  <i className={`${securityIcon} text-[#00C8F8]`}></i>
+                  <i className={`${securityIcon} text-[#D8B4FE]`}></i>
                   <span>{securityTitle}</span>
                 </h4>
-                <div className="space-y-3.5 text-xs text-gray-300">
+                <div className="space-y-3.5 text-xs text-[#D7C8DB]">
                   {securityItems.map((item, idx) => (
                     <div key={idx} className="flex items-start gap-2.5">
-                      <i className={`${item.icon || 'fa-solid fa-circle-check'} text-[#00C8F8] mt-0.5 text-xs shrink-0`}></i>
+                      <i className={`${item.icon || 'fa-solid fa-circle-check'} text-[#D8B4FE] mt-0.5 text-xs shrink-0`}></i>
                       <span>
                         {item.label && <strong className="text-white">{item.label} </strong>}
                         {item.text}
@@ -725,16 +727,16 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       </section>
 
       {/* 4. CLIENT FAQ SECTION */}
-      <section className="py-16 bg-white border-t border-gray-200">
+      <section className="py-16 bg-white border-t border-[#E5DCE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs uppercase font-extrabold tracking-wider text-[#1265E8] bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+            <span className="text-xs uppercase font-extrabold tracking-wider text-[#331638] bg-[#F3E8F6] px-3 py-1 rounded-full border border-[#DFC7E5]">
               {faqBadge}
             </span>
-            <h2 className="text-2xl md:text-3xl font-black text-[#07152F] mt-2">
+            <h2 className="text-2xl md:text-3xl font-black text-[#1B0B1E] mt-2">
               {faqTitle}
             </h2>
-            <p className="text-sm text-gray-500 mt-1">
+            <p className="text-sm text-[#5C4D61] mt-1">
               {faqSubtitle}
             </p>
           </div>
@@ -745,21 +747,21 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
               return (
                 <div
                   key={index}
-                  className="bg-[#fafafa] rounded-2xl border border-gray-200 overflow-hidden transition-all hover:border-blue-300">
+                  className="bg-[#FAF8FB] rounded-2xl border border-[#E5DCE8] overflow-hidden transition-all hover:border-[#331638]/40">
                   <button
                     type="button"
                     onClick={() => setActiveFaq(isOpen ? null : index)}
                     className="w-full text-left p-5 flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-                    <span className="font-bold text-[#07152F] text-sm md:text-base">
+                    <span className="font-bold text-[#1B0B1E] text-sm md:text-base">
                       {faq.q}
                     </span>
                     <i
-                      className={`fa-solid fa-chevron-down text-xs text-gray-400 transition-transform duration-200 shrink-0 ${
-                        isOpen ? 'rotate-180 text-[#1265E8]' : ''
+                      className={`fa-solid fa-chevron-down text-xs text-[#A692AC] transition-transform duration-200 shrink-0 ${
+                        isOpen ? 'rotate-180 text-[#331638]' : ''
                       }`}></i>
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-5 text-sm text-gray-600 leading-relaxed border-t border-gray-100 pt-3">
+                    <div className="px-5 pb-5 text-sm text-[#5C4D61] leading-relaxed border-t border-[#E5DCE8]/70 pt-3">
                       {faq.a}
                     </div>
                   )}
@@ -769,6 +771,18 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 5. UNIFIED PROFESSIONAL CTA */}
+      <PageCTA
+        badge="24/7 Studio Concierge"
+        badgeIcon="fa-solid fa-sparkles"
+        title="Ready to Test Our Editing Quality?"
+        description="Explore our before-and-after portfolio or browse all specialized image editing services."
+        buttonText="View Sample Gallery"
+        buttonLink="/sample-images"
+        secondaryButtonText="Explore All Services"
+        secondaryButtonLink="/services"
+      />
     </div>
   );
 };

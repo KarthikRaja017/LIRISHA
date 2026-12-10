@@ -386,10 +386,10 @@ export default function AdminDashboard() {
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="admin-scope h-screen h-[100dvh] max-h-screen w-screen max-w-full overflow-hidden bg-gradient-to-br from-[#07152F] via-[#102749] to-[#07152F] flex items-center justify-center p-3 sm:p-4 font-sans">
-        <div className="admin-container w-full max-w-md bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4 sm:space-y-5 border border-slate-200">
+      <div className="admin-scope h-screen h-[100dvh] max-h-screen w-screen max-w-full overflow-hidden bg-gradient-to-br from-[#160819] via-[#26102A] to-[#331638] flex items-center justify-center p-3 sm:p-4 font-sans">
+        <div className="admin-container w-full max-w-md bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4 sm:space-y-5 border border-[#E5DCE8]">
           <div className="text-center space-y-2">
-            <div className="w-18 h-18 w-[72px] h-[72px] rounded-2xl bg-slate-900 border border-slate-800 p-2 text-white flex items-center justify-center mx-auto shadow-xl shadow-blue-500/10">
+            <div className="w-18 h-18 w-[72px] h-[72px] rounded-2xl bg-[#160819] border border-[#331638] p-2 text-white flex items-center justify-center mx-auto shadow-xl shadow-[#331638]/20">
               <img
                 src="/images/lirisha-camera-logo.png"
                 alt="One Nine"
@@ -422,7 +422,7 @@ export default function AdminDashboard() {
                 type="email"
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                className="w-full px-3.5 py-3 border border-slate-300 rounded-xl bg-white text-slate-900 font-semibold focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 outline-none transition-all text-xs shadow-sm"
+                className="w-full px-3.5 py-3 border border-[#E5DCE8] rounded-xl bg-white text-[#1B0B1E] font-semibold focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all text-xs shadow-sm"
                 placeholder="admin@lirisha.com"
                 required
               />
@@ -436,7 +436,7 @@ export default function AdminDashboard() {
                 type="password"
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                className="w-full px-3.5 py-3 border border-slate-300 rounded-xl bg-white text-slate-900 font-semibold focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 outline-none transition-all text-xs shadow-sm"
+                className="w-full px-3.5 py-3 border border-[#E5DCE8] rounded-xl bg-white text-[#1B0B1E] font-semibold focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all text-xs shadow-sm"
                 placeholder="••••••••"
                 required
               />
@@ -445,7 +445,7 @@ export default function AdminDashboard() {
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full py-3.5 bg-gradient-to-r from-[#00C8F8] via-[#1265E8] to-[#713CFF] hover:opacity-95 text-white font-bold rounded-xl text-xs shadow-lg shadow-blue-500/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
+              className="w-full py-3.5 bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:opacity-95 text-white font-bold rounded-xl text-xs shadow-lg shadow-[#331638]/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50">
               <i
                 className={`fa-solid ${loggingIn ? 'fa-spinner fa-spin' : 'fa-arrow-right-to-bracket'}`}></i>
               <span>
@@ -496,7 +496,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Top Header Bar - Fixed Sleek Height */}
-      <header className="bg-[#07152F] text-white shrink-0 z-40 shadow-md border-b border-slate-800">
+      <header className="bg-[#1B0B1E] text-white shrink-0 z-40 shadow-md border-b border-[#331638]">
         <div className="px-3 sm:px-6 lg:px-8 flex items-center justify-between h-14 sm:h-15">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <button
@@ -508,7 +508,7 @@ export default function AdminDashboard() {
             </button>
 
             {/* Logo Icon - Camera Logo */}
-            <div className="w-9 h-9 rounded-xl bg-slate-900/90 border border-slate-700/60 p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-[#331638] border border-white/15 p-1 flex items-center justify-center shadow-md overflow-hidden shrink-0">
               <img
                 src="/images/lirisha-camera-logo.png"
                 alt="One Nine"
@@ -523,17 +523,17 @@ export default function AdminDashboard() {
 
               {/* Dynamic Active Page Indicator in Top Bar */}
               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-                <span className="text-slate-500 font-bold text-xs sm:text-sm">
+                <span className="text-[#A692AC] font-bold text-xs sm:text-sm">
                   |
                 </span>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#1265E8]/25 to-[#713CFF]/20 border border-[#1265E8]/40 text-[#00C8F8] font-bold text-xs shadow-sm min-w-0">
+                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#331638] border border-[#D8B4FE]/30 text-[#E9D5FF] font-bold text-xs shadow-sm min-w-0">
                   <i
-                    className={`fa-solid ${activeItem?.icon || 'fa-file'} text-[#00C8F8] text-[11px] shrink-0`}></i>
+                    className={`fa-solid ${activeItem?.icon || 'fa-file'} text-[#D8B4FE] text-[11px] shrink-0`}></i>
                   <span className="truncate max-w-[120px] sm:max-w-none text-white">
                     {activeItem?.label || 'Home Page'}
                   </span>
                   {activePageItem?.route && (
-                    <span className="hidden md:inline-block font-mono font-normal text-[10px] text-cyan-300 bg-slate-900/80 px-1.5 py-0.5 rounded border border-cyan-500/25 shrink-0">
+                    <span className="hidden md:inline-block font-mono font-normal text-[10px] text-[#E9D5FF] bg-[#160819]/80 px-1.5 py-0.5 rounded border border-[#D8B4FE]/25 shrink-0">
                       {activePageItem.route}
                     </span>
                   )}
@@ -549,14 +549,14 @@ export default function AdminDashboard() {
               className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-semibold flex items-center gap-1.5 transition-all text-white border border-white/10 shadow-sm"
               title="Refresh all data from database">
               <i
-                className={`fa-solid fa-arrows-rotate text-[#00C8F8] ${loading ? 'fa-spin' : ''}`}></i>
+                className={`fa-solid fa-arrows-rotate text-[#D8B4FE] ${loading ? 'fa-spin' : ''}`}></i>
               <span className="hidden sm:inline">Sync DB</span>
             </button>
             <Link
               href="/"
               target="_blank"
               className="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 active:scale-95 text-xs font-semibold flex items-center gap-1.5 text-white transition-all border border-white/10 shadow-sm">
-              <i className="fa-solid fa-arrow-up-right-from-square text-[#00C8F8]"></i>
+              <i className="fa-solid fa-arrow-up-right-from-square text-[#D8B4FE]"></i>
               <span className="hidden sm:inline">View Site</span>
             </Link>
           </div>
@@ -568,19 +568,19 @@ export default function AdminDashboard() {
         {/* Left Sidebar Menu (Page-Wise) */}
         <aside
           style={{ width: '260px', minWidth: '260px', maxWidth: '260px' }}
-          className={`admin-sidebar fixed lg:static z-30 h-full bg-[#07152F] text-slate-300 border-r border-slate-800/80 flex flex-col shrink-0 transition-all duration-300 ${
+          className={`admin-sidebar fixed lg:static z-30 h-full bg-[#1B0B1E] text-[#D7C8DB] border-r border-[#331638] flex flex-col shrink-0 transition-all duration-300 ${
             mobileMenuOpen ? 'left-0' : '-left-72 lg:left-0'
           }`}>
           {/* Quick Filter */}
-          <div className="p-3 sm:p-3.5 border-b border-slate-800/80 shrink-0">
+          <div className="p-3 sm:p-3.5 border-b border-[#331638] shrink-0">
             <div className="relative">
-              <i className="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+              <i className="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-[#A692AC] text-xs"></i>
               <input
                 type="text"
                 placeholder="Find page..."
                 value={menuSearch}
                 onChange={(e) => setMenuSearch(e.target.value)}
-                className="w-full pl-8 pr-3 py-1.5 bg-[#102749]/60 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 outline-none focus:border-[#1265E8]"
+                className="w-full pl-8 pr-3 py-1.5 bg-[#2A1230] border border-[#4A2052] rounded-xl text-xs text-white placeholder-[#A692AC] outline-none focus:border-[#D8B4FE]"
               />
             </div>
           </div>
@@ -590,10 +590,10 @@ export default function AdminDashboard() {
             {/* GROUP 1: WEBSITE PAGES */}
             <div>
               <div className="px-3 mb-2 flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#A692AC]">
                   Website Pages ({filteredPageMenuItems.length})
                 </span>
-                <span className="text-[9px] bg-slate-800 px-1.5 py-0.5 rounded text-slate-400 font-mono">
+                <span className="text-[9px] bg-[#331638] px-1.5 py-0.5 rounded text-[#D7C8DB] font-mono">
                   Page-Wise
                 </span>
               </div>
@@ -610,19 +610,19 @@ export default function AdminDashboard() {
                       }}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-all text-left ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#00C8F8] via-[#1265E8] to-[#713CFF] text-white shadow-lg shadow-blue-950/40'
-                          : 'hover:bg-slate-800/80 text-slate-300 hover:text-white'
+                          ? 'bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] text-white shadow-lg shadow-black/30 ring-1 ring-[#D8B4FE]/30'
+                          : 'hover:bg-[#2A1230] text-[#D7C8DB] hover:text-white'
                       }`}>
                       <div className="flex items-center gap-2.5 truncate">
                         <i
-                          className={`fa-solid ${item.icon} w-4 text-center ${isActive ? 'text-white' : 'text-slate-400'}`}></i>
+                          className={`fa-solid ${item.icon} w-4 text-center ${isActive ? 'text-[#E9D5FF]' : 'text-[#A692AC]'}`}></i>
                         <span className="truncate">{item.label}</span>
                       </div>
                       <span
                         className={`text-[10px] font-mono font-normal px-1.5 py-0.5 rounded-md ${
                           isActive
                             ? 'bg-white/20 text-white'
-                            : 'text-slate-500 bg-slate-900'
+                            : 'text-[#A692AC] bg-[#160819]'
                         }`}>
                         {item.route}
                       </span>
@@ -633,9 +633,9 @@ export default function AdminDashboard() {
             </div>
 
             {/* GROUP 2: GLOBAL & SYSTEM */}
-            <div className="border-t border-slate-800/80 pt-3">
+            <div className="border-t border-[#331638] pt-3">
               <div className="px-3 mb-2">
-                <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                <span className="text-[11px] font-black uppercase tracking-wider text-[#A692AC]">
                   Global Configuration
                 </span>
               </div>
@@ -652,11 +652,11 @@ export default function AdminDashboard() {
                       }}
                       className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition-all text-left ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#00C8F8] via-[#1265E8] to-[#713CFF] text-white shadow-lg shadow-blue-950/40'
-                          : 'hover:bg-slate-800/80 text-slate-300 hover:text-white'
+                          ? 'bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] text-white shadow-lg shadow-black/30 ring-1 ring-[#D8B4FE]/30'
+                          : 'hover:bg-[#2A1230] text-[#D7C8DB] hover:text-white'
                       }`}>
                       <i
-                        className={`fa-solid ${item.icon} w-4 text-center ${isActive ? 'text-white' : 'text-slate-400'}`}></i>
+                        className={`fa-solid ${item.icon} w-4 text-center ${isActive ? 'text-[#E9D5FF]' : 'text-[#A692AC]'}`}></i>
                       <span>{item.label}</span>
                     </button>
                   );
@@ -666,9 +666,9 @@ export default function AdminDashboard() {
           </div>
 
           {/* Sidebar Footer User Info & Logout */}
-          <div className="p-3 border-t border-slate-800/90 bg-[#102749]/60 flex items-center justify-between text-xs shrink-0 gap-2">
+          <div className="p-3 border-t border-[#331638] bg-[#240F29] flex items-center justify-between text-xs shrink-0 gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-[34px] h-[34px] rounded-xl bg-gradient-to-tr from-[#00C8F8] via-[#1265E8] to-[#713CFF] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md shadow-blue-950/40 ring-1 ring-white/10">
+              <div className="w-[34px] h-[34px] rounded-xl bg-gradient-to-tr from-[#331638] via-[#5B2866] to-[#8B3FA0] text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-md ring-1 ring-white/15">
                 {user?.first_name
                   ? user.first_name.charAt(0).toUpperCase()
                   : user?.email?.charAt(0).toUpperCase() || 'A'}
@@ -677,7 +677,7 @@ export default function AdminDashboard() {
                 <p className="font-bold text-white text-xs truncate leading-tight">
                   {user?.first_name || 'Administrator'}
                 </p>
-                <p className="text-[10px] text-slate-400 truncate leading-tight mt-0.5">
+                <p className="text-[10px] text-[#C7B3CC] truncate leading-tight mt-0.5">
                   {user?.email || 'admin@lirisha.com'}
                 </p>
               </div>
@@ -703,7 +703,7 @@ export default function AdminDashboard() {
         )}
 
         {/* Main Content Area */}
-        <main className="admin-container admin-main flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden bg-[#F7F9FC]">
+        <main className="admin-container admin-main flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden bg-[#FAF8FB]">
           <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-4 sm:p-6 lg:p-8 scrollbar-none">
             <div className="max-w-6xl mx-auto w-full space-y-6 pb-12">
               {loading ? (

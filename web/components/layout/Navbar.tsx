@@ -13,11 +13,11 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center">
           <div className="flex items-center gap-6">
-            <Link href="/" className="text-xl font-bold tracking-tight text-blue-400">
+            <Link href="/" className="text-xl font-bold tracking-tight text-[#E9D5FF]">
               ProjectTemplate
             </Link>
             <div className="hidden md:flex gap-4 text-sm font-medium">
-              <Link href="/" className="hover:text-blue-300 transition-colors">
+              <Link href="/" className="hover:text-[#E9D5FF] transition-colors">
                 Users Example
               </Link>
             </div>

@@ -104,7 +104,7 @@ Key Takeaways:
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-700 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#6B3278] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-blog"></i>
           </div>
           <div className="min-w-0">
@@ -112,7 +112,7 @@ Key Takeaways:
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
                 Blog Posts Studio
               </h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1265E8] font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /blog ({blogPosts.length} Published)
               </span>
             </div>
@@ -134,7 +134,7 @@ Key Takeaways:
           <button
             type="button"
             onClick={handleCreateNew}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1265E8] to-[#00C8F8] hover:from-blue-700 hover:to-cyan-600 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-[#D8B4FE] hover:from-[#331638] hover:to-[#6B3278] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
           >
             <i className="fa-solid fa-plus"></i>
             <span>Create New Blog Post</span>
@@ -151,7 +151,7 @@ Key Takeaways:
             placeholder="Search by title, excerpt, tag, author..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 hover:bg-white focus:bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 outline-none transition-all"
+            className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 hover:bg-white focus:bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all"
           />
         </div>
         <div className="text-xs font-bold text-gray-500 self-end sm:self-auto">
@@ -170,7 +170,7 @@ Key Takeaways:
           <button
             type="button"
             onClick={handleCreateNew}
-            className="px-4 py-2 rounded-xl bg-[#1265E8] text-white font-bold text-xs shadow-md hover:bg-blue-700 inline-flex items-center gap-2"
+            className="px-4 py-2 rounded-xl bg-[#331638] text-white font-bold text-xs shadow-md hover:bg-[#4A2052] inline-flex items-center gap-2"
           >
             <i className="fa-solid fa-plus"></i>
             <span>Create Your First Blog Post</span>
@@ -181,7 +181,7 @@ Key Takeaways:
           {filtered.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-blue-300 transition-all flex flex-col justify-between group"
+              className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-[#331638]/40 transition-all flex flex-col justify-between group"
             >
               <div>
                 {/* Image */}
@@ -197,7 +197,7 @@ Key Takeaways:
                       No Image Provided
                     </div>
                   )}
-                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#07152F]/90 backdrop-blur-md text-[#00C8F8] text-[10px] font-bold rounded-lg shadow-sm border border-cyan-500/30">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#1B0B1E]/90 backdrop-blur-md text-[#D8B4FE] text-[10px] font-bold rounded-lg shadow-sm border border-cyan-500/30">
                     Blog Post
                   </span>
                   <span className="absolute bottom-3 right-3 px-2 py-0.5 bg-black/70 backdrop-blur-md text-white text-[10px] font-medium rounded">
@@ -209,7 +209,7 @@ Key Takeaways:
                 <div className="p-5 space-y-2.5">
                   <div className="flex items-center justify-between text-[11px] text-gray-500">
                     <span className="font-semibold text-gray-700">
-                      <i className="fa-regular fa-user mr-1 text-[#1265E8]"></i>
+                      <i className="fa-regular fa-user mr-1 text-[#331638]"></i>
                       {item.author || "Editorial"}
                     </span>
                     <span>
@@ -222,7 +222,7 @@ Key Takeaways:
                     /blog/{item.slug}
                   </span>
 
-                  <h3 className="font-extrabold text-gray-900 text-sm line-clamp-2 leading-snug group-hover:text-[#1265E8] transition-colors">
+                  <h3 className="font-extrabold text-gray-900 text-sm line-clamp-2 leading-snug group-hover:text-[#331638] transition-colors">
                     {item.title}
                   </h3>
 
@@ -235,7 +235,7 @@ Key Takeaways:
                       {item.tags.slice(0, 3).map((tag, idx) => (
                         <span
                           key={idx}
-                          className="text-[10px] bg-blue-50 text-[#1265E8] px-2 py-0.5 rounded font-semibold"
+                          className="text-[10px] bg-[#FAF5FB] text-[#331638] px-2 py-0.5 rounded font-semibold"
                         >
                           #{tag}
                         </span>
@@ -250,7 +250,7 @@ Key Takeaways:
                 <Link
                   href={`/blog/${item.slug}`}
                   target="_blank"
-                  className="text-xs text-[#1265E8] hover:underline font-bold inline-flex items-center gap-1"
+                  className="text-xs text-[#331638] hover:underline font-bold inline-flex items-center gap-1"
                   title="Open live post in new tab"
                 >
                   <span>Preview</span>
@@ -261,7 +261,7 @@ Key Takeaways:
                   <button
                     type="button"
                     onClick={() => setEditingItem({ ...item })}
-                    className="px-3.5 py-1.5 text-xs bg-[#1265E8] hover:bg-blue-700 text-white rounded-xl transition-all font-bold shadow-sm inline-flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 text-xs bg-[#331638] hover:bg-[#4A2052] text-white rounded-xl transition-all font-bold shadow-sm inline-flex items-center gap-1.5"
                   >
                     <i className="fa-solid fa-pen-to-square text-[10px]"></i>
                     <span>Edit Post</span>
@@ -287,7 +287,7 @@ Key Takeaways:
           <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6 border border-gray-200">
             <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#1265E8] flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-lg">
                   <i className="fa-solid fa-newspaper"></i>
                 </div>
                 <div>
@@ -329,7 +329,7 @@ Key Takeaways:
                     }
                     setEditingItem({ ...editingItem, ...updates });
                   }}
-                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 shadow-sm outline-none transition-all text-sm"
+                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all text-sm"
                   placeholder="e.g. 5 Real Estate Photography Mistakes..."
                   required
                 />
@@ -341,7 +341,7 @@ Key Takeaways:
                   <label className="block font-bold text-gray-800 mb-1.5">
                     URL Slug Identifier <span className="text-red-500">*</span>
                   </label>
-                  <div className="flex items-center bg-slate-50 border border-gray-300 rounded-xl px-3 focus-within:border-[#1265E8] focus-within:ring-4 focus-within:ring-blue-500/15">
+                  <div className="flex items-center bg-slate-50 border border-gray-300 rounded-xl px-3 focus-within:border-[#331638] focus-within:ring-4 focus-within:ring-[#331638]/15">
                     <span className="text-gray-400 font-mono text-[11px] shrink-0">/blog/</span>
                     <input
                       type="text"
@@ -376,7 +376,7 @@ Key Takeaways:
                   rows={2}
                   value={editingItem.excerpt}
                   onChange={(e) => setEditingItem({ ...editingItem, excerpt: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Summary displayed on blog cards and search engines..."
                   required
                 />
@@ -396,7 +396,7 @@ Key Takeaways:
                   rows={10}
                   value={editingItem.content || ""}
                   onChange={(e) => setEditingItem({ ...editingItem, content: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-sans text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-sans text-xs border border-gray-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Write or paste your full blog post content here. Separate paragraphs with blank lines..."
                   required
                 />
@@ -406,7 +406,7 @@ Key Takeaways:
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="font-bold text-gray-800 flex items-center gap-1.5">
-                    <i className="fa-regular fa-image text-[#1265E8]"></i>
+                    <i className="fa-regular fa-image text-[#331638]"></i>
                     Featured Image URL
                   </label>
                   <ImageUploadButton
@@ -424,7 +424,7 @@ Key Takeaways:
                     type="text"
                     value={editingItem.image}
                     onChange={(e) => setEditingItem({ ...editingItem, image: e.target.value })}
-                    className="flex-1 px-3.5 py-2.5 bg-white text-gray-900 font-mono text-[11px] border border-gray-300 rounded-xl focus:border-[#1265E8] shadow-sm outline-none"
+                    className="flex-1 px-3.5 py-2.5 bg-white text-gray-900 font-mono text-[11px] border border-gray-300 rounded-xl focus:border-[#331638] shadow-sm outline-none"
                     placeholder="/images/resources/sample.webp"
                     required
                   />
@@ -444,7 +444,7 @@ Key Takeaways:
                     type="text"
                     value={editingItem.author}
                     onChange={(e) => setEditingItem({ ...editingItem, author: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] shadow-sm outline-none"
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#331638] shadow-sm outline-none"
                     placeholder="e.g. One Nine Studio"
                   />
                 </div>
@@ -454,7 +454,7 @@ Key Takeaways:
                     type="text"
                     value={editingItem.readTime}
                     onChange={(e) => setEditingItem({ ...editingItem, readTime: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] shadow-sm outline-none"
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#331638] shadow-sm outline-none"
                     placeholder="e.g. 5 min read"
                   />
                 </div>
@@ -464,7 +464,7 @@ Key Takeaways:
                     type="text"
                     value={editingItem.date}
                     onChange={(e) => setEditingItem({ ...editingItem, date: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] shadow-sm outline-none"
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#331638] shadow-sm outline-none"
                     placeholder="e.g. Oct 22, 2026"
                   />
                 </div>
@@ -484,7 +484,7 @@ Key Takeaways:
                       tags: e.target.value.split(",").map((t) => t.trim()).filter(Boolean),
                     })
                   }
-                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] shadow-sm outline-none"
+                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] shadow-sm outline-none"
                   placeholder="e.g. AI Editing, Retouching, E-Commerce, Photoshop"
                 />
               </div>
@@ -501,7 +501,7 @@ Key Takeaways:
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-7 py-2.5 rounded-xl bg-gradient-to-r from-[#1265E8] to-[#00C8F8] hover:from-blue-700 hover:to-cyan-600 text-white font-bold shadow-md shadow-blue-500/20 transition-all flex items-center gap-2"
+                  className="px-7 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-[#D8B4FE] hover:from-[#331638] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all flex items-center gap-2"
                 >
                   <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-check"}`}></i>
                   <span>{saving ? "Saving Post..." : "Save Blog Post"}</span>

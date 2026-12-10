@@ -95,13 +95,13 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={handleCreateNew}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
           >
             <i className="fa-solid fa-plus"></i>
             <span>Add New Review</span>
@@ -118,7 +118,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
             placeholder="Search reviews by client, company, or quote..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 hover:bg-white focus:bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none transition-all shadow-xs"
+            className="w-full pl-9 pr-4 py-2 text-xs bg-slate-50 hover:bg-white focus:bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all shadow-xs"
           />
         </div>
         <span className="text-xs font-semibold text-slate-500">Showing {filtered.length} of {testimonials.length} reviews</span>
@@ -129,7 +129,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
         {filtered.map((item) => (
           <div
             key={item.id}
-            className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-orange-200 transition-all flex flex-col justify-between space-y-4"
+            className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-[#E5D4E8] transition-all flex flex-col justify-between space-y-4"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -138,7 +138,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                     <i key={i} className="fa-solid fa-star"></i>
                   ))}
                 </div>
-                <span className="text-[11px] bg-orange-50 border border-orange-200 text-[#ff5b0a] px-2.5 py-0.5 rounded-full font-bold">
+                <span className="text-[11px] bg-[#FAF5FB] border border-[#E5D4E8] text-[#331638] px-2.5 py-0.5 rounded-full font-bold">
                   {item.projectType}
                 </span>
               </div>
@@ -171,7 +171,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditingItem({ ...item })}
-                  className="px-3 py-1 text-xs font-bold bg-slate-100 hover:bg-[#ff5b0a] text-slate-700 hover:text-white rounded-lg transition-colors"
+                  className="px-3 py-1 text-xs font-bold bg-slate-100 hover:bg-[#331638] text-slate-700 hover:text-white rounded-lg transition-colors"
                 >
                   Edit
                 </button>
@@ -194,7 +194,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
           <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-6 border border-slate-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <i className="fa-solid fa-comment-dots text-[#ff5b0a]"></i>
+                <i className="fa-solid fa-comment-dots text-[#331638]"></i>
                 {testimonials.some((t) => t.id === editingItem.id) ? "Edit Testimonial" : "New Client Review"}
               </h3>
               <button
@@ -213,7 +213,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                   rows={4}
                   value={editingItem.quote}
                   onChange={(e) => setEditingItem({ ...editingItem, quote: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Detailed client testimonial..."
                   required
                 />
@@ -226,7 +226,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                     type="text"
                     value={editingItem.author}
                     onChange={(e) => setEditingItem({ ...editingItem, author: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     required
                   />
                 </div>
@@ -236,7 +236,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                     type="text"
                     value={editingItem.role}
                     onChange={(e) => setEditingItem({ ...editingItem, role: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   />
                 </div>
               </div>
@@ -248,7 +248,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                     type="text"
                     value={editingItem.company}
                     onChange={(e) => setEditingItem({ ...editingItem, company: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -257,7 +257,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                     type="text"
                     value={editingItem.location}
                     onChange={(e) => setEditingItem({ ...editingItem, location: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   />
                 </div>
               </div>
@@ -268,7 +268,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                   <select
                     value={editingItem.rating}
                     onChange={(e) => setEditingItem({ ...editingItem, rating: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   >
                     {[5, 4, 3, 2, 1].map((r) => (
                       <option key={r} value={r}>{r} Stars</option>
@@ -281,7 +281,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                     type="text"
                     value={editingItem.projectType}
                     onChange={(e) => setEditingItem({ ...editingItem, projectType: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     placeholder="Real Estate HDR"
                   />
                 </div>
@@ -290,7 +290,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <i className="fa-regular fa-image text-[#ff5b0a]"></i>
+                    <i className="fa-regular fa-image text-[#331638]"></i>
                     Client Avatar Image
                   </label>
                   <ImageUploadButton
@@ -307,7 +307,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                   type="text"
                   value={editingItem.avatar}
                   onChange={(e) => setEditingItem({ ...editingItem, avatar: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="/images/testimonials/avatar.webp"
                 />
               </div>
@@ -323,7 +323,7 @@ export const TestimonialsPageEditor: React.FC<TestimonialsPageEditorProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white font-bold shadow-md shadow-orange-500/20 transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all"
                 >
                   {saving ? "Saving..." : "Save Testimonial"}
                 </button>

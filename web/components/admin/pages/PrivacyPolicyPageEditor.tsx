@@ -186,14 +186,14 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving..." : "Save Privacy Policy"}</span>
@@ -375,14 +375,14 @@ export const PrivacyPolicyPageEditor: React.FC<PrivacyPolicyPageEditorProps> = (
       {/* Save Bottom Bar */}
       <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-slate-600">
-          <i className="fa-solid fa-circle-info text-[#ff5b0a]"></i>
+          <i className="fa-solid fa-circle-info text-[#331638]"></i>
           <span>Updates will be published live to /privacy-policy immediately.</span>
         </div>
         <button
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Privacy Policy"}</span>

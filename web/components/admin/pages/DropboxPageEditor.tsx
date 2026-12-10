@@ -473,7 +473,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
       {/* Top Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#071E4A] via-[#1265E8] to-[#00C8F8] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#071E4A] via-[#331638] to-[#D8B4FE] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-cloud"></i>
           </div>
           <div className="min-w-0">
@@ -481,7 +481,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
                 Dropbox &amp; Client Deliverables Studio
               </h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1265E8] font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Client Accounts, Credentials &amp; Photo Sets
               </span>
             </div>
@@ -502,7 +502,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 setClientPassword(generateStrongPassword());
                 setShowCreateClientModal(true);
               }}
-              className="px-5 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
             >
               <i className="fa-solid fa-user-plus"></i>
               <span>Create New Client &amp; Credentials</span>
@@ -513,7 +513,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
             <button
               type="button"
               onClick={() => handleCreateNew()}
-              className="px-5 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
             >
               <i className="fa-solid fa-folder-plus"></i>
               <span>Create Deliverable Batch (Set of Photos)</span>
@@ -529,7 +529,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           onClick={() => setActiveTab("clients")}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === "clients"
-              ? "bg-[#07152F] text-white shadow-sm"
+              ? "bg-[#1B0B1E] text-white shadow-sm"
               : "text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -542,7 +542,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           onClick={() => setActiveTab("shared")}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === "shared"
-              ? "bg-[#07152F] text-white shadow-sm"
+              ? "bg-[#1B0B1E] text-white shadow-sm"
               : "text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -555,7 +555,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           onClick={() => setActiveTab("dropbox")}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all whitespace-nowrap ${
             activeTab === "dropbox"
-              ? "bg-[#07152F] text-white shadow-sm"
+              ? "bg-[#1B0B1E] text-white shadow-sm"
               : "text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -579,7 +579,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
 
             <div className="p-4 bg-slate-50 border border-slate-200 rounded-2xl">
               <span className="text-[11px] font-bold text-gray-500 uppercase">Deliverable Sets Assigned</span>
-              <div className="text-2xl font-black text-[#1265E8] mt-1">{sharedDeliverables.length}</div>
+              <div className="text-2xl font-black text-[#331638] mt-1">{sharedDeliverables.length}</div>
               <span className="text-[10px] text-gray-400">Total project batches delivered</span>
             </div>
 
@@ -601,7 +601,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 value={clientSearch}
                 onChange={(e) => setClientSearch(e.target.value)}
                 placeholder="Search clients by name or email..."
-                className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#1265E8] transition-all text-gray-900"
+                className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:border-[#331638] transition-all text-gray-900"
               />
             </div>
 
@@ -625,7 +625,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   setClientPassword(generateStrongPassword());
                   setShowCreateClientModal(true);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white font-bold flex items-center gap-2 shadow-sm transition-all"
+                className="px-4 py-2 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold flex items-center gap-2 shadow-sm transition-all"
               >
                 <i className="fa-solid fa-user-plus"></i>
                 <span>Create Client</span>
@@ -636,12 +636,12 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           {/* Clients List Table */}
           {loadingUsers ? (
             <div className="p-12 text-center text-gray-500 space-y-2">
-              <i className="fa-solid fa-circle-notch fa-spin text-2xl text-[#1265E8]"></i>
+              <i className="fa-solid fa-circle-notch fa-spin text-2xl text-[#331638]"></i>
               <p className="font-semibold">Loading registered clients from database...</p>
             </div>
           ) : filteredUsers.length === 0 ? (
             <div className="p-12 text-center bg-gray-50 rounded-2xl border border-dashed border-gray-300 space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1265E8] flex items-center justify-center mx-auto text-xl">
+              <div className="w-12 h-12 rounded-2xl bg-[#FAF5FB] text-[#331638] flex items-center justify-center mx-auto text-xl">
                 <i className="fa-solid fa-user-group"></i>
               </div>
               <p className="text-gray-700 font-bold text-sm">No client accounts found</p>
@@ -657,7 +657,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   setClientPassword(generateStrongPassword());
                   setShowCreateClientModal(true);
                 }}
-                className="px-4 py-2 rounded-xl bg-[#1265E8] text-white font-bold inline-flex items-center gap-2"
+                className="px-4 py-2 rounded-xl bg-[#331638] text-white font-bold inline-flex items-center gap-2"
               >
                 <i className="fa-solid fa-user-plus"></i>
                 <span>Create New Client</span>
@@ -690,7 +690,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                         {/* Name & Avatar */}
                         <td className="py-3.5 px-3">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#071E4A] to-[#1265E8] text-white flex items-center justify-center font-bold text-xs uppercase shadow-sm shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#071E4A] to-[#331638] text-white flex items-center justify-center font-bold text-xs uppercase shadow-sm shrink-0">
                               {u.first_name?.[0] || u.email[0]}
                               {u.last_name?.[0] || ""}
                             </div>
@@ -706,14 +706,14 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                         {/* Email */}
                         <td className="py-3.5 px-3">
                           <div className="flex items-center gap-1.5 font-mono text-gray-800 text-[11px]">
-                            <i className="fa-regular fa-envelope text-[#1265E8]"></i>
+                            <i className="fa-regular fa-envelope text-[#331638]"></i>
                             <span>{u.email}</span>
                           </div>
                         </td>
 
                         {/* Batches & Photos */}
                         <td className="py-3.5 px-3 text-center">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-blue-50 text-[#1265E8] font-bold text-[11px] border border-blue-200">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF5FB] text-[#331638] font-bold text-[11px] border border-[#E5D4E8]">
                             <i className="fa-solid fa-photo-film text-[10px]"></i>
                             <span>
                               {clientBatches.length} {clientBatches.length === 1 ? "Set" : "Sets"} ({photoCount} Photos)
@@ -744,7 +744,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                                 setActiveTab("shared");
                                 handleCreateNew(u.email);
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-[#1265E8] hover:bg-blue-700 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm transition-all"
+                              className="px-2.5 py-1.5 rounded-lg bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-[11px] flex items-center gap-1 shadow-sm transition-all"
                               title={`Deliver new photo set to ${u.email}`}
                             >
                               <i className="fa-solid fa-images text-[10px]"></i>
@@ -810,7 +810,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <i className="fa-solid fa-layer-group text-[#1265E8]"></i>
+                <i className="fa-solid fa-layer-group text-[#331638]"></i>
                 Client Deliverable Batches &amp; Sets of Photos ({sharedDeliverables.length})
               </h3>
               <p className="text-xs text-gray-500 mt-1">
@@ -825,7 +825,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 <select
                   value={filterClientEmail}
                   onChange={(e) => setFilterClientEmail(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-gray-900 font-medium text-xs focus:border-[#1265E8] outline-none shadow-sm"
+                  className="px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-gray-900 font-medium text-xs focus:border-[#331638] outline-none shadow-sm"
                 >
                   <option value="All">All Clients ({sharedDeliverables.length} Sets)</option>
                   {Array.from(
@@ -846,7 +846,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
               <button
                 type="button"
                 onClick={() => handleCreateNew()}
-                className="px-4 py-2 rounded-xl bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold border border-blue-200 flex items-center gap-2 transition-colors shrink-0 shadow-sm"
+                className="px-4 py-2 rounded-xl bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold border border-[#E5D4E8] flex items-center gap-2 transition-colors shrink-0 shadow-sm"
               >
                 <i className="fa-solid fa-plus"></i>
                 <span>Create New Batch</span>
@@ -879,7 +879,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="bg-slate-50 hover:bg-white rounded-2xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
+                    className="bg-slate-50 hover:bg-white rounded-2xl border border-gray-200 hover:border-[#331638]/40 hover:shadow-md transition-all flex flex-col justify-between overflow-hidden group"
                   >
                     <div>
                       {/* Main Cover Photo */}
@@ -889,7 +889,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                           alt={normalized.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
-                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#07152F]/90 backdrop-blur-md text-[#00C8F8] text-[10px] font-bold rounded-lg shadow-sm border border-cyan-500/30">
+                        <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#1B0B1E]/90 backdrop-blur-md text-[#D8B4FE] text-[10px] font-bold rounded-lg shadow-sm border border-cyan-500/30">
                           {normalized.category}
                         </span>
                         <span className="absolute top-3 right-3 px-2.5 py-1 bg-black/80 backdrop-blur-md text-white text-[10px] font-bold rounded-lg shadow-sm border border-white/20 flex items-center gap-1.5">
@@ -901,7 +901,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                             normalized.status === "Approved"
                               ? "bg-emerald-600 text-white"
                               : normalized.status === "Ready for Download"
-                              ? "bg-blue-600 text-white"
+                              ? "bg-[#331638] text-white"
                               : "bg-amber-500 text-slate-950"
                           }`}
                         >
@@ -927,7 +927,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                       <div className="p-4 space-y-2">
                         <div className="flex items-center justify-between text-[11px] text-gray-500">
                           <span className="font-semibold text-gray-700">
-                            <i className="fa-regular fa-envelope mr-1 text-[#1265E8]"></i>
+                            <i className="fa-regular fa-envelope mr-1 text-[#331638]"></i>
                             {normalized.clientEmail}
                           </span>
                           <span>{normalized.deliveredDate}</span>
@@ -942,7 +942,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                         </p>
 
                         <div className="flex items-center gap-2 text-[11px] text-gray-400 font-mono pt-1">
-                          <span className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md font-semibold font-sans">
+                          <span className="px-2 py-0.5 bg-[#FAF5FB] text-[#331638] rounded-md font-semibold font-sans">
                             {fileCount} Files Set
                           </span>
                           <span>•</span>
@@ -955,7 +955,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                       <button
                         type="button"
                         onClick={() => setEditingItem({ ...normalized })}
-                        className="px-3 py-1.5 bg-[#1265E8] hover:bg-blue-700 text-white rounded-lg font-bold text-xs shadow-sm transition-all inline-flex items-center gap-1.5"
+                        className="px-3 py-1.5 bg-[#331638] hover:bg-[#4A2052] text-white rounded-lg font-bold text-xs shadow-sm transition-all inline-flex items-center gap-1.5"
                       >
                         <i className="fa-solid fa-pen-to-square text-[10px]"></i>
                         <span>Edit Batch ({fileCount} Files)</span>
@@ -982,9 +982,9 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
       {/* ========================================================================================= */}
       {activeTab === "dropbox" && (
         <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm space-y-4">
-          <div className="p-4 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-between text-xs text-blue-900">
+          <div className="p-4 bg-[#FAF5FB] border border-[#E5D4E8] rounded-2xl flex items-center justify-between text-xs text-blue-900">
             <div className="flex items-center gap-3">
-              <i className="fa-solid fa-cloud-arrow-up text-base text-[#1265E8]"></i>
+              <i className="fa-solid fa-cloud-arrow-up text-base text-[#331638]"></i>
               <div>
                 <span className="font-bold block">Dropbox Cloud Connection &amp; Live Uploader</span>
                 <span className="text-[11px] text-gray-600">
@@ -1010,7 +1010,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 border border-gray-200 text-xs">
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#1265E8] flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-lg">
                   <i className="fa-solid fa-user-plus"></i>
                 </div>
                 <div>
@@ -1039,7 +1039,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     onChange={(e) => setClientFirstName(e.target.value)}
                     required
                     placeholder="e.g. Sarah"
-                    className="w-full px-3 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#1265E8] outline-none text-gray-900 font-medium"
+                    className="w-full px-3 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#331638] outline-none text-gray-900 font-medium"
                   />
                 </div>
                 <div>
@@ -1052,7 +1052,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     onChange={(e) => setClientLastName(e.target.value)}
                     required
                     placeholder="e.g. Connor"
-                    className="w-full px-3 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#1265E8] outline-none text-gray-900 font-medium"
+                    className="w-full px-3 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#331638] outline-none text-gray-900 font-medium"
                   />
                 </div>
               </div>
@@ -1067,7 +1067,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   onChange={(e) => setClientEmail(e.target.value)}
                   required
                   placeholder="client@agency.com"
-                  className="w-full px-3 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#1265E8] outline-none text-gray-900 font-mono text-[11px]"
+                  className="w-full px-3 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#331638] outline-none text-gray-900 font-mono text-[11px]"
                 />
               </div>
 
@@ -1079,7 +1079,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   <button
                     type="button"
                     onClick={() => setClientPassword(generateStrongPassword())}
-                    className="text-[10px] font-bold text-[#1265E8] hover:underline flex items-center gap-1"
+                    className="text-[10px] font-bold text-[#331638] hover:underline flex items-center gap-1"
                   >
                     <i className="fa-solid fa-wand-magic-sparkles text-[9px]"></i>
                     <span>Generate Strong Password</span>
@@ -1093,7 +1093,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     required
                     minLength={8}
                     placeholder="••••••••••••"
-                    className="w-full pl-3 pr-10 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#1265E8] outline-none text-gray-900 font-mono text-xs"
+                    className="w-full pl-3 pr-10 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#331638] outline-none text-gray-900 font-mono text-xs"
                   />
                   <button
                     type="button"
@@ -1105,8 +1105,8 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-xl text-blue-900 text-[11px] leading-relaxed">
-                <i className="fa-solid fa-circle-info mr-1 text-[#1265E8]"></i>
+              <div className="p-3 bg-[#FAF5FB]/70 border border-[#E5D4E8] rounded-xl text-blue-900 text-[11px] leading-relaxed">
+                <i className="fa-solid fa-circle-info mr-1 text-[#331638]"></i>
                 Once created, you will get a pre-formatted credentials card with a one-click <strong>Copy Credentials</strong> button to send to your client.
               </div>
 
@@ -1121,7 +1121,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 <button
                   type="submit"
                   disabled={creatingClient}
-                  className="px-5 py-2 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white font-bold shadow-md shadow-blue-500/20 transition-all flex items-center gap-2 disabled:opacity-60"
+                  className="px-5 py-2 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold shadow-md shadow-[#331638]/20 transition-all flex items-center gap-2 disabled:opacity-60"
                 >
                   <i className={`fa-solid ${creatingClient ? "fa-spinner fa-spin" : "fa-user-check"}`}></i>
                   <span>{creatingClient ? "Creating Account..." : "Create Client Account"}</span>
@@ -1164,7 +1164,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   <button
                     type="button"
                     onClick={() => setNewPasswordVal(generateStrongPassword())}
-                    className="text-[10px] font-bold text-[#1265E8] hover:underline"
+                    className="text-[10px] font-bold text-[#331638] hover:underline"
                   >
                     Generate Strong
                   </button>
@@ -1176,7 +1176,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     onChange={(e) => setNewPasswordVal(e.target.value)}
                     required
                     minLength={8}
-                    className="w-full pl-3 pr-10 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#1265E8] outline-none text-gray-900 font-mono text-xs"
+                    className="w-full pl-3 pr-10 py-2 bg-slate-50 border border-gray-300 rounded-xl focus:bg-white focus:border-[#331638] outline-none text-gray-900 font-mono text-xs"
                   />
                   <button
                     type="button"
@@ -1231,7 +1231,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
             {/* Credential Card Display */}
             <div className="bg-slate-900 text-slate-100 p-5 rounded-2xl space-y-3 font-mono border border-slate-800 shadow-inner">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider font-sans">
+                <span className="text-[10px] text-[#E9D5FF] font-bold uppercase tracking-wider font-sans">
                   Client Portal Credentials
                 </span>
                 <span className="text-[10px] text-slate-400">Secure Client Access</span>
@@ -1245,7 +1245,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400 font-sans">Login Email:</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-cyan-300 font-semibold">{credentialsModal.email}</span>
+                    <span className="text-[#E9D5FF] font-semibold">{credentialsModal.email}</span>
                     <button
                       type="button"
                       onClick={() => copyTextToClipboard(credentialsModal.email, "Email copied!")}
@@ -1278,7 +1278,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400 font-sans">Sign-In URL:</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-blue-300 underline text-[11px]">
+                    <span className="text-[#E9D5FF] underline text-[11px]">
                       {typeof window !== "undefined" ? `${window.location.origin}/login` : "/login"}
                     </span>
                     <button
@@ -1304,7 +1304,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     credentialsModal.password
                   )
                 }
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#1265E8] to-[#00C8F8] hover:opacity-95 text-white font-bold text-xs shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#331638] to-[#D8B4FE] hover:opacity-95 text-white font-bold text-xs shadow-lg shadow-[#331638]/25 flex items-center justify-center gap-2 transition-all"
               >
                 <i className="fa-regular fa-copy"></i>
                 <span>Copy Ready-to-Send Credentials to Clipboard</span>
@@ -1321,7 +1321,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   }}
                   className="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <i className="fa-solid fa-images text-[#1265E8]"></i>
+                  <i className="fa-solid fa-images text-[#331638]"></i>
                   <span>Deliver Photos to this Client Now</span>
                 </button>
 
@@ -1346,7 +1346,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
           <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6 border border-gray-200 text-xs">
             <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-100 text-[#1265E8] flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-lg">
                   <i className="fa-solid fa-layer-group"></i>
                 </div>
                 <div>
@@ -1373,7 +1373,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
               {/* Batch Metadata */}
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-4">
                 <h4 className="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                  <i className="fa-solid fa-info-circle text-[#1265E8]"></i>
+                  <i className="fa-solid fa-info-circle text-[#331638]"></i>
                   1. Project &amp; Client Assignment
                 </h4>
 
@@ -1385,7 +1385,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     type="text"
                     value={editingItem.title}
                     onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                     placeholder="e.g. Palm Villa - Twilight & Sky Replacement Suite"
                     required
                   />
@@ -1407,7 +1407,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                           setClientPassword(generateStrongPassword());
                           setShowCreateClientModal(true);
                         }}
-                        className="text-[10px] font-bold text-[#1265E8] hover:underline"
+                        className="text-[10px] font-bold text-[#331638] hover:underline"
                       >
                         + New Client
                       </button>
@@ -1416,7 +1416,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     <select
                       value={editingItem.clientEmail}
                       onChange={(e) => setEditingItem({ ...editingItem, clientEmail: e.target.value })}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm text-xs"
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm text-xs"
                       required
                     >
                       <option value="">-- Choose Registered Client --</option>
@@ -1448,7 +1448,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     <select
                       value={editingItem.category}
                       onChange={(e) => setEditingItem({ ...editingItem, category: e.target.value })}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                     >
                       <option value="Real Estate">Real Estate</option>
                       <option value="E-Commerce">E-Commerce</option>
@@ -1463,7 +1463,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     <select
                       value={editingItem.status}
                       onChange={(e: any) => setEditingItem({ ...editingItem, status: e.target.value })}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                     >
                       <option value="Ready for Download">Ready for Download</option>
                       <option value="Approved">Approved</option>
@@ -1478,7 +1478,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                     rows={2}
                     value={editingItem.notes || ""}
                     onChange={(e) => setEditingItem({ ...editingItem, notes: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm leading-relaxed"
+                    className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm leading-relaxed"
                     placeholder="Notes for client regarding retouches, color grading, high-res download links..."
                   />
                 </div>
@@ -1489,7 +1489,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 <div className="flex items-center justify-between border-b border-gray-200 pb-2">
                   <div>
                     <h4 className="font-extrabold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-2">
-                      <i className="fa-solid fa-photo-film text-[#1265E8]"></i>
+                      <i className="fa-solid fa-photo-film text-[#331638]"></i>
                       2. Set of Photos in this Deliverable ({editingItem.files?.length || 0})
                     </h4>
                     <p className="text-[11px] text-gray-500">
@@ -1499,7 +1499,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                   <button
                     type="button"
                     onClick={handleAddFileToBatch}
-                    className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
+                    className="px-3 py-1.5 rounded-lg bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all shrink-0"
                   >
                     <i className="fa-solid fa-plus text-[10px]"></i>
                     <span>Add Photo to Set</span>
@@ -1531,7 +1531,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                             type="text"
                             value={file.name}
                             onChange={(e) => handleUpdateFileInBatch(idx, { name: e.target.value })}
-                            className="w-full sm:w-2/3 px-3 py-1.5 bg-white text-gray-900 font-bold border border-gray-300 rounded-lg text-xs focus:border-[#1265E8] outline-none"
+                            className="w-full sm:w-2/3 px-3 py-1.5 bg-white text-gray-900 font-bold border border-gray-300 rounded-lg text-xs focus:border-[#331638] outline-none"
                             placeholder={`Photo ${idx + 1} Title`}
                             required
                           />
@@ -1567,7 +1567,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                             onChange={(e) =>
                               handleUpdateFileInBatch(idx, { imageUrl: e.target.value, downloadUrl: e.target.value })
                             }
-                            className="w-full px-3 py-1.5 bg-white text-gray-900 font-mono text-[11px] border border-gray-300 rounded-lg focus:border-[#1265E8] outline-none"
+                            className="w-full px-3 py-1.5 bg-white text-gray-900 font-mono text-[11px] border border-gray-300 rounded-lg focus:border-[#331638] outline-none"
                             placeholder="Image URL or Dropbox download link"
                             required
                           />
@@ -1612,7 +1612,7 @@ export const DropboxPageEditor: React.FC<DropboxPageEditorProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-7 py-2.5 rounded-xl bg-gradient-to-r from-[#1265E8] to-[#00C8F8] hover:from-blue-700 hover:to-cyan-600 text-white font-bold shadow-md shadow-blue-500/20 transition-all flex items-center gap-2"
+                  className="px-7 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-[#D8B4FE] hover:from-[#331638] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all flex items-center gap-2"
                 >
                   <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-check"}`}></i>
                   <span>{saving ? "Saving Batch..." : "Save Deliverable Set"}</span>

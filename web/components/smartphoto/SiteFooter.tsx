@@ -129,13 +129,13 @@ export const SiteFooter: React.FC = () => {
   };
 
   return (
-    <footer className="bg-[#060911] text-slate-300 border-t border-slate-800/80 pt-16 pb-12 relative overflow-hidden">
+    <footer className="bg-[#120615] text-[#D7C8DB] border-t border-white/10 pt-16 pb-12 relative overflow-hidden">
       {/* Decorative ambient background blur */}
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#331638]/30 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Brand Banner Top */}
-        <div className="flex flex-col md:flex-row items-center justify-between pb-12 mb-12 border-b border-slate-800/80 gap-6 reveal">
+        <div className="flex flex-col md:flex-row items-center justify-between pb-12 mb-12 border-b border-white/10 gap-6 reveal">
           <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
             <Link href="/" className="inline-block transition-transform hover:scale-105">
               <img
@@ -153,8 +153,8 @@ export const SiteFooter: React.FC = () => {
                 }}
               />
             </Link>
-            <span className="hidden sm:inline-block h-6 w-px bg-slate-800" />
-            <p className="text-xs text-slate-400 max-w-xl leading-relaxed">
+            <span className="hidden sm:inline-block h-6 w-px bg-white/15" />
+            <p className="text-xs text-[#C7B3CC] max-w-xl leading-relaxed">
               {brandDesc}
             </p>
           </div>
@@ -162,7 +162,7 @@ export const SiteFooter: React.FC = () => {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 shadow-md shadow-blue-500/20 transition-all hover:-translate-y-0.5 active:translate-y-0"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-white hover:bg-[#F3E8FF] shadow-md shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0"
             >
               <span>Get Free Trial</span>
               <i className="fa-solid fa-arrow-right text-[10px]" />
@@ -171,11 +171,11 @@ export const SiteFooter: React.FC = () => {
         </div>
 
         {/* 4-Column Navigation Links */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80 reveal-group">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10 reveal-group">
           {/* Col 1: Quick Links */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#D8B4FE]" />
               <span>Studio Navigation</span>
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -183,7 +183,7 @@ export const SiteFooter: React.FC = () => {
                 <li key={item.id}>
                   <Link
                     href={item.url}
-                    className="text-slate-400 hover:text-cyan-400 transition-colors inline-block"
+                    className="text-[#C7B3CC] hover:text-white transition-colors inline-block"
                   >
                     {item.label}
                   </Link>
@@ -195,7 +195,7 @@ export const SiteFooter: React.FC = () => {
           {/* Col 2: Features & Compliance */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#C084FC]" />
               <span>Features &amp; Trust</span>
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -203,7 +203,7 @@ export const SiteFooter: React.FC = () => {
                 <li key={item.id}>
                   <Link
                     href={item.url}
-                    className="text-slate-400 hover:text-cyan-400 transition-colors inline-block"
+                    className="text-[#C7B3CC] hover:text-white transition-colors inline-block"
                   >
                     {item.label}
                   </Link>
@@ -215,7 +215,7 @@ export const SiteFooter: React.FC = () => {
           {/* Col 3: Global Production Hubs */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E9D5FF]" />
               <span>Global Locations</span>
             </h4>
             <div className="space-y-4">
@@ -225,10 +225,10 @@ export const SiteFooter: React.FC = () => {
                 locations.map((loc) => (
                   <div key={loc.id} className="text-xs">
                     <p className="font-bold text-white mb-1 flex items-center gap-1.5">
-                      <i className="fa-solid fa-location-dot text-blue-500 text-[11px]" />
+                      <i className="fa-solid fa-location-dot text-[#D8B4FE] text-[11px]" />
                       <span>{loc.title}</span>
                     </p>
-                    <p className="text-slate-400 leading-relaxed pl-4">{loc.address}</p>
+                    <p className="text-[#C7B3CC] leading-relaxed pl-4">{loc.address}</p>
                   </div>
                 ))
               )}
@@ -243,19 +243,19 @@ export const SiteFooter: React.FC = () => {
             </h4>
             <div className="space-y-3.5 text-xs">
               {/* Email */}
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-blue-400/40 transition-colors">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">
+              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#D8B4FE]/40 transition-colors">
+                <span className="text-[10px] uppercase font-bold text-[#C7B3CC] block mb-0.5">
                   Direct Email
                 </span>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="text-white hover:text-cyan-400 font-semibold flex items-center gap-2 text-left"
+                  className="text-white hover:text-[#E9D5FF] font-semibold flex items-center gap-2 text-left"
                 >
                   <span>{contactEmail}</span>
                   <i
                     className={`far ${
-                      copied ? 'fa-check-circle text-emerald-400' : 'fa-copy text-slate-400'
+                      copied ? 'fa-check-circle text-emerald-400' : 'fa-copy text-[#C7B3CC]'
                     } text-xs`}
                   />
                 </button>
@@ -263,13 +263,13 @@ export const SiteFooter: React.FC = () => {
 
               {/* Phone */}
               {contactPhone && (
-                <div className="p-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-blue-400/40 transition-colors">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">
+                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#D8B4FE]/40 transition-colors">
+                  <span className="text-[10px] uppercase font-bold text-[#C7B3CC] block mb-0.5">
                     Toll-Free Phone
                   </span>
                   <a
                     href={`tel:${contactPhone.replace(/[^0-9+]/g, '')}`}
-                    className="text-white hover:text-cyan-400 font-semibold block"
+                    className="text-white hover:text-[#E9D5FF] font-semibold block"
                   >
                     {contactPhone}
                   </a>
@@ -280,9 +280,9 @@ export const SiteFooter: React.FC = () => {
               <button
                 type="button"
                 onClick={() => alert('Our 24/7 client concierge will connect with you immediately.')}
-                className="w-full py-2.5 px-3 rounded-xl bg-white/[0.03] border border-white/10 hover:border-blue-400/40 text-slate-300 hover:text-white font-semibold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2.5 px-3 rounded-xl bg-white/[0.04] border border-white/10 hover:border-[#D8B4FE]/40 text-[#D7C8DB] hover:text-white font-semibold flex items-center justify-center gap-2 transition-colors"
               >
-                <i className="fa-regular fa-comment-dots text-blue-400" />
+                <i className="fa-regular fa-comment-dots text-[#D8B4FE]" />
                 <span>{chatText}</span>
               </button>
             </div>
@@ -290,13 +290,13 @@ export const SiteFooter: React.FC = () => {
         </div>
 
         {/* Bottom Bar: Copyright & Socials */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A692AC]">
           <div className="flex flex-wrap items-center gap-2 text-center sm:text-left">
             <span>{copyrightText}</span>
             <span className="opacity-30">|</span>
             <Link
               href="/login"
-              className="text-slate-400 hover:text-white transition-colors underline decoration-dotted inline-flex items-center gap-1"
+              className="text-[#C7B3CC] hover:text-white transition-colors underline decoration-dotted inline-flex items-center gap-1"
             >
               <i className="fa-solid fa-arrow-right-to-bracket text-[10px]" />
               <span>Portal Sign In</span>
@@ -304,12 +304,12 @@ export const SiteFooter: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <span className="text-[11px] text-slate-500 mr-1">Social:</span>
+            <span className="text-[11px] text-[#A692AC] mr-1">Social:</span>
             <a
               href={fbLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-400 transition-all hover:scale-110"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
               aria-label="Facebook"
             >
               <i className="fa-brands fa-facebook-f text-xs" />
@@ -318,7 +318,7 @@ export const SiteFooter: React.FC = () => {
               href={twitterLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-400 transition-all hover:scale-110"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
               aria-label="X Twitter"
             >
               <i className="fa-brands fa-x-twitter text-xs" />
@@ -327,7 +327,7 @@ export const SiteFooter: React.FC = () => {
               href={linkedinLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-blue-600 hover:text-white flex items-center justify-center text-slate-400 transition-all hover:scale-110"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
               aria-label="LinkedIn"
             >
               <i className="fa-brands fa-linkedin-in text-xs" />
@@ -336,7 +336,7 @@ export const SiteFooter: React.FC = () => {
               href={pinterestLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-full bg-white/5 hover:bg-rose-600 hover:text-white flex items-center justify-center text-slate-400 transition-all hover:scale-110"
+              className="w-8 h-8 rounded-full bg-white/5 hover:bg-[#331638] hover:text-white flex items-center justify-center text-[#C7B3CC] transition-all hover:scale-110"
               aria-label="Pinterest"
             >
               <i className="fa-brands fa-pinterest-p text-xs" />

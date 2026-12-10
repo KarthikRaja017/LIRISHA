@@ -27,7 +27,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "Home Page",
       route: "/",
       icon: "fa-house",
-      color: "from-orange-500 to-[#ff5b0a]",
+      color: "from-[#331638] to-[#331638]",
       description: "Hero slider (5 slides), statistics counters, SPE narrative, video showcase, and FAQs.",
       countLabel: "Full Control",
       count: "8 Sections",
@@ -37,7 +37,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "About Us Page",
       route: "/about-us",
       icon: "fa-circle-info",
-      color: "from-blue-600 to-indigo-700",
+      color: "from-[#331638] to-[#6B3278]",
       description: "Company overview story, banner graphics, historical milestones, and mission pledges.",
       countLabel: "Status",
       count: "Published",
@@ -47,7 +47,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "Services Catalog Pages",
       route: "/services",
       icon: "fa-layer-group",
-      color: "from-amber-500 to-orange-600",
+      color: "from-amber-500 to-[#6B3278]",
       description: "Portrait, Real Estate, Fashion, Image Clipping, Photoshop, and 360 Panorama sub-services.",
       countLabel: "Active Services",
       count: `${services.length} Pages`,
@@ -67,7 +67,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "Turnaround Time Page",
       route: "/turnaround-time",
       icon: "fa-clock",
-      color: "from-cyan-600 to-blue-700",
+      color: "from-cyan-600 to-[#6B3278]",
       description: "12-hour express, 24-hour standard SLAs, and round-the-clock global shift coverage.",
       countLabel: "Status",
       count: "Live",
@@ -97,7 +97,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "Contact Us Page",
       route: "/contact-us",
       icon: "fa-envelope",
-      color: "from-sky-500 to-blue-600",
+      color: "from-sky-500 to-[#6B3278]",
       description: "Phone numbers, email addresses, production shift hours, and free trial quote inquiries.",
       countLabel: "Status",
       count: "Live",
@@ -127,7 +127,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
       title: "Feature & Secondary Pages",
       route: "/benefits etc.",
       icon: "fa-file-lines",
-      color: "from-cyan-600 to-indigo-700",
+      color: "from-cyan-600 to-[#6B3278]",
       description: "Benefits, 24/7 Coverage, Compliant Software, Adobe Specialized Artists, Glossary, Accessories, and Sitemap.",
       countLabel: "Pages",
       count: "7 Pages",
@@ -137,12 +137,12 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
   return (
     <div className="space-y-4">
       {/* Sleek Compact Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-4 sm:p-5 text-white shadow-lg relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-[#ff5b0a]/20 to-transparent pointer-events-none"></div>
+      <div className="bg-gradient-to-r from-[#160819] via-[#240F29] to-[#331638] rounded-2xl p-4 sm:p-5 text-white shadow-lg relative overflow-hidden">
+        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-[#331638]/20 to-transparent pointer-events-none"></div>
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md text-orange-300 font-bold text-[10px] uppercase tracking-wider mb-2">
-              <i className="fa-solid fa-sparkles text-[#ff5b0a]"></i>
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md text-[#E9D5FF] font-bold text-[10px] uppercase tracking-wider mb-2">
+              <i className="fa-solid fa-sparkles text-[#331638]"></i>
               <span>Universal CMS Control Deck</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
@@ -163,7 +163,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
               </div>
             </div>
             <div className="px-3 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-[#ff5b0a]/20 text-[#ff5b0a] flex items-center justify-center font-bold text-xs">
+              <div className="w-7 h-7 rounded-lg bg-[#331638]/20 text-[#331638] flex items-center justify-center font-bold text-xs">
                 <i className="fa-solid fa-bolt"></i>
               </div>
               <div>
@@ -190,7 +190,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           </div>
           <div className="bg-white/5 rounded-xl p-2.5 sm:p-3 border border-white/10">
             <span className="text-[10px] font-bold text-slate-400 block uppercase">Case Studies</span>
-            <span className="text-lg sm:text-xl font-black text-cyan-400 mt-0.5 block">{resources.length} Articles</span>
+            <span className="text-lg sm:text-xl font-black text-[#E9D5FF] mt-0.5 block">{resources.length} Articles</span>
           </div>
         </div>
       </div>
@@ -201,7 +201,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
           <div
             key={card.id}
             onClick={() => onSelectMenu(card.id)}
-            className="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#ff5b0a] transition-all flex flex-col justify-between group transform hover:-translate-y-0.5 duration-150"
+            className="cursor-pointer bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:shadow-lg hover:border-[#331638] transition-all flex flex-col justify-between group transform hover:-translate-y-0.5 duration-150"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
@@ -213,7 +213,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                 </span>
               </div>
 
-              <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#ff5b0a] transition-colors truncate">
+              <h3 className="font-bold text-slate-900 text-sm group-hover:text-[#331638] transition-colors truncate">
                 {card.title}
               </h3>
               <p className="text-[11px] text-slate-600 font-medium mt-1 leading-normal line-clamp-2">
@@ -227,7 +227,7 @@ export const OverviewDashboard: React.FC<OverviewDashboardProps> = ({
                 <span className="text-xs font-black text-slate-900">{card.count}</span>
               </div>
 
-              <div className="px-2.5 py-1 rounded-lg bg-orange-50 group-hover:bg-[#ff5b0a] text-[#ff5b0a] group-hover:text-white flex items-center gap-1 text-[11px] font-bold transition-all shadow-2xs whitespace-nowrap shrink-0">
+              <div className="px-2.5 py-1 rounded-lg bg-[#FAF5FB] group-hover:bg-[#331638] text-[#331638] group-hover:text-white flex items-center gap-1 text-[11px] font-bold transition-all shadow-2xs whitespace-nowrap shrink-0">
                 <span>Edit</span>
                 <i className="fa-solid fa-arrow-right text-[9px] group-hover:translate-x-0.5 transition-transform"></i>
               </div>

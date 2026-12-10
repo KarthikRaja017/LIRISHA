@@ -113,7 +113,7 @@ export const IconPicker: React.FC<IconPickerProps> = ({
       )}
       <div className="flex items-center gap-2">
         <span
-          className="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1265E8] flex items-center justify-center shrink-0 text-sm shadow-2xs"
+          className="w-9 h-9 rounded-xl bg-[#FAF5FB] border border-[#E5D4E8] text-[#331638] flex items-center justify-center shrink-0 text-sm shadow-2xs"
           title={currentIcon}
         >
           <i className={currentIcon}></i>
@@ -123,12 +123,12 @@ export const IconPicker: React.FC<IconPickerProps> = ({
           value={value || ""}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
-          className="flex-1 min-w-0 px-3 py-2 text-xs bg-white text-slate-900 font-mono font-semibold border border-slate-300 rounded-xl focus:border-[#1265E8] focus:ring-2 focus:ring-blue-500/15 outline-none transition-all shadow-2xs"
+          className="flex-1 min-w-0 px-3 py-2 text-xs bg-white text-slate-900 font-mono font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/15 outline-none transition-all shadow-2xs"
         />
         <button
           type="button"
           onClick={() => setOpen((prev) => !prev)}
-          className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-[#1265E8] border border-slate-200 hover:border-blue-300 text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer"
+          className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-[#FAF5FB] text-slate-700 hover:text-[#331638] border border-slate-200 hover:border-[#331638]/40 text-xs font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer"
         >
           <i className="fa-solid fa-icons mr-1"></i>
           Pick
@@ -145,7 +145,7 @@ export const IconPicker: React.FC<IconPickerProps> = ({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search icons (e.g. camera, shield, tag)..."
-                className="w-full pl-7 pr-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 outline-none focus:border-[#1265E8]"
+                className="w-full pl-7 pr-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg text-slate-900 outline-none focus:border-[#331638]"
               />
             </div>
             <button
@@ -171,8 +171,8 @@ export const IconPicker: React.FC<IconPickerProps> = ({
                   title={`${ic.label} (${ic.cls})`}
                   className={`flex flex-col items-center justify-center gap-1 p-2 rounded-xl border text-center transition-all cursor-pointer ${
                     selected
-                      ? "bg-[#1265E8] text-white border-[#1265E8] shadow-sm"
-                      : "bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-[#1265E8] border-slate-200 hover:border-blue-200"
+                      ? "bg-[#331638] text-white border-[#331638] shadow-sm"
+                      : "bg-slate-50 hover:bg-[#FAF5FB] text-slate-700 hover:text-[#331638] border-slate-200 hover:border-[#E5D4E8]"
                   }`}
                 >
                   <i className={`${ic.cls} text-sm`}></i>

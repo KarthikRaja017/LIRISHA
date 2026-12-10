@@ -50,16 +50,16 @@ export const CounterSection: React.FC<CounterSectionProps> = ({ initialStats }) 
         {activeStats.map((stat, idx) => (
           <div
             key={idx}
-            className="group relative reveal-card overflow-hidden bg-white/95 backdrop-blur-xl border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-[0_12px_36px_-8px_rgba(7,21,47,0.12)] hover:shadow-[0_20px_44px_-8px_rgba(18,101,232,0.18)] hover:border-blue-300 transition-all duration-300 hover:-translate-y-1"
+            className="group relative reveal-card overflow-hidden bg-white/95 backdrop-blur-xl border border-[#E5DCE8] rounded-2xl p-5 sm:p-6 shadow-[0_12px_36px_-8px_rgba(51,22,56,0.12)] hover:shadow-[0_20px_44px_-8px_rgba(51,22,56,0.22)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1"
           >
             {/* Subtle top accent line */}
-            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-cyan-400 via-blue-600 to-indigo-600 opacity-75 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#331638] via-[#5B2866] to-[#9333EA] opacity-80 group-hover:opacity-100 transition-opacity" />
 
             <div className="flex items-center justify-between mb-3">
-              <span className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-slate-900 via-blue-700 to-cyan-600 bg-clip-text text-transparent">
+              <span className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-[#1B0B1E] via-[#331638] to-[#6B3278] bg-clip-text text-transparent">
                 {stat.count}
               </span>
-              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-100/80 flex items-center justify-center group-hover:scale-105 transition-transform duration-200 shadow-xs text-[#1265E8] text-lg">
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#F7F1F8] border border-[#E5D4E8] flex items-center justify-center group-hover:scale-105 group-hover:bg-[#331638] group-hover:text-white transition-all duration-200 shadow-xs text-[#331638] text-lg">
                 {stat.iconClass && stat.iconClass.includes("fa-") ? (
                   <i className={stat.iconClass} />
                 ) : stat.icon && stat.icon.includes("fa-") ? (

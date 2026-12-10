@@ -309,7 +309,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving..." : "Save Footer Settings"}</span>
@@ -331,7 +331,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-2.5 rounded-xl whitespace-nowrap flex items-center gap-2 transition-all ${
               activeTab === tab.id
-                ? "bg-[#07152F] text-white shadow-sm"
+                ? "bg-[#1B0B1E] text-white shadow-sm"
                 : "text-gray-600 hover:bg-gray-100"
             }`}
           >
@@ -346,7 +346,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#07152F] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#1B0B1E] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-palette"></i>
               </span>
               Footer Brand Statement &amp; Dark Logo
@@ -361,7 +361,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               Footer Dark Logo Image
             </label>
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <div className="w-44 h-20 bg-[#07152F] border border-gray-700 rounded-xl overflow-hidden flex items-center justify-center p-2 shadow-inner shrink-0">
+              <div className="w-44 h-20 bg-[#1B0B1E] border border-gray-700 rounded-xl overflow-hidden flex items-center justify-center p-2 shadow-inner shrink-0">
                 {footerLogo ? (
                   <img
                     src={footerLogo}
@@ -377,7 +377,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                   type="text"
                   value={footerLogo}
                   onChange={(e) => setFooterLogo(e.target.value)}
-                  className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                  className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                   placeholder="/images/lirisha-camera-logo.png"
                 />
                 <div className="flex items-center gap-3">
@@ -411,7 +411,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               rows={3}
               value={brandDesc}
               onChange={(e) => setBrandDesc(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed shadow-sm"
               placeholder="e.g. One Nine is a team of skilled photo editing specialists..."
             />
           </div>
@@ -424,7 +424,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                   <i className="fa-solid fa-location-dot"></i>
                 </span>
                 International Office Locations ({locations.length})
@@ -436,7 +436,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
             <button
               type="button"
               onClick={handleAddLocation}
-              className="px-4 py-2 rounded-xl bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold border border-blue-200 flex items-center gap-2 transition-colors self-start sm:self-auto shrink-0 shadow-sm"
+              className="px-4 py-2 rounded-xl bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold border border-[#E5D4E8] flex items-center gap-2 transition-colors self-start sm:self-auto shrink-0 shadow-sm"
             >
               <i className="fa-solid fa-plus"></i>
               <span>Add Location</span>
@@ -451,7 +451,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               <button
                 type="button"
                 onClick={handleAddLocation}
-                className="px-4 py-2 bg-[#1265E8] text-white rounded-xl font-bold text-xs shadow-sm hover:bg-blue-700"
+                className="px-4 py-2 bg-[#331638] text-white rounded-xl font-bold text-xs shadow-sm hover:bg-[#4A2052]"
               >
                 + Add First Location
               </button>
@@ -461,12 +461,12 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               {locations.map((loc, index) => (
                 <div
                   key={loc.id}
-                  className="p-5 bg-slate-50 hover:bg-white rounded-2xl border border-gray-200 hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative group"
+                  className="p-5 bg-slate-50 hover:bg-white rounded-2xl border border-gray-200 hover:border-[#331638]/40 hover:shadow-md transition-all flex flex-col justify-between space-y-4 relative group"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between border-b border-gray-200 pb-2">
                       <span className="font-extrabold text-slate-800 flex items-center gap-2 text-xs">
-                        <i className="fa-solid fa-building text-[#1265E8]"></i>
+                        <i className="fa-solid fa-building text-[#331638]"></i>
                         Location #{index + 1}
                       </span>
                       <button
@@ -488,7 +488,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                         type="text"
                         value={loc.title}
                         onChange={(e) => handleUpdateLocation(loc.id, "title", e.target.value)}
-                        className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                        className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                         placeholder="e.g. USA, UK, India, Australia"
                         required
                       />
@@ -502,7 +502,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                         rows={3}
                         value={loc.address}
                         onChange={(e) => handleUpdateLocation(loc.id, "address", e.target.value)}
-                        className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
+                        className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed shadow-sm"
                         placeholder="Suite number, Street, City, State, ZIP code"
                         required
                       />
@@ -511,15 +511,15 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
 
                   <div className="pt-2 text-[11px] text-gray-400 font-medium flex items-center justify-between">
                     <span>Preview in footer:</span>
-                    <span className="text-[#1265E8] font-bold">{loc.title || "Untitled"}</span>
+                    <span className="text-[#331638] font-bold">{loc.title || "Untitled"}</span>
                   </div>
                 </div>
               ))}
             </div>
           )}
 
-          <div className="p-4 bg-blue-50/70 border border-blue-200 rounded-2xl flex items-center gap-3 text-xs text-blue-900">
-            <i className="fa-solid fa-circle-info text-base text-[#1265E8] shrink-0"></i>
+          <div className="p-4 bg-[#FAF5FB]/70 border border-[#E5D4E8] rounded-2xl flex items-center gap-3 text-xs text-blue-900">
+            <i className="fa-solid fa-circle-info text-base text-[#331638] shrink-0"></i>
             <span>
               <strong>Tip:</strong> If you delete locations and keep only one (e.g. USA), the website footer will automatically adapt and display that single location cleanly without empty cards.
             </span>
@@ -532,7 +532,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-8 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-link"></i>
               </span>
               Footer Navigation Links Management
@@ -546,13 +546,13 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="font-extrabold text-gray-900 text-sm flex items-center gap-2">
-                <i className="fa-solid fa-bolt text-[#1265E8]"></i>
+                <i className="fa-solid fa-bolt text-[#331638]"></i>
                 Column 1: Quick Links ({quickLinks.length})
               </h4>
               <button
                 type="button"
                 onClick={() => handleAddLink("quick")}
-                className="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold border border-blue-200 flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold border border-[#E5D4E8] flex items-center gap-1.5 transition-colors"
               >
                 <i className="fa-solid fa-plus text-xs"></i>
                 <span>Add Quick Link</span>
@@ -570,14 +570,14 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                       type="text"
                       value={link.label}
                       onChange={(e) => handleUpdateLink("quick", link.id, "label", e.target.value)}
-                      className="w-full px-2.5 py-1 text-xs bg-white text-gray-900 font-bold border border-gray-300 rounded-lg outline-none focus:border-[#1265E8]"
+                      className="w-full px-2.5 py-1 text-xs bg-white text-gray-900 font-bold border border-gray-300 rounded-lg outline-none focus:border-[#331638]"
                       placeholder="Link Label"
                     />
                     <input
                       type="text"
                       value={link.url}
                       onChange={(e) => handleUpdateLink("quick", link.id, "url", e.target.value)}
-                      className="w-full px-2.5 py-1 text-[11px] font-mono bg-white text-gray-600 border border-gray-300 rounded-lg outline-none focus:border-[#1265E8]"
+                      className="w-full px-2.5 py-1 text-[11px] font-mono bg-white text-gray-600 border border-gray-300 rounded-lg outline-none focus:border-[#331638]"
                       placeholder="/route"
                     />
                   </div>
@@ -604,7 +604,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               <button
                 type="button"
                 onClick={() => handleAddLink("feature")}
-                className="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold border border-blue-200 flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold border border-[#E5D4E8] flex items-center gap-1.5 transition-colors"
               >
                 <i className="fa-solid fa-plus text-xs"></i>
                 <span>Add Feature Link</span>
@@ -622,14 +622,14 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                       type="text"
                       value={link.label}
                       onChange={(e) => handleUpdateLink("feature", link.id, "label", e.target.value)}
-                      className="w-full px-2.5 py-1 text-xs bg-white text-gray-900 font-bold border border-gray-300 rounded-lg outline-none focus:border-[#1265E8]"
+                      className="w-full px-2.5 py-1 text-xs bg-white text-gray-900 font-bold border border-gray-300 rounded-lg outline-none focus:border-[#331638]"
                       placeholder="Link Label"
                     />
                     <input
                       type="text"
                       value={link.url}
                       onChange={(e) => handleUpdateLink("feature", link.id, "url", e.target.value)}
-                      className="w-full px-2.5 py-1 text-[11px] font-mono bg-white text-gray-600 border border-gray-300 rounded-lg outline-none focus:border-[#1265E8]"
+                      className="w-full px-2.5 py-1 text-[11px] font-mono bg-white text-gray-600 border border-gray-300 rounded-lg outline-none focus:border-[#331638]"
                       placeholder="/route"
                     />
                   </div>
@@ -653,7 +653,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#07152F] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#1B0B1E] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-headset"></i>
               </span>
               Support &amp; Customer Channels
@@ -672,7 +672,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                 placeholder="1-855-924-0830"
               />
             </div>
@@ -684,7 +684,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                 placeholder="info@smartphotoeditors.com"
               />
             </div>
@@ -696,7 +696,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 type="text"
                 value={chatText}
                 onChange={(e) => setChatText(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                 placeholder="Live Chat"
               />
             </div>
@@ -709,7 +709,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#07152F] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-slate-100 text-[#1B0B1E] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-share-nodes"></i>
               </span>
               Legal Notice &amp; Social Channel Handles
@@ -727,21 +727,21 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
               type="text"
               value={copyright}
               onChange={(e) => setCopyright(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-bold text-gray-700 mb-1">
-                <i className="fa-brands fa-facebook text-blue-600 mr-1.5"></i>
+                <i className="fa-brands fa-facebook text-[#331638] mr-1.5"></i>
                 Facebook Page URL
               </label>
               <input
                 type="url"
                 value={facebook}
                 onChange={(e) => setFacebook(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
             <div>
@@ -753,19 +753,19 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 type="url"
                 value={twitter}
                 onChange={(e) => setTwitter(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
             <div>
               <label className="block font-bold text-gray-700 mb-1">
-                <i className="fa-brands fa-linkedin text-blue-700 mr-1.5"></i>
+                <i className="fa-brands fa-linkedin text-[#331638] mr-1.5"></i>
                 LinkedIn Profile URL
               </label>
               <input
                 type="url"
                 value={linkedin}
                 onChange={(e) => setLinkedin(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
             <div>
@@ -777,7 +777,7 @@ export const FooterEditor: React.FC<FooterEditorProps> = ({
                 type="text"
                 value={pinterest}
                 onChange={(e) => setPinterest(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3 py-2 bg-white text-gray-900 font-medium border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
           </div>

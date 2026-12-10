@@ -310,7 +310,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-blue-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-[#6B3278] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-envelope"></i>
           </div>
           <div className="min-w-0">
@@ -332,14 +332,14 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#1265E8]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#00C8F8] to-[#1265E8] hover:opacity-95 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D8B4FE] to-[#331638] hover:opacity-95 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving Changes..." : "Save Contact Page"}</span>
@@ -352,7 +352,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         {/* SECTION 1: HERO BANNER */}
         <div className="space-y-4">
           <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">1</span>
+            <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-black">1</span>
             <h3 className="text-base font-extrabold text-slate-900">Hero Banner Configuration</h3>
           </div>
 
@@ -377,7 +377,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label className="block font-bold text-slate-800 mb-1.5">
-                <i className="fa-solid fa-heading text-[#1265E8] mr-1.5"></i>
+                <i className="fa-solid fa-heading text-[#331638] mr-1.5"></i>
                 Banner Headline
               </label>
               <input
@@ -385,7 +385,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={heroTitle}
                 onChange={(e) => setHeroTitle(e.target.value)}
                 placeholder="Contact Us"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold text-sm border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold text-sm border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>
             <div>
@@ -398,7 +398,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={heroTagline}
                 onChange={(e) => setHeroTagline(e.target.value)}
                 placeholder="Get in touch with photo editing specialists..."
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>
           </div>
@@ -406,7 +406,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="font-bold text-slate-800 flex items-center gap-1.5">
-                <i className="fa-regular fa-image text-[#1265E8]"></i>
+                <i className="fa-regular fa-image text-[#331638]"></i>
                 Banner Image URL
               </label>
               <ImageUploadButton
@@ -423,7 +423,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
               type="text"
               value={heroImage}
               onChange={(e) => setHeroImage(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+              className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
             />
           </div>
         </div>
@@ -431,14 +431,14 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         {/* SECTION 2: CORPORATE CONTACT DETAILS */}
         <div className="border-t border-slate-100 pt-6 space-y-4">
           <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">2</span>
+            <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-black">2</span>
             <h3 className="text-base font-extrabold text-slate-900">Direct Contact Numbers &amp; Email</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block font-bold text-slate-800 mb-1.5">
-                <i className="fa-solid fa-phone text-blue-500 mr-1.5"></i>
+                <i className="fa-solid fa-phone text-[#4A2052] mr-1.5"></i>
                 Inquiry Phone Number (Appears in Banner &amp; Header)
               </label>
               <input
@@ -446,7 +446,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="1-855-695-6028"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>
             <div>
@@ -459,7 +459,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="info@smartphotoeditors.com"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>
           </div>
@@ -475,7 +475,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={hours}
                 onChange={(e) => setHours(e.target.value)}
                 placeholder="24 Hours / 7 Days a Week Support"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>
             <div>
@@ -488,7 +488,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="116 Village Blvd, Suite 220, Princeton, NJ 08540"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-semibold border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
               />
             </div>
           </div>
@@ -498,7 +498,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         <div className="border-t border-slate-100 pt-6 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">3</span>
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-black">3</span>
               <div>
                 <h3 className="text-base font-extrabold text-slate-900">
                   Global Office Locations ({locations.length})
@@ -512,7 +512,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
             <button
               type="button"
               onClick={() => setIsAddingLocation(!isAddingLocation)}
-              className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-[#1265E8] border border-blue-200 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-auto"
+              className="px-3.5 py-2 bg-[#FAF5FB] hover:bg-[#EBD8F0] text-[#331638] border border-[#E5D4E8] rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all self-start sm:self-auto"
             >
               <i className={`fa-solid ${isAddingLocation ? "fa-minus" : "fa-plus"}`}></i>
               <span>{isAddingLocation ? "Cancel" : "Add Office Location"}</span>
@@ -548,7 +548,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
 
           {/* Add Location Card */}
           {isAddingLocation && (
-            <form onSubmit={handleAddLocation} className="p-4 bg-blue-50/70 border border-blue-200 rounded-2xl space-y-3">
+            <form onSubmit={handleAddLocation} className="p-4 bg-[#FAF5FB]/70 border border-[#E5D4E8] rounded-2xl space-y-3">
               <span className="font-bold text-blue-900 block">Add New Office Location</span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
@@ -559,7 +559,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                     value={newLocTitle}
                     onChange={(e) => setNewLocTitle(e.target.value)}
                     required
-                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-blue-200 rounded-xl outline-none focus:border-[#1265E8]"
+                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-[#E5D4E8] rounded-xl outline-none focus:border-[#331638]"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -570,7 +570,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                     value={newLocAddress}
                     onChange={(e) => setNewLocAddress(e.target.value)}
                     required
-                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-blue-200 rounded-xl outline-none focus:border-[#1265E8]"
+                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-[#E5D4E8] rounded-xl outline-none focus:border-[#331638]"
                   />
                 </div>
               </div>
@@ -584,7 +584,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-1.5 rounded-lg bg-[#1265E8] hover:bg-[#0F3E99] text-white font-bold text-xs shadow-sm"
+                  className="px-4 py-1.5 rounded-lg bg-[#331638] hover:bg-[#0F3E99] text-white font-bold text-xs shadow-sm"
                 >
                   Confirm &amp; Add
                 </button>
@@ -597,7 +597,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
             {locations.map((loc) => (
               <div
                 key={loc.id}
-                className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col justify-between space-y-2 group hover:border-blue-400 hover:bg-white transition-all shadow-sm"
+                className="p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col justify-between space-y-2 group hover:border-[#331638]/50 hover:bg-white transition-all shadow-sm"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -623,13 +623,13 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         {/* SECTION 4: GOOGLE MAPS EMBED */}
         <div className="border-t border-slate-100 pt-6 space-y-4">
           <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">4</span>
+            <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-black">4</span>
             <h3 className="text-base font-extrabold text-slate-900">Google Map Embed Configuration</h3>
           </div>
 
           <div>
             <label className="block font-bold text-slate-800 mb-1.5">
-              <i className="fa-solid fa-map-location-dot text-[#1265E8] mr-1.5"></i>
+              <i className="fa-solid fa-map-location-dot text-[#331638] mr-1.5"></i>
               Google Map Embed Iframe URL (src attribute)
             </label>
             <input
@@ -637,7 +637,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
               value={mapEmbedUrl}
               onChange={(e) => setMapEmbedUrl(e.target.value)}
               placeholder="https://www.google.com/maps/embed?..."
-              className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-mono text-[11px] border border-slate-200 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/10 shadow-sm outline-none transition-all"
+              className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-mono text-[11px] border border-slate-200 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/10 shadow-sm outline-none transition-all"
             />
             <p className="text-[11px] text-slate-400 mt-1">
               Tip: Go to Google Maps $\rightarrow$ Share $\rightarrow$ Embed a map $\rightarrow$ copy only the URL inside <code>src=&quot;...&quot;</code>.
@@ -648,7 +648,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         {/* SECTION 4.5: QUOTE & INQUIRY FORM STUDIO */}
         <div className="border-t border-slate-100 pt-6 space-y-4">
           <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">5</span>
+            <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-black">5</span>
             <h3 className="text-base font-extrabold text-slate-900">Quote & Free Trial Form Controls</h3>
           </div>
 
@@ -678,7 +678,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={quoteBadge}
                 onChange={(e) => setQuoteBadge(e.target.value)}
                 placeholder="Direct Inquiry Form"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] outline-none transition-all"
               />
             </div>
             <IconPicker
@@ -694,7 +694,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={quoteTitle}
                 onChange={(e) => setQuoteTitle(e.target.value)}
                 placeholder="Request a Custom Quote or Free Trial"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] outline-none transition-all"
               />
             </div>
             <div className="md:col-span-2">
@@ -704,7 +704,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={quoteSubtitle}
                 onChange={(e) => setQuoteSubtitle(e.target.value)}
                 placeholder="Tell us about your project volume..."
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-medium border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-medium border border-slate-200 rounded-xl focus:border-[#331638] outline-none transition-all"
               />
             </div>
             <div>
@@ -714,7 +714,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={quoteButtonText}
                 onChange={(e) => setQuoteButtonText(e.target.value)}
                 placeholder="Submit Request & Get Free Quote"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] outline-none transition-all"
               />
             </div>
             <div>
@@ -724,7 +724,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={quoteSuccessTitle}
                 onChange={(e) => setQuoteSuccessTitle(e.target.value)}
                 placeholder="Inquiry Received Successfully!"
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-bold border border-slate-200 rounded-xl focus:border-[#331638] outline-none transition-all"
               />
             </div>
             <div className="md:col-span-2">
@@ -734,7 +734,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                 value={quoteSuccessMessage}
                 onChange={(e) => setQuoteSuccessMessage(e.target.value)}
                 placeholder="Thank you for contacting One Nine..."
-                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-medium border border-slate-200 rounded-xl focus:border-[#1265E8] outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-slate-50 focus:bg-white text-slate-900 font-medium border border-slate-200 rounded-xl focus:border-[#331638] outline-none transition-all"
               />
             </div>
           </div>
@@ -742,7 +742,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
         {/* SECTION 6: SECURITY ASSURANCE CARD & CONTACT FAQS */}
         <div className="border-t border-slate-100 pt-6 space-y-5">
           <div className="border-b border-slate-100 pb-3 flex items-center gap-2">
-            <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs font-black">6</span>
+            <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-black">6</span>
             <h3 className="text-base font-extrabold text-slate-900">Client Security Card &amp; Contact FAQs</h3>
           </div>
 
@@ -776,7 +776,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
                       { label: "New Guarantee:", text: "Describe assurance detail...", icon: "fa-solid fa-circle-check" },
                     ])
                   }
-                  className="px-3 py-1 rounded-lg bg-blue-50 text-[#1265E8] font-bold text-xs"
+                  className="px-3 py-1 rounded-lg bg-[#FAF5FB] text-[#331638] font-bold text-xs"
                 >
                   + Add Item
                 </button>
@@ -873,7 +873,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
               <button
                 type="button"
                 onClick={() => setContactFaqs([...contactFaqs, { q: "New question?", a: "Answer details..." }])}
-                className="px-3 py-1 rounded-lg bg-blue-50 text-[#1265E8] font-bold text-xs"
+                className="px-3 py-1 rounded-lg bg-[#FAF5FB] text-[#331638] font-bold text-xs"
               >
                 + Add FAQ
               </button>
@@ -932,7 +932,7 @@ export const ContactUsPageEditor: React.FC<ContactUsPageEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#00C8F8] to-[#1265E8] hover:opacity-95 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-blue-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#D8B4FE] to-[#331638] hover:opacity-95 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Contact Page"}</span>

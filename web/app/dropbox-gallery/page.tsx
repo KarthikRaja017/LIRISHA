@@ -24,7 +24,7 @@ export default function DropboxGalleryPage() {
     <main className="min-h-screen bg-gray-50">
 
       {/* ── Hero Banner ─────────────────────────────────────────────── */}
-      <section className="bg-[#07152F] text-white py-14 px-4 text-center">
+      <section className="bg-[#1B0B1E] text-white py-14 px-4 text-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-3">
           📦 Dropbox Photo Gallery
         </h1>

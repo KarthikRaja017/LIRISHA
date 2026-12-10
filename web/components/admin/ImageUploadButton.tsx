@@ -60,7 +60,7 @@ export const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
-          className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold border border-indigo-200 inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
+          className="px-3 py-1.5 rounded-lg bg-[#FAF5FB] hover:bg-[#F3E8F6] text-[#331638] text-xs font-semibold border border-[#E5D4E8] inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
         >
           <i className={`fa-solid ${uploading ? "fa-spinner fa-spin" : "fa-cloud-arrow-up"}`}></i>
           <span>{uploading ? "Uploading..." : displayLabel}</span>
@@ -70,7 +70,7 @@ export const ImageUploadButton: React.FC<ImageUploadButtonProps> = ({
             href={currentValue}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] text-gray-500 hover:text-indigo-600 underline truncate max-w-[200px]"
+            className="text-[11px] text-gray-500 hover:text-[#331638] underline truncate max-w-[200px]"
             title={currentValue}
           >
             Preview

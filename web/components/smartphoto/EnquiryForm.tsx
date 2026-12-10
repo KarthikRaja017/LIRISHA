@@ -87,16 +87,16 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
   return (
     <section id="enquiry" className="py-20 lg:py-28 bg-white relative overflow-hidden">
       {/* Decorative subtle ambient circles */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-blue-100/40 to-cyan-100/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-[#331638]/[0.06] to-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12 reveal-header">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#331638] animate-pulse" />
             <span>{badge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
             {heading}
           </h2>
 
@@ -157,7 +157,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                   className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
                     errors.fullName
                       ? "border-rose-400 focus:ring-rose-200"
-                      : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+                      : "border-[#E5DCE8] focus:border-[#331638] focus:ring-[#331638]/15"
                   }`}
                 />
                 {errors.fullName && (
@@ -182,7 +182,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                     className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
                       errors.email
                         ? "border-rose-400 focus:ring-rose-200"
-                        : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+                        : "border-[#E5DCE8] focus:border-[#331638] focus:ring-[#331638]/15"
                     }`}
                   />
                   {errors.email && (
@@ -206,7 +206,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                     className={`w-full px-4 py-3 rounded-xl border text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
                       errors.phone
                         ? "border-rose-400 focus:ring-rose-200"
-                        : "border-slate-200 focus:border-blue-500 focus:ring-blue-100"
+                        : "border-[#E5DCE8] focus:border-[#331638] focus:ring-[#331638]/15"
                     }`}
                   />
                   {errors.phone && (
@@ -240,8 +240,8 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                         }
                         className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all active:scale-[0.97] ${
                           isSelected
-                            ? "bg-blue-600 text-white border-blue-600 shadow-2xs"
-                            : "bg-slate-50 text-slate-600 border-slate-200 hover:border-blue-300 hover:text-blue-600"
+                            ? "bg-[#331638] text-white border-[#331638] shadow-2xs"
+                            : "bg-[#FAF8FB] text-[#5C4D61] border-[#E5DCE8] hover:border-[#331638]/40 hover:text-[#331638]"
                         }`}
                       >
                         + {tag}
@@ -256,7 +256,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                   onChange={(e) =>
                     setFormData({ ...formData, requirements: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm text-slate-900 placeholder-slate-400 bg-slate-50/70 focus:bg-white focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-xl border border-[#E5DCE8] text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB]/70 focus:bg-white focus:border-[#331638] focus:outline-none focus:ring-2 focus:ring-[#331638]/15 transition-all resize-none"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                 </label>
                 <label
                   htmlFor="sample-file"
-                  className="w-full flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-slate-200 hover:border-blue-400 bg-slate-50/50 hover:bg-blue-50/30 cursor-pointer transition-colors"
+                  className="w-full flex items-center justify-center gap-3 p-4 rounded-xl border-2 border-dashed border-[#E5DCE8] hover:border-[#331638]/50 bg-[#FAF8FB]/50 hover:bg-[#F7F1F8]/40 cursor-pointer transition-colors"
                 >
                   <i className={`${uploadIcon} text-slate-400 text-lg`} />
                   <span className="text-xs font-semibold text-slate-600">
@@ -290,7 +290,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] hover:from-[#4A2052] hover:to-[#7B398A] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#331638]/25 hover:shadow-[#331638]/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <span>Submitting Request...</span>

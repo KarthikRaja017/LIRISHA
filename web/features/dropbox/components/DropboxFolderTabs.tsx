@@ -90,9 +90,9 @@ export function DropboxFolderTabs({
               className={`
                 px-5 py-2 rounded-full text-sm font-medium
                 transition-all duration-200 focus:outline-none
-                focus-visible:ring-2 focus-visible:ring-blue-500
+                focus-visible:ring-2 focus-visible:ring-[#331638]
                 ${isActive
-                  ? "bg-blue-600 text-white shadow-md"
+                  ? "bg-[#331638] text-white shadow-md"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-gray-800"
                 }
               `}

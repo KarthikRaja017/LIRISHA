@@ -56,19 +56,19 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
   };
 
   return (
-    <section className="py-20 lg:py-28 bg-slate-50/70 border-t border-slate-200/70">
+    <section className="py-20 lg:py-28 bg-[#FAF8FB] border-t border-[#E5DCE8]/80">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16 reveal-header">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60 mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
             <span>{activeBadge}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1B0B1E] tracking-tight leading-tight">
             {activeHeading}
           </h2>
 
-          <p className="mt-3 text-sm sm:text-base text-slate-500 max-w-xl mx-auto">
+          <p className="mt-3 text-sm sm:text-base text-[#5C4D61] max-w-xl mx-auto">
             {activeSubtitle}
           </p>
         </div>
@@ -82,18 +82,18 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
                 key={index}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? "bg-white border-blue-300 shadow-md ring-1 ring-blue-100"
-                    : "bg-white border-slate-200/80 hover:border-slate-300 shadow-sm"
+                    ? "bg-white border-[#331638]/40 shadow-md ring-1 ring-[#331638]/10"
+                    : "bg-white border-[#E5DCE8] hover:border-[#331638]/30 shadow-sm"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => toggleFAQ(index)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-slate-900 focus:outline-none"
+                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-[#1B0B1E] focus:outline-none"
                   aria-expanded={isOpen}
                 >
                   <span className="flex items-center gap-3.5 text-base sm:text-lg leading-snug">
-                    <span className="text-xs font-extrabold tabular-nums px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 border border-blue-100 shrink-0">
+                    <span className="text-xs font-extrabold tabular-nums px-2.5 py-1 rounded-lg bg-[#F7F1F8] text-[#331638] border border-[#E5D4E8] shrink-0">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span>{faq.question}</span>
@@ -101,8 +101,8 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
                       isOpen
-                        ? "bg-blue-600 text-white"
-                        : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                        ? "bg-[#331638] text-white"
+                        : "bg-[#F7F1F8] text-[#5C4D61] hover:bg-[#E5D4E8]"
                     }`}
                   >
                     <i

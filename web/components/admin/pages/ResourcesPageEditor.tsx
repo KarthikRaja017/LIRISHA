@@ -85,7 +85,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-[#6B3278] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-newspaper"></i>
           </div>
           <div className="min-w-0">
@@ -107,13 +107,13 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Case Studies</span>
           </Link>
           <button
             type="button"
             onClick={handleCreateNew}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all whitespace-nowrap shrink-0"
           >
             <i className="fa-solid fa-plus"></i>
             <span>Add New Post</span>
@@ -150,7 +150,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
             placeholder="Search articles..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-50 hover:bg-white focus:bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none transition-all shadow-xs"
+            className="w-full pl-9 pr-4 py-1.5 text-xs bg-slate-50 hover:bg-white focus:bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all shadow-xs"
           />
         </div>
       </div>
@@ -160,7 +160,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
         {filtered.map((item) => (
           <div
             key={item.id}
-            className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-orange-200 transition-all flex flex-col justify-between"
+            className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-[#E5D4E8] transition-all flex flex-col justify-between"
           >
             <div>
               <div className="h-44 bg-slate-900 overflow-hidden relative">
@@ -195,7 +195,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                 <button
                   type="button"
                   onClick={() => setEditingItem({ ...item })}
-                  className="px-3 py-1 text-xs bg-slate-200/80 hover:bg-[#ff5b0a] hover:text-white text-slate-700 rounded-lg transition-colors font-bold"
+                  className="px-3 py-1 text-xs bg-slate-200/80 hover:bg-[#331638] hover:text-white text-slate-700 rounded-lg transition-colors font-bold"
                 >
                   Edit Post
                 </button>
@@ -218,7 +218,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
           <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6 border border-slate-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                <i className="fa-solid fa-newspaper text-[#ff5b0a]"></i>
+                <i className="fa-solid fa-newspaper text-[#331638]"></i>
                 {resources.some((r) => r.id === editingItem.id) ? "Edit Resource Post" : "Create New Post"}
               </h3>
               <button
@@ -237,7 +237,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                   type="text"
                   value={editingItem.title}
                   onChange={(e) => setEditingItem({ ...editingItem, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   required
                 />
               </div>
@@ -249,7 +249,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                     type="text"
                     value={editingItem.slug}
                     onChange={(e) => setEditingItem({ ...editingItem, slug: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold font-mono text-[11px] border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold font-mono text-[11px] border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     required
                   />
                 </div>
@@ -258,7 +258,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                   <select
                     value={editingItem.category}
                     onChange={(e) => setEditingItem({ ...editingItem, category: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   >
                     <option value="Case Studies">Case Studies</option>
                     <option value="Articles">Articles</option>
@@ -274,7 +274,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                   rows={2}
                   value={editingItem.excerpt}
                   onChange={(e) => setEditingItem({ ...editingItem, excerpt: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   required
                 />
               </div>
@@ -285,7 +285,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                   rows={6}
                   value={editingItem.content || ""}
                   onChange={(e) => setEditingItem({ ...editingItem, content: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-mono text-xs border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-mono text-xs border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Detailed markdown or HTML article content..."
                 />
               </div>
@@ -293,7 +293,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <i className="fa-regular fa-image text-[#ff5b0a]"></i>
+                    <i className="fa-regular fa-image text-[#331638]"></i>
                     Featured Image URL
                   </label>
                   <ImageUploadButton
@@ -310,7 +310,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                   type="text"
                   value={editingItem.image}
                   onChange={(e) => setEditingItem({ ...editingItem, image: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 />
               </div>
 
@@ -321,7 +321,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                     type="text"
                     value={editingItem.author}
                     onChange={(e) => setEditingItem({ ...editingItem, author: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -330,7 +330,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                     type="text"
                     value={editingItem.readTime}
                     onChange={(e) => setEditingItem({ ...editingItem, readTime: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -339,7 +339,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                     type="text"
                     value={editingItem.date}
                     onChange={(e) => setEditingItem({ ...editingItem, date: e.target.value })}
-                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   />
                 </div>
               </div>
@@ -355,7 +355,7 @@ export const ResourcesPageEditor: React.FC<ResourcesPageEditorProps> = ({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white font-bold shadow-md shadow-orange-500/20 transition-all"
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white font-bold shadow-md shadow-[#331638]/20 transition-all"
                 >
                   {saving ? "Saving..." : "Save Post"}
                 </button>

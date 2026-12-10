@@ -38,7 +38,7 @@ export const UserTable: React.FC<UserTableProps> = ({
     {
       header: "Role",
       cell: (u) => (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 uppercase">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#F3E8F6] text-[#331638] uppercase">
           {u.role}
         </span>
       ),

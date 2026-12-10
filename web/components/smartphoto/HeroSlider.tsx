@@ -104,7 +104,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
       : defaultTrustBadges;
 
   return (
-    <div className="relative overflow-hidden w-full bg-slate-950">
+    <div className="relative overflow-hidden w-full bg-[#160819]">
       <Swiper
         key={transitionEffect}
         modules={[Pagination, Autoplay, EffectCreative, EffectCoverflow]}
@@ -169,8 +169,8 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                 />
 
                 {/* Cinematic Vignette & Ambient Gradient Overlays */}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-950/25 pointer-events-none" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/40 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#160819]/95 via-[#240F29]/80 to-[#160819]/25 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#160819]/90 via-transparent to-[#160819]/40 pointer-events-none" />
                 <div
                   className="absolute inset-0 opacity-[0.06] pointer-events-none"
                   style={{
@@ -197,7 +197,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4 mb-8">
                       <Link
                         href={primaryCtaLink}
-                        className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-xl shadow-blue-600/35 hover:shadow-blue-500/50 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
+                        className="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white rounded-full bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] border border-white/20 shadow-xl shadow-[#331638]/40 hover:shadow-[#331638]/60 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]"
                       >
                         <span>{primaryCtaText}</span>
                         <i className={`${primaryCtaIcon} text-xs`} />
@@ -219,7 +219,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({ initialSlides, heroConfi
                           key={tbIdx}
                           className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm"
                         >
-                          <i className={`${tb.icon || "fa-solid fa-circle-check"} text-cyan-400 text-[11px]`} />
+                          <i className={`${tb.icon || "fa-solid fa-circle-check"} text-[#E9D5FF] text-[11px]`} />
                           <span>{tb.text}</span>
                         </div>
                       ))}

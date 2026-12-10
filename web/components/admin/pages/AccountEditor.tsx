@@ -283,7 +283,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                 setNewPassword(generateStrongPassword());
                 setShowCreateModal(true);
               }}
-              className="px-4 py-2 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all shrink-0"
+              className="px-4 py-2 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all shrink-0"
             >
               <i className="fa-solid fa-user-plus text-xs"></i>
               <span>Create New User</span>
@@ -299,7 +299,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
           onClick={() => setActiveTab("admin-profile")}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
             activeTab === "admin-profile"
-              ? "bg-[#07152F] text-white shadow-sm"
+              ? "bg-[#1B0B1E] text-white shadow-sm"
               : "text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -312,7 +312,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
           onClick={() => setActiveTab("users-list")}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all ${
             activeTab === "users-list"
-              ? "bg-[#07152F] text-white shadow-sm"
+              ? "bg-[#1B0B1E] text-white shadow-sm"
               : "text-gray-600 hover:bg-gray-100"
           }`}
         >
@@ -327,19 +327,19 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
           <form onSubmit={handleSaveAdminProfile} className="space-y-6 text-xs">
             <div className="space-y-4">
               <h3 className="font-black text-slate-900 text-sm border-b border-slate-200 pb-3 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">1</span>
+                <span className="w-6 h-6 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">1</span>
                 Administrator Profile
               </h3>
 
               <div>
                 <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                  <i className="fa-solid fa-envelope text-[#ff5b0a]"></i> Admin Email Address (Used for Login)
+                  <i className="fa-solid fa-envelope text-[#331638]"></i> Admin Email Address (Used for Login)
                 </label>
                 <input
                   type="email"
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                   placeholder="admin@lirisha.com"
                   required
                 />
@@ -348,25 +348,25 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <i className="fa-solid fa-user text-[#ff5b0a]"></i> First Name
+                    <i className="fa-solid fa-user text-[#331638]"></i> First Name
                   </label>
                   <input
                     type="text"
                     value={adminFirstName}
                     onChange={(e) => setAdminFirstName(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                     placeholder="First Name"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <i className="fa-solid fa-user text-[#ff5b0a]"></i> Last Name
+                    <i className="fa-solid fa-user text-[#331638]"></i> Last Name
                   </label>
                   <input
                     type="text"
                     value={adminLastName}
                     onChange={(e) => setAdminLastName(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                     placeholder="Last Name"
                   />
                 </div>
@@ -375,7 +375,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
 
             <div className="space-y-4 border-t border-slate-200 pt-6">
               <h3 className="font-black text-slate-900 text-sm border-b border-slate-200 pb-3 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">2</span>
+                <span className="w-6 h-6 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">2</span>
                 Change Admin Password
               </h3>
               <p className="text-slate-500 text-xs font-medium">
@@ -385,25 +385,25 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <i className="fa-solid fa-key text-[#ff5b0a]"></i> New Password
+                    <i className="fa-solid fa-key text-[#331638]"></i> New Password
                   </label>
                   <input
                     type="password"
                     value={adminNewPassword}
                     onChange={(e) => setAdminNewPassword(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                     placeholder="••••••••"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                    <i className="fa-solid fa-check-double text-[#ff5b0a]"></i> Confirm New Password
+                    <i className="fa-solid fa-check-double text-[#331638]"></i> Confirm New Password
                   </label>
                   <input
                     type="password"
                     value={adminConfirmPassword}
                     onChange={(e) => setAdminConfirmPassword(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                     placeholder="••••••••"
                   />
                 </div>
@@ -414,7 +414,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
               <button
                 type="submit"
                 disabled={adminUpdating}
-                className="px-6 py-3 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-6 py-3 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-xs shadow-md transition-all flex items-center gap-2 disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <i className={`fa-solid ${adminUpdating ? "fa-spinner fa-spin" : "fa-shield-halved"}`}></i>
                 <span>{adminUpdating ? "Updating Account..." : "Save Admin Credentials"}</span>
@@ -430,7 +430,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <i className="fa-solid fa-users text-[#1265E8]"></i>
+                <i className="fa-solid fa-users text-[#331638]"></i>
                 Registered Accounts in PostgreSQL
               </h3>
               <p className="text-xs text-gray-500 mt-1">
@@ -446,7 +446,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                 setNewPassword(generateStrongPassword());
                 setShowCreateModal(true);
               }}
-              className="px-4 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white font-bold flex items-center gap-2 shadow-sm transition-all self-start sm:self-auto shrink-0"
+              className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold flex items-center gap-2 shadow-sm transition-all self-start sm:self-auto shrink-0"
             >
               <i className="fa-solid fa-user-plus text-xs"></i>
               <span>Create User Account</span>
@@ -455,7 +455,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
 
           {loadingUsers ? (
             <div className="py-12 text-center text-gray-500 space-y-2">
-              <i className="fa-solid fa-spinner fa-spin text-2xl text-[#1265E8]"></i>
+              <i className="fa-solid fa-spinner fa-spin text-2xl text-[#331638]"></i>
               <p className="font-semibold text-xs">Loading users from PostgreSQL...</p>
             </div>
           ) : usersList.length === 0 ? (
@@ -485,7 +485,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                           {u.first_name} {u.last_name}
                         </div>
                         <div className="text-[11px] text-gray-500 font-mono flex items-center gap-1.5 mt-0.5">
-                          <i className="fa-regular fa-envelope text-[10px] text-blue-500"></i>
+                          <i className="fa-regular fa-envelope text-[10px] text-[#4A2052]"></i>
                           <span>{u.email}</span>
                         </div>
                       </td>
@@ -494,7 +494,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                             u.role === "admin"
                               ? "bg-purple-100 text-purple-700 border border-purple-200"
-                              : "bg-blue-100 text-blue-700 border border-blue-200"
+                              : "bg-[#F3E8F6] text-[#331638] border border-[#E5D4E8]"
                           }`}
                         >
                           {u.role}
@@ -538,7 +538,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
           <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-gray-200 space-y-5 text-xs">
             <div className="flex items-center justify-between border-b border-gray-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-lg">
                   <i className="fa-solid fa-user-plus"></i>
                 </div>
                 <div>
@@ -564,7 +564,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     value={newFirstName}
                     onChange={(e) => setNewFirstName(e.target.value)}
                     placeholder="Jane"
-                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#ff5b0a]"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#331638]"
                     required
                   />
                 </div>
@@ -575,7 +575,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     value={newLastName}
                     onChange={(e) => setNewLastName(e.target.value)}
                     placeholder="Smith"
-                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#ff5b0a]"
+                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#331638]"
                     required
                   />
                 </div>
@@ -590,7 +590,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="client@company.com"
-                  className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#ff5b0a]"
+                  className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#331638]"
                   required
                 />
               </div>
@@ -603,7 +603,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                   <button
                     type="button"
                     onClick={() => setNewPassword(generateStrongPassword())}
-                    className="text-[10px] font-bold text-[#1265E8] hover:underline flex items-center gap-1"
+                    className="text-[10px] font-bold text-[#331638] hover:underline flex items-center gap-1"
                   >
                     <i className="fa-solid fa-wand-magic-sparkles text-[9px]"></i>
                     <span>Generate Strong Password</span>
@@ -616,7 +616,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="••••••••••••"
                     minLength={8}
-                    className="w-full pl-3 pr-10 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#ff5b0a] font-mono text-xs"
+                    className="w-full pl-3 pr-10 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none focus:border-[#331638] font-mono text-xs"
                     required
                   />
                   <button
@@ -634,7 +634,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                 <select
                   value={newRole}
                   onChange={(e) => setNewRole(e.target.value)}
-                  className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none focus:border-[#ff5b0a]"
+                  className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none focus:border-[#331638]"
                 >
                   <option value="user">Client (Portal Deliverables Access)</option>
                   <option value="admin">Administrator (Full CMS Access)</option>
@@ -652,7 +652,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                 <button
                   type="submit"
                   disabled={creatingUser}
-                  className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white font-bold shadow-md shadow-orange-500/20 transition-all flex items-center gap-2 disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold shadow-md shadow-[#331638]/20 transition-all flex items-center gap-2 disabled:opacity-50"
                 >
                   <i className={`fa-solid ${creatingUser ? "fa-spinner fa-spin" : "fa-check"}`}></i>
                   <span>{creatingUser ? "Creating..." : "Create Account"}</span>
@@ -680,7 +680,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
 
             <div className="bg-slate-900 text-slate-100 p-5 rounded-2xl space-y-3 font-mono border border-slate-800 shadow-inner">
               <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-wider font-sans">
+                <span className="text-[10px] text-[#E9D5FF] font-bold uppercase tracking-wider font-sans">
                   Account Credentials
                 </span>
                 <span className="text-[10px] text-slate-400 font-sans">Ready to Copy</span>
@@ -694,7 +694,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400 font-sans">Login Email:</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-cyan-300 font-semibold">{credentialsModal.email}</span>
+                    <span className="text-[#E9D5FF] font-semibold">{credentialsModal.email}</span>
                     <button
                       type="button"
                       onClick={() => copyTextToClipboard(credentialsModal.email, "Email copied!")}
@@ -727,7 +727,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                 <div className="flex justify-between items-center">
                   <span className="text-slate-400 font-sans">Sign-In URL:</span>
                   <div className="flex items-center gap-2">
-                    <span className="text-blue-300 underline text-[11px]">
+                    <span className="text-[#E9D5FF] underline text-[11px]">
                       {typeof window !== "undefined" ? `${window.location.origin}/login` : "/login"}
                     </span>
                     <button
@@ -753,7 +753,7 @@ export const AccountEditor: React.FC<AccountEditorProps> = ({
                     credentialsModal.password
                   )
                 }
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#1265E8] to-[#00C8F8] hover:opacity-95 text-white font-bold text-xs shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 transition-all"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#331638] to-[#D8B4FE] hover:opacity-95 text-white font-bold text-xs shadow-lg shadow-[#331638]/25 flex items-center justify-center gap-2 transition-all"
               >
                 <i className="fa-regular fa-copy"></i>
                 <span>Copy Ready-to-Send Credentials to Clipboard</span>

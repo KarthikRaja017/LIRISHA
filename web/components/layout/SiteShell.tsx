@@ -36,7 +36,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return (
       <div
         key="admin-shell"
-        className="h-screen h-[100dvh] max-h-screen w-screen max-w-full overflow-hidden bg-[#0f172a] text-slate-100 flex flex-col">
+        className="h-screen h-[100dvh] max-h-screen w-screen max-w-full overflow-hidden bg-[#160819] text-slate-100 flex flex-col">
         {children}
       </div>
     );

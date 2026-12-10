@@ -404,7 +404,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Services Pages Studio</h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5b0a] font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 {services.length} Dedicated Service Pages
               </span>
             </div>
@@ -422,14 +422,14 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 target="_blank"
                 className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
               >
-                <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+                <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
                 <span>View /services</span>
               </Link>
               <button
                 type="button"
                 onClick={handleSaveOrder}
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                 <span>{saving ? "Saving Order..." : "Save Menu & Page Order"}</span>
@@ -442,14 +442,14 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 target="_blank"
                 className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
               >
-                <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+                <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
                 <span>View /services</span>
               </Link>
               <button
                 type="button"
                 onClick={handleSaveHubPage}
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                 <span>{saving ? "Saving..." : "Save /services Page"}</span>
@@ -463,14 +463,14 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   target="_blank"
                   className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
                 >
-                  <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+                  <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
                   <span>View /{serviceForm.slug}</span>
                 </Link>
               )}
               <button
                 type="button"
                 onClick={handleCreateNewService}
-                className="px-4 py-2.5 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] hover:bg-[#EBD8F0] text-xs font-bold flex items-center gap-2 transition-all whitespace-nowrap shrink-0"
               >
                 <i className="fa-solid fa-plus"></i>
                 <span>Add Service Page</span>
@@ -479,7 +479,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 type="button"
                 onClick={() => handleSave()}
                 disabled={saving || !serviceForm}
-                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                 <span>{saving ? "Saving..." : "Save Service"}</span>
@@ -500,7 +500,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
           }`}
         >
-          <i className="fa-solid fa-layer-group text-[#ff5b0a]"></i>
+          <i className="fa-solid fa-layer-group text-[#331638]"></i>
           <span>1. Individual Service Pages ({services.length})</span>
         </button>
         <button
@@ -512,7 +512,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-200"
           }`}
         >
-          <i className="fa-solid fa-table-cells-large text-[#00C8F8]"></i>
+          <i className="fa-solid fa-table-cells-large text-[#D8B4FE]"></i>
           <span>2. /services Hub Banner, Workflow, Advantage Icons &amp; FAQs</span>
         </button>
         <button
@@ -534,7 +534,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
             <div>
               <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                <i className="fa-solid fa-arrow-up-down text-[#ff5b0a]"></i>
+                <i className="fa-solid fa-arrow-up-down text-[#331638]"></i>
                 <span>Control Service Order in Navbar Menu, Sub-Menu &amp; Inside Pages</span>
               </h3>
               <p className="text-slate-500 mt-1">
@@ -546,7 +546,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 type="checkbox"
                 checked={syncHomeOrder}
                 onChange={(e) => setSyncHomeOrder(e.target.checked)}
-                className="rounded border-slate-300 text-[#ff5b0a] focus:ring-[#ff5b0a]"
+                className="rounded border-slate-300 text-[#331638] focus:ring-[#331638]"
               />
               <span className="font-bold text-slate-700">Also sync Homepage Showcase card order</span>
             </label>
@@ -566,7 +566,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                       <span className="w-8 h-8 rounded-xl bg-[#1c2a5a] text-white font-black flex items-center justify-center shrink-0">
                         {idx + 1}
                       </span>
-                      <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] flex items-center justify-center shrink-0">
                         <i className={srv.iconClass || "fa-solid fa-wand-magic-sparkles"}></i>
                       </div>
                       <div className="min-w-0">
@@ -598,8 +598,8 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                           }
                           className={`px-3 py-2 rounded-xl border font-bold flex items-center gap-1.5 transition-all ${
                             isExpanded
-                              ? "bg-blue-600 text-white border-blue-600"
-                              : "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
+                              ? "bg-[#331638] text-white border-blue-600"
+                              : "bg-[#FAF5FB] text-[#331638] border-[#E5D4E8] hover:bg-[#EBD8F0]"
                           }`}
                         >
                           <i className="fa-solid fa-sitemap"></i>
@@ -644,7 +644,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                             className="flex items-center justify-between gap-2 p-2.5 bg-white border border-slate-200 rounded-xl shadow-2xs"
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="w-6 h-6 rounded-lg bg-blue-50 text-blue-700 font-black flex items-center justify-center text-[11px] shrink-0">
+                              <span className="w-6 h-6 rounded-lg bg-[#FAF5FB] text-[#331638] font-black flex items-center justify-center text-[11px] shrink-0">
                                 {sIdx + 1}
                               </span>
                               <i
@@ -694,7 +694,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               type="button"
               onClick={handleSaveOrder}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Order..." : "Save Menu & Page Order"}</span>
@@ -952,7 +952,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               <button
                 type="button"
                 onClick={() => setHubFaqs([...hubFaqs, { q: "New FAQ Question?", a: "Detailed answer..." }])}
-                className="px-3 py-1.5 rounded-xl bg-blue-50 text-[#1265E8] font-bold text-xs"
+                className="px-3 py-1.5 rounded-xl bg-[#FAF5FB] text-[#331638] font-bold text-xs"
               >
                 + Add FAQ
               </button>
@@ -1080,7 +1080,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               type="button"
               onClick={handleSaveHubPage}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 text-white text-xs font-bold flex items-center gap-2 shadow-md"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving..." : "Save /services Hub Page"}</span>
@@ -1094,7 +1094,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
       <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
           <span className="text-xs font-extrabold text-slate-800 uppercase tracking-wide flex items-center gap-1.5">
-            <i className="fa-solid fa-list-check text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-list-check text-[#331638]"></i>
             Select Service Page to Edit:
           </span>
           <div className="relative">
@@ -1104,7 +1104,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               placeholder="Filter services..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl w-56 bg-white text-slate-900 font-semibold focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none transition-all shadow-xs"
+              className="pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-xl w-56 bg-white text-slate-900 font-semibold focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all shadow-xs"
             />
           </div>
         </div>
@@ -1130,7 +1130,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"}`}>
                   #{globalIdx >= 0 ? globalIdx + 1 : 1}
                 </span>
-                <i className={`${service.iconClass || "fa-solid fa-wand-magic-sparkles"} ${isSelected ? "text-[#ff5b0a]" : "text-slate-400"} text-xs`}></i>
+                <i className={`${service.iconClass || "fa-solid fa-wand-magic-sparkles"} ${isSelected ? "text-[#331638]" : "text-slate-400"} text-xs`}></i>
                 <span>{service.name}</span>
                 <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-200/70 text-slate-600"}`}>
                   /{service.slug}
@@ -1148,7 +1148,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
             <div>
               <div className="flex items-center gap-3">
-                <span className="w-12 h-12 rounded-2xl bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xl shadow-xs">
+                <span className="w-12 h-12 rounded-2xl bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xl shadow-xs">
                   <i className={serviceForm.iconClass || "fa-solid fa-wand-magic-sparkles"}></i>
                 </span>
                 <div>
@@ -1175,7 +1175,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 }
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 text-xs font-bold text-blue-600 hover:bg-blue-50 border border-blue-200 rounded-xl transition-colors flex items-center gap-1.5 shadow-xs"
+                className="px-3 py-1.5 text-xs font-bold text-[#331638] hover:bg-[#FAF5FB] border border-[#E5D4E8] rounded-xl transition-colors flex items-center gap-1.5 shadow-xs"
                 title="View public live screen of this service"
               >
                 <i className="fa-solid fa-arrow-up-right-from-square"></i> View Live Screen
@@ -1193,7 +1193,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           {/* Section 1: Basic Service Information */}
           <div className="space-y-4 text-xs">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs font-bold">1</span>
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-bold">1</span>
               <h4 className="font-extrabold text-slate-900 text-sm uppercase tracking-wide">
                 General Page Information
               </h4>
@@ -1205,7 +1205,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.name}
                   onChange={(e) => setServiceForm({ ...serviceForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="Portrait Photo Retouching"
                   required
                 />
@@ -1217,7 +1217,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.slug}
                   onChange={(e) => setServiceForm({ ...serviceForm, slug: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold font-mono border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold font-mono border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="portrait"
                   required
                 />
@@ -1229,7 +1229,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.turnaroundTime}
                   onChange={(e) => setServiceForm({ ...serviceForm, turnaroundTime: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="12-24 Hours"
                 />
               </div>
@@ -1242,7 +1242,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.tagline}
                   onChange={(e) => setServiceForm({ ...serviceForm, tagline: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="Scalable, studio-quality portrait retouching..."
                 />
               </div>
@@ -1261,7 +1261,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 rows={2}
                 value={serviceForm.shortDesc}
                 onChange={(e) => setServiceForm({ ...serviceForm, shortDesc: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                 placeholder="Brief summary used in catalog cards..."
               />
             </div>
@@ -1272,7 +1272,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                 rows={4}
                 value={serviceForm.fullDesc}
                 onChange={(e) => setServiceForm({ ...serviceForm, fullDesc: e.target.value })}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                 placeholder="In-depth explanation of process, software, and outcomes..."
               />
             </div>
@@ -1281,7 +1281,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           {/* Section 2: Hero Banner Image */}
           <div className="space-y-4 text-xs border-t border-slate-100 pt-6">
             <div className="flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs font-bold">2</span>
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-bold">2</span>
               <h4 className="font-extrabold text-slate-900 text-sm uppercase tracking-wide">
                 Hero Banner Graphic
               </h4>
@@ -1301,7 +1301,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
               <div className="sm:col-span-7 space-y-3.5">
                 <div className="flex items-center justify-between">
                   <label className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <i className="fa-regular fa-image text-[#ff5b0a]"></i>
+                    <i className="fa-regular fa-image text-[#331638]"></i>
                     Hero Image URL
                   </label>
                   <ImageUploadButton
@@ -1318,7 +1318,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.heroImage}
                   onChange={(e) => setServiceForm({ ...serviceForm, heroImage: e.target.value })}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="/images/services/banner.webp"
                 />
               </div>
@@ -1329,7 +1329,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           <div className="space-y-4 text-xs border-t border-slate-100 pt-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs font-bold">3</span>
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-bold">3</span>
                 <h4 className="font-extrabold text-slate-900 text-sm uppercase tracking-wide">
                   Before / After Interactive Slider Images
                 </h4>
@@ -1367,7 +1367,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.beforeSrc}
                   onChange={(e) => setServiceForm({ ...serviceForm, beforeSrc: e.target.value })}
-                  className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="Before image URL"
                 />
               </div>
@@ -1399,7 +1399,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                   type="text"
                   value={serviceForm.afterSrc}
                   onChange={(e) => setServiceForm({ ...serviceForm, afterSrc: e.target.value })}
-                  className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                  className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                   placeholder="After image URL"
                 />
               </div>
@@ -1411,7 +1411,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs font-bold">4</span>
+                  <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-bold">4</span>
                   <h4 className="font-extrabold text-slate-900 text-sm uppercase tracking-wide">
                     Sub-Services & Specialized Tasks ({serviceForm.subServices?.length || 0})
                   </h4>
@@ -1435,7 +1435,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                     subServices: [...(serviceForm.subServices || []), newItem],
                   });
                 }}
-                className="px-4 py-2 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 font-bold flex items-center gap-1.5 transition-all self-start"
+                className="px-4 py-2 rounded-xl bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] hover:bg-[#EBD8F0] font-bold flex items-center gap-1.5 transition-all self-start"
               >
                 <i className="fa-solid fa-plus"></i> Add Sub-Service
               </button>
@@ -1443,7 +1443,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {serviceForm.subServices?.map((sub, idx) => (
-                <div key={sub.id || idx} className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm">
+                <div key={sub.id || idx} className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm">
                   <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
                     <span className="font-extrabold text-slate-900 truncate pr-2">#{idx + 1} {sub.name}</span>
                     <div className="flex items-center gap-1.5 shrink-0">
@@ -1479,7 +1479,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                         <Link
                           href={sub.link.replace(/\.php$/, "")}
                           target="_blank"
-                          className="text-xs px-2.5 py-1 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg font-bold flex items-center gap-1.5 transition-colors border border-blue-200/60"
+                          className="text-xs px-2.5 py-1 bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] rounded-lg font-bold flex items-center gap-1.5 transition-colors border border-[#E5D4E8]/60"
                           title="Open live sub-service page in new tab"
                         >
                           <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -1511,7 +1511,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                         updated[idx].name = e.target.value;
                         setServiceForm({ ...serviceForm, subServices: updated });
                       }}
-                      className="w-full px-3 py-2 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                      className="w-full px-3 py-2 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     />
                   </div>
                   <div>
@@ -1524,7 +1524,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                         updated[idx].description = e.target.value;
                         setServiceForm({ ...serviceForm, subServices: updated });
                       }}
-                      className="w-full px-3 py-2 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                      className="w-full px-3 py-2 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     />
                   </div>
                   <div>
@@ -1537,7 +1537,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                         updated[idx].link = e.target.value;
                         setServiceForm({ ...serviceForm, subServices: updated });
                       }}
-                      className="w-full px-3 py-2 bg-white text-slate-900 font-bold font-mono text-xs border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                      className="w-full px-3 py-2 bg-white text-slate-900 font-bold font-mono text-xs border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     />
                   </div>
                   <IconPicker
@@ -1560,7 +1560,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
             {/* Deliverables */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs font-bold">5</span>
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-bold">5</span>
                 <label className="font-extrabold text-slate-900 text-sm uppercase tracking-wide">
                   Deliverables (Comma-Separated)
                 </label>
@@ -1574,12 +1574,12 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                     deliverables: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
                   })
                 }
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="High-Res JPEG, Layered PSD, TIFF, Transparent PNG"
               />
               <div className="flex flex-wrap gap-1.5">
                 {serviceForm.deliverables?.map((d, i) => (
-                  <span key={i} className="px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg font-bold text-[11px]">
+                  <span key={i} className="px-2.5 py-1 bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] rounded-lg font-bold text-[11px]">
                     {d}
                   </span>
                 ))}
@@ -1589,7 +1589,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
             {/* Key Benefits */}
             <div className="space-y-3">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs font-bold">6</span>
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs font-bold">6</span>
                 <label className="font-extrabold text-slate-900 text-sm uppercase tracking-wide">
                   Key Benefits (Comma-Separated)
                 </label>
@@ -1603,7 +1603,7 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
                     keyBenefits: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
                   })
                 }
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="100% Quality Output, 12h Express Delivery, Unlimited Revisions"
               />
               <div className="flex flex-wrap gap-1.5">
@@ -1619,14 +1619,14 @@ export const ServicesPageEditor: React.FC<ServicesPageEditorProps> = ({
           {/* Bottom Save Bar */}
           <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-xs text-slate-600">
-              <i className="fa-solid fa-circle-info text-[#ff5b0a]"></i>
+              <i className="fa-solid fa-circle-info text-[#331638]"></i>
               <span>Saving updates /{serviceForm.slug} in the database live.</span>
             </div>
             <button
               type="button"
               onClick={() => handleSave()}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Changes..." : `Save ${serviceForm.name}`}</span>

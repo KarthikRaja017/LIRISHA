@@ -437,7 +437,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Portfolio</span>
           </Link>
           {mode === "tabs" ? (
@@ -445,7 +445,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               <button
                 type="button"
                 onClick={handleAddNewTab}
-                className="px-4 py-2.5 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all"
+                className="px-4 py-2.5 rounded-xl bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] hover:bg-[#EBD8F0] text-xs font-bold flex items-center gap-2 whitespace-nowrap shrink-0 transition-all"
               >
                 <i className="fa-solid fa-plus"></i> Add Category
               </button>
@@ -453,7 +453,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 type="button"
                 onClick={() => handleSave()}
                 disabled={saving || !tabForm}
-                className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                 <span>{saving ? "Saving..." : "Save Gallery Tab"}</span>
@@ -464,7 +464,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               type="button"
               onClick={handleSaveTabOrder}
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Order..." : "Save Category Order"}</span>
@@ -474,7 +474,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               type="button"
               onClick={handleSavePageSettings}
               disabled={savingPage}
-              className="px-5 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
             >
               <i className={`fa-solid ${savingPage ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{savingPage ? "Saving..." : "Save All Page Settings"}</span>
@@ -527,7 +527,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5 text-xs">
           <div>
             <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-              <i className="fa-solid fa-arrow-up-down text-[#ff5b0a]"></i>
+              <i className="fa-solid fa-arrow-up-down text-[#331638]"></i>
               <span>Portfolio Category Tabs Display Order</span>
             </h3>
             <p className="text-slate-500 mt-1">
@@ -544,7 +544,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   <span className="w-7 h-7 rounded-lg bg-[#1c2a5a] text-white font-black flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
-                  <i className={`${tabIcons[tab.id] || "fa-solid fa-images"} text-[#1265E8] shrink-0`}></i>
+                  <i className={`${tabIcons[tab.id] || "fa-solid fa-images"} text-[#331638] shrink-0`}></i>
                   <span className="font-extrabold text-sm text-slate-900 truncate">
                     {tab.name}
                   </span>
@@ -580,7 +580,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               type="button"
               onClick={handleSaveTabOrder}
               disabled={saving}
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 text-white font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+              className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 text-white font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
               <span>{saving ? "Saving Order..." : "Save Category Order"}</span>
@@ -592,7 +592,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           {/* Hero Banner & Breadcrumb Config */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <i className="fa-solid fa-heading text-[#1265E8]"></i>
+              <i className="fa-solid fa-heading text-[#331638]"></i>
               <span>Portfolio Hero Banner, Icon &amp; Breadcrumb</span>
             </h3>
 
@@ -603,7 +603,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={heroBadge}
                   onChange={(e) => setHeroBadge(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#331638]"
                 />
               </div>
               <IconPicker
@@ -620,7 +620,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 type="text"
                 value={heroTitle}
                 onChange={(e) => setHeroTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl outline-none focus:border-[#331638]"
               />
             </div>
 
@@ -630,7 +630,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 rows={2}
                 value={heroSubtitle}
                 onChange={(e) => setHeroSubtitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none focus:border-[#331638]"
               />
             </div>
 
@@ -641,7 +641,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={breadcrumbHomeLabel}
                   onChange={(e) => setBreadcrumbHomeLabel(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#331638]"
                 />
               </div>
               <div>
@@ -650,7 +650,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={breadcrumbCurrentLabel}
                   onChange={(e) => setBreadcrumbCurrentLabel(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl outline-none focus:border-[#331638]"
                 />
               </div>
             </div>
@@ -668,7 +668,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="checkbox"
                   checked={showSummaryStats}
                   onChange={(e) => setShowSummaryStats(e.target.checked)}
-                  className="rounded border-slate-300 text-[#1265E8]"
+                  className="rounded border-slate-300 text-[#331638]"
                 />
                 <span>Show Summary Strip</span>
               </label>
@@ -732,7 +732,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           {/* Gallery Bar & Card Labels */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <i className="fa-solid fa-tags text-[#ff5b0a]"></i>
+              <i className="fa-solid fa-tags text-[#331638]"></i>
               <span>Category Header Bar &amp; Card Labels</span>
             </h3>
 
@@ -745,7 +745,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="text"
                   value={defaultCategorySubtitle}
                   onChange={(e) => setDefaultCategorySubtitle(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none focus:border-[#1265E8]"
+                  className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl outline-none focus:border-[#331638]"
                 />
               </div>
               <div>
@@ -840,7 +840,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           {/* Category Tab Icons & Per-Category Subtitles */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
             <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <i className="fa-solid fa-icons text-[#ff5b0a]"></i>
+              <i className="fa-solid fa-icons text-[#331638]"></i>
               <span>Category Tab Icons &amp; Custom Descriptions ({galleryTabs.length})</span>
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -892,7 +892,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   type="checkbox"
                   checked={showCta}
                   onChange={(e) => setShowCta(e.target.checked)}
-                  className="rounded border-slate-300 text-[#1265E8]"
+                  className="rounded border-slate-300 text-[#331638]"
                 />
                 <span>Show Bottom CTA Section</span>
               </label>
@@ -975,7 +975,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
           {/* SEO & Metadata */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
             <h3 className="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <i className="fa-solid fa-magnifying-glass text-indigo-600"></i>
+              <i className="fa-solid fa-magnifying-glass text-[#331638]"></i>
               <span>SEO Title &amp; Meta Description</span>
             </h3>
             <div>
@@ -1001,7 +1001,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 type="button"
                 onClick={handleSavePageSettings}
                 disabled={savingPage}
-                className="px-6 py-3 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
+                className="px-6 py-3 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50"
               >
                 <i className={`fa-solid ${savingPage ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                 <span>{savingPage ? "Saving..." : "Save All Page Settings"}</span>
@@ -1032,7 +1032,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                   <span className={`text-[10px] font-black px-1.5 py-0.5 rounded ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
                     #{tIdx + 1}
                   </span>
-                  <i className={`${tabIcons[tab.id] || "fa-solid fa-folder-open"} ${isSelected ? "text-[#ff5b0a]" : "text-slate-400"}`}></i>
+                  <i className={`${tabIcons[tab.id] || "fa-solid fa-folder-open"} ${isSelected ? "text-[#331638]" : "text-slate-400"}`}></i>
                   <span>{tab.name}</span>
                   <span className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${isSelected ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>
                     {tab.items?.length || 0}
@@ -1048,14 +1048,14 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
                 <div className="flex-1 max-w-md">
                   <label className="block text-xs font-bold text-slate-800 mb-1.5">
-                    <i className="fa-solid fa-tag text-[#ff5b0a] mr-1.5"></i>
+                    <i className="fa-solid fa-tag text-[#331638] mr-1.5"></i>
                     Category Tab Display Name
                   </label>
                   <input
                     type="text"
                     value={tabForm.name}
                     onChange={(e) => setTabForm({ ...tabForm, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     placeholder="Category Name"
                   />
                 </div>
@@ -1076,7 +1076,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                         items: [...(tabForm.items || []), newItem],
                       });
                     }}
-                    className="px-4 py-2.5 rounded-xl bg-orange-50 text-[#ff5b0a] border border-orange-200 hover:bg-orange-100 text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
+                    className="px-4 py-2.5 rounded-xl bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] hover:bg-[#EBD8F0] text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs"
                   >
                     <i className="fa-solid fa-plus"></i> Add Comparison Pair
                   </button>
@@ -1095,7 +1095,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                 {tabForm.items?.map((item, idx) => (
                   <div
                     key={item.id || idx}
-                    className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
+                    className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
                   >
                     <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
                       <div className="flex items-center gap-2.5">
@@ -1110,7 +1110,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                             updated[idx].title = e.target.value;
                             setTabForm({ ...tabForm, items: updated });
                           }}
-                          className="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 w-64 sm:w-72 focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                          className="px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 w-64 sm:w-72 focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                           placeholder="Comparison Title"
                         />
                       </div>
@@ -1181,7 +1181,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                             updated[idx].beforeSrc = e.target.value;
                             setTabForm({ ...tabForm, items: updated });
                           }}
-                          className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                          className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                           placeholder="Before Image URL"
                         />
                         <input
@@ -1229,7 +1229,7 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
                             updated[idx].afterSrc = e.target.value;
                             setTabForm({ ...tabForm, items: updated });
                           }}
-                          className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                          className="w-full px-3 py-2 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                           placeholder="After Image URL"
                         />
                         <input
@@ -1288,14 +1288,14 @@ export const GalleryPageEditor: React.FC<GalleryPageEditorProps> = ({
               {/* Bottom Save Bar */}
               <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-xs text-slate-600">
-                  <i className="fa-solid fa-circle-info text-[#ff5b0a]"></i>
+                  <i className="fa-solid fa-circle-info text-[#331638]"></i>
                   <span>Save updates to publish this gallery category live.</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleSave()}
                   disabled={saving}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
                 >
                   <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
                   <span>{saving ? "Saving Changes..." : `Save ${tabForm.name}`}</span>

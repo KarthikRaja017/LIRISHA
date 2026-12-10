@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
+import { PageCTA } from "./PageCTA";
 
 export const AboutUsContent: React.FC = () => {
   const [pageData, setPageData] = useState<PageContent | null>(null);
@@ -41,7 +41,7 @@ export const AboutUsContent: React.FC = () => {
   // 1. Hero Banner Content
   const heroBadge = pageData?.hero?.badge || "About Our Specialists";
   const heroBadgeIcon = pageData?.hero?.badgeIcon || "fa-solid fa-sparkles";
-  const heroTitle = pageData?.hero?.title || "About SPE Image Editing Specialists";
+  const heroTitle = pageData?.hero?.title || "About One Nine Image Editing Specialists";
   const heroTaglineRaw =
     pageData?.hero?.tagline ||
     "One Nine provides professional, AI-assisted image editing and post-production support to businesses that need high-quality work delivered consistently, efficiently, and at scale. We work as an extension of our clients' teams, helping them manage everything from day-to-day editing requirements to large-volume projects with demanding turnaround times.\n\nOur clients include real estate businesses, e-commerce companies, photography studios, marketing agencies, and other organizations that depend on high-quality visual content. Whether the requirement involves a few specialized edits or thousands of images, we provide the people, processes, and technology needed to keep projects moving without compromising on quality.";
@@ -51,7 +51,7 @@ export const AboutUsContent: React.FC = () => {
     .filter((p) => p.length > 0);
   const heroImage =
     pageData?.hero?.image || "/images/about/about-banner-540x671.webp";
-  const ctaText = pageData?.hero?.ctaText || "Get a free Quote Note";
+  const ctaText = pageData?.hero?.ctaText || "Get a Free Quote";
   const ctaLink = pageData?.hero?.ctaLink || "/contact-us";
 
   // 2. Statistics Section Content
@@ -62,10 +62,10 @@ export const AboutUsContent: React.FC = () => {
     "fa-solid fa-face-smile",
   ];
   const defaultStats = [
-    { value: "05+", label: "AWARDS REWARDED", icon: defaultStatIcons[0] },
-    { value: "13+", label: "YEARS OF EXPERIENCE", icon: defaultStatIcons[1] },
-    { value: "1000+", label: "COMPLETED PROJECT", icon: defaultStatIcons[2] },
-    { value: "1300+", label: "HAPPY CLIENT", icon: defaultStatIcons[3] },
+    { value: "05+", label: "Awards Rewarded", icon: defaultStatIcons[0] },
+    { value: "13+", label: "Years of Experience", icon: defaultStatIcons[1] },
+    { value: "1000+", label: "Completed Projects", icon: defaultStatIcons[2] },
+    { value: "1300+", label: "Happy Clients", icon: defaultStatIcons[3] },
   ];
   const statsSection = pageData?.sections?.find(
     (s: any) => s.type === "statistics"
@@ -74,10 +74,6 @@ export const AboutUsContent: React.FC = () => {
     statsSection?.items && statsSection.items.length > 0
       ? statsSection.items
       : defaultStats;
-  const dividerIcon1 =
-    statsSection?.dividerIcon1 || "/images/about/camera-stand-icon.webp";
-  const dividerIcon2 =
-    statsSection?.dividerIcon2 || "/images/about/flash-icon-76x106.webp";
 
   // 3. Automation Section Content
   const automationSection = pageData?.sections?.find(
@@ -89,7 +85,7 @@ export const AboutUsContent: React.FC = () => {
   const automationImage =
     automationSection?.image || "/images/about/country-info-1000x250.webp";
   const defaultAutomationParagraphs = [
-    "At SPE, technology is part of the workflow, but it does not replace human expertise.",
+    "At One Nine, technology is part of the workflow, but it does not replace human expertise.",
     "We use AI-assisted tools to speed up repetitive and time-consuming tasks, improve workflow efficiency, and help our teams handle larger volumes of work. However, every project still benefits from the judgment and experience of skilled editors. Our editors review outputs, make refinements where required, and ensure the final images meet the client's specifications and quality expectations.",
     "This Human-in-the-Loop approach gives our clients the benefits of faster processing without relying entirely on automated results. AI helps us work more efficiently; our people make sure the work is right.",
   ];
@@ -163,15 +159,11 @@ export const AboutUsContent: React.FC = () => {
     whyChooseSection?.title || "Why Businesses Choose One Nine";
   const whyChooseDescription =
     whyChooseSection?.description ||
-    "Our approach combines experienced editors, AI-assisted workflows, and structured quality checks to help businesses manage image editing requirements more efficiently. Technology helps us reduce repetitive effort and improve turnaround times, while human expertise remains responsible for reviewing and refining every project. With scalable teams, secure processes, licensed software, and flexible support models, we help global clients maintain quality while controlling costs.";
+    "Our approach combines experienced editors, AI-assisted workflows, and structured quality checks to help businesses manage image editing requirements more efficiently. With scalable teams, secure processes, licensed software, and flexible support models, we help global clients maintain quality while controlling costs.";
   const whyChooseItems =
     whyChooseSection?.items && whyChooseSection.items.length > 0
       ? whyChooseSection.items
       : defaultWhyChooseItems;
-
-  const halfIndex = Math.ceil(whyChooseItems.length / 2);
-  const whyChooseCol1 = whyChooseItems.slice(0, halfIndex);
-  const whyChooseCol2 = whyChooseItems.slice(halfIndex);
 
   // 6. Process Cards Section
   const defaultProcessCards = [
@@ -223,7 +215,7 @@ export const AboutUsContent: React.FC = () => {
   const testimonialsHighlight =
     testimonialsSection?.highlightWord || "Our Clients Have to Say About Us.";
   const testimonialsCtaText =
-    testimonialsSection?.ctaText || "See More Reviews";
+    testimonialsSection?.ctaText || "Start 5 Free Edits";
   const testimonialsCtaLink =
     testimonialsSection?.ctaLink || "/contact-us";
   const testimonialsStarIcon =
@@ -246,425 +238,407 @@ export const AboutUsContent: React.FC = () => {
     ctaSection?.buttonText || "Contact Us to Get Free Quote";
   const ctaBtnLink = ctaSection?.buttonLink || "/contact-us";
   const ctaSecondaryText =
-    ctaSection?.secondaryButtonText || "Contact Our Team";
+    ctaSection?.secondaryButtonText || "View Sample Gallery";
   const ctaSecondaryLink =
-    ctaSection?.secondaryButtonLink || "/contact-us";
-
-  // 9. Case Studies Section
-  const defaultCaseStudies = [
-    {
-      badge: "Image Clipping",
-      badgeIcon: "fa-solid fa-scissors",
-      title: "Time-critical Image Clipping Project for Atlanta-based Design Agency",
-      subtitle: "",
-      link: "/image-clipping/image-clipping-for-design-agency",
-    },
-    {
-      badge: "Image Editing",
-      badgeIcon: "fa-solid fa-car",
-      title: "UK's Largest Automotive Seller Clips 5000 Images with SPE's Image Clipping Support",
-      subtitle: "The Client: An Enduring Symbol of Successful Car Sales",
-      link: "/image-manipulation/car-image-clipping",
-    },
-  ];
-  const caseStudiesSection = pageData?.sections?.find(
-    (s: any) => s.type === "case_studies"
-  );
-  const caseStudiesEyebrow =
-    caseStudiesSection?.eyebrow || "Our Success Story";
-  const caseStudiesHeading =
-    caseStudiesSection?.heading || "Photo Editing";
-  const caseStudiesHighlight =
-    caseStudiesSection?.highlightWord || "Case Study";
-  const caseStudiesCtaText =
-    caseStudiesSection?.ctaText || "See More Success Stories";
-  const caseStudiesCtaLink =
-    caseStudiesSection?.ctaLink || "/sample-images";
-  const caseStudyItems =
-    caseStudiesSection?.items && caseStudiesSection.items.length > 0
-      ? caseStudiesSection.items
-      : defaultCaseStudies;
-
-  const renderDivider = (dividerValue: string, altText: string) => {
-    if (dividerValue.startsWith("fa-")) {
-      return (
-        <div className="stastic-divider-img">
-          <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-[#1265E8] flex items-center justify-center text-lg shadow-2xs">
-            <i className={dividerValue}></i>
-          </div>
-        </div>
-      );
-    }
-    return (
-      <div className="stastic-divider-img">
-        <Image alt={altText} width={40} height={48} src={dividerValue} />
-      </div>
-    );
-  };
+    ctaSection?.secondaryButtonLink || "/sample-images";
 
   return (
-    <div className="about-page-inner">
-      {/* 1. BANNER SECTION */}
-      <div className="banner-section aboutus-banner">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row align-items-center">
-            <div className="col-md-6 d-flex align-items-center">
-              <div className="banner-text">
-                <div className="banner-badge-attractive">
-                  <span className="banner-badge-dot"></span>
-                  {heroBadgeIcon && <i className={`${heroBadgeIcon} text-[#1265E8]`}></i>}
-                  <span>{heroBadge}</span>
-                </div>
-                <h1>{heroTitle}</h1>
+    <div className="bg-white">
+      {/* 1. MODERN HERO BANNER */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
+        <div
+          className="absolute inset-0 opacity-[0.045] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(#331638 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="banner-badge-attractive">
+                <span className="banner-badge-dot" />
+                {heroBadgeIcon && <i className={`${heroBadgeIcon} text-[#331638]`} />}
+                <span>{heroBadge}</span>
+              </div>
+
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1B0B1E] tracking-tight leading-[1.12]">
+                {heroTitle}
+              </h1>
+
+              <div className="space-y-4 text-sm sm:text-base text-[#5C4D61] leading-relaxed max-w-2xl">
                 {heroParagraphs.map((para, i) => (
-                  <p key={i}>{para}</p>
+                  <p key={i} className="!mb-0">
+                    {para}
+                  </p>
                 ))}
-                <div className="cta-button-banner">
-                  <Link href={ctaLink} className="btn round-button cta-btn">
-                    {ctaText}
-                  </Link>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href={ctaLink}
+                  className="btn-brand-primary px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <span>{ctaText}</span>
+                  <i className="fa-solid fa-arrow-right text-[11px]" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="btn-brand-secondary px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center gap-2"
+                >
+                  <span>Explore Services</span>
+                </Link>
+              </div>
+
+              <nav aria-label="Breadcrumb" className="pt-2">
+                <ol className="flex items-center gap-2 text-xs sm:text-sm text-[#5C4D61] list-none p-0 m-0">
+                  <li>
+                    <Link href="/" className="text-[#331638] hover:underline font-semibold">
+                      Home
+                    </Link>
+                  </li>
+                  <li className="text-[#A692AC]">&gt;</li>
+                  <li className="text-[#1B0B1E] font-semibold">About Us</li>
+                </ol>
+              </nav>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="relative rounded-3xl bg-white p-3 sm:p-4 border border-[#E5DCE8] shadow-[0_24px_60px_-15px_rgba(51,22,56,0.18)]">
+                <div className="overflow-hidden rounded-2xl bg-[#FAF8FB]">
+                  <img
+                    alt={heroTitle}
+                    src={heroImage}
+                    className="w-full h-auto max-h-[460px] object-cover rounded-2xl"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      target.src = "/images/about/about-banner-540x671.webp";
+                    }}
+                  />
+                </div>
+                <div className="mt-3 px-4 py-3 rounded-2xl bg-[#331638] text-white flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-[#E9D5FF] text-xs">
+                      <i className="fa-solid fa-award" />
+                    </span>
+                    <div>
+                      <div className="text-xs font-bold leading-tight">ISO-Grade Studio</div>
+                      <div className="text-[11px] text-[#D7C8DB]">200+ Certified Photo Artists</div>
+                    </div>
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 text-[#E9D5FF] whitespace-nowrap">
+                    12–24h SLA
+                  </span>
                 </div>
               </div>
             </div>
-            <div className="col-md-6">
-              <div className="banner-img">
-                <Image
-                  alt={heroTitle}
-                  title={heroTitle}
-                  width={540}
-                  height={671}
-                  className="img-fluid"
-                  src={heroImage}
-                  priority
-                  unoptimized={heroImage.startsWith("http")}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. MILESTONE STATISTICS GRID */}
+      <section className="py-12 lg:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {statsItems.map((stat: any, idx: number) => {
+              const statIcon =
+                stat.icon || defaultStatIcons[idx % defaultStatIcons.length];
+              return (
+                <div
+                  key={idx}
+                  className="group relative overflow-hidden bg-white border border-[#E5DCE8] rounded-2xl p-5 sm:p-6 shadow-[0_10px_30px_-10px_rgba(51,22,56,0.1)] hover:shadow-[0_20px_44px_-12px_rgba(51,22,56,0.2)] hover:border-[#331638]/40 transition-all duration-200 hover:-translate-y-1"
+                >
+                  <div className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#331638] via-[#5B2866] to-[#9333EA] opacity-80 group-hover:opacity-100 transition-opacity" />
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight tabular-nums bg-gradient-to-r from-[#1B0B1E] via-[#331638] to-[#6B3278] bg-clip-text text-transparent">
+                      {stat.value}
+                    </span>
+                    <div className="w-11 h-11 rounded-xl bg-[#F7F1F8] border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-base transition-colors">
+                      <i className={statIcon} />
+                    </div>
+                  </div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#5C4D61] !mb-0">
+                    {stat.label}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. HUMAN-IN-THE-LOOP & AUTOMATION SECTION */}
+      <section className="py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
+              <span>Human-in-the-Loop Precision</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.18]">
+              {automationTitle}
+            </h2>
+          </div>
+
+          <div className="rounded-3xl bg-white border border-[#E5DCE8] p-4 sm:p-6 shadow-sm mb-8 overflow-hidden">
+            <img
+              alt="Global Post-Production Workflow"
+              src={automationImage}
+              className="w-full h-auto max-h-[280px] object-contain mx-auto rounded-2xl"
+              onError={(e) => {
+                const target = e.currentTarget;
+                target.src = "/images/about/country-info-1000x250.webp";
+              }}
+            />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {automationParagraphs.map((para: string, i: number) => (
+              <div
+                key={i}
+                className="bg-white rounded-2xl p-6 border border-[#E5DCE8] shadow-xs flex flex-col justify-between"
+              >
+                <div className="flex items-center gap-2.5 mb-3">
+                  <span className="w-7 h-7 rounded-lg bg-[#331638] text-white text-xs font-extrabold flex items-center justify-center">
+                    0{i + 1}
+                  </span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#331638]">
+                    {i === 0 ? "Philosophy" : i === 1 ? "Workflow" : "Advantage"}
+                  </span>
+                </div>
+                <p className="text-sm text-[#5C4D61] leading-relaxed !mb-0">{para}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. SCALE WITH YOU SECTION */}
+      <section className="py-16 lg:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
+                <span>Elastic Studio Capacity</span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B0B1E] tracking-tight leading-[1.18]">
+                {scaleTitle}
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#5C4D61] leading-relaxed">
+                {scaleDescription}
+              </p>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                {[
+                  { icon: "fa-solid fa-bolt", label: "12–24h Delivery" },
+                  { icon: "fa-solid fa-layer-group", label: "Bulk Volume Ready" },
+                  { icon: "fa-solid fa-shield-halved", label: "Strict NDA Security" },
+                ].map((badgeItem, bIdx) => (
+                  <div
+                    key={bIdx}
+                    className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#FAF8FB] border border-[#E5DCE8] text-xs font-bold text-[#1B0B1E]"
+                  >
+                    <i className={`${badgeItem.icon} text-[#331638]`} />
+                    <span>{badgeItem.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl bg-[#FAF8FB] p-4 sm:p-5 border border-[#E5DCE8] shadow-[0_20px_50px_-15px_rgba(51,22,56,0.14)]">
+                <img
+                  alt="One Nine Professionals"
+                  src={scaleImage}
+                  className="w-full h-auto object-cover rounded-2xl mx-auto"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    target.src = "/images/about/professionals-1.webp";
+                  }}
                 />
               </div>
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 2. STATISTIC SECTION */}
-      <div className="section stastic-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row">
-            <div className="col-md-12 stastic-counter-row pt-3">
-              {statsItems.map((stat: any, idx: number) => {
-                const statIcon =
-                  stat.icon || defaultStatIcons[idx % defaultStatIcons.length];
-                return (
-                  <React.Fragment key={idx}>
-                    <div className="stastic-counter mb-2 flex flex-col items-center">
-                      {statIcon && (
-                        <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-100 text-[#1265E8] flex items-center justify-center text-lg mb-2.5 shadow-2xs">
-                          <i className={statIcon}></i>
-                        </div>
-                      )}
-                      <div className="stastic-head">{stat.value}</div>
-                      <div className="stastic-desc">{stat.label}</div>
-                    </div>
-
-                    {idx < statsItems.length - 1 && (
-                      <>
-                        <div className="line-seperator">
-                          <div className="line"></div>
-                        </div>
-                        {renderDivider(
-                          idx % 2 === 0 ? dividerIcon1 : dividerIcon2,
-                          "studio-divider-icon"
-                        )}
-                      </>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. SERVICE INTRO ABOUT (AI-Assisted Human Expertise) */}
-      <div
-        className="service-intro-about mt-5"
-        style={{ background: "#e4eaff", padding: "70px 0px 50px" }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row mb-3">
-            <div className="col-md-12 mb-2 text-center mar-auto">
-              <h2 className="heading-h2 w-60 element-center">
-                {automationTitle}
-              </h2>
-            </div>
-            <div className="col-md-12 mb-4 text-center">
-              <Image
-                alt="Country Info"
-                title="country-info"
-                width={1000}
-                height={250}
-                className="img-fluid mx-auto"
-                src={automationImage}
-                unoptimized={automationImage.startsWith("http")}
-              />
-            </div>
-            <div className="col-md-12 text-center mar-auto w-95 mt-3 mb-4">
-              {automationParagraphs.map((para: string, i: number) => (
-                <p key={i} className="w-90 element-center">
-                  {para}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 4. SCALE SECTION */}
-      <div className="service-section eclipse-style-left">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row mb-3 align-items-center">
-            <div className="col-md-6">
-              <div className="service-div w-80">
-                <h2 className="heading-h2">{scaleTitle}</h2>
-              </div>
-              <div>
-                <p>{scaleDescription}</p>
-              </div>
-            </div>
-            <div className="col-md-6 text-center">
-              <Image
-                alt="Professionals"
-                title="Professionals"
-                width={500}
-                height={350}
-                className="img-fluid mx-auto"
-                src={scaleImage}
-                unoptimized={scaleImage.startsWith("http")}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       {/* 5. WHY BUSINESSES CHOOSE ONE NINE */}
-      <div className="section eclipse-style-right" style={{ padding: "0px 0px 50px" }}>
+      <section className="py-16 lg:py-24 bg-[#FAF8FB] border-y border-[#E5DCE8]/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row mb-5">
-            <div className="col-md-12 text-center">
-              <h2 className="w-90 element-center heading-h2">
-                {whyChooseTitle}
-              </h2>
-              <p className="w-90 element-center">
-                {whyChooseDescription}
-              </p>
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
+              <span>Our Core Differentiators</span>
             </div>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1B0B1E] tracking-tight mb-3">
+              {whyChooseTitle}
+            </h2>
+            <p className="text-sm sm:text-base text-[#5C4D61] leading-relaxed">
+              {whyChooseDescription}
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[whyChooseCol1, whyChooseCol2].map((col, cIdx) => (
-              <div key={cIdx} className="space-y-5">
-                {col.map((item: any, idx: number) => {
-                  const globalIdx = cIdx === 0 ? idx : halfIndex + idx;
-                  const itemIcon =
-                    item.icon ||
-                    defaultWhyChooseIcons[globalIdx % defaultWhyChooseIcons.length];
-                  return (
-                    <div
-                      key={idx}
-                      className="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-md hover:border-blue-200 transition-all"
-                    >
-                      <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-cyan-50 border border-blue-200/70 text-[#1265E8] flex items-center justify-center text-lg shrink-0 shadow-2xs">
-                        <i className={itemIcon}></i>
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-[#0c1624] mb-1.5">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed m-0">
-                          {item.description}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
 
-      {/* 6. QUALITY PROCESS CARDS */}
-      <section className="sec-quality-process mt-5 mb-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row">
-            <div className="col-12">
-              <ul className="quality-process-list mb-4">
-                {processCards.map((card: any, idx: number) => (
-                  <li key={idx}>
-                    <Link href={card.link || "/services"} className="q-process-box">
-                      <div className="counter">
-                        {card.number || String(idx + 1).padStart(2, "0")}
-                      </div>
-                      <div className="w-12 h-12 rounded-2xl bg-blue-50 border border-blue-200/80 text-[#1265E8] flex items-center justify-center text-2xl mb-3 shadow-xs">
-                        <i className={card.icon || "fa-solid fa-shield-halved"}></i>
-                      </div>
-                      <span>{card.title}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            {whyChooseItems.map((item: any, idx: number) => {
+              const itemIcon =
+                item.icon ||
+                defaultWhyChooseIcons[idx % defaultWhyChooseIcons.length];
+              return (
+                <div
+                  key={idx}
+                  className="group p-6 rounded-2xl bg-white border border-[#E5DCE8] shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] hover:border-[#331638]/40 transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-12 h-12 rounded-xl bg-[#F7F1F8] border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-lg mb-4 transition-colors">
+                      <i className={itemIcon} />
+                    </div>
+                    <h3 className="text-lg font-bold text-[#1B0B1E] group-hover:text-[#331638] transition-colors mb-2">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#5C4D61] leading-relaxed !mb-0">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 7. TESTIMONIALS SECTION */}
-      <div className="testimonials-section mb-5 mt-5">
+      {/* 6. STUDIO PILLARS (SECURITY, QUALITY, PRICING, BENEFITS) */}
+      <section className="py-16 lg:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="heading-h2">
-            {testimonialsHeading}{" "}
-            <span className="hover">{testimonialsHighlight}</span>
-          </h2>
-          <Link
-            href={testimonialsCtaLink}
-            className="btn round-button read-more-button"
-            title={testimonialsCtaText}
-          >
-            {testimonialsCtaText}
-          </Link>
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1B0B1E] tracking-tight mb-2">
+              Explore Our Studio Standards
+            </h2>
+            <p className="text-sm text-[#5C4D61]">
+              Every engagement is backed by enterprise data security, calibrated QA, and transparent rates.
+            </p>
+          </div>
 
-          <div className="row">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {processCards.map((card: any, idx: number) => (
+              <Link
+                key={idx}
+                href={card.link || "/services"}
+                className="group relative bg-[#FAF8FB] hover:bg-white rounded-2xl p-6 border border-[#E5DCE8] hover:border-[#331638]/45 shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-12 h-12 rounded-2xl bg-white border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-xl shadow-2xs transition-colors">
+                    <i className={card.icon || "fa-solid fa-shield-halved"} />
+                  </div>
+                  <span className="text-xs font-extrabold font-mono text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] px-2.5 py-1 rounded-lg">
+                    {card.number || String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-lg font-bold text-[#1B0B1E] group-hover:text-[#331638] transition-colors mb-2">
+                    {card.title}
+                  </h3>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#331638]">
+                    <span>View Details</span>
+                    <i className="fa-solid fa-arrow-right text-[10px] transition-transform group-hover:translate-x-1" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. CLIENT TESTIMONIALS SECTION */}
+      <section className="py-20 lg:py-24 bg-[#160819] text-white relative overflow-hidden">
+        <div className="absolute top-0 right-1/4 w-[420px] h-[420px] bg-[#331638]/45 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-1/4 w-[360px] h-[360px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#E9D5FF] bg-white/10 border border-white/15 mb-4">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D8B4FE] animate-pulse" />
+                <span>Client Testimonials</span>
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-[1.15]">
+                {testimonialsHeading}{" "}
+                <span className="bg-gradient-to-r from-[#E9D5FF] via-[#D8B4FE] to-[#A855F7] bg-clip-text text-transparent">
+                  {testimonialsHighlight}
+                </span>
+              </h2>
+            </div>
+
+            <Link
+              href={testimonialsCtaLink}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-white/10 hover:bg-white hover:text-[#331638] border border-white/20 transition-all shrink-0"
+            >
+              <span>{testimonialsCtaText}</span>
+              <i className="fa-solid fa-arrow-right text-[10px]" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {testimonialItems.map((item: any, idx: number) => (
               <div
                 key={idx}
-                className={`col-md-4 ${idx === testimonialItems.length - 1 ? "last" : ""}`}
+                className="bg-white/[0.05] backdrop-blur-xl border border-white/10 rounded-3xl p-7 flex flex-col justify-between hover:border-[#D8B4FE]/40 hover:bg-white/[0.08] transition-all duration-300 hover:-translate-y-1"
               >
-                <div
-                  className={`testimonial-box ${
-                    idx === 0 ? "first" : idx === 1 ? "second" : "third"
-                  }`}
-                  id={`testimonial${idx + 1}`}
-                >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="w-8 h-8 rounded-lg bg-blue-50 text-[#1265E8] flex items-center justify-center text-xs">
-                      <i className={item.icon || "fa-solid fa-quote-left"}></i>
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <span className="w-9 h-9 rounded-xl bg-white/10 text-[#E9D5FF] flex items-center justify-center text-sm">
+                      <i className={item.icon || "fa-solid fa-quote-left"} />
                     </span>
                     <div className="flex items-center gap-0.5 text-amber-400 text-xs">
                       {[...Array(5)].map((_, sIdx) => (
-                        <i key={sIdx} className={testimonialsStarIcon}></i>
+                        <i key={sIdx} className={testimonialsStarIcon} />
                       ))}
                     </div>
                   </div>
-                  <p className="test-text">{item.quote}</p>
-                  <div className="test-meta">
-                    <div className="test-img">
-                      <Image
-                        alt={item.author || "Client Testimonial"}
-                        width={55}
-                        height={55}
-                        src={item.avatar || "/images/about/test2.webp"}
-                        unoptimized={(item.avatar || "").startsWith("http")}
-                      />
-                    </div>
-                    <div className="test-meta-text">
-                      <p className="tname">{item.author}</p>
-                      <p className="tdesc">{item.location}</p>
-                    </div>
+                  <p className="text-sm sm:text-[15px] text-white/90 leading-relaxed mb-6">
+                    &ldquo;{item.quote}&rdquo;
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-3.5 pt-5 border-t border-white/10">
+                  <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/20 shrink-0 bg-[#240F29]">
+                    <img
+                      alt={item.author || "Client Testimonial"}
+                      src={item.avatar || "/images/about/test2.webp"}
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.src = "/images/about/test2.webp";
+                      }}
+                    />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-white !mb-0">{item.author}</p>
+                    <p className="text-xs text-[#C7B3CC] !mb-0">{item.location}</p>
                   </div>
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* 8. CTA SECTION */}
-      <section className="section cta-section py-16 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative z-10">
-              <span className="inline-flex items-center gap-2 text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
-                {ctaBadgeIcon && <i className={ctaBadgeIcon}></i>}
-                <span>{ctaBadge}</span>
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                {ctaTitle}
-              </h2>
-              <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-                {ctaDescription}
-              </p>
-              <div className="flex justify-center items-center gap-4 flex-wrap">
-                <Link
-                  href={ctaBtnLink}
-                  className="btn-brand-primary px-8 py-3.5 rounded-full font-semibold text-base shadow-xl inline-flex items-center gap-2"
-                >
-                  {ctaBtnText}
-                  <i className="fa-solid fa-arrow-right text-xs"></i>
-                </Link>
-                <Link
-                  href={ctaSecondaryLink}
-                  className="btn bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-semibold text-base transition-all inline-flex items-center gap-2"
-                >
-                  {ctaSecondaryText}
-                </Link>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 9. PORTRAIT CASE STUDIES SECTION */}
-      <div className="section portrait-cs-section">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row">
-            {/* Title Column */}
-            <div className="col-md-4 mb-3">
-              <h5>{caseStudiesEyebrow}</h5>
-              <h2 className="heading-h2">
-                {caseStudiesHeading}{" "}
-                <span className="hover">{caseStudiesHighlight}</span>
-              </h2>
-              <Link
-                href={caseStudiesCtaLink}
-                className="btn round-button read-more-button"
-                title={caseStudiesCtaText}
-              >
-                {caseStudiesCtaText}
-              </Link>
-            </div>
-
-            {caseStudyItems.map((study: any, idx: number) => (
-              <div key={idx} className="col-md-4 mb-3">
-                <div className="other-cs-inner-service">
-                  <div className="cs-heading-inner-service">
-                    <span
-                      className={`${idx % 2 === 0 ? "cs-tab1" : "cs-tab2"} inline-flex items-center gap-1.5`}
-                    >
-                      {study.badgeIcon && <i className={study.badgeIcon}></i>}
-                      <span>{study.badge}</span>
-                    </span>
-                    <h3 className="cs-title-inner-service">
-                      <Link href={study.link || "/sample-images"}>
-                        {study.title}
-                      </Link>
-                    </h3>
-                    {study.subtitle && (
-                      <p style={{ fontSize: "14px", color: "#666", marginBottom: "12px" }}>
-                        {study.subtitle}
-                      </p>
-                    )}
-                    <Link
-                      href={study.link || "/sample-images"}
-                      className="cs-button"
-                    >
-                      VIEW NOW &#129030;
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* 8. UNIFIED PROFESSIONAL CTA SECTION */}
+      <PageCTA
+        badge={ctaBadge}
+        badgeIcon={ctaBadgeIcon}
+        title={ctaTitle}
+        description={ctaDescription}
+        buttonText={ctaBtnText}
+        buttonLink={ctaBtnLink}
+        secondaryButtonText={ctaSecondaryText}
+        secondaryButtonLink={ctaSecondaryLink}
+      />
     </div>
   );
 };

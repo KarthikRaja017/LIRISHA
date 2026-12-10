@@ -146,7 +146,7 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
     <div className="space-y-6">
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-600 to-blue-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-600 to-[#6B3278] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-clock"></i>
           </div>
           <div className="min-w-0">
@@ -168,14 +168,14 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving..." : "Save Turnaround Page"}</span>
@@ -186,7 +186,7 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-xs">
         <div className="border-b border-slate-100 pb-5">
           <div className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+            <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
               <i className="fa-solid fa-clock"></i>
             </span>
             <h3 className="text-base font-extrabold text-slate-900">Hero Banner & SLA Assurances</h3>
@@ -214,14 +214,14 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
 
         <div>
           <label className="block font-bold text-slate-800 mb-1.5">
-            <i className="fa-solid fa-heading text-[#ff5b0a] mr-1.5"></i>
+            <i className="fa-solid fa-heading text-[#331638] mr-1.5"></i>
             Headline Title
           </label>
           <input
             type="text"
             value={heroTitle}
             onChange={(e) => setHeroTitle(e.target.value)}
-            className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+            className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
           />
         </div>
 
@@ -234,7 +234,7 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
             rows={3}
             value={heroTagline}
             onChange={(e) => setHeroTagline(e.target.value)}
-            className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+            className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
           />
         </div>
 
@@ -252,7 +252,7 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
                   { badge: "6 Hours", title: "Priority Express", content: "Fast-track queue for urgent releases.", icon: "fa-solid fa-bolt" },
                 ])
               }
-              className="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-[#FAF5FB] hover:bg-[#EBD8F0] text-[#331638] font-bold text-xs flex items-center gap-1.5"
             >
               <i className="fa-solid fa-plus"></i> Add SLA Window
             </button>
@@ -292,7 +292,7 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
                     setSlaTiers(next);
                   }}
                   placeholder="e.g. 12 Hours"
-                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-[#ff5b0a] outline-none"
+                  className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl font-black text-[#331638] outline-none"
                 />
                 <input
                   type="text"
@@ -366,14 +366,14 @@ export const TurnaroundPageEditor: React.FC<TurnaroundPageEditorProps> = ({
 
       <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-slate-600">
-          <i className="fa-solid fa-circle-info text-[#ff5b0a]"></i>
+          <i className="fa-solid fa-circle-info text-[#331638]"></i>
           <span>Updates will be immediately available on the live website.</span>
         </div>
         <button
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Turnaround Page"}</span>

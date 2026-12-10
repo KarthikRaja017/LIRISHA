@@ -147,7 +147,7 @@ export function DropboxExplorer({
   return (
     <div className="w-full bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
       {/* ── Header Bar ─────────────────────────────────────────────── */}
-      <div className="p-6 bg-gradient-to-r from-[#07152F] to-[#122A5C] text-white">
+      <div className="p-6 bg-gradient-to-r from-[#1B0B1E] to-[#122A5C] text-white">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function DropboxExplorer({
             </button>
 
             <label
-              className={`px-4 py-2 bg-[#1265E8] hover:bg-[#0E54C4] text-white rounded-lg text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-md ${
+              className={`px-4 py-2 bg-[#331638] hover:bg-[#0E54C4] text-white rounded-lg text-sm font-semibold transition cursor-pointer flex items-center gap-1.5 shadow-md ${
                 uploading ? "opacity-60 cursor-not-allowed" : ""
               }`}
             >
@@ -236,7 +236,7 @@ export function DropboxExplorer({
           handleFileUpload(e.dataTransfer.files);
         }}
         className={`px-6 py-4 border-b border-dashed transition-colors flex items-center justify-between gap-4 flex-wrap text-sm ${
-          isDragging ? "bg-blue-50 border-blue-400 text-blue-700" : "bg-gray-50 border-gray-200 text-gray-600"
+          isDragging ? "bg-[#FAF5FB] border-[#331638]/60 text-[#331638]" : "bg-gray-50 border-gray-200 text-gray-600"
         }`}
       >
         <div className="flex items-center gap-2">
@@ -249,7 +249,7 @@ export function DropboxExplorer({
           </span>
         </div>
         {uploading && (
-          <div className="flex items-center gap-2 text-blue-600 font-medium animate-pulse">
+          <div className="flex items-center gap-2 text-[#331638] font-medium animate-pulse">
             <span className="animate-spin">⏳</span> {uploadStatus || "Uploading to Dropbox..."}
           </div>
         )}
@@ -278,7 +278,7 @@ export function DropboxExplorer({
       <div className="p-6">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center text-gray-400">
-            <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mb-3" />
+            <div className="w-10 h-10 border-4 border-[#331638] border-t-transparent rounded-full animate-spin mb-3" />
             <p className="text-sm font-medium">Fetching from your Dropbox account...</p>
           </div>
         ) : (
@@ -307,7 +307,7 @@ export function DropboxExplorer({
                     <button
                       key={folder.id || folder.path}
                       onClick={() => handleOpenFolder(folder.path)}
-                      className="p-3 bg-blue-50/50 hover:bg-blue-100/60 border border-blue-200/60 rounded-xl text-left flex items-center gap-2.5 transition group hover:shadow-sm"
+                      className="p-3 bg-[#FAF5FB]/50 hover:bg-[#EBD8F0]/60 border border-[#E5D4E8]/60 rounded-xl text-left flex items-center gap-2.5 transition group hover:shadow-sm"
                     >
                       <span className="text-2xl group-hover:scale-110 transition-transform">📁</span>
                       <span className="truncate text-sm font-semibold text-gray-800">{folder.name}</span>
@@ -344,7 +344,7 @@ export function DropboxExplorer({
                     return (
                       <div
                         key={file.id || file.path}
-                        className="group bg-white border border-gray-200 hover:border-blue-400 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
+                        className="group bg-white border border-gray-200 hover:border-[#331638]/50 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col"
                       >
                         {/* Media Thumbnail / Preview Area */}
                         <div
@@ -457,7 +457,7 @@ export function DropboxExplorer({
                   <a
                     href={previewFile.tempUrl}
                     download={previewFile.name}
-                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg flex items-center gap-1 transition"
+                    className="px-3 py-1.5 bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-semibold rounded-lg flex items-center gap-1 transition"
                   >
                     <span>⬇️</span> Download
                   </a>
@@ -520,7 +520,7 @@ export function DropboxExplorer({
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 autoFocus
-                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 mb-4"
+                className="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#331638] mb-4"
               />
 
               <div className="flex items-center justify-end gap-2">
@@ -534,7 +534,7 @@ export function DropboxExplorer({
                 <button
                   type="submit"
                   disabled={creatingFolder || !newFolderName.trim()}
-                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-lg text-sm font-semibold transition"
+                  className="px-4 py-2 bg-[#331638] hover:bg-[#4A2052] disabled:opacity-50 text-white rounded-lg text-sm font-semibold transition"
                 >
                   {creatingFolder ? "Creating..." : "Create Folder"}
                 </button>

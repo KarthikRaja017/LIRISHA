@@ -9,47 +9,52 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          primary: "#1265E8",
-          cyan: "#00C8F8",
-          violet: "#713CFF",
-          pink: "#FF4FA3",
-          gradient: "linear-gradient(110deg, #00C8F8 0%, #1265E8 45%, #713CFF 80%, #FF4FA3 100%)",
+          primary: "#331638",
+          hover: "#4A2052",
+          light: "#6B3278",
+          accent: "#A855F7",
+          lilac: "#D8B4FE",
+          soft: "#F7F1F8",
+          border: "#E5D4E8",
+          dark: "#160819",
+          surfaceDark: "#240F29",
+          gradient: "linear-gradient(110deg, #331638 0%, #5B2866 55%, #8B3FA0 100%)",
         },
         primary: {
-          DEFAULT: "#1265E8",
-          hover: "#00C8F8",
-          dark: "#713CFF",
+          DEFAULT: "#331638",
+          hover: "#4A2052",
+          dark: "#160819",
+          light: "#F7F1F8",
         },
         background: {
-          DEFAULT: "#F7F9FC",
-          dark: "#07152F",
+          DEFAULT: "#FAF8FB",
+          dark: "#160819",
         },
         surface: {
           DEFAULT: "#FFFFFF",
-          dark: "#102749",
+          dark: "#240F29",
         },
         text: {
-          primary: "#07152F",
-          secondary: "#526079",
+          primary: "#1B0B1E",
+          secondary: "#5C4D61",
           dark: "#FFFFFF",
-          secondaryDark: "#C4D0E4",
+          secondaryDark: "#D7C8DB",
         },
         border: {
-          light: "#DCE3ED",
+          light: "#E5DCE8",
         },
-        // Re-route Tailwind orange to vibrant Brand Gradient Colors for seamless full-app theming
         orange: {
-          50: "#f0f8ff",
-          100: "#e0f2fe",
-          200: "#bae6fd",
-          300: "#7dd3fc",
-          400: "#38bdf8",
-          500: "#1265E8", // Brand Primary
-          600: "#00C8F8", // Brand Cyan
-          700: "#713CFF", // Brand Violet
-          800: "#102749", // Surface Dark
-          900: "#07152F", // Background Dark
-          950: "#040c1b",
+          50: "#FAF5FB",
+          100: "#F2E6F5",
+          200: "#E4CCE9",
+          300: "#C99FD3",
+          400: "#A56BB5",
+          500: "#4A2052",
+          600: "#331638",
+          700: "#28102C",
+          800: "#1D0B20",
+          900: "#160819",
+          950: "#0D040F",
         },
       },
       fontFamily: {
@@ -68,9 +73,9 @@ module.exports = {
       },
       backgroundImage: {
         "brand-gradient":
-          "linear-gradient(110deg, #00C8F8 0%, #1265E8 45%, #713CFF 80%, #FF4FA3 100%)",
+          "linear-gradient(110deg, #331638 0%, #5B2866 55%, #8B3FA0 100%)",
         "brand-radial":
-          "radial-gradient(circle at 50% 50%, #00C8F8 0%, #1265E8 50%, #713CFF 100%)",
+          "radial-gradient(circle at 50% 50%, #5B2866 0%, #331638 60%, #160819 100%)",
       },
     },
   },

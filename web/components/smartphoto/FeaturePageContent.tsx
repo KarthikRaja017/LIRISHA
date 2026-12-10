@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
+import { PageCTA } from "./PageCTA";
 
 export interface FeaturePageProps {
   pageType:
@@ -375,57 +376,56 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
   };
 
   return (
-    <div className="feature-page-inner">
-      {/* 1. HERO BANNER */}
-      <section
-        className="spe-inner-banner py-12 md:py-16 bg-[#f1f5f4] border-b border-gray-200"
-        style={{
-          backgroundImage: "url('/images/banner-bg.webp')",
-          backgroundPosition: "center right",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="row">
-            <div className="col-lg-8">
-              <div className="banner-title-block mb-3">
-                <div className="banner-badge-attractive">
-                  <span className="banner-badge-dot"></span>
-                  <i className={current.icon}></i>
-                  <span>{current.badge}</span>
-                </div>
-                <h1 className="text-3xl md:text-5xl font-bold text-gray-900 leading-tight mb-2">
-                  {current.title}
-                </h1>
-                <p className="text-base md:text-lg text-gray-600 mt-2 max-w-2xl leading-relaxed">
-                  {current.description}
-                </p>
+    <div className="feature-page-inner bg-white">
+      {/* 1. MODERN HERO BANNER */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#FAF5FB] via-white to-[#F3E8F6] border-b border-[#E5DCE8] py-14 md:py-20">
+        <div
+          className="absolute inset-0 opacity-[0.045] pointer-events-none"
+          style={{
+            backgroundImage: "radial-gradient(#331638 1px, transparent 1px)",
+            backgroundSize: "24px 24px",
+          }}
+        />
+        <div className="absolute -top-24 right-0 w-96 h-96 bg-[#331638]/[0.06] rounded-full blur-3xl pointer-events-none" />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-3xl">
+            <div className="banner-title-block mb-3">
+              <div className="banner-badge-attractive">
+                <span className="banner-badge-dot"></span>
+                <i className={current.icon}></i>
+                <span>{current.badge}</span>
               </div>
-              <ul className="flex items-center gap-2 text-sm text-gray-600 mt-3 list-none p-0 flex-wrap">
-                <li>
-                  <Link href="/" className="text-[#fd5d0a] hover:underline font-medium">
-                    Home
-                  </Link>
-                </li>
-                <li className="text-gray-400">&gt;</li>
-                <li className="text-gray-800 font-semibold">{current.title}</li>
-              </ul>
+              <h1 className="text-3xl md:text-5xl font-black text-[#1B0B1E] leading-tight mb-3">
+                {current.title}
+              </h1>
+              <p className="text-base md:text-lg text-[#5C4D61] mt-2 max-w-2xl leading-relaxed">
+                {current.description}
+              </p>
             </div>
+            <ul className="flex items-center gap-2 text-sm text-[#5C4D61] mt-4 list-none p-0 flex-wrap">
+              <li>
+                <Link href="/" className="text-[#331638] hover:underline font-semibold">
+                  Home
+                </Link>
+              </li>
+              <li className="text-[#A692AC]">&gt;</li>
+              <li className="text-[#1B0B1E] font-semibold">{current.title}</li>
+            </ul>
           </div>
         </div>
       </section>
 
       {/* 2. QUALITY PROCESS STAGES (If Quality Page) */}
       {resolvedStages && resolvedStages.length > 0 && (
-        <section className="pt-12 pb-6 bg-[#fbfcfd] border-b border-gray-200">
+        <section className="pt-14 pb-8 bg-[#FAF8FB] border-b border-[#E5DCE8]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="w-full">
-              <div className="text-center mb-8">
-                <span className="text-xs uppercase font-extrabold tracking-wider text-[#ff5b0a] bg-orange-50 px-3 py-1 rounded-full border border-orange-200">
+              <div className="text-center mb-10">
+                <span className="inline-flex items-center gap-2 text-xs uppercase font-extrabold tracking-wider text-[#331638] bg-[#F3E8F6] px-3.5 py-1.5 rounded-full border border-[#DFC7E5]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
                   Verification Protocol
                 </span>
-                <h2 className="text-2xl font-black text-gray-900 mt-2">
+                <h2 className="text-2xl sm:text-3xl font-black text-[#1B0B1E] mt-3">
                   Our 3-Stage Inspection Pipeline
                 </h2>
               </div>
@@ -433,47 +433,37 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 {resolvedStages.map((stg: any, sIdx: number) => (
                   <div
                     key={sIdx}
-                    className={`p-6 rounded-3xl border shadow-sm transition-all hover:shadow-md ${
-                      sIdx === 0
-                        ? "bg-orange-50/60 border-orange-200"
-                        : sIdx === 1
-                        ? "bg-blue-50/60 border-blue-200"
-                        : "bg-purple-50/60 border-purple-200"
-                    }`}
+                    className="p-6 rounded-3xl bg-white border border-[#E5DCE8] shadow-xs hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] hover:border-[#331638]/40 transition-all hover:-translate-y-1"
                   >
-                    <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center justify-between mb-4">
                       <span
-                        className={`text-xs font-black uppercase tracking-wider px-2.5 py-1 rounded-lg ${
+                        className={`text-xs font-black uppercase tracking-wider px-3 py-1 rounded-lg ${
                           sIdx === 0
-                            ? "bg-[#ff5b0a] text-white"
+                            ? "bg-[#331638] text-white"
                             : sIdx === 1
-                            ? "bg-[#1265E8] text-white"
-                            : "bg-[#713CFF] text-white"
+                            ? "bg-[#4A2052] text-white"
+                            : "bg-[#6B3278] text-white"
                         }`}
                       >
                         {stg.stage || `Stage 0${sIdx + 1}`}
                       </span>
-                      <i
-                        className={`${
-                          stg.icon ||
-                          (sIdx === 0
-                            ? "fa-solid fa-wand-magic-sparkles"
-                            : sIdx === 1
-                            ? "fa-solid fa-magnifying-glass-chart"
-                            : "fa-solid fa-certificate")
-                        } ${
-                          sIdx === 0
-                            ? "text-orange-500"
-                            : sIdx === 1
-                            ? "text-blue-500"
-                            : "text-[#713CFF]"
-                        } text-lg`}
-                      ></i>
+                      <div className="w-10 h-10 rounded-xl bg-[#F7F1F8] border border-[#E5D4E8] text-[#331638] flex items-center justify-center text-base">
+                        <i
+                          className={
+                            stg.icon ||
+                            (sIdx === 0
+                              ? "fa-solid fa-wand-magic-sparkles"
+                              : sIdx === 1
+                              ? "fa-solid fa-magnifying-glass-chart"
+                              : "fa-solid fa-certificate")
+                          }
+                        ></i>
+                      </div>
                     </div>
-                    <h3 className="text-base font-black text-gray-900 mb-2">
+                    <h3 className="text-base font-black text-[#1B0B1E] mb-2">
                       {stg.title}
                     </h3>
-                    <p className="text-xs text-gray-600 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#5C4D61] leading-relaxed !mb-0">
                       {stg.desc}
                     </p>
                   </div>
@@ -485,57 +475,57 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
       )}
 
       {/* 3. MAIN CONTENT BODY */}
-      <section className="py-16 bg-white border-b border-gray-200">
+      <section className="py-16 bg-white border-b border-[#E5DCE8]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {pageType === "sitemap" ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Main Services */}
-              <div className="bg-[#f8f9fa] p-6 rounded-2xl border border-gray-200">
-                <h3 className="text-lg font-bold text-[#07152F] border-b pb-3 mb-4">
+              <div className="bg-[#FAF8FB] p-6 rounded-2xl border border-[#E5DCE8]">
+                <h3 className="text-lg font-bold text-[#1B0B1E] border-b border-[#E5DCE8] pb-3 mb-4">
                   Services
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-700">
-                  <li><Link href="/services" className="hover:text-[#1265E8]">All Services Hub</Link></li>
-                  <li><Link href="/real-estate" className="hover:text-[#1265E8]">Real Estate Photo Editing</Link></li>
-                  <li><Link href="/portrait" className="hover:text-[#1265E8]">Portrait & Beauty Retouching</Link></li>
-                  <li><Link href="/image-clipping" className="hover:text-[#1265E8]">Image Clipping & Masking</Link></li>
-                  <li><Link href="/fashion" className="hover:text-[#1265E8]">Fashion & Ghost Mannequin</Link></li>
-                  <li><Link href="/jewelry" className="hover:text-[#1265E8]">Jewelry Photo Retouching</Link></li>
-                  <li><Link href="/photoshop-services" className="hover:text-[#1265E8]">Photoshop Creative Services</Link></li>
-                  <li><Link href="/lightroom-services" className="hover:text-[#1265E8]">Lightroom Batch Processing</Link></li>
-                  <li><Link href="/photo-restoration" className="hover:text-[#1265E8]">Photo Restoration & Repair</Link></li>
-                  <li><Link href="/image-manipulation/ecommerce-image-editing" className="hover:text-[#1265E8]">E-Commerce Image Editing</Link></li>
+                <ul className="space-y-2 text-sm text-[#5C4D61]">
+                  <li><Link href="/services" className="hover:text-[#331638] font-medium">All Services Hub</Link></li>
+                  <li><Link href="/real-estate" className="hover:text-[#331638] font-medium">Real Estate Photo Editing</Link></li>
+                  <li><Link href="/portrait" className="hover:text-[#331638] font-medium">Portrait & Beauty Retouching</Link></li>
+                  <li><Link href="/image-clipping" className="hover:text-[#331638] font-medium">Image Clipping & Masking</Link></li>
+                  <li><Link href="/fashion" className="hover:text-[#331638] font-medium">Fashion & Ghost Mannequin</Link></li>
+                  <li><Link href="/jewelry" className="hover:text-[#331638] font-medium">Jewelry Photo Retouching</Link></li>
+                  <li><Link href="/photoshop-services" className="hover:text-[#331638] font-medium">Photoshop Creative Services</Link></li>
+                  <li><Link href="/lightroom-services" className="hover:text-[#331638] font-medium">Lightroom Batch Processing</Link></li>
+                  <li><Link href="/photo-restoration" className="hover:text-[#331638] font-medium">Photo Restoration & Repair</Link></li>
+                  <li><Link href="/image-manipulation/ecommerce-image-editing" className="hover:text-[#331638] font-medium">E-Commerce Image Editing</Link></li>
                 </ul>
               </div>
 
               {/* Portfolio & Specialties */}
-              <div className="bg-[#f8f9fa] p-6 rounded-2xl border border-gray-200">
-                <h3 className="text-lg font-bold text-[#07152F] border-b pb-3 mb-4">
+              <div className="bg-[#FAF8FB] p-6 rounded-2xl border border-[#E5DCE8]">
+                <h3 className="text-lg font-bold text-[#1B0B1E] border-b border-[#E5DCE8] pb-3 mb-4">
                   Portfolio &amp; Specialties
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-700">
-                  <li><Link href="/sample-images" className="hover:text-[#1265E8]">Sample Images Gallery</Link></li>
-                  <li><Link href="/real-estate/floor-plans" className="hover:text-[#1265E8]">2D &amp; 3D Floor Plans</Link></li>
-                  <li><Link href="/real-estate/day-to-dusk-conversion" className="hover:text-[#1265E8]">Day to Dusk Virtual Twilight</Link></li>
-                  <li><Link href="/image-clipping/background-removal-services" className="hover:text-[#1265E8]">Background Removal Services</Link></li>
-                  <li><Link href="/wedding-photo-post-processing" className="hover:text-[#1265E8]">Wedding Photo Post Processing</Link></li>
+                <ul className="space-y-2 text-sm text-[#5C4D61]">
+                  <li><Link href="/sample-images" className="hover:text-[#331638] font-medium">Sample Images Gallery</Link></li>
+                  <li><Link href="/real-estate/floor-plans" className="hover:text-[#331638] font-medium">2D &amp; 3D Floor Plans</Link></li>
+                  <li><Link href="/real-estate/day-to-dusk-conversion" className="hover:text-[#331638] font-medium">Day to Dusk Virtual Twilight</Link></li>
+                  <li><Link href="/image-clipping/background-removal-services" className="hover:text-[#331638] font-medium">Background Removal Services</Link></li>
+                  <li><Link href="/wedding-photo-post-processing" className="hover:text-[#331638] font-medium">Wedding Photo Post Processing</Link></li>
                 </ul>
               </div>
 
               {/* Company & Legal */}
-              <div className="bg-[#f8f9fa] p-6 rounded-2xl border border-gray-200">
-                <h3 className="text-lg font-bold text-[#07152F] border-b pb-3 mb-4">
+              <div className="bg-[#FAF8FB] p-6 rounded-2xl border border-[#E5DCE8]">
+                <h3 className="text-lg font-bold text-[#1B0B1E] border-b border-[#E5DCE8] pb-3 mb-4">
                   Company & Security
                 </h3>
-                <ul className="space-y-2 text-sm text-gray-700">
-                  <li><Link href="/about-us" className="hover:text-[#1265E8]">About One Nine</Link></li>
-                  <li><Link href="/contact-us" className="hover:text-[#1265E8]">Contact Us</Link></li>
-                  <li><Link href="/security" className="hover:text-[#1265E8]">Security & NDA Policy</Link></li>
-                  <li><Link href="/quality" className="hover:text-[#1265E8]">Quality Assurance</Link></li>
-                  <li><Link href="/pricing" className="hover:text-[#1265E8]">Pricing Overview</Link></li>
-                  <li><Link href="/benefits" className="hover:text-[#1265E8]">Outsourcing Benefits</Link></li>
-                  <li><Link href="/privacy-policy" className="hover:text-[#1265E8]">Privacy Policy</Link></li>
-                  <li><Link href="/glossary" className="hover:text-[#1265E8]">Editing Glossary</Link></li>
+                <ul className="space-y-2 text-sm text-[#5C4D61]">
+                  <li><Link href="/about-us" className="hover:text-[#331638] font-medium">About One Nine</Link></li>
+                  <li><Link href="/contact-us" className="hover:text-[#331638] font-medium">Contact Us</Link></li>
+                  <li><Link href="/security" className="hover:text-[#331638] font-medium">Security & NDA Policy</Link></li>
+                  <li><Link href="/quality" className="hover:text-[#331638] font-medium">Quality Assurance</Link></li>
+                  <li><Link href="/pricing" className="hover:text-[#331638] font-medium">Pricing Overview</Link></li>
+                  <li><Link href="/benefits" className="hover:text-[#331638] font-medium">Outsourcing Benefits</Link></li>
+                  <li><Link href="/privacy-policy" className="hover:text-[#331638] font-medium">Privacy Policy</Link></li>
+                  <li><Link href="/glossary" className="hover:text-[#331638] font-medium">Editing Glossary</Link></li>
                 </ul>
               </div>
             </div>
@@ -546,30 +536,30 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                   {resolvedPricingTiers.map((tier: any, tIdx: number) => (
                     <div
                       key={tIdx}
-                      className="bg-[#f8f9fa] p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex flex-col justify-between"
+                      className="group bg-[#FAF8FB] hover:bg-white p-6 rounded-3xl border border-[#E5DCE8] shadow-xs hover:border-[#331638]/40 hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all hover:-translate-y-1 flex flex-col justify-between"
                     >
                       <div>
-                        <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 text-[#1265E8] flex items-center justify-center text-lg mb-4">
+                        <div className="w-11 h-11 rounded-2xl bg-[#F3E8F6] border border-[#DFC7E5] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-lg mb-4 transition-colors">
                           <i className={tier.icon || "fa-solid fa-tag"}></i>
                         </div>
-                        <h3 className="text-lg font-bold text-[#07152F] mb-2">
+                        <h3 className="text-lg font-bold text-[#1B0B1E] mb-2">
                           {tier.name}
                         </h3>
-                        <div className="text-xl font-black text-emerald-600 mb-2">
+                        <div className="text-xl font-black text-[#331638] mb-2">
                           {tier.price}
                         </div>
                         {tier.description && (
-                          <p className="text-xs text-gray-600 leading-relaxed mb-3">
+                          <p className="text-xs text-[#5C4D61] leading-relaxed mb-3">
                             {tier.description}
                           </p>
                         )}
                       </div>
-                      <div className="pt-3 border-t border-gray-200/80 flex items-center justify-between text-xs font-semibold text-gray-600">
+                      <div className="pt-3 border-t border-[#E5DCE8] flex items-center justify-between text-xs font-semibold text-[#5C4D61]">
                         <span className="inline-flex items-center gap-1.5">
-                          <i className="fa-regular fa-clock text-[#1265E8]"></i>
+                          <i className="fa-regular fa-clock text-[#331638]"></i>
                           <span>{tier.turnaround || "12-24 Hours"}</span>
                         </span>
-                        <Link href="/contact-us" className="text-[#1265E8] hover:underline font-bold">
+                        <Link href="/contact-us" className="text-[#331638] hover:underline font-bold">
                           Quote &rarr;
                         </Link>
                       </div>
@@ -583,20 +573,20 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                   {resolvedSlaTiers.map((sla: any, sIdx: number) => (
                     <div
                       key={sIdx}
-                      className="bg-[#f8f9fa] p-6 rounded-3xl border border-gray-200 shadow-xs hover:border-blue-300 transition-all"
+                      className="group bg-[#FAF8FB] hover:bg-white p-6 rounded-3xl border border-[#E5DCE8] shadow-xs hover:border-[#331638]/40 hover:shadow-[0_18px_40px_-12px_rgba(51,22,56,0.16)] transition-all hover:-translate-y-1"
                     >
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-[#1265E8] border border-blue-200">
+                        <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#F3E8F6] text-[#331638] border border-[#DFC7E5]">
                           {sla.badge || "SLA Tier"}
                         </span>
-                        <span className="w-9 h-9 rounded-xl bg-white border border-gray-200 text-[#1265E8] flex items-center justify-center text-sm">
+                        <span className="w-9 h-9 rounded-xl bg-white border border-[#E5D4E8] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-sm transition-colors">
                           <i className={sla.icon || "fa-solid fa-clock"}></i>
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold text-[#07152F] mb-2">
+                      <h3 className="text-lg font-bold text-[#1B0B1E] mb-2">
                         {sla.title}
                       </h3>
-                      <p className="text-sm text-gray-600 leading-relaxed mb-0">
+                      <p className="text-sm text-[#5C4D61] leading-relaxed mb-0">
                         {sla.content}
                       </p>
                     </div>
@@ -604,64 +594,44 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                 </div>
               )}
 
-              {current.sections.map((sec: any, idx: number) => (
-                <div key={idx} className="bg-[#f8f9fa] p-8 rounded-3xl border border-gray-200 shadow-xs hover:border-gray-300 transition-all">
-                  <div className="flex items-start gap-4">
-                    <div className="w-11 h-11 rounded-2xl bg-blue-50 border border-blue-200 text-[#1265E8] flex items-center justify-center text-lg shrink-0 mt-0.5">
-                      <i className={sec.icon || current.icon || "fa-solid fa-circle-check"}></i>
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl md:text-2xl font-bold text-[#07152F] mb-3">
-                        {sec.title}
-                      </h3>
-                      <p className="text-gray-700 text-base leading-relaxed mb-0">
-                        {sec.content}
-                      </p>
+              <div className="grid grid-cols-1 gap-5">
+                {current.sections.map((sec: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="group bg-[#FAF8FB] hover:bg-white p-7 sm:p-8 rounded-3xl border border-[#E5DCE8] shadow-xs hover:border-[#331638]/35 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.14)] transition-all"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-11 h-11 rounded-2xl bg-[#F3E8F6] border border-[#DFC7E5] text-[#331638] group-hover:bg-[#331638] group-hover:text-white flex items-center justify-center text-lg shrink-0 mt-0.5 transition-colors">
+                        <i className={sec.icon || current.icon || "fa-solid fa-circle-check"}></i>
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl md:text-2xl font-bold text-[#1B0B1E] mb-2.5">
+                          {sec.title}
+                        </h3>
+                        <p className="text-[#5C4D61] text-base leading-relaxed mb-0">
+                          {sec.content}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
         </div>
       </section>
 
-      {/* 4. CTA */}
-      <section className="section cta-section py-16 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto cta-card-attractive p-8 md:p-12 rounded-3xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-[#00C8F8]/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#1265E8]/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="relative z-10">
-              <span className="inline-flex items-center gap-2 text-[#00C8F8] text-xs font-bold uppercase tracking-widest px-3 py-1 bg-[rgba(0,200,248,0.1)] rounded-full border border-[rgba(0,200,248,0.2)] mb-4">
-                <i className={ctaObj?.badgeIcon || "fa-solid fa-sparkles"}></i>
-                <span>{ctaObj?.badge || "Enterprise Standards"}</span>
-              </span>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                {ctaObj?.title || "Experience the One Nine Standard of Excellence"}
-              </h2>
-              <p className="text-gray-300 text-base md:text-lg mb-8 leading-relaxed max-w-2xl mx-auto">
-                {ctaObj?.description || "Send us your trial test images today for an obligation-free pilot and custom quote."}
-              </p>
-              <div className="flex justify-center items-center gap-4 flex-wrap">
-                <Link
-                  href={ctaObj?.buttonLink || "/contact-us"}
-                  className="btn-brand-primary px-8 py-3.5 rounded-full font-semibold text-base shadow-xl inline-flex items-center gap-2"
-                >
-                  {ctaObj?.buttonText || "Get Started with Free Sample"}
-                  <i className="fa-solid fa-arrow-right text-xs"></i>
-                </Link>
-                <Link
-                  href={ctaObj?.secondaryButtonLink || "/sample-images"}
-                  className="btn bg-white/10 hover:bg-white/20 text-white border border-white/30 px-8 py-3.5 rounded-full font-semibold text-base transition-all inline-flex items-center gap-2"
-                >
-                  {ctaObj?.secondaryButtonText || "View Sample Gallery"}
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 4. UNIFIED PROFESSIONAL CTA */}
+      <PageCTA
+        badge={ctaObj?.badge || "Enterprise Standards"}
+        badgeIcon={ctaObj?.badgeIcon || "fa-solid fa-sparkles"}
+        title={ctaObj?.title || "Experience the One Nine Standard of Excellence"}
+        description={ctaObj?.description || "Send us your trial test images today for an obligation-free pilot and custom quote."}
+        buttonText={ctaObj?.buttonText || "Get Started with Free Sample"}
+        buttonLink={ctaObj?.buttonLink || "/contact-us"}
+        secondaryButtonText={ctaObj?.secondaryButtonText || "View Sample Gallery"}
+        secondaryButtonLink={ctaObj?.secondaryButtonLink || "/sample-images"}
+      />
     </div>
   );
 };

@@ -270,7 +270,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
       {/* Header & Page Selector Card */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-[#4A2052] to-[#6B3278] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className={`fa-solid ${activeOption?.icon || "fa-file-lines"}`}></i>
           </div>
           <div className="min-w-0">
@@ -289,14 +289,14 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center gap-2 border border-slate-200"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#1265E8]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             View Live Page
           </Link>
 
           <button
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#00C8F8] via-[#1265E8] to-[#713CFF] text-white font-bold text-xs shadow-md shadow-blue-500/20 hover:opacity-95 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#D8B4FE] via-[#331638] to-[#6B3278] text-white font-bold text-xs shadow-md shadow-[#331638]/20 hover:opacity-95 active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             {saving ? "Saving..." : "Save Page to DB"}
@@ -315,7 +315,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
               onClick={() => setSelectedSlug(opt.slug)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-2 ${
                 isSelected
-                  ? "bg-[#07152F] text-[#00C8F8] shadow-sm"
+                  ? "bg-[#1B0B1E] text-[#D8B4FE] shadow-sm"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >
@@ -340,7 +340,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
             onClick={() => setActiveTab("banner")}
             className={`pb-3 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
               activeTab === "banner"
-                ? "border-[#1265E8] text-[#1265E8]"
+                ? "border-[#331638] text-[#331638]"
                 : "border-transparent text-slate-500 hover:text-slate-800"
             }`}
           >
@@ -353,7 +353,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
             onClick={() => setActiveTab("sections")}
             className={`pb-3 text-xs font-bold border-b-2 flex items-center gap-2 transition-all ${
               activeTab === "sections"
-                ? "border-[#1265E8] text-[#1265E8]"
+                ? "border-[#331638] text-[#331638]"
                 : "border-transparent text-slate-500 hover:text-slate-800"
             }`}
           >
@@ -375,7 +375,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                   value={badge}
                   onChange={(e) => setBadge(e.target.value)}
                   placeholder="e.g. Partner Value, Global Operations"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-[#1265E8]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-[#331638]"
                 />
               </div>
 
@@ -388,7 +388,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                   value={heroTitle}
                   onChange={(e) => setHeroTitle(e.target.value)}
                   placeholder="Headline displayed on the page"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#1265E8]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#331638]"
                 />
               </div>
 
@@ -401,7 +401,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                   value={heroSubtitle}
                   onChange={(e) => setHeroSubtitle(e.target.value)}
                   placeholder="Introductory paragraph under the headline"
-                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-[#1265E8]"
+                  className="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-[#331638]"
                 />
               </div>
 
@@ -425,7 +425,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                 <button
                   type="button"
                   onClick={handleAddSection}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#1265E8]/10 hover:bg-[#1265E8]/20 text-[#1265E8] font-bold text-xs transition-all flex items-center gap-1.5"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#331638]/10 hover:bg-[#331638]/20 text-[#331638] font-bold text-xs transition-all flex items-center gap-1.5"
                 >
                   <i className="fa-solid fa-plus text-xs"></i>
                   Add Section Card
@@ -438,7 +438,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                   className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 relative group"
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-[#1265E8] bg-blue-100/60 px-2 py-0.5 rounded-md">
+                    <span className="text-xs font-bold text-[#331638] bg-[#F3E8F6]/60 px-2 py-0.5 rounded-md">
                       Pillar #{idx + 1}
                     </span>
                     <button
@@ -464,7 +464,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                       value={sec.title}
                       onChange={(e) => handleSectionChange(idx, "title", e.target.value)}
                       placeholder="Section Title"
-                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#1265E8]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold text-slate-800 focus:outline-none focus:border-[#331638]"
                     />
                   </div>
 
@@ -474,7 +474,7 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
                       value={sec.content}
                       onChange={(e) => handleSectionChange(idx, "content", e.target.value)}
                       placeholder="Section content or description..."
-                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-700 focus:outline-none focus:border-[#1265E8]"
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs text-slate-700 focus:outline-none focus:border-[#331638]"
                     />
                   </div>
                 </div>
@@ -485,12 +485,12 @@ export const FeaturePagesEditor: React.FC<FeaturePagesEditorProps> = ({
           {/* Bottom Save Bar */}
           <div className="mt-8 pt-5 border-t border-gray-200 flex items-center justify-between">
             <span className="text-xs text-slate-500">
-              Changes will immediately update the live database and be reflected on <code className="text-[#1265E8]">/{selectedSlug}</code>.
+              Changes will immediately update the live database and be reflected on <code className="text-[#331638]">/{selectedSlug}</code>.
             </span>
             <button
               onClick={() => handleSave()}
               disabled={saving}
-              className="px-6 py-2.5 rounded-xl bg-[#07152F] hover:bg-[#102749] text-white font-bold text-xs shadow-md active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50"
+              className="px-6 py-2.5 rounded-xl bg-[#1B0B1E] hover:bg-[#2A1230] text-white font-bold text-xs shadow-md active:scale-95 transition-all flex items-center gap-2 disabled:opacity-50"
             >
               <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-check"}`}></i>
               {saving ? "Saving Changes..." : "Publish Page Changes"}

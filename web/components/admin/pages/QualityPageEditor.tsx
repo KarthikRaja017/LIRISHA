@@ -212,14 +212,14 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving..." : "Save Quality Page"}</span>
@@ -239,7 +239,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-2.5 rounded-xl whitespace-nowrap flex items-center gap-2 transition-all ${
               activeTab === tab.id
-                ? "bg-[#ff5b0a] text-white shadow-sm"
+                ? "bg-[#331638] text-white shadow-sm"
                 : "text-gray-600 hover:bg-gray-100"
             }`}
           >
@@ -254,7 +254,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-slate-100 pb-4">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-heading"></i>
               </span>
               Quality Banner Header
@@ -273,7 +273,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                 type="text"
                 value={heroBadge}
                 onChange={(e) => setHeroBadge(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none shadow-sm"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none shadow-sm"
                 placeholder="Quality Assurance"
               />
             </div>
@@ -293,7 +293,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
               type="text"
               value={heroTitle}
               onChange={(e) => setHeroTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none shadow-sm"
               placeholder="Our Commitment to Flawless Quality & Precision"
             />
           </div>
@@ -306,7 +306,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
               rows={3}
               value={heroTagline}
               onChange={(e) => setHeroTagline(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 outline-none leading-relaxed shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none leading-relaxed shadow-sm"
               placeholder="Consistent, high-caliber image editing..."
             />
           </div>
@@ -318,7 +318,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-slate-100 pb-4">
             <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-bars-staggered"></i>
               </span>
               3-Stage Quality Process Workflow
@@ -334,9 +334,9 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                 key={idx}
                 className={`p-5 rounded-2xl border space-y-3 shadow-xs ${
                   idx === 0
-                    ? "bg-orange-50/70 border-orange-200"
+                    ? "bg-[#FAF5FB]/70 border-[#E5D4E8]"
                     : idx === 1
-                    ? "bg-blue-50/70 border-blue-200"
+                    ? "bg-[#FAF5FB]/70 border-[#E5D4E8]"
                     : "bg-emerald-50/70 border-emerald-200"
                 }`}
               >
@@ -344,9 +344,9 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                   <span
                     className={`font-black text-sm ${
                       idx === 0
-                        ? "text-[#ff5b0a]"
+                        ? "text-[#331638]"
                         : idx === 1
-                        ? "text-blue-700"
+                        ? "text-[#331638]"
                         : "text-emerald-700"
                     }`}
                   >
@@ -404,7 +404,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
           <div className="border-b border-slate-100 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                   <i className="fa-solid fa-circle-check"></i>
                 </span>
                 Quality Assurance Standards &amp; Guarantees
@@ -416,7 +416,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
             <button
               type="button"
               onClick={addSection}
-              className="px-3.5 py-2 bg-orange-50 text-[#ff5b0a] hover:bg-orange-100 font-bold rounded-xl transition-all flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
+              className="px-3.5 py-2 bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold rounded-xl transition-all flex items-center gap-1.5 shrink-0 self-start sm:self-auto"
             >
               <i className="fa-solid fa-plus"></i>
               <span>Add Quality Pillar</span>
@@ -430,7 +430,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                 className="p-5 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 relative shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#ff5b0a] flex items-center gap-2">
+                  <span className="font-bold text-[#331638] flex items-center gap-2">
                     <i className="fa-solid fa-shield-check"></i>
                     Quality Standard #{idx + 1}
                   </span>
@@ -454,7 +454,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                     type="text"
                     value={sec.title}
                     onChange={(e) => updateSection(idx, "title", e.target.value)}
-                    className="w-full px-3.5 py-2 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none shadow-sm"
+                    className="w-full px-3.5 py-2 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                     placeholder="e.g. Multi-Tier QA Inspection Process"
                   />
                 </div>
@@ -474,7 +474,7 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
                     rows={3}
                     value={sec.content}
                     onChange={(e) => updateSection(idx, "content", e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-normal border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none leading-relaxed shadow-sm"
+                    className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-normal border border-slate-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed shadow-sm"
                     placeholder="Explain the technical procedures and customer guarantees..."
                   />
                 </div>
@@ -487,14 +487,14 @@ export const QualityPageEditor: React.FC<QualityPageEditorProps> = ({
       {/* Save Bottom Bar */}
       <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-slate-600">
-          <i className="fa-solid fa-circle-info text-[#ff5b0a]"></i>
+          <i className="fa-solid fa-circle-info text-[#331638]"></i>
           <span>Updates will be published live to /quality immediately.</span>
         </div>
         <button
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Quality Page"}</span>

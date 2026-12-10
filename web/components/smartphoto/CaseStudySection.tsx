@@ -69,19 +69,19 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-header">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/70 mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] border border-[#E5D4E8] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
               <span>{badge}</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
               {heading}
             </h2>
           </div>
 
           <Link
             href={ctaLink}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-slate-800 bg-slate-100 hover:bg-blue-600 hover:text-white transition-all duration-200 active:scale-[0.97] shrink-0"
+            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F7F1F8] hover:bg-[#331638] hover:text-white transition-all duration-200 active:scale-[0.97] shrink-0"
           >
             <span>{ctaText}</span>
             <i className={`${ctaIcon} text-[10px]`} />
@@ -97,7 +97,7 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
             return (
               <div
                 key={study.id || idx}
-                className="group flex flex-col justify-between bg-white rounded-3xl p-5 border border-slate-200/85 shadow-[0_6px_24px_-8px_rgba(7,21,47,0.06)] hover:shadow-[0_22px_45px_-12px_rgba(18,101,232,0.16)] hover:border-blue-300 transition-all duration-300 hover:-translate-y-1 reveal-card"
+                className="group flex flex-col justify-between bg-white rounded-3xl p-5 border border-[#E5DCE8] shadow-[0_6px_24px_-8px_rgba(51,22,56,0.06)] hover:shadow-[0_22px_45px_-12px_rgba(51,22,56,0.18)] hover:border-[#331638]/40 transition-all duration-300 hover:-translate-y-1 reveal-card"
               >
                 <div>
                   <div className="relative overflow-hidden rounded-2xl aspect-[16/10] bg-slate-100 mb-5 shadow-inner img-reveal-container">
@@ -115,18 +115,18 @@ export const CaseStudySection: React.FC<CaseStudySectionProps> = ({ initialData 
                     </div>
                   </div>
 
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug mb-2.5">
+                  <h3 className="text-lg font-bold text-[#1B0B1E] group-hover:text-[#331638] transition-colors leading-snug mb-2.5">
                     {study.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-[#5C4D61] leading-relaxed mb-6">
                     {study.desc}
                   </p>
                 </div>
 
                 <Link
                   href={cleanLink}
-                  className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-blue-600 group-hover:text-blue-700 pt-3.5 border-t border-slate-100"
+                  className="inline-flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#331638] group-hover:text-[#4A2052] pt-3.5 border-t border-[#E5DCE8]"
                 >
                   <span>View Portfolio Samples</span>
                   <i className="fa-solid fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-1" />

@@ -758,13 +758,13 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       {/* Top Page Header & Action Controls */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#ff5b0a] to-orange-400 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-orange-400 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-house"></i>
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">Home Page Studio</h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-orange-100 text-[#ff5b0a] font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /
               </span>
             </div>
@@ -780,14 +780,14 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Home Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSaveAll()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving Changes..." : "Save Home Page"}</span>
@@ -820,7 +820,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                   : "bg-white text-slate-700 hover:text-slate-900 hover:bg-slate-50 border border-slate-200 shadow-sm"
               }`}
             >
-              <i className={`fa-solid ${tab.icon} ${isActive ? "text-[#ff5b0a]" : "text-slate-400"}`}></i>
+              <i className={`fa-solid ${tab.icon} ${isActive ? "text-[#331638]" : "text-slate-400"}`}></i>
               <span>{tab.label}</span>
             </button>
           );
@@ -833,7 +833,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                   <i className="fa-solid fa-images"></i>
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -862,7 +862,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 setSlides([...slides, newSlide]);
                 showToast("New slide added! Remember to save changes.");
               }}
-              className="px-4 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <i className="fa-solid fa-plus"></i>
               <span>Add New Slide</span>
@@ -873,11 +873,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             {slides.map((slide, idx) => (
               <div
                 key={slide.id || idx}
-                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-5 shadow-sm"
+                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-5 shadow-sm"
               >
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5 flex-wrap min-w-0">
-                    <span className="w-7 h-7 rounded-lg bg-[#ff5b0a] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-[#331638] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
                       {idx + 1}
                     </span>
                     <span className="font-extrabold text-sm text-slate-900 truncate">
@@ -958,7 +958,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                          <i className="fa-regular fa-image text-[#ff5b0a]"></i>
+                          <i className="fa-regular fa-image text-[#331638]"></i>
                           Slide Image URL
                         </label>
                         <ImageUploadButton
@@ -981,13 +981,13 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                           updated[idx].image = e.target.value;
                           setSlides(updated);
                         }}
-                        className="w-full px-3.5 py-2.5 text-xs bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 text-xs bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                         placeholder="/images/homepage/banner-1.webp"
                       />
                     </div>
                     <div>
                       <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5 mb-1.5">
-                        <i className="fa-solid fa-font text-blue-500"></i>
+                        <i className="fa-solid fa-font text-[#4A2052]"></i>
                         Alt Text
                       </label>
                       <input
@@ -998,7 +998,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                           updated[idx].alt = e.target.value;
                           setSlides(updated);
                         }}
-                        className="w-full px-3.5 py-2 text-xs bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                        className="w-full px-3.5 py-2 text-xs bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                         placeholder="Image description"
                       />
                     </div>
@@ -1020,7 +1020,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                             updated[idx].category = e.target.value;
                             setSlides(updated);
                           }}
-                          className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                          className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                           placeholder="e.g. Portrait Photo Editing"
                         />
                       </div>
@@ -1037,7 +1037,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                             updated[idx].link = e.target.value;
                             setSlides(updated);
                           }}
-                          className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                          className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                           placeholder="e.g. /portrait/"
                         />
                       </div>
@@ -1045,7 +1045,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
 
                     <div>
                       <label className="block font-bold text-slate-800 mb-1.5">
-                        <i className="fa-solid fa-heading text-[#ff5b0a] mr-1.5"></i>
+                        <i className="fa-solid fa-heading text-[#331638] mr-1.5"></i>
                         Main Headline / Title
                       </label>
                       <input
@@ -1056,7 +1056,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                           updated[idx].title = e.target.value;
                           setSlides(updated);
                         }}
-                        className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                        className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                         placeholder="e.g. Professional Image Editing Services"
                       />
                     </div>
@@ -1074,7 +1074,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                           updated[idx].description = e.target.value;
                           setSlides(updated);
                         }}
-                        className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                        className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                         placeholder="Detailed value proposition..."
                       />
                     </div>
@@ -1175,7 +1175,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-5">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+              <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                 <i className="fa-solid fa-calculator"></i>
               </span>
               <h3 className="text-base font-extrabold text-slate-900">
@@ -1191,17 +1191,17 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             {counters.map((c, idx) => (
               <div
                 key={idx}
-                className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm"
+                className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm"
               >
                 <div className="flex items-center justify-between">
                   <span className="font-extrabold text-xs text-slate-700 uppercase tracking-wide">
                     Counter #{idx + 1}
                   </span>
-                  <div className="w-10 h-10 rounded-xl bg-orange-100/80 border border-orange-200 flex items-center justify-center p-2 overflow-hidden shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-[#F3E8F6]/80 border border-[#E5D4E8] flex items-center justify-center p-2 overflow-hidden shadow-xs">
                     {c.icon ? (
                       <img src={c.icon} alt={c.alt || "icon"} className="max-h-full max-w-full object-contain" />
                     ) : (
-                      <i className="fa-solid fa-star text-[#ff5b0a]"></i>
+                      <i className="fa-solid fa-star text-[#331638]"></i>
                     )}
                   </div>
                 </div>
@@ -1216,7 +1216,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                       updated[idx].count = e.target.value;
                       setCounters(updated);
                     }}
-                    className="w-full px-3 py-2 text-base font-black bg-white text-slate-900 border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3 py-2 text-base font-black bg-white text-slate-900 border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     placeholder="e.g. 15+"
                   />
                 </div>
@@ -1231,7 +1231,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                       updated[idx].label = e.target.value;
                       setCounters(updated);
                     }}
-                    className="w-full px-3 py-2 text-xs font-semibold bg-white text-slate-900 border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3 py-2 text-xs font-semibold bg-white text-slate-900 border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     placeholder="e.g. Years of Experience"
                   />
                 </div>
@@ -1272,7 +1272,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                       updated[idx].icon = e.target.value;
                       setCounters(updated);
                     }}
-                    className="w-full px-3 py-2 text-xs font-semibold bg-white text-slate-900 border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3 py-2 text-xs font-semibold bg-white text-slate-900 border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     placeholder="/images/homepage/icon.webp"
                   />
                 </div>
@@ -1287,7 +1287,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-5">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+              <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                 <i className="fa-solid fa-book-open"></i>
               </span>
               <h3 className="text-base font-extrabold text-slate-900">
@@ -1325,7 +1325,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={aboutHeading}
                 onChange={(e) => setAboutHeading(e.target.value)}
-                className="w-full px-3.5 py-3 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-3 bg-white text-slate-900 font-bold text-sm border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="About One Nine Image Editing specialists"
               />
             </div>
@@ -1337,7 +1337,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                   rows={5}
                   value={aboutPara1}
                   onChange={(e) => setAboutPara1(e.target.value)}
-                  className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="First paragraph..."
                 />
               </div>
@@ -1347,7 +1347,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                   rows={5}
                   value={aboutPara2}
                   onChange={(e) => setAboutPara2(e.target.value)}
-                  className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                  className="w-full px-3.5 py-3 bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                   placeholder="Second paragraph..."
                 />
               </div>
@@ -1474,7 +1474,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-5">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+              <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                 <i className="fa-solid fa-bolt"></i>
               </span>
               <h3 className="text-base font-extrabold text-slate-900">
@@ -1504,7 +1504,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={ctaTitle}
                 onChange={(e) => setCtaTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="Get Start Now!"
               />
             </div>
@@ -1535,7 +1535,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={ctaLink}
                 onChange={(e) => setCtaLink(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="/contact-us"
               />
             </div>
@@ -1546,7 +1546,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="email"
                 value={ctaEmail}
                 onChange={(e) => setCtaEmail(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="info@smartphotoeditors.com"
               />
             </div>
@@ -1557,7 +1557,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={ctaPhone}
                 onChange={(e) => setCtaPhone(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="18557291549"
               />
             </div>
@@ -1576,7 +1576,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                   <i className="fa-solid fa-circle-question"></i>
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -1599,7 +1599,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 ]);
                 showToast("New FAQ added!");
               }}
-              className="px-4 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all self-start"
+              className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all self-start"
             >
               <i className="fa-solid fa-plus"></i>
               <span>Add FAQ Item</span>
@@ -1623,7 +1623,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={faqHeading}
                 onChange={(e) => setFaqHeading(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="Frequently Asked Questions"
               />
             </div>
@@ -1642,7 +1642,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             {faqs.map((faq, idx) => (
               <div
                 key={idx}
-                className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm"
+                className="p-5 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-3.5 shadow-sm"
               >
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-2.5">
                   <span className="font-extrabold text-xs text-slate-800">FAQ #{idx + 1}</span>
@@ -1665,7 +1665,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                       updated[idx].question = e.target.value;
                       setFaqs(updated);
                     }}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                     placeholder="Enter customer question"
                   />
                 </div>
@@ -1680,7 +1680,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                       updated[idx].answer = e.target.value;
                       setFaqs(updated);
                     }}
-                    className="w-full px-3.5 py-2.5 text-xs bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none leading-relaxed transition-all"
+                    className="w-full px-3.5 py-2.5 text-xs bg-white text-slate-900 font-medium border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none leading-relaxed transition-all"
                     placeholder="Enter answer explanation"
                   />
                 </div>
@@ -1696,7 +1696,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                   <i className="fa-solid fa-wand-magic-sparkles"></i>
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -1707,7 +1707,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-1">
-                Configure the overlapping pinned scroll cards on the homepage under &quot;Our Professional Image Editing Services&quot;.
+                Configure the interactive bento service showcase cards on the homepage under &quot;Our Professional Image Editing Services&quot;.
               </p>
             </div>
             <div className="flex items-center gap-2 flex-wrap self-start sm:self-auto">
@@ -1715,7 +1715,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="button"
                 onClick={handleSyncFromServices}
                 disabled={syncingServices}
-                className="px-3.5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-[#ff5b0a] border border-orange-200 text-xs font-bold flex items-center gap-2 shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
+                className="px-3.5 py-2.5 rounded-xl bg-[#FAF5FB] hover:bg-[#EBD8F0] text-[#331638] border border-[#E5D4E8] text-xs font-bold flex items-center gap-2 shadow-xs transition-all whitespace-nowrap shrink-0 disabled:opacity-50"
                 title="Pull all services from Services Pages Studio into Home Page Showcase Cards"
               >
                 <i className={`fa-solid ${syncingServices ? "fa-spinner fa-spin" : "fa-arrows-rotate"}`}></i>
@@ -1737,7 +1737,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                   setServicesCards([...servicesCards, newCard]);
                   showToast("New service card added!");
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0"
               >
                 <i className="fa-solid fa-plus"></i>
                 <span>Add Service Card</span>
@@ -1752,7 +1752,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={servicesHeadingLine1}
                 onChange={(e) => setServicesHeadingLine1(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="Our Professional"
               />
             </div>
@@ -1762,7 +1762,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={servicesHeadingLine2}
                 onChange={(e) => setServicesHeadingLine2(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] focus:ring-4 focus:ring-orange-500/15 shadow-sm outline-none transition-all"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 shadow-sm outline-none transition-all"
                 placeholder="Image Editing Services"
               />
             </div>
@@ -1772,11 +1772,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             {servicesCards.map((card, idx) => (
               <div
                 key={card.id || idx}
-                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
+                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
               >
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-[#ff5b0a] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-[#331638] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
                       {idx + 1}
                     </span>
                     <span className="font-extrabold text-sm text-slate-900 truncate">
@@ -1946,7 +1946,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                         <Link
                           href={card.link || "/services"}
                           target="_blank"
-                          className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 transition-all w-full justify-center"
+                          className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-bold text-[#331638] bg-[#FAF5FB] hover:bg-[#EBD8F0] rounded-xl border border-[#E5D4E8] transition-all w-full justify-center"
                         >
                           <i className="fa-solid fa-arrow-up-right-from-square"></i>
                           <span>Test Link: {card.link || "/services"}</span>
@@ -1980,7 +1980,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                           {card.subServices.map((sub: string, sIdx: number) => (
                             <span
                               key={sIdx}
-                              className="text-[11px] font-semibold bg-orange-50 text-[#ff5b0a] border border-orange-200 px-2.5 py-0.5 rounded-full"
+                              className="text-[11px] font-semibold bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8] px-2.5 py-0.5 rounded-full"
                             >
                               • {sub}
                             </span>
@@ -2002,7 +2002,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                   <i className="fa-solid fa-comments"></i>
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -2030,7 +2030,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 setHomeReviews([...homeReviews, newRev]);
                 showToast("New testimonial added!");
               }}
-              className="px-4 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <i className="fa-solid fa-plus"></i>
               <span>Add Review</span>
@@ -2054,7 +2054,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={testimonialsHeadingLine1}
                 onChange={(e) => setTestimonialsHeadingLine1(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] outline-none"
                 placeholder="Listen to What Our"
               />
             </div>
@@ -2064,7 +2064,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={testimonialsHeadingLine2}
                 onChange={(e) => setTestimonialsHeadingLine2(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] outline-none"
                 placeholder="Clients Have to Say About Us"
               />
             </div>
@@ -2074,7 +2074,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={testimonialsCtaText}
                 onChange={(e) => setTestimonialsCtaText(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] outline-none"
                 placeholder="Start 5 Free Edits"
               />
             </div>
@@ -2084,7 +2084,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={testimonialsCtaLink}
                 onChange={(e) => setTestimonialsCtaLink(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-semibold border border-slate-300 rounded-xl focus:border-[#331638] outline-none"
                 placeholder="/contact-us"
               />
             </div>
@@ -2106,11 +2106,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             {homeReviews.map((rev, idx) => (
               <div
                 key={rev.id || idx}
-                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
+                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
               >
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-[#ff5b0a] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-[#331638] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
                       {idx + 1}
                     </span>
                     <span className="font-extrabold text-sm text-slate-900 truncate">
@@ -2247,7 +2247,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5">
             <div>
               <div className="flex items-center gap-2">
-                <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                   <i className="fa-solid fa-trophy"></i>
                 </span>
                 <h3 className="text-base font-extrabold text-slate-900">
@@ -2275,7 +2275,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 setCaseStudies([...caseStudies, newStory]);
                 showToast("New success story added!");
               }}
-              className="px-4 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-auto"
+              className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <i className="fa-solid fa-plus"></i>
               <span>Add Success Story</span>
@@ -2298,7 +2298,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
                 type="text"
                 value={caseStudiesHeading}
                 onChange={(e) => setCaseStudiesHeading(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#ff5b0a] outline-none"
+                className="w-full px-3.5 py-2.5 bg-white text-slate-900 font-bold border border-slate-300 rounded-xl focus:border-[#331638] outline-none"
                 placeholder="Photo Editing Success Story"
               />
             </div>
@@ -2318,11 +2318,11 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
             {caseStudies.map((study, idx) => (
               <div
                 key={study.id || idx}
-                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-orange-300 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
+                className="p-5 sm:p-6 border border-slate-200 rounded-2xl bg-slate-50/70 hover:border-[#331638]/40 hover:bg-slate-50 transition-all space-y-4 shadow-sm"
               >
                 <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="w-7 h-7 rounded-lg bg-[#ff5b0a] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
+                    <span className="w-7 h-7 rounded-lg bg-[#331638] text-white flex items-center justify-center text-xs font-black shadow-sm shrink-0">
                       {idx + 1}
                     </span>
                     <span className="font-extrabold text-sm text-slate-900 truncate">
@@ -2471,7 +2471,7 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-slate-100 pb-5">
             <div className="flex items-center gap-2">
-              <span className="w-8 h-8 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-sm font-bold">
+              <span className="w-8 h-8 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-sm font-bold">
                 <i className="fa-solid fa-envelope-open-text"></i>
               </span>
               <h3 className="text-base font-extrabold text-slate-900">
@@ -2580,14 +2580,14 @@ export const HomePageEditor: React.FC<HomePageEditorProps> = ({
       {/* Bottom Sticky Action Bar */}
       <div className="p-4 sm:p-5 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-slate-600">
-          <i className="fa-solid fa-circle-info text-[#ff5b0a]"></i>
+          <i className="fa-solid fa-circle-info text-[#331638]"></i>
           <span>Make sure to click <strong>Save Home Page</strong> to persist all updates to PostgreSQL.</span>
         </div>
         <button
           type="button"
           onClick={() => handleSaveAll()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#ff5b0a] to-orange-500 hover:from-[#e04f05] hover:to-orange-600 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-orange-500 hover:from-[#4A2052] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-[#331638]/20 transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Home Page"}</span>

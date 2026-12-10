@@ -73,8 +73,8 @@ function formatVal(val: any): string {
 
 const ACTION_BADGES: Record<string, string> = {
   CREATE: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  UPDATE: "bg-blue-50 text-blue-700 border-blue-200",
-  BULK_UPDATE: "bg-indigo-50 text-indigo-700 border-indigo-200",
+  UPDATE: "bg-[#FAF5FB] text-[#331638] border-[#E5D4E8]",
+  BULK_UPDATE: "bg-[#FAF5FB] text-[#331638] border-[#E5D4E8]",
   DELETE: "bg-rose-50 text-rose-700 border-rose-200",
   UPLOAD: "bg-purple-50 text-purple-700 border-purple-200",
 };
@@ -142,7 +142,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#07152F] to-[#1265E8] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1B0B1E] to-[#331638] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-clock-rotate-left"></i>
           </div>
           <div className="min-w-0">
@@ -150,7 +150,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
                 Audit &amp; Activity Logs
               </h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1265E8] font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#FAF5FB] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 {total} Recorded Changes
               </span>
             </div>
@@ -164,7 +164,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
           type="button"
           onClick={fetchLogs}
           disabled={loading}
-          className="px-4 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50 self-start md:self-auto"
+          className="px-4 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50 self-start md:self-auto"
         >
           <i className={`fa-solid fa-arrows-rotate ${loading ? "fa-spin" : ""}`}></i>
           <span>Refresh Logs</span>
@@ -181,7 +181,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search by target ID, user email, name, IP address, or summary..."
-              className="w-full pl-9 pr-3 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl font-medium text-slate-900 outline-none focus:border-[#1265E8]"
+              className="w-full pl-9 pr-3 py-2 bg-slate-50 focus:bg-white border border-slate-300 rounded-xl font-medium text-slate-900 outline-none focus:border-[#331638]"
             />
           </div>
           <button
@@ -299,7 +299,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
                         </div>
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
-                        <div className="font-mono font-bold text-[#1265E8] flex items-center gap-1.5">
+                        <div className="font-mono font-bold text-[#331638] flex items-center gap-1.5">
                           <i className="fa-solid fa-network-wired text-[10px]"></i>
                           <span>{item.ipAddress || "unknown"}</span>
                         </div>
@@ -314,7 +314,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
                             setSelectedLog(item);
                             setModalTab("diff");
                           }}
-                          className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-[#1265E8] text-[#1265E8] hover:text-white border border-blue-200 hover:border-[#1265E8] font-bold text-xs transition-all inline-flex items-center gap-1.5"
+                          className="px-3 py-1.5 rounded-xl bg-[#FAF5FB] hover:bg-[#331638] text-[#331638] hover:text-white border border-[#E5D4E8] hover:border-[#331638] font-bold text-xs transition-all inline-flex items-center gap-1.5"
                         >
                           <i className="fa-solid fa-code-compare"></i>
                           <span>Inspect Data</span>
@@ -381,7 +381,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
                   </span>
                   <span>
                     <strong className="text-slate-800">System IP:</strong>{" "}
-                    <code className="font-mono text-[#1265E8] font-bold">{selectedLog.ipAddress}</code>
+                    <code className="font-mono text-[#331638] font-bold">{selectedLog.ipAddress}</code>
                     {selectedLog.forwardedFor ? ` (X-Forwarded-For: ${selectedLog.forwardedFor})` : ""}
                   </span>
                   <span>
@@ -413,7 +413,7 @@ export const AuditLogsViewer: React.FC<AuditLogsViewerProps> = ({ showToast }) =
                   onClick={() => setModalTab(t.id as any)}
                   className={`px-4 py-2.5 border-b-2 transition-colors ${
                     modalTab === t.id
-                      ? "border-[#1265E8] text-[#1265E8]"
+                      ? "border-[#331638] text-[#331638]"
                       : "border-transparent text-slate-500 hover:text-slate-800"
                   }`}
                 >

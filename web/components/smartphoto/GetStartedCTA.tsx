@@ -21,6 +21,8 @@ export interface GetStartedCTAProps {
 
 export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => {
   const [copied, setCopied] = useState(false);
+  const [chatNotice, setChatNotice] = useState(false);
+
   const badge = initialData?.badge || "Zero Risk Free Trial";
   const title = initialData?.title || "Ready to Scale Your Studio's Visual Output?";
   const subtitle =
@@ -45,27 +47,43 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
     }
   };
 
+  const handleLiveChat = () => {
+    const livechatBtn = document.querySelector("#chat-widget-container") as HTMLElement | null;
+    if (livechatBtn) {
+      livechatBtn.click();
+    } else {
+      setChatNotice(true);
+      setTimeout(() => setChatNotice(false), 3000);
+    }
+  };
+
   return (
     <section className="py-10 sm:py-14 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#07152F] via-[#0c2147] to-[#123370] p-8 sm:p-12 shadow-[0_24px_60px_-15px_rgba(7,21,47,0.45)] border border-blue-400/20 reveal">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#160819] via-[#26102B] to-[#331638] p-8 sm:p-12 shadow-[0_24px_60px_-15px_rgba(51,22,56,0.45)] border border-[#D8B4FE]/20 reveal">
           {/* Decorative ambient background mesh */}
-          <div className="absolute -top-24 -right-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#6B3278]/30 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[#331638]/60 rounded-full blur-3xl pointer-events-none" />
 
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
             {/* Title & Subtitle */}
             <div className="text-center lg:text-left max-w-xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/70 border border-cyan-400/30 mb-3.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider text-[#E9D5FF] bg-white/10 border border-white/15 mb-3.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#D8B4FE] animate-pulse" />
                 {badge}
               </span>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
                 {title}
               </h2>
-              <p className="mt-2.5 text-sm text-slate-300 leading-relaxed">
+              <p className="mt-2.5 text-sm text-[#D7C8DB] leading-relaxed">
                 {subtitle}
               </p>
+              {chatNotice && (
+                <p className="mt-2.5 text-xs font-semibold text-[#E9D5FF] inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-lg border border-white/15">
+                  <i className="fa-solid fa-headset text-[#D8B4FE]" />
+                  <span>24/7 concierge available — use Get Started or call {phone}.</span>
+                </p>
+              )}
             </div>
 
             {/* Multi-channel Action Badges */}
@@ -75,9 +93,9 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
                 type="button"
                 onClick={handleCopyEmail}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-all active:scale-95"
-                title="Copy email address"
+                title={`Copy ${email}`}
               >
-                <i className={copied ? "fa-regular fa-circle-check text-emerald-400" : `${emailIcon} text-slate-300`} />
+                <i className={copied ? "fa-regular fa-circle-check text-emerald-400" : `${emailIcon} text-[#E9D5FF]`} />
                 <span>{copied ? "Copied!" : "Email Us"}</span>
               </button>
 
@@ -86,24 +104,24 @@ export const GetStartedCTA: React.FC<GetStartedCTAProps> = ({ initialData }) => 
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-all active:scale-95"
               >
-                <i className={`${phoneIcon} text-slate-300`} />
+                <i className={`${phoneIcon} text-[#E9D5FF]`} />
                 <span>Call Us</span>
               </a>
 
               {/* Live Chat Trigger */}
               <button
                 type="button"
-                onClick={() => alert("Our 24/7 client concierge will connect with you immediately.")}
+                onClick={handleLiveChat}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-semibold backdrop-blur-md transition-all active:scale-95"
               >
-                <i className={`${chatIcon} text-slate-300`} />
+                <i className={`${chatIcon} text-[#E9D5FF]`} />
                 <span>Live Chat</span>
               </button>
 
               {/* Primary Action Button */}
               <Link
                 href={contactLink}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-500/25 transition-all hover:shadow-blue-500/40 hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-[#F3E8FF] text-[#331638] text-xs font-bold uppercase tracking-wider shadow-lg shadow-black/25 transition-all hover:-translate-y-0.5 active:translate-y-0 active:scale-95"
               >
                 <span>{buttonText}</span>
                 <i className={`${buttonIcon} text-[10px]`} />

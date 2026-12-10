@@ -70,7 +70,7 @@ export function DropboxImageCard({
       className={`
         relative aspect-square overflow-hidden rounded-lg bg-gray-100
         transition-shadow duration-200 group
-        ${onClick ? "cursor-pointer hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500" : ""}
+        ${onClick ? "cursor-pointer hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-[#331638]" : ""}
       `}
     >
       {/* Pulse placeholder while image loads */}

@@ -11,7 +11,7 @@ export const Sidebar: React.FC = () => {
         <nav className="mt-2 space-y-1">
           <Link
             href="/"
-            className="flex items-center px-3 py-2 text-sm font-medium rounded-md text-blue-700 bg-blue-50"
+            className="flex items-center px-3 py-2 text-sm font-medium rounded-md text-[#331638] bg-[#FAF5FB]"
           >
             Users Feature
           </Link>

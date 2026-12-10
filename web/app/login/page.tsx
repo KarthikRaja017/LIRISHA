@@ -109,7 +109,7 @@ function LoginForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="w-full pl-10 pr-3.5 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900"
+              className="w-full pl-10 pr-3.5 py-3 text-sm bg-slate-50 border border-[#E5DCE8] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#331638]/20 focus:border-[#331638] transition-all text-[#1B0B1E]"
             />
           </div>
         </div>
@@ -131,7 +131,7 @@ function LoginForm() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all text-slate-900 font-mono"
+              className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50 border border-[#E5DCE8] rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#331638]/20 focus:border-[#331638] transition-all text-[#1B0B1E] font-mono"
             />
             <button
               type="button"
@@ -147,7 +147,7 @@ function LoginForm() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white shadow-md bg-[#1265E8] hover:bg-blue-700 transition-all flex items-center justify-center gap-2 disabled:opacity-75"
+          className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white shadow-md bg-[#331638] hover:bg-[#4A2052] transition-all flex items-center justify-center gap-2 disabled:opacity-75"
         >
           {isLoading ? (
             <>
@@ -173,14 +173,14 @@ function LoginForm() {
       <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
         <Link
           href="/"
-          className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5"
+          className="hover:text-[#331638] transition-colors inline-flex items-center gap-1.5"
         >
           <i className="fa-solid fa-arrow-left text-[10px]"></i>
           <span>Back to Homepage</span>
         </Link>
         <Link
           href="/sample-images"
-          className="hover:text-blue-600 transition-colors inline-flex items-center gap-1.5"
+          className="hover:text-[#331638] transition-colors inline-flex items-center gap-1.5"
         >
           <span>Sample Gallery</span>
           <i className="fa-solid fa-arrow-right text-[10px]"></i>
@@ -196,7 +196,7 @@ export default function LoginPage() {
       <Suspense
         fallback={
           <div className="w-full max-w-md bg-white p-8 rounded-3xl shadow-xl text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-blue-600 flex items-center justify-center mx-auto text-white">
+            <div className="w-12 h-12 rounded-2xl bg-[#331638] flex items-center justify-center mx-auto text-white">
               <i className="fa-solid fa-circle-notch fa-spin"></i>
             </div>
             <p className="text-sm font-semibold text-slate-600">Loading sign-in...</p>

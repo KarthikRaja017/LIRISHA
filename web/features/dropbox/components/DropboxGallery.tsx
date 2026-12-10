@@ -82,8 +82,8 @@ export function DropboxGallery({
                 aria-label="Refresh gallery"
                 className="
                   inline-flex items-center gap-1 px-3 py-1.5 text-sm
-                  bg-blue-600 text-white rounded-md
-                  hover:bg-blue-700 active:bg-blue-800
+                  bg-[#331638] text-white rounded-md
+                  hover:bg-[#4A2052] active:bg-blue-800
                   disabled:opacity-50 disabled:cursor-not-allowed
                   transition-colors duration-150
                 "

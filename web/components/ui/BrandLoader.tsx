@@ -47,7 +47,7 @@ export const BrandLoader: React.FC<BrandLoaderProps> = ({
       {/* Professional Minimalist Spinner */}
       <div className={`relative ${sizeMap.spinner} flex items-center justify-center`}>
         <svg
-          className="w-full h-full animate-spin text-slate-900"
+          className="w-full h-full animate-spin text-[#331638]"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

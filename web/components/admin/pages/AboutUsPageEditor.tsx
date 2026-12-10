@@ -43,7 +43,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
     | "process_cards"
     | "testimonials"
     | "cta"
-    | "case_studies"
   >("banner");
 
   const [pageTitle, setPageTitle] = useState(
@@ -554,7 +553,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
       {/* Header */}
       <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#331638] to-[#6B3278] text-white flex items-center justify-center text-xl shadow-md shrink-0 aspect-square">
             <i className="fa-solid fa-circle-info"></i>
           </div>
           <div className="min-w-0">
@@ -562,12 +561,12 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               <h2 className="text-xl font-black text-gray-900 whitespace-nowrap">
                 About Us Page Studio
               </h2>
-              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-[#F3E8F6] text-[#331638] font-bold whitespace-nowrap shrink-0">
                 Route: /about-us
               </span>
             </div>
             <p className="text-xs text-gray-500 mt-0.5 truncate sm:whitespace-normal">
-              Edit all 9 sections &amp; every icon on /about-us: Hero, Statistics, Automation, Scale, Why Choose, Process Cards, Testimonials, CTA &amp; Case Studies.
+              Edit all 8 sections &amp; every icon on /about-us: Hero, Statistics, Automation, Scale, Why Choose, Process Cards, Testimonials &amp; Outsource CTA.
             </p>
           </div>
         </div>
@@ -578,14 +577,14 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#1265E8]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#1265E8] hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving..." : "Save About Us Page"}</span>
@@ -604,7 +603,6 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
           { id: "process_cards", label: "6. Process Cards & Icons", icon: "fa-shield-halved" },
           { id: "testimonials", label: "7. Testimonials", icon: "fa-comments" },
           { id: "cta", label: "8. Outsource CTA", icon: "fa-bullhorn" },
-          { id: "case_studies", label: "9. Case Studies", icon: "fa-trophy" },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -612,7 +610,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-3.5 py-2.5 rounded-xl whitespace-nowrap flex items-center gap-2 transition-all shrink-0 ${
               activeTab === tab.id
-                ? "bg-[#1265E8] text-white shadow-sm"
+                ? "bg-[#331638] text-white shadow-sm"
                 : "text-gray-600 hover:bg-gray-100"
             }`}
           >
@@ -627,7 +625,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-image"></i>
               </span>
               Hero Banner Section
@@ -646,7 +644,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                 type="text"
                 value={heroBadge}
                 onChange={(e) => setHeroBadge(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               />
             </div>
             <IconPicker
@@ -665,7 +663,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               type="text"
               value={heroTitle}
               onChange={(e) => setHeroTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 outline-none transition-all shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none transition-all shadow-sm"
               placeholder="About SPE Image Editing Specialists"
             />
           </div>
@@ -678,7 +676,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               rows={6}
               value={heroTagline}
               onChange={(e) => setHeroTagline(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#1265E8] focus:ring-4 focus:ring-blue-500/15 outline-none leading-relaxed transition-all shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#331638] focus:ring-4 focus:ring-[#331638]/15 outline-none leading-relaxed transition-all shadow-sm"
               placeholder="Enter intro story. Separate paragraphs with double newlines."
             />
             <p className="text-[11px] text-gray-400 mt-1">
@@ -695,7 +693,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                 type="text"
                 value={ctaText}
                 onChange={(e) => setCtaText(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                 placeholder="Get a free Quote Note"
               />
             </div>
@@ -707,7 +705,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                 type="text"
                 value={ctaLink}
                 onChange={(e) => setCtaLink(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                 placeholder="/contact-us"
               />
             </div>
@@ -734,7 +732,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   type="text"
                   value={heroImage}
                   onChange={(e) => setHeroImage(e.target.value)}
-                  className="w-full px-3.5 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                  className="w-full px-3.5 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                   placeholder="/images/about/about-banner-540x671.webp"
                 />
                 <div className="flex items-center gap-3">
@@ -769,7 +767,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-chart-simple"></i>
               </span>
               Key Statistics Counters &amp; Divider Icons
@@ -787,7 +785,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               >
                 <div className="flex items-center justify-between text-gray-500 font-bold text-[11px]">
                   <span>Metric #{idx + 1}</span>
-                  <i className={`${item.icon || DEFAULT_STAT_ICONS[idx % 4]} text-[#1265E8]`}></i>
+                  <i className={`${item.icon || DEFAULT_STAT_ICONS[idx % 4]} text-[#331638]`}></i>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
@@ -798,7 +796,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                       type="text"
                       value={item.value}
                       onChange={(e) => updateStatItem(idx, "value", e.target.value)}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-extrabold text-base border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-extrabold text-base border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                       placeholder="15+"
                     />
                   </div>
@@ -810,7 +808,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                       type="text"
                       value={item.label}
                       onChange={(e) => updateStatItem(idx, "label", e.target.value)}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-semibold text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-semibold text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                       placeholder="AWARDS REWARDED"
                     />
                   </div>
@@ -872,7 +870,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-microchip"></i>
               </span>
               AI Automation &amp; Human Expertise Section
@@ -890,7 +888,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               type="text"
               value={automationTitle}
               onChange={(e) => setAutomationTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               placeholder="Automation Helps Us Move Faster. Human Expertise Keeps Quality in Focus."
             />
           </div>
@@ -916,7 +914,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   type="text"
                   value={automationImage}
                   onChange={(e) => setAutomationImage(e.target.value)}
-                  className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                  className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                   placeholder="/images/about/country-info-1000x250.webp"
                 />
                 <div className="flex items-center gap-3">
@@ -941,7 +939,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               <button
                 type="button"
                 onClick={addParagraph}
-                className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg transition-all flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold rounded-lg transition-all flex items-center gap-1.5"
               >
                 <i className="fa-solid fa-plus"></i>
                 <span>Add Paragraph</span>
@@ -950,14 +948,14 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
 
             {automationParagraphs.map((para, idx) => (
               <div key={idx} className="relative flex items-start gap-2">
-                <span className="w-6 h-6 rounded-full bg-blue-100 text-[#1265E8] flex items-center justify-center font-bold text-xs shrink-0 mt-2">
+                <span className="w-6 h-6 rounded-full bg-[#F3E8F6] text-[#331638] flex items-center justify-center font-bold text-xs shrink-0 mt-2">
                   {idx + 1}
                 </span>
                 <textarea
                   rows={3}
                   value={para}
                   onChange={(e) => updateParagraph(idx, e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed transition-all shadow-sm"
+                  className="w-full px-3.5 py-2.5 bg-white text-gray-900 border border-gray-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed transition-all shadow-sm"
                   placeholder={`Paragraph ${idx + 1}...`}
                 />
                 {automationParagraphs.length > 1 && (
@@ -981,7 +979,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-arrow-up-right-dots"></i>
               </span>
               Scale With You Section
@@ -999,7 +997,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               type="text"
               value={scaleTitle}
               onChange={(e) => setScaleTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
               placeholder="From One-Off Projects to High Volumes. We Scale with You"
             />
           </div>
@@ -1012,7 +1010,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               rows={5}
               value={scaleDescription}
               onChange={(e) => setScaleDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed shadow-sm"
               placeholder="Describe how your studio scales with client demand..."
             />
           </div>
@@ -1038,7 +1036,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   type="text"
                   value={scaleImage}
                   onChange={(e) => setScaleImage(e.target.value)}
-                  className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                  className="w-full px-3 py-2 bg-white text-gray-900 font-mono text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                   placeholder="/images/about/professionals-1.webp"
                 />
                 <ImageUploadButton
@@ -1060,7 +1058,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-star"></i>
               </span>
               Why Businesses Choose Us (Feature Benefits &amp; Icons)
@@ -1078,7 +1076,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               type="text"
               value={whyChooseTitle}
               onChange={(e) => setWhyChooseTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
             />
           </div>
 
@@ -1090,7 +1088,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               rows={3}
               value={whyChooseDescription}
               onChange={(e) => setWhyChooseDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed shadow-sm"
             />
           </div>
 
@@ -1102,7 +1100,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               <button
                 type="button"
                 onClick={addWhyChooseItem}
-                className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg transition-all flex items-center gap-1.5"
+                className="px-3 py-1.5 bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold rounded-lg transition-all flex items-center gap-1.5"
               >
                 <i className="fa-solid fa-plus"></i>
                 <span>Add Card</span>
@@ -1116,7 +1114,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 relative shadow-sm"
                 >
                   <div className="flex items-center justify-between text-gray-400 font-bold text-[11px]">
-                    <span className="text-[#1265E8] font-bold">
+                    <span className="text-[#331638] font-bold">
                       Feature #{idx + 1}
                     </span>
                     {whyChooseItems.length > 1 && (
@@ -1145,7 +1143,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                       onChange={(e) =>
                         updateWhyChooseItem(idx, "title", e.target.value)
                       }
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                     />
                   </div>
                   <div>
@@ -1158,7 +1156,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                       onChange={(e) =>
                         updateWhyChooseItem(idx, "description", e.target.value)
                       }
-                      className="w-full px-3 py-2 bg-white text-gray-900 text-xs border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+                      className="w-full px-3 py-2 bg-white text-gray-900 text-xs border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
                     />
                   </div>
                 </div>
@@ -1174,7 +1172,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
           <div className="flex items-center justify-between border-b border-gray-100 pb-4">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                   <i className="fa-solid fa-shield-halved"></i>
                 </span>
                 Quality Process Pillar Cards (01 Security, 02 Quality, 03 Pricing, 04 Benefits)
@@ -1196,7 +1194,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   },
                 ])
               }
-              className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg flex items-center gap-1.5"
+              className="px-3 py-1.5 bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold rounded-lg flex items-center gap-1.5"
             >
               <i className="fa-solid fa-plus"></i> Add Card
             </button>
@@ -1206,7 +1204,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
             {processCards.map((card, idx) => (
               <div key={idx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#1265E8]">Process Card #{idx + 1}</span>
+                  <span className="font-bold text-[#331638]">Process Card #{idx + 1}</span>
                   {processCards.length > 1 && (
                     <button
                       type="button"
@@ -1279,7 +1277,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
           <div className="flex items-center justify-between border-b border-gray-100 pb-4">
             <div>
               <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+                <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                   <i className="fa-solid fa-comments"></i>
                 </span>
                 About Us Testimonials Section
@@ -1302,7 +1300,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
                   },
                 ])
               }
-              className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg flex items-center gap-1.5"
+              className="px-3 py-1.5 bg-[#FAF5FB] text-[#331638] hover:bg-[#EBD8F0] font-bold rounded-lg flex items-center gap-1.5"
             >
               <i className="fa-solid fa-plus"></i> Add Testimonial
             </button>
@@ -1357,7 +1355,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
             {testimonialItems.map((item, idx) => (
               <div key={idx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#1265E8]">Testimonial #{idx + 1}</span>
+                  <span className="font-bold text-[#331638]">Testimonial #{idx + 1}</span>
                   {testimonialItems.length > 1 && (
                     <button
                       type="button"
@@ -1449,7 +1447,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
           <div className="border-b border-gray-100 pb-4">
             <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-              <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
+              <span className="w-7 h-7 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">
                 <i className="fa-solid fa-bullhorn"></i>
               </span>
               Outsource CTA Banner
@@ -1485,7 +1483,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               type="text"
               value={ctaTitle}
               onChange={(e) => setCtaTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-bold text-sm border border-gray-300 rounded-xl focus:border-[#331638] outline-none shadow-sm"
             />
           </div>
 
@@ -1497,7 +1495,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
               rows={3}
               value={ctaDescription}
               onChange={(e) => setCtaDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#1265E8] outline-none leading-relaxed shadow-sm"
+              className="w-full px-3.5 py-2.5 bg-white text-gray-900 font-normal border border-gray-300 rounded-xl focus:border-[#331638] outline-none leading-relaxed shadow-sm"
             />
           </div>
 
@@ -1542,177 +1540,10 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
         </div>
       )}
 
-      {/* TAB 9: CASE STUDIES */}
-      {activeTab === "case_studies" && (
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-sm space-y-6 text-xs">
-          <div className="flex items-center justify-between border-b border-gray-100 pb-4">
-            <div>
-              <h3 className="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-blue-100 text-[#1265E8] flex items-center justify-center text-xs">
-                  <i className="fa-solid fa-trophy"></i>
-                </span>
-                About Us Case Studies Section
-              </h3>
-              <p className="text-gray-500 mt-1">
-                Edit the bottom success story cards, category badges, and icons on /about-us.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                setCaseStudyItems([
-                  ...caseStudyItems,
-                  {
-                    badge: "Image Editing",
-                    badgeIcon: "fa-solid fa-wand-magic-sparkles",
-                    title: "New Studio Case Study",
-                    subtitle: "",
-                    link: "/sample-images",
-                  },
-                ])
-              }
-              className="px-3 py-1.5 bg-blue-50 text-[#1265E8] hover:bg-blue-100 font-bold rounded-lg flex items-center gap-1.5"
-            >
-              <i className="fa-solid fa-plus"></i> Add Case Study
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <label className="block font-bold text-gray-800 mb-1">Eyebrow Label</label>
-              <input
-                type="text"
-                value={caseStudiesEyebrow}
-                onChange={(e) => setCaseStudiesEyebrow(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
-              />
-            </div>
-            <div>
-              <label className="block font-bold text-gray-800 mb-1">Heading Prefix</label>
-              <input
-                type="text"
-                value={caseStudiesHeading}
-                onChange={(e) => setCaseStudiesHeading(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
-              />
-            </div>
-            <div>
-              <label className="block font-bold text-gray-800 mb-1">Highlighted Word</label>
-              <input
-                type="text"
-                value={caseStudiesHighlight}
-                onChange={(e) => setCaseStudiesHighlight(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
-              />
-            </div>
-            <div>
-              <label className="block font-bold text-gray-800 mb-1">CTA Button Text</label>
-              <input
-                type="text"
-                value={caseStudiesCtaText}
-                onChange={(e) => setCaseStudiesCtaText(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-semibold border border-gray-300 rounded-xl outline-none"
-              />
-            </div>
-            <div>
-              <label className="block font-bold text-gray-800 mb-1">CTA Button Link</label>
-              <input
-                type="text"
-                value={caseStudiesCtaLink}
-                onChange={(e) => setCaseStudiesCtaLink(e.target.value)}
-                className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {caseStudyItems.map((study, idx) => (
-              <div key={idx} className="p-4 bg-gray-50 rounded-2xl border border-gray-200 space-y-3 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#1265E8]">Case Study #{idx + 1}</span>
-                  {caseStudyItems.length > 1 && (
-                    <button
-                      type="button"
-                      onClick={() => setCaseStudyItems(caseStudyItems.filter((_, i) => i !== idx))}
-                      className="text-gray-400 hover:text-red-500"
-                    >
-                      <i className="fa-solid fa-trash-can"></i>
-                    </button>
-                  )}
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-bold text-gray-700 mb-1">Badge Text</label>
-                    <input
-                      type="text"
-                      value={study.badge}
-                      onChange={(e) => {
-                        const next = [...caseStudyItems];
-                        next[idx] = { ...next[idx], badge: e.target.value };
-                        setCaseStudyItems(next);
-                      }}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-bold text-gray-700 mb-1">Link</label>
-                    <input
-                      type="text"
-                      value={study.link}
-                      onChange={(e) => {
-                        const next = [...caseStudyItems];
-                        next[idx] = { ...next[idx], link: e.target.value };
-                        setCaseStudyItems(next);
-                      }}
-                      className="w-full px-3 py-2 bg-white text-gray-900 font-mono border border-gray-300 rounded-xl outline-none"
-                    />
-                  </div>
-                </div>
-                <IconPicker
-                  label="Badge Icon"
-                  value={study.badgeIcon || "fa-solid fa-scissors"}
-                  onChange={(val) => {
-                    const next = [...caseStudyItems];
-                    next[idx] = { ...next[idx], badgeIcon: val };
-                    setCaseStudyItems(next);
-                  }}
-                />
-                <div>
-                  <label className="block font-bold text-gray-700 mb-1">Title</label>
-                  <input
-                    type="text"
-                    value={study.title}
-                    onChange={(e) => {
-                      const next = [...caseStudyItems];
-                      next[idx] = { ...next[idx], title: e.target.value };
-                      setCaseStudyItems(next);
-                    }}
-                    className="w-full px-3 py-2 bg-white text-gray-900 font-bold border border-gray-300 rounded-xl outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block font-bold text-gray-700 mb-1">Subtitle (Optional)</label>
-                  <input
-                    type="text"
-                    value={study.subtitle || ""}
-                    onChange={(e) => {
-                      const next = [...caseStudyItems];
-                      next[idx] = { ...next[idx], subtitle: e.target.value };
-                      setCaseStudyItems(next);
-                    }}
-                    className="w-full px-3 py-2 bg-white text-gray-900 border border-gray-300 rounded-xl outline-none"
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
       {/* Bottom Save Bar */}
       <div className="p-4 sm:p-5 bg-white border border-gray-200 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-xs text-gray-600">
-          <i className="fa-solid fa-circle-info text-[#1265E8]"></i>
+          <i className="fa-solid fa-circle-info text-[#331638]"></i>
           <span>
             Changes saved here update immediately on /about-us in PostgreSQL.
           </span>
@@ -1721,7 +1552,7 @@ export const AboutUsPageEditor: React.FC<AboutUsPageEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#1265E8] to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#331638] to-[#6B3278] hover:from-[#331638] hover:to-[#6B3278] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save About Us Page"}</span>

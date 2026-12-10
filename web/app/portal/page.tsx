@@ -174,8 +174,8 @@ export default function ClientPortalPage() {
     return (
       <div className="min-h-[85vh] flex items-center justify-center px-4 py-16 bg-slate-50 text-slate-900">
         <div className="w-full max-w-md bg-white border border-slate-200 p-8 sm:p-10 rounded-3xl shadow-xl text-center space-y-6">
-          <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 p-3 flex items-center justify-center mx-auto text-blue-600 shadow-sm">
-            <i className="fa-solid fa-lock text-2xl text-blue-600"></i>
+          <div className="w-16 h-16 rounded-2xl bg-[#FAF5FB] border border-[#E5D4E8] p-3 flex items-center justify-center mx-auto text-[#331638] shadow-sm">
+            <i className="fa-solid fa-lock text-2xl text-[#331638]"></i>
           </div>
           <div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight font-heading text-slate-900">
@@ -189,7 +189,7 @@ export default function ClientPortalPage() {
           <div className="pt-2">
             <Link
               href="/login?redirect=/portal"
-              className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white shadow-md bg-blue-600 hover:bg-blue-700 transition-all flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-6 rounded-xl font-bold text-sm text-white shadow-md bg-[#331638] hover:bg-[#4A2052] transition-all flex items-center justify-center gap-2"
             >
               <i className="fa-solid fa-arrow-right-to-bracket text-xs"></i>
               <span>Go to Sign In</span>
@@ -232,7 +232,7 @@ export default function ClientPortalPage() {
                 <span className="font-black text-base sm:text-lg tracking-wider text-slate-900 font-heading block leading-tight">
                   One Nine
                 </span>
-                <span className="text-[10px] text-blue-600 font-bold uppercase tracking-wider block">
+                <span className="text-[10px] text-[#331638] font-bold uppercase tracking-wider block">
                   Client Deliverables Portal
                 </span>
               </div>
@@ -317,7 +317,7 @@ export default function ClientPortalPage() {
         )}
 
         {/* Welcome Banner */}
-        <div className="bg-gradient-to-r from-blue-600 via-[#1265E8] to-indigo-700 border border-blue-500/30 rounded-3xl p-6 sm:p-8 shadow-xl text-white relative overflow-hidden">
+        <div className="bg-gradient-to-r from-[#331638] via-[#331638] to-[#6B3278] border border-[#331638]/30 rounded-3xl p-6 sm:p-8 shadow-xl text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -337,7 +337,7 @@ export default function ClientPortalPage() {
             <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
               <button
                 onClick={() => setIsRequestModalOpen(true)}
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-blue-50 text-blue-700 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] font-bold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <i className="fa-solid fa-cloud-arrow-up text-sm"></i>
                 <span>Request New Batch</span>
@@ -358,7 +358,7 @@ export default function ClientPortalPage() {
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-xs">
             <div className="flex items-center justify-between text-slate-500 mb-2">
               <span className="text-xs font-bold uppercase tracking-wider">Deliverable Sets</span>
-              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-[#FAF5FB] text-[#331638] flex items-center justify-center">
                 <i className="fa-solid fa-folder-open text-sm"></i>
               </div>
             </div>
@@ -378,13 +378,13 @@ export default function ClientPortalPage() {
           </div>
 
           <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-xs">
-            <div className="flex items-center justify-between text-blue-600 mb-2">
+            <div className="flex items-center justify-between text-[#331638] mb-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Approved</span>
-              <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-lg bg-[#FAF5FB] text-[#331638] flex items-center justify-center">
                 <i className="fa-solid fa-circle-check text-sm"></i>
               </div>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-blue-600 font-heading">{approvedCount}</div>
+            <div className="text-2xl sm:text-3xl font-black text-[#331638] font-heading">{approvedCount}</div>
             <span className="text-[11px] text-slate-500">Client Signed-Off</span>
           </div>
 
@@ -413,7 +413,7 @@ export default function ClientPortalPage() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap ${
                     selectedCategory === cat
-                      ? "bg-blue-600 text-white shadow-sm"
+                      ? "bg-[#331638] text-white shadow-sm"
                       : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                   }`}
                 >
@@ -432,14 +432,14 @@ export default function ClientPortalPage() {
                   placeholder="Search batches or photos..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 transition-all"
+                  className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#331638] transition-all"
                 />
               </div>
 
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded-xl px-3 py-1.5 focus:outline-none focus:bg-white focus:border-blue-500"
+                className="bg-slate-50 border border-slate-200 text-xs text-slate-800 rounded-xl px-3 py-1.5 focus:outline-none focus:bg-white focus:border-[#331638]"
               >
                 <option value="All">All Statuses</option>
                 <option value="Ready for Download">Ready for Download</option>
@@ -457,13 +457,13 @@ export default function ClientPortalPage() {
           </div>
         ) : clientScopedItems.length === 0 ? (
           <div className="py-20 text-center bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 space-y-5 shadow-xs">
-            <div className="w-16 h-16 rounded-2xl bg-blue-50 border border-blue-100 text-blue-600 flex items-center justify-center mx-auto text-2xl shadow-xs">
+            <div className="w-16 h-16 rounded-2xl bg-[#FAF5FB] border border-[#E5D4E8] text-[#331638] flex items-center justify-center mx-auto text-2xl shadow-xs">
               <i className="fa-solid fa-cloud-arrow-down"></i>
             </div>
             <div className="space-y-2">
               <h3 className="text-xl font-bold text-slate-900">No Photo Batches Shared Yet</h3>
               <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
-                Welcome, <span className="text-blue-700 font-bold">{user?.first_name || user?.email}</span>! There are currently no completed photo deliverable sets assigned to <span className="font-mono text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded text-xs">{effectiveEmail}</span>.
+                Welcome, <span className="text-[#331638] font-bold">{user?.first_name || user?.email}</span>! There are currently no completed photo deliverable sets assigned to <span className="font-mono text-[#331638] bg-[#FAF5FB] border border-[#E5D4E8] px-2 py-0.5 rounded text-xs">{effectiveEmail}</span>.
               </p>
               <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                 Our post-production team will upload your retouched photos directly into your account. You will then be able to inspect before/after comparisons, approve deliverables, and download full-resolution photo sets.
@@ -471,7 +471,7 @@ export default function ClientPortalPage() {
             </div>
             <button
               onClick={loadDeliverables}
-              className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shadow-sm"
+              className="px-5 py-2.5 bg-[#331638] hover:bg-[#4A2052] text-white rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 shadow-sm"
             >
               <i className="fa-solid fa-arrows-rotate text-xs"></i>
               <span>Check for New Deliverables</span>
@@ -494,7 +494,7 @@ export default function ClientPortalPage() {
                 setSelectedStatus("All");
                 setSearchQuery("");
               }}
-              className="px-4 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl text-xs font-bold text-blue-700 transition-all"
+              className="px-4 py-2 bg-[#FAF5FB] hover:bg-[#EBD8F0] border border-[#E5D4E8] rounded-xl text-xs font-bold text-[#331638] transition-all"
             >
               Reset Filters
             </button>
@@ -506,7 +506,7 @@ export default function ClientPortalPage() {
               return (
                 <div
                   key={item.id}
-                  className="group bg-white border border-slate-200 hover:border-blue-400 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col hover:-translate-y-1"
+                  className="group bg-white border border-slate-200 hover:border-[#331638]/50 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl transition-all flex flex-col hover:-translate-y-1"
                 >
                   {/* Main Cover Image */}
                   <div
@@ -524,7 +524,7 @@ export default function ClientPortalPage() {
 
                     {/* Top Badges */}
                     <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-blue-700 backdrop-blur-sm border border-slate-200 shadow-sm">
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#331638] backdrop-blur-sm border border-slate-200 shadow-sm">
                         {item.category}
                       </span>
 
@@ -541,7 +541,7 @@ export default function ClientPortalPage() {
                           item.status === "Approved"
                             ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
                             : item.status === "Ready for Download"
-                            ? "bg-blue-100 text-blue-800 border border-blue-300"
+                            ? "bg-[#F3E8F6] text-[#331638] border border-[#DFC7E5]"
                             : "bg-amber-100 text-amber-800 border border-amber-300"
                         }`}
                       >
@@ -550,7 +550,7 @@ export default function ClientPortalPage() {
                             item.status === "Approved"
                               ? "fa-circle-check text-emerald-700"
                               : item.status === "Ready for Download"
-                              ? "fa-cloud-arrow-down text-blue-700"
+                              ? "fa-cloud-arrow-down text-[#331638]"
                               : "fa-clock text-amber-700"
                           }`}
                         ></i>
@@ -561,7 +561,7 @@ export default function ClientPortalPage() {
                     {/* Hover Inspect Overlay */}
                     <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <span className="px-3.5 py-2 rounded-xl bg-white text-slate-900 text-xs font-bold shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
-                        <i className="fa-solid fa-expand text-blue-600"></i>
+                        <i className="fa-solid fa-expand text-[#331638]"></i>
                         <span>Browse Batch ({fileCount} Photos)</span>
                       </span>
                     </div>
@@ -577,7 +577,7 @@ export default function ClientPortalPage() {
                             setActiveLightbox({ item, fileIndex: fIdx });
                             setShowBeforeAfter(false);
                           }}
-                          className="w-10 h-10 rounded-lg overflow-hidden bg-white border border-slate-200 hover:border-blue-500 shrink-0 transition-all relative group/thumb shadow-xs"
+                          className="w-10 h-10 rounded-lg overflow-hidden bg-white border border-slate-200 hover:border-[#331638] shrink-0 transition-all relative group/thumb shadow-xs"
                           title={file.name}
                         >
                           <img src={file.imageUrl} alt={file.name} className="w-full h-full object-cover" />
@@ -592,12 +592,12 @@ export default function ClientPortalPage() {
                   {/* Card Info Body (Light Theme) */}
                   <div className="p-5 flex-1 flex flex-col justify-between space-y-4 bg-white">
                     <div className="space-y-2">
-                      <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1">
+                      <h3 className="font-bold text-sm sm:text-base text-slate-900 group-hover:text-[#331638] transition-colors line-clamp-1">
                         {item.title}
                       </h3>
 
                       <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 font-mono">
-                        <span className="flex items-center gap-1 text-blue-700 font-sans font-bold">
+                        <span className="flex items-center gap-1 text-[#331638] font-sans font-bold">
                           <i className="fa-solid fa-layer-group text-[10px]"></i>
                           {fileCount} {fileCount === 1 ? "Photo Set" : "Photos in Set"}
                         </span>
@@ -610,7 +610,7 @@ export default function ClientPortalPage() {
 
                       {item.notes && (
                         <p className="text-xs text-slate-600 bg-slate-50 border border-slate-200 p-2.5 rounded-xl line-clamp-2 leading-relaxed">
-                          <span className="font-bold text-blue-700">Editor Notes: </span>
+                          <span className="font-bold text-[#331638]">Editor Notes: </span>
                           {item.notes}
                         </p>
                       )}
@@ -620,7 +620,7 @@ export default function ClientPortalPage() {
                     <div className="pt-2 border-t border-slate-100 flex items-center gap-2">
                       <button
                         onClick={() => handleDownloadAllInBatch(item)}
-                        className="flex-1 py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5"
+                        className="flex-1 py-2 px-3 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5"
                         title="Download all photos in this batch"
                       >
                         <i className="fa-solid fa-download text-xs"></i>
@@ -684,7 +684,7 @@ export default function ClientPortalPage() {
               {/* Top Bar inside Canvas */}
               <div className="p-4 flex items-center justify-between text-xs text-slate-300 z-10 bg-gradient-to-b from-black/80 to-transparent">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-1 bg-blue-500/20 text-blue-300 rounded-md font-bold font-mono text-[11px] border border-blue-400/30">
+                  <span className="px-2.5 py-1 bg-[#4A2052]/20 text-[#E9D5FF] rounded-md font-bold font-mono text-[11px] border border-[#D8B4FE]/30">
                     Photo {activeLightbox.fileIndex + 1} of {activeLightbox.item.files.length}
                   </span>
                   <span className="text-white font-semibold truncate max-w-xs">
@@ -695,7 +695,7 @@ export default function ClientPortalPage() {
                 {activeLightbox.item.files[activeLightbox.fileIndex]?.beforeImageUrl && (
                   <button
                     onClick={() => setShowBeforeAfter(!showBeforeAfter)}
-                    className="px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-blue-300 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5"
+                    className="px-3 py-1 bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[#E9D5FF] rounded-lg text-xs font-bold transition-all flex items-center gap-1.5"
                   >
                     <i className="fa-solid fa-code-compare"></i>
                     <span>{showBeforeAfter ? "Show Final After" : "Show Original Before"}</span>
@@ -726,7 +726,7 @@ export default function ClientPortalPage() {
                       });
                       setShowBeforeAfter(false);
                     }}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-blue-600 text-white flex items-center justify-center shadow-lg transition-all border border-white/20"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-[#4A2052] text-white flex items-center justify-center shadow-lg transition-all border border-white/20"
                     title="Previous photo"
                   >
                     <i className="fa-solid fa-chevron-left text-sm"></i>
@@ -744,7 +744,7 @@ export default function ClientPortalPage() {
                       });
                       setShowBeforeAfter(false);
                     }}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-blue-600 text-white flex items-center justify-center shadow-lg transition-all border border-white/20"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/70 hover:bg-[#4A2052] text-white flex items-center justify-center shadow-lg transition-all border border-white/20"
                     title="Next photo"
                   >
                     <i className="fa-solid fa-chevron-right text-sm"></i>
@@ -764,7 +764,7 @@ export default function ClientPortalPage() {
                       }}
                       className={`w-14 h-14 rounded-xl overflow-hidden shrink-0 border-2 transition-all relative ${
                         activeLightbox.fileIndex === idx
-                          ? "border-blue-500 scale-105 shadow-md shadow-blue-500/40"
+                          ? "border-[#331638] scale-105 shadow-md shadow-[#331638]/40"
                           : "border-slate-700 opacity-60 hover:opacity-100"
                       }`}
                       title={f.name}
@@ -783,7 +783,7 @@ export default function ClientPortalPage() {
             <div className="w-full lg:w-96 bg-white p-6 border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col justify-between overflow-y-auto space-y-6 text-slate-900">
               <div className="space-y-4">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                  <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8]">
                     {activeLightbox.item.category}
                   </span>
                   <span
@@ -791,7 +791,7 @@ export default function ClientPortalPage() {
                       activeLightbox.item.status === "Approved"
                         ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                         : activeLightbox.item.status === "Ready for Download"
-                        ? "bg-blue-50 text-blue-700 border border-blue-200"
+                        ? "bg-[#FAF5FB] text-[#331638] border border-[#E5D4E8]"
                         : "bg-amber-50 text-amber-700 border border-amber-200"
                     }`}
                   >
@@ -800,7 +800,7 @@ export default function ClientPortalPage() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] text-blue-600 font-bold uppercase tracking-wider block">
+                  <span className="text-[11px] text-[#331638] font-bold uppercase tracking-wider block">
                     Deliverable Batch
                   </span>
                   <h2 className="text-lg sm:text-xl font-black text-slate-900 font-heading mt-0.5">
@@ -834,8 +834,8 @@ export default function ClientPortalPage() {
 
                 {/* Batch Notes */}
                 {activeLightbox.item.notes && (
-                  <div className="p-3.5 bg-blue-50/70 border border-blue-100 rounded-xl space-y-1">
-                    <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider block">
+                  <div className="p-3.5 bg-[#FAF5FB]/70 border border-[#E5D4E8] rounded-xl space-y-1">
+                    <span className="text-[11px] font-bold text-[#331638] uppercase tracking-wider block">
                       Production Notes
                     </span>
                     <p className="text-slate-700 text-xs leading-relaxed">{activeLightbox.item.notes}</p>
@@ -852,7 +852,7 @@ export default function ClientPortalPage() {
                       activeLightbox.item.title
                     )
                   }
-                  className="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-download"></i>
                   <span>Download This Photo (#{activeLightbox.fileIndex + 1})</span>
@@ -860,7 +860,7 @@ export default function ClientPortalPage() {
 
                 <button
                   onClick={() => handleDownloadAllInBatch(activeLightbox.item)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2"
                 >
                   <i className="fa-solid fa-folder-arrow-down"></i>
                   <span>Download Complete Batch ({activeLightbox.item.files.length} Photos)</span>
@@ -902,7 +902,7 @@ export default function ClientPortalPage() {
           <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl text-slate-900">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">
+                <div className="w-10 h-10 rounded-xl bg-[#FAF5FB] text-[#331638] flex items-center justify-center text-lg">
                   <i className="fa-solid fa-cloud-arrow-up"></i>
                 </div>
                 <div>
@@ -936,7 +936,7 @@ export default function ClientPortalPage() {
                     setNewBatchSubmitted(false);
                     setNewBatchNotes("");
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shadow-sm"
+                  className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold text-xs transition-colors shadow-sm"
                 >
                   Close Window
                 </button>
@@ -958,13 +958,13 @@ export default function ClientPortalPage() {
                     type="url"
                     required
                     placeholder="https://www.dropbox.com/sh/..."
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 font-mono text-[11px] transition-all"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#331638] font-mono text-[11px] transition-all"
                   />
                 </div>
 
                 <div>
                   <label className="block text-slate-700 font-bold mb-1">Service Required</label>
-                  <select className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:bg-white focus:border-blue-500 transition-all">
+                  <select className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:outline-none focus:bg-white focus:border-[#331638] transition-all">
                     <option>Real Estate Photo Enhancement</option>
                     <option>Portrait &amp; Model Airbrushing</option>
                     <option>E-Commerce Product Clipping &amp; Retouch</option>
@@ -980,7 +980,7 @@ export default function ClientPortalPage() {
                     value={newBatchNotes}
                     onChange={(e) => setNewBatchNotes(e.target.value)}
                     placeholder="Describe color grading preferences, sky replacement, turnaround urgency..."
-                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-blue-500 leading-relaxed transition-all"
+                    className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#331638] leading-relaxed transition-all"
                   />
                 </div>
 
@@ -994,7 +994,7 @@ export default function ClientPortalPage() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-sm transition-all"
+                    className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white font-bold shadow-sm transition-all"
                   >
                     Submit Request
                   </button>

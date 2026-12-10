@@ -1,9 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getPageContent } from "@/lib/api/content";
 
 export interface ServiceCardItem {
@@ -27,10 +25,9 @@ interface ServicesScrollProps {
   initialData?: ServicesScrollData;
 }
 
-export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
+const DEFAULT_FALLBACK_IMG = "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
 
+export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) => {
   const [cards, setCards] = useState<ServiceCardItem[]>(() => {
     return initialData?.items && Array.isArray(initialData.items) ? initialData.items : [];
   });
@@ -40,14 +37,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
   const [heading2, setHeading2] = useState<string>(
     initialData?.headingLine2 || "Image Editing Services"
   );
-
-  // Mobile / Tablet interactive state
-  const [activeMobileIdx, setActiveMobileIdx] = useState(0);
-  const [mobileViewMode, setMobileViewMode] = useState<"carousel" | "list">("carousel");
-
-  // Touch swipe support for mobile
-  const touchStartX = useRef<number | null>(null);
-  const touchEndX = useRef<number | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState<string>("all");
 
   // Synchronize strictly from backend home page services_showcase data
   useEffect(() => {
@@ -87,475 +77,235 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
     };
   }, [initialData]);
 
-  // Group cards into pairs of 2 for desktop GSAP overlapping deck
-  const cardPairs: ServiceCardItem[][] = [];
-  for (let i = 0; i < cards.length; i += 2) {
-    cardPairs.push([cards[i], cards[i + 1]].filter(Boolean));
-  }
-
-  // Desktop-only GSAP ScrollTrigger timeline via matchMedia
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const section = sectionRef.current;
-    const wrapper = wrapperRef.current;
-    if (!section || !wrapper) return;
-
-    const mm = gsap.matchMedia();
-
-    // STRICTLY activate GSAP pin timeline only on large screens (>= 1024px)
-    // Never pin or trap touch scrolling on mobile devices or tablets
-    mm.add("(min-width: 1024px)", () => {
-      const items = wrapper.querySelectorAll<HTMLElement>(".desktop-item");
-      if (!items.length) return;
-
-      items.forEach((item, index) => {
-        if (index === 0) {
-          gsap.set(item, { yPercent: 0, opacity: 1, scale: 1 });
-        } else {
-          gsap.set(item, { yPercent: 100, opacity: 0, scale: 1 });
-        }
-      });
-
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top+=80",
-          pin: true,
-          end: () => `+=${Math.max(1, items.length - 1) * 90}%`,
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-        defaults: { ease: "power1.inOut" },
-      });
-
-      items.forEach((item, index) => {
-        if (items[index + 1]) {
-          timeline.to(item, {
-            opacity: 0,
-            scale: 0.96,
-            duration: 1,
-          });
-
-          timeline.to(
-            items[index + 1],
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 1,
-            },
-            "<"
-          );
-        }
-      });
-    });
-
-    return () => {
-      mm.revert();
-    };
-  }, [cardPairs.length]);
-
-  // Touch gesture handlers for mobile
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    touchEndX.current = e.targetTouches[0].clientX;
-  };
-
-  const handleTouchEnd = () => {
-    if (touchStartX.current === null || touchEndX.current === null) return;
-    const distance = touchStartX.current - touchEndX.current;
-    const isLeftSwipe = distance > 45;
-    const isRightSwipe = distance < -45;
-
-    if (isLeftSwipe) {
-      setActiveMobileIdx((prev) => (prev + 1) % cards.length);
-    }
-    if (isRightSwipe) {
-      setActiveMobileIdx((prev) => (prev - 1 + cards.length) % cards.length);
-    }
-    touchStartX.current = null;
-    touchEndX.current = null;
-  };
-
   if (cards.length === 0) return null;
 
-  const activeCard = cards[activeMobileIdx] || cards[0];
+  const visibleCards =
+    selectedFilter === "all"
+      ? cards
+      : cards.filter((c, idx) => String(c.id || idx) === selectedFilter);
+
+  const isFourGrid = visibleCards.length === 4;
+  const hasFeaturedLead = visibleCards.length > 4 && visibleCards.length % 3 === 1;
+
+  // Pointer-tracking spotlight effect per card (hardware-friendly local radial highlight)
+  const handleCardPointerMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const spotlightEl = e.currentTarget.querySelector<HTMLElement>("[data-spotlight]");
+    if (!spotlightEl) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    spotlightEl.style.background = `radial-gradient(420px circle at ${x}px ${y}px, rgba(216, 180, 254, 0.24), transparent 65%)`;
+  };
+
+  const handleCardPointerLeave = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const spotlightEl = e.currentTarget.querySelector<HTMLElement>("[data-spotlight]");
+    if (spotlightEl) {
+      spotlightEl.style.background = "transparent";
+    }
+  };
 
   return (
-    <section className="services-scroll py-12 sm:py-16 lg:py-20 bg-slate-50/80 border-y border-slate-200/70">
-      <div ref={sectionRef} className="services-scroll-pin-wrapper">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="scroll-section vertical-section">
-            {/* Section Header */}
-            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200/60 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                <span>Specialized Service Lines</span>
-              </div>
+    <section className="py-20 lg:py-28 bg-[#FAF8FB] border-y border-[#E5DCE8]/80 relative overflow-hidden">
+      {/* Subtle Architectural Ambient Glows */}
+      <div className="absolute -top-24 right-0 w-[440px] h-[440px] bg-[#331638]/[0.04] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-24 left-0 w-[420px] h-[420px] bg-[#6B3278]/[0.05] rounded-full blur-3xl pointer-events-none" />
 
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                {heading1}{" "}
-                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
-                  {heading2}
-                </span>
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-lg mx-auto">
-                Explore our core post-production services. Click any card to view detailed specifications, samples, and turnaround times.
-              </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 reveal-header">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#331638] bg-[#F3E8F6] border border-[#DFC7E5] mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#331638]" />
+              <span>Specialized Service Lines</span>
             </div>
 
-            {/* ========================================================= */}
-            {/* 1. MOBILE & TABLET VIEW (< 1024px): Dedicated Responsive UI */}
-            {/* ========================================================= */}
-            <div className="block lg:hidden">
-              {/* Category Quick Selector Pills */}
-              <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
-                <div className="flex items-center gap-1.5 overflow-x-auto pb-2 pt-1 scrollbar-none w-full sm:w-auto -mx-2 px-2 sm:mx-0 sm:px-0">
-                  {cards.map((c, idx) => {
-                    const isActive = activeMobileIdx === idx;
-                    const cleanTitle = c.title
-                      .replace(/ Services| Image Editing| Photo Post Processing/gi, "")
-                      .trim();
-
-                    return (
-                      <button
-                        key={c.id || idx}
-                        type="button"
-                        onClick={() => setActiveMobileIdx(idx)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all shrink-0 ${
-                          isActive
-                            ? "bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 scale-[1.02]"
-                            : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200/80 shadow-xs"
-                        }`}
-                      >
-                        <i className={`${c.iconClass || "fa-solid fa-wand-magic-sparkles"} text-[11px]`} />
-                        <span>{cleanTitle}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* View Mode Toggle: Carousel vs Full List */}
-                <div className="flex items-center gap-1 bg-slate-200/70 p-0.5 rounded-lg text-[11px] font-bold text-slate-600 ml-auto shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setMobileViewMode("carousel")}
-                    className={`px-2.5 py-1 rounded-md transition-all flex items-center gap-1 ${
-                      mobileViewMode === "carousel"
-                        ? "bg-white text-blue-600 shadow-xs"
-                        : "hover:text-slate-900"
-                    }`}
-                    title="Swipeable Carousel View"
-                  >
-                    <i className="fa-solid fa-arrows-left-right text-[10px]" />
-                    <span className="hidden xs:inline">Swipe</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMobileViewMode("list")}
-                    className={`px-2.5 py-1 rounded-md transition-all flex items-center gap-1 ${
-                      mobileViewMode === "list"
-                        ? "bg-white text-blue-600 shadow-xs"
-                        : "hover:text-slate-900"
-                    }`}
-                    title="View All Cards in Stack"
-                  >
-                    <i className="fa-solid fa-bars text-[10px]" />
-                    <span className="hidden xs:inline">All ({cards.length})</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Mode A: Carousel Single-Card View */}
-              {mobileViewMode === "carousel" && activeCard && (
-                <div
-                  className="touch-pan-y"
-                  onTouchStart={handleTouchStart}
-                  onTouchMove={handleTouchMove}
-                  onTouchEnd={handleTouchEnd}
-                >
-                  <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-md transition-all duration-300">
-                    {/* Card Image */}
-                    <div className="overflow-hidden rounded-2xl bg-slate-100 aspect-[16/9] mb-4 relative shadow-inner">
-                      <img
-                        src={activeCard.image || "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg"}
-                        alt={activeCard.alt || activeCard.title}
-                        className="w-full h-full object-cover transition-transform duration-500 rounded-2xl"
-                        loading="lazy"
-                        onError={(e) => {
-                          const target = e.currentTarget;
-                          const fallback = "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
-                          if (target.src !== fallback && !target.src.endsWith(fallback)) {
-                            target.src = fallback;
-                          }
-                        }}
-                      />
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                        <i className={activeCard.iconClass || "fa-solid fa-camera"} />
-                        <span>Service</span>
-                      </div>
-                      <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-blue-600/90 backdrop-blur-sm text-white text-[11px] font-bold">
-                        {activeMobileIdx + 1} / {cards.length}
-                      </div>
-                    </div>
-
-                    {/* Title & Tagline */}
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">
-                      {activeCard.title}
-                    </h3>
-                    {activeCard.tagline && (
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-                        {activeCard.tagline}
-                      </p>
-                    )}
-
-                    {/* What We Provide Chips */}
-                    {activeCard.subServices && activeCard.subServices.length > 0 && (
-                      <div className="pt-3 border-t border-slate-100 mb-4">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
-                          <i className="fa-solid fa-circle-check text-blue-600 text-xs" />
-                          <span>What We Provide:</span>
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {activeCard.subServices.map((subName, sIdx) => (
-                            <span
-                              key={sIdx}
-                              className="text-xs font-medium text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200/60"
-                            >
-                              • {subName}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Direct Action Link */}
-                    <Link
-                      href={activeCard.link ? activeCard.link.replace(/\.php$/, "") : "/services"}
-                      className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25 active:scale-[0.98] transition-all"
-                    >
-                      <span>Explore {activeCard.title}</span>
-                      <i className="fa-solid fa-arrow-right text-xs" />
-                    </Link>
-                  </div>
-
-                  {/* Carousel Controls (Prev, Next, Dot Indicators) */}
-                  <div className="flex items-center justify-between mt-4 px-1">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setActiveMobileIdx((prev) => (prev - 1 + cards.length) % cards.length)
-                      }
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 active:scale-95 transition-all shadow-xs"
-                      aria-label="Previous Service"
-                    >
-                      <i className="fa-solid fa-chevron-left text-[10px]" />
-                      <span>Prev</span>
-                    </button>
-
-                    {/* Dot Indicators */}
-                    <div className="flex items-center gap-1.5">
-                      {cards.map((_, dotIdx) => (
-                        <button
-                          key={dotIdx}
-                          type="button"
-                          onClick={() => setActiveMobileIdx(dotIdx)}
-                          className={`rounded-full transition-all ${
-                            activeMobileIdx === dotIdx
-                              ? "w-6 h-2 bg-blue-600"
-                              : "w-2 h-2 bg-slate-300 hover:bg-slate-400"
-                          }`}
-                          aria-label={`Go to slide ${dotIdx + 1}`}
-                        />
-                      ))}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setActiveMobileIdx((prev) => (prev + 1) % cards.length)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 active:scale-95 transition-all shadow-xs"
-                      aria-label="Next Service"
-                    >
-                      <span>Next</span>
-                      <i className="fa-solid fa-chevron-right text-[10px]" />
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {/* Mode B: Vertical List All Cards */}
-              {mobileViewMode === "list" && (
-                <div className="space-y-6">
-                  {cards.map((card, idx) => {
-                    const cleanLink = card.link ? card.link.replace(/\.php$/, "") : "/services";
-                    const defaultCardImg = "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
-
-                    return (
-                      <div
-                        key={card.id || idx}
-                        className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm hover:border-blue-400 transition-all"
-                      >
-                        <div className="overflow-hidden rounded-2xl bg-slate-100 aspect-[16/9] mb-4 relative shadow-inner">
-                          <img
-                            src={card.image || defaultCardImg}
-                            alt={card.alt || card.title}
-                            className="w-full h-full object-cover rounded-2xl"
-                            loading="lazy"
-                            onError={(e) => {
-                              const target = e.currentTarget;
-                              if (target.src !== defaultCardImg && !target.src.endsWith(defaultCardImg)) {
-                                target.src = defaultCardImg;
-                              }
-                            }}
-                          />
-                          <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                            <i className={card.iconClass || "fa-solid fa-camera"} />
-                            <span>Service {idx + 1}</span>
-                          </div>
-                        </div>
-
-                        <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1.5">
-                          {card.title}
-                        </h3>
-                        {card.tagline && (
-                          <p className="text-xs text-slate-500 leading-relaxed mb-3">
-                            {card.tagline}
-                          </p>
-                        )}
-
-                        {card.subServices && card.subServices.length > 0 && (
-                          <div className="pt-2.5 border-t border-slate-100 mb-4">
-                            <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                              What We Provide:
-                            </div>
-                            <div className="flex flex-wrap gap-1.5">
-                              {card.subServices.slice(0, 5).map((subName, sIdx) => (
-                                <span
-                                  key={sIdx}
-                                  className="text-[11px] font-medium text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md"
-                                >
-                                  • {subName}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        <Link
-                          href={cleanLink}
-                          className="w-full py-3 px-4 rounded-xl bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white font-bold text-xs flex items-center justify-center gap-2 border border-blue-200 hover:border-blue-600 transition-all"
-                        >
-                          <span>Open {card.title}</span>
-                          <i className="fa-solid fa-arrow-right text-[11px]" />
-                        </Link>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* ========================================================= */}
-            {/* 2. DESKTOP VIEW (>= 1024px): GSAP Overlapping Card Deck   */}
-            {/* ========================================================= */}
-            <div
-              ref={wrapperRef}
-              className="hidden lg:block wrapper relative overflow-hidden h-[630px] xl:h-[650px]"
-            >
-              <div role="list" className="list relative w-full h-full">
-                {cardPairs.map((pair, pIdx) => (
-                  <div
-                    key={pIdx}
-                    role="listitem"
-                    className="desktop-item absolute inset-0 w-full h-full bg-transparent flex flex-col justify-center"
-                    style={{ zIndex: pIdx + 1 }}
-                  >
-                    <div className="grid grid-cols-2 gap-6 items-stretch justify-center max-w-5xl mx-auto w-full px-2">
-                      {pair.map((card, cIdx) => {
-                        const cleanLink = card.link ? card.link.replace(/\.php$/, "") : "/services";
-                        const defaultCardImg = "/Portfolio/Real Estate/HDR Blending/07-Front Facade_1.jpg";
-
-                        return (
-                          <div key={cIdx} className="flex h-full">
-                            <Link
-                              href={cleanLink}
-                              className="bg-white w-full rounded-3xl p-6 border border-slate-200/90 shadow-sm hover:shadow-2xl hover:border-blue-500 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
-                              title={`View ${card.title} page`}
-                            >
-                              <div>
-                                {/* Card Image with zoom on hover */}
-                                <div className="overflow-hidden rounded-2xl bg-slate-100 aspect-[16/9] mb-4 relative shadow-inner">
-                                  <img
-                                    src={card.image || defaultCardImg}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-2xl"
-                                    alt={card.alt || card.title}
-                                    loading="lazy"
-                                    onError={(e) => {
-                                      const target = e.currentTarget;
-                                      if (target.src !== defaultCardImg && !target.src.endsWith(defaultCardImg)) {
-                                        target.src = defaultCardImg;
-                                      }
-                                    }}
-                                  />
-                                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-semibold flex items-center gap-1.5">
-                                    <i className={card.iconClass || "fa-solid fa-camera"} />
-                                    <span>Service</span>
-                                  </div>
-                                </div>
-
-                                {/* Title & Tagline */}
-                                <h3 className="text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-1.5">
-                                  {card.title}
-                                </h3>
-                                {card.tagline && (
-                                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3">
-                                    {card.tagline}
-                                  </p>
-                                )}
-
-                                {/* What services we provide inside this service */}
-                                {card.subServices && card.subServices.length > 0 && (
-                                  <div className="pt-2.5 border-t border-slate-100 mb-2">
-                                    <div className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 mb-2">
-                                      What We Provide:
-                                    </div>
-                                    <div className="flex flex-wrap gap-1.5">
-                                      {card.subServices.slice(0, 5).map((subName, sIdx) => (
-                                        <span
-                                          key={sIdx}
-                                          className="text-[11px] font-medium text-slate-700 bg-slate-100 group-hover:bg-blue-50 group-hover:text-blue-700 px-2 py-0.5 rounded-md transition-colors"
-                                        >
-                                          • {subName}
-                                        </span>
-                                      ))}
-                                    </div>
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* Card Action Link Bar */}
-                              <div className="pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
-                                <span className="text-xs font-bold text-blue-600 group-hover:text-blue-700 flex items-center gap-1">
-                                  <span>Open Service Page</span>
-                                  <i className="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform" />
-                                </span>
-                                <span className="w-8 h-8 rounded-full bg-blue-50 group-hover:bg-blue-600 text-blue-600 group-hover:text-white flex items-center justify-center transition-all duration-300 text-xs shadow-xs">
-                                  <i className="fa-solid fa-arrow-up-right-from-square text-[10px]" />
-                                </span>
-                              </div>
-                            </Link>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#1B0B1E] tracking-tight leading-[1.15]">
+              {heading1}{" "}
+              <span className="bg-gradient-to-r from-[#331638] via-[#6B3278] to-[#9333EA] bg-clip-text text-transparent">
+                {heading2}
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#5C4D61] mt-3 max-w-xl leading-relaxed">
+              Precision post-production tailored to your studio standards. Select any specialty below to explore sample deliverables, specifications, and turnaround options.
+            </p>
           </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] hover:bg-[#4A2052] shadow-lg shadow-[#331638]/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>All Services Hub</span>
+              <i className="fa-solid fa-arrow-right text-[10px]" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Interactive Quick-Filter Bar */}
+        {cards.length > 2 && (
+          <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-none">
+            <button
+              type="button"
+              onClick={() => setSelectedFilter("all")}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
+                selectedFilter === "all"
+                  ? "bg-[#331638] text-white shadow-md shadow-[#331638]/25"
+                  : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E5DCE8] hover:border-[#331638]/40"
+              }`}
+            >
+              <i className="fa-solid fa-grid-2 text-[11px]" />
+              <span>All Specialties ({cards.length})</span>
+            </button>
+
+            {cards.map((c, idx) => {
+              const keyId = String(c.id || idx);
+              const isSelected = selectedFilter === keyId;
+              const shortTitle = c.title
+                .replace(/ Services| Image Editing| Photo Post Processing/gi, "")
+                .trim();
+
+              return (
+                <button
+                  key={keyId}
+                  type="button"
+                  onClick={() => setSelectedFilter(isSelected ? "all" : keyId)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all duration-200 shrink-0 active:scale-[0.97] ${
+                    isSelected
+                      ? "bg-[#331638] text-white shadow-md shadow-[#331638]/25"
+                      : "bg-white text-[#5C4D61] hover:text-[#331638] border border-[#E5DCE8] hover:border-[#331638]/40"
+                  }`}
+                >
+                  <i className={`${c.iconClass || "fa-solid fa-wand-magic-sparkles"} text-[11px]`} />
+                  <span>{shortTitle}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Editorial Visual Bento Grid (Zero Scroll-Jacking, Responsive Spotlight Cards) */}
+        <div
+          className={`grid gap-6 lg:gap-7 reveal-group ${
+            visibleCards.length === 1
+              ? "grid-cols-1 max-w-4xl mx-auto"
+              : isFourGrid
+              ? "grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
+          }`}
+        >
+          {visibleCards.map((card, idx) => {
+            const cleanLink = card.link ? card.link.replace(/\.php$/, "") : "/services";
+            const originalIndex = cards.findIndex((c) => c === card);
+            const displayIndex = String((originalIndex >= 0 ? originalIndex : idx) + 1).padStart(2, "0");
+            const isFeatured = (hasFeaturedLead && idx === 0) || visibleCards.length === 1;
+            const subList = card.subServices || [];
+
+            return (
+              <Link
+                key={card.id || idx}
+                href={cleanLink}
+                onMouseMove={handleCardPointerMove}
+                onMouseLeave={handleCardPointerLeave}
+                title={`Explore ${card.title}`}
+                className={`group relative overflow-hidden rounded-[26px] bg-[#160819] border border-[#331638]/20 hover:border-[#D8B4FE]/60 shadow-[0_14px_38px_-14px_rgba(51,22,56,0.28)] hover:shadow-[0_28px_60px_-14px_rgba(51,22,56,0.45)] transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1.5 active:scale-[0.99] flex flex-col justify-between ${
+                  isFeatured
+                    ? "lg:col-span-2 min-h-[380px] sm:min-h-[420px]"
+                    : "min-h-[390px] sm:min-h-[420px]"
+                }`}
+              >
+                {/* Full-Bleed Background Media */}
+                <img
+                  src={card.image || DEFAULT_FALLBACK_IMG}
+                  alt={card.alt || card.title}
+                  loading="lazy"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.src !== DEFAULT_FALLBACK_IMG && !target.src.endsWith(DEFAULT_FALLBACK_IMG)) {
+                      target.src = DEFAULT_FALLBACK_IMG;
+                    }
+                  }}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105"
+                />
+
+                {/* Layered Plum-Obsidian Atmospheric Scrim for Razor-Sharp Legibility */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#130616] via-[#1E0A22]/75 to-[#160819]/30 transition-opacity duration-300 group-hover:opacity-95" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#331638]/40 via-transparent to-[#160819]/80 pointer-events-none" />
+
+                {/* Interactive Cursor-Tracking Spotlight Layer */}
+                <div
+                  data-spotlight
+                  className="absolute inset-0 pointer-events-none transition-opacity duration-300 opacity-0 group-hover:opacity-100"
+                />
+
+                {/* Top Floating Bar */}
+                <div className="relative z-10 p-6 sm:p-7 flex items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white text-xs font-bold shadow-sm">
+                    <span className="w-6 h-6 rounded-full bg-[#331638] border border-white/25 flex items-center justify-center text-[11px] text-[#E9D5FF]">
+                      <i className={card.iconClass || "fa-solid fa-camera"} />
+                    </span>
+                    <span className="tracking-wider font-mono text-[11px] text-[#E9D5FF]">
+                      {displayIndex}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    {subList.length > 0 && (
+                      <span className="px-2.5 py-1 rounded-full bg-black/35 backdrop-blur-md border border-white/15 text-[11px] font-semibold text-white/90">
+                        {subList.length} Specialties
+                      </span>
+                    )}
+                    <span className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white group-hover:bg-white group-hover:text-[#331638] flex items-center justify-center transition-all duration-300 group-hover:rotate-45">
+                      <i className="fa-solid fa-arrow-up-right text-xs" />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom Glassmorphic Content Dock */}
+                <div className="relative z-10 p-6 sm:p-7 pt-10 mt-auto">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug mb-2 group-hover:text-[#F3E8FF] transition-colors">
+                    {card.title}
+                  </h3>
+
+                  {card.tagline && (
+                    <p className="text-xs sm:text-sm text-white/80 leading-relaxed line-clamp-2 mb-4 max-w-xl">
+                      {card.tagline}
+                    </p>
+                  )}
+
+                  {/* Specialty Micro-Chips */}
+                  {subList.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {subList.slice(0, isFeatured ? 5 : 3).map((subName, sIdx) => (
+                        <span
+                          key={sIdx}
+                          className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/90 bg-white/10 group-hover:bg-white/15 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-lg transition-colors"
+                        >
+                          <span className="w-1 h-1 rounded-full bg-[#D8B4FE]" />
+                          <span>{subName}</span>
+                        </span>
+                      ))}
+                      {subList.length > (isFeatured ? 5 : 3) && (
+                        <span className="inline-flex items-center text-[11px] font-semibold text-[#E9D5FF] bg-[#331638]/80 border border-[#D8B4FE]/30 px-2.5 py-1 rounded-lg">
+                          +{subList.length - (isFeatured ? 5 : 3)} more
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Action Footer Row */}
+                  <div className="pt-3.5 border-t border-white/15 flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#E9D5FF] group-hover:text-white transition-colors inline-flex items-center gap-2">
+                      <span>Explore Service</span>
+                      <i className="fa-solid fa-arrow-right text-[10px] transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </span>
+                    <span className="text-[11px] font-semibold text-white/70 group-hover:text-white/95 transition-colors">
+                      12–24h Turnaround
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

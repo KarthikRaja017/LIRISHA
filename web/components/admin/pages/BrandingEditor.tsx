@@ -72,7 +72,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving..." : "Save Branding"}</span>
@@ -83,14 +83,14 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
         {/* Logos & Icons */}
         <div>
           <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-4 pb-2 border-b border-slate-200 flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">1</span>
+            <span className="w-6 h-6 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">1</span>
             Visual Identity & Logos
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Header Logo */}
             <div className="p-4 border-2 border-slate-200 rounded-2xl bg-slate-50/70 space-y-3 shadow-sm hover:border-slate-300 transition-all">
               <label className="block font-bold text-slate-900 text-xs flex items-center gap-2">
-                <i className="fa-solid fa-sun text-[#ff5b0a]"></i> Header Logo (Navbar)
+                <i className="fa-solid fa-sun text-[#331638]"></i> Header Logo (Navbar)
               </label>
               <div className="h-24 bg-white border-2 border-slate-200 rounded-xl flex items-center justify-center p-3 overflow-hidden shadow-inner">
                 {getValue("site_logo") ? (
@@ -107,7 +107,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
                 type="text"
                 value={getValue("site_logo")}
                 onChange={(e) => setValue("site_logo", e.target.value)}
-                className="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 transition-all"
+                className="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 transition-all"
                 placeholder="Image URL or upload below"
               />
               <ImageUploadButton
@@ -141,7 +141,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
                 type="text"
                 value={getValue("site_footer_logo")}
                 onChange={(e) => setValue("site_footer_logo", e.target.value)}
-                className="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 transition-all"
+                className="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 transition-all"
                 placeholder="Dark logo URL or upload below"
               />
               <ImageUploadButton
@@ -175,7 +175,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
                 type="text"
                 value={getValue("site_favicon")}
                 onChange={(e) => setValue("site_favicon", e.target.value)}
-                className="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 transition-all"
+                className="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs font-bold text-slate-900 bg-white focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 transition-all"
                 placeholder="Favicon URL or upload below"
               />
               <ImageUploadButton
@@ -194,31 +194,31 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
         {/* Global Details */}
         <div className="border-t border-slate-200 pt-6 space-y-5">
           <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider mb-2 flex items-center gap-2">
-            <span className="w-6 h-6 rounded-lg bg-orange-100 text-[#ff5b0a] flex items-center justify-center text-xs">2</span>
+            <span className="w-6 h-6 rounded-lg bg-[#F3E8F6] text-[#331638] flex items-center justify-center text-xs">2</span>
             Global Contact & Footer Copy
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                <i className="fa-solid fa-phone text-[#ff5b0a]"></i> Header Toll-Free Phone
+                <i className="fa-solid fa-phone text-[#331638]"></i> Header Toll-Free Phone
               </label>
               <input
                 type="text"
                 value={getValue("contact_phone", "18557291549")}
                 onChange={(e) => setValue("contact_phone", e.target.value)}
-                className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                 placeholder="e.g. 18557291549"
               />
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-                <i className="fa-solid fa-envelope text-[#ff5b0a]"></i> Header Support Email
+                <i className="fa-solid fa-envelope text-[#331638]"></i> Header Support Email
               </label>
               <input
                 type="email"
                 value={getValue("contact_email", "info@smartphotoeditors.com")}
                 onChange={(e) => setValue("contact_email", e.target.value)}
-                className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+                className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
                 placeholder="e.g. info@smartphotoeditors.com"
               />
             </div>
@@ -226,13 +226,13 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
 
           <div>
             <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-              <i className="fa-solid fa-copyright text-[#ff5b0a]"></i> Footer Copyright Notice
+              <i className="fa-solid fa-copyright text-[#331638]"></i> Footer Copyright Notice
             </label>
             <input
               type="text"
               value={getValue("footer_copyright", "© 2026 One Nine. All rights reserved.")}
               onChange={(e) => setValue("footer_copyright", e.target.value)}
-              className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+              className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
               placeholder="© 2026 One Nine. All rights reserved."
             />
           </div>
@@ -245,7 +245,7 @@ export const BrandingEditor: React.FC<BrandingEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Branding"}</span>

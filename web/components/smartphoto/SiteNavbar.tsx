@@ -106,9 +106,9 @@ export const SiteNavbar: React.FC = () => {
         isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
       } z-50 w-full !p-0 !m-0 transition-all duration-300 ${
         isScrolled || activeDropdown !== null || isOpen
-          ? '!bg-white/95 backdrop-blur-xl !border-b !border-slate-200/80 shadow-[0_4px_24px_-4px_rgba(15,23,42,0.08)]'
+          ? '!bg-white/95 backdrop-blur-xl !border-b !border-[#E5DCE8] shadow-[0_4px_24px_-4px_rgba(51,22,56,0.08)]'
           : isHome
-          ? '!bg-gradient-to-b from-slate-950/70 via-slate-950/30 to-transparent !border-b !border-white/10 shadow-none'
+          ? '!bg-gradient-to-b from-[#160819]/75 via-[#160819]/30 to-transparent !border-b !border-white/10 shadow-none'
           : '!bg-transparent !border-b !border-transparent shadow-none'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -154,11 +154,11 @@ export const SiteNavbar: React.FC = () => {
                   pathname.startsWith('/portrait') ||
                   pathname.startsWith('/wedding')
                     ? isTransparentTop
-                      ? 'text-white bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-cyan-400'
-                      : 'text-blue-600 bg-blue-50/90'
+                      ? 'text-white bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-[#D8B4FE]'
+                      : 'text-[#331638] bg-[#F7F1F8]'
                     : isTransparentTop
                     ? 'text-white/95 hover:text-white hover:bg-white/10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
-                    : 'text-slate-800 hover:text-blue-600 hover:bg-slate-100/80'
+                    : 'text-[#1B0B1E] hover:text-[#331638] hover:bg-[#FAF5FB]'
                 }`}
                 onClick={() =>
                   setActiveDropdown(
@@ -170,10 +170,10 @@ export const SiteNavbar: React.FC = () => {
                 <i
                   className={`fa-solid fa-chevron-down text-[11px] transition-transform duration-200 ${
                     activeDropdown === 'services'
-                      ? 'rotate-180 text-blue-600'
+                      ? 'rotate-180 text-[#331638]'
                       : isTransparentTop
                       ? 'text-white/80'
-                      : 'text-slate-500'
+                      : 'text-[#5C4D61]'
                   }`}
                 />
               </button>
@@ -190,7 +190,7 @@ export const SiteNavbar: React.FC = () => {
                     {/* Header */}
                     <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs shadow-xs">
+                        <div className="w-8 h-8 rounded-lg bg-[#F7F1F8] text-[#331638] flex items-center justify-center text-xs shadow-xs">
                           <i className="fa-solid fa-layer-group" />
                         </div>
                         <div>
@@ -205,7 +205,7 @@ export const SiteNavbar: React.FC = () => {
                       </div>
                       <Link
                         href="/services"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-blue-600 bg-slate-100/80 hover:bg-blue-50 px-3 py-1.5 rounded-lg border border-slate-200/60 hover:border-blue-200 transition-all duration-150 whitespace-nowrap">
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5C4D61] hover:text-[#331638] bg-[#FAF8FB] hover:bg-[#F7F1F8] px-3 py-1.5 rounded-lg border border-[#E5DCE8] hover:border-[#331638]/30 transition-all duration-150 whitespace-nowrap">
                         <span>All Services Hub</span>
                         <i className="fa-solid fa-arrow-right text-[10px]" />
                       </Link>
@@ -238,16 +238,16 @@ export const SiteNavbar: React.FC = () => {
                               onMouseEnter={() => setActiveServiceTab(srv.id)}
                               className={`group p-2 rounded-xl cursor-pointer transition-all border ${
                                 isSelected
-                                  ? 'bg-blue-50/90 border-blue-200 shadow-xs'
-                                  : 'bg-white hover:bg-slate-50 border-transparent'
+                                  ? 'bg-[#F7F1F8] border-[#DFC7E5] shadow-xs'
+                                  : 'bg-white hover:bg-[#FAF8FB] border-transparent'
                               }`}>
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2.5 min-w-0">
                                   <div
                                     className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs shrink-0 transition-colors ${
                                       isSelected
-                                        ? 'bg-blue-600 text-white'
-                                        : 'bg-blue-50 text-blue-600 group-hover:bg-blue-100'
+                                        ? 'bg-[#331638] text-white'
+                                        : 'bg-[#F7F1F8] text-[#331638] group-hover:bg-[#EBD8F0]'
                                     }`}>
                                     <i
                                       className={
@@ -262,8 +262,8 @@ export const SiteNavbar: React.FC = () => {
                                       onClick={() => setActiveDropdown(null)}
                                       className={`text-[12.5px] font-bold block truncate ${
                                         isSelected
-                                          ? 'text-blue-700'
-                                          : 'text-slate-800 group-hover:text-blue-600'
+                                          ? 'text-[#331638]'
+                                          : 'text-slate-800 group-hover:text-[#331638]'
                                       }`}>
                                       {srv.name}
                                     </Link>
@@ -277,7 +277,7 @@ export const SiteNavbar: React.FC = () => {
                                 <i
                                   className={`fa-solid fa-chevron-right text-[10px] shrink-0 transition-transform ${
                                     isSelected
-                                      ? 'text-blue-600 translate-x-0.5'
+                                      ? 'text-[#331638] translate-x-0.5'
                                       : 'text-slate-300'
                                   }`}
                                 />
@@ -317,11 +317,11 @@ export const SiteNavbar: React.FC = () => {
                             <div className="space-y-3">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-xs font-bold uppercase tracking-wider text-blue-700">
+                                  <span className="text-xs font-bold uppercase tracking-wider text-[#331638]">
                                     {selectedSrv.name}
                                   </span>
                                   {selectedSrv.turnaroundTime && (
-                                    <span className="text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">
+                                    <span className="text-[10px] font-semibold bg-[#F3E8F6] text-[#331638] px-2 py-0.5 rounded-full">
                                       {selectedSrv.turnaroundTime}
                                     </span>
                                   )}
@@ -329,14 +329,14 @@ export const SiteNavbar: React.FC = () => {
                                 <Link
                                   href={targetLink}
                                   onClick={() => setActiveDropdown(null)}
-                                  className="text-xs font-semibold text-blue-600 hover:underline">
+                                  className="text-xs font-semibold text-[#331638] hover:underline">
                                   View {selectedSrv.name} &rarr;
                                 </Link>
                               </div>
 
-                              <div className="p-4 rounded-xl bg-gradient-to-br from-blue-50/80 to-slate-50 border border-blue-100 space-y-3">
+                              <div className="p-4 rounded-xl bg-gradient-to-br from-[#FAF5FB] to-slate-50 border border-[#E5D4E8] space-y-3">
                                 <div className="flex items-start gap-3.5">
-                                  <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center text-base shrink-0 shadow-sm">
+                                  <div className="w-10 h-10 rounded-xl bg-[#331638] text-white flex items-center justify-center text-base shrink-0 shadow-sm">
                                     <i
                                       className={
                                         selectedSrv.iconClass ||
@@ -357,7 +357,7 @@ export const SiteNavbar: React.FC = () => {
                                 </div>
 
                                 {subList.length > 0 && (
-                                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-blue-100/80 max-h-[220px] overflow-y-auto">
+                                  <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 pt-2 border-t border-[#E5D4E8]/80 max-h-[220px] overflow-y-auto">
                                     {subList.map((sub: any, sIdx: number) => {
                                       const subTitle =
                                         typeof sub === 'string'
@@ -374,8 +374,8 @@ export const SiteNavbar: React.FC = () => {
                                           key={sIdx}
                                           href={rawSubLink}
                                           onClick={() => setActiveDropdown(null)}
-                                          className="text-xs text-slate-700 hover:text-blue-600 flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-white/80 truncate transition-colors">
-                                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0" />
+                                          className="text-xs text-slate-700 hover:text-[#331638] flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-white/80 truncate transition-colors">
+                                          <span className="w-1.5 h-1.5 rounded-full bg-[#331638] shrink-0" />
                                           <span className="truncate font-medium">{subTitle}</span>
                                         </Link>
                                       );
@@ -402,7 +402,7 @@ export const SiteNavbar: React.FC = () => {
                                   <Link
                                     href={targetLink}
                                     onClick={() => setActiveDropdown(null)}
-                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-xs">
+                                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold transition-all shadow-xs">
                                     <span>Open {selectedSrv.name}</span>
                                     <i className="fa-solid fa-arrow-right text-[10px]" />
                                   </Link>
@@ -431,7 +431,7 @@ export const SiteNavbar: React.FC = () => {
                       </div>
                       <Link
                         href="/contact-us"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 px-4 py-1.5 rounded-full shadow-xs hover:shadow transition-all duration-150 whitespace-nowrap">
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-[#331638] hover:bg-[#4A2052] active:bg-[#240F29] px-4 py-1.5 rounded-full shadow-xs hover:shadow transition-all duration-150 whitespace-nowrap">
                         <span>Claim 5 Free Edits</span>
                         <i className="fa-solid fa-arrow-right text-[10px]" />
                       </Link>
@@ -453,11 +453,11 @@ export const SiteNavbar: React.FC = () => {
                 className={`relative px-3 xl:px-3.5 py-2 text-[15.5px] xl:text-[16.5px] font-bold tracking-[0.01em] rounded-full transition-all duration-200 whitespace-nowrap outline-none focus:outline-none ${
                   pathname === item.href
                     ? isTransparentTop
-                      ? 'text-white bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-cyan-400'
-                      : 'text-blue-600 bg-blue-50/90'
+                      ? 'text-white bg-white/15 backdrop-blur-sm after:content-[""] after:absolute after:bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-5 after:h-0.5 after:rounded-full after:bg-[#D8B4FE]'
+                      : 'text-[#331638] bg-[#F7F1F8]'
                     : isTransparentTop
                     ? 'text-white/95 hover:text-white hover:bg-white/10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.45)]'
-                    : 'text-slate-800 hover:text-blue-600 hover:bg-slate-100/80'
+                    : 'text-[#1B0B1E] hover:text-[#331638] hover:bg-[#FAF5FB]'
                 }`}>
                 {item.label}
               </Link>
@@ -470,8 +470,8 @@ export const SiteNavbar: React.FC = () => {
               href="/contact-us"
               className={`group inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-[13px] font-semibold leading-none tracking-wide transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 whitespace-nowrap ${
                 isTransparentTop
-                  ? 'bg-white/15 hover:bg-white text-white hover:text-slate-950 border border-white/35 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.18)]'
-                  : 'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/20 hover:shadow-lg hover:shadow-blue-500/30'
+                  ? 'bg-white/15 hover:bg-white text-white hover:text-[#331638] border border-white/35 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.18)]'
+                  : 'bg-[#331638] hover:bg-[#4A2052] text-white shadow-md shadow-[#331638]/20 hover:shadow-lg hover:shadow-[#331638]/30'
               }`}>
               <span>Get Free Quote</span>
               <i className="fa-solid fa-arrow-right text-[10px] transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -482,7 +482,7 @@ export const SiteNavbar: React.FC = () => {
           <div className="flex lg:hidden items-center gap-2.5">
             <Link
               href="/contact-us"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 shadow-md shadow-blue-600/20 whitespace-nowrap">
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#331638] shadow-md shadow-[#331638]/25 whitespace-nowrap">
               <span>Free Quote</span>
             </Link>
 
@@ -513,13 +513,13 @@ export const SiteNavbar: React.FC = () => {
             <div className="space-y-1">
               {/* Services Mobile Category */}
               <div className="flex items-center justify-between px-3 py-1">
-                <span className="font-bold text-xs uppercase tracking-wider text-blue-600">
+                <span className="font-bold text-xs uppercase tracking-wider text-[#331638]">
                   Services
                 </span>
                 <Link
                   href="/services"
                   onClick={closeMobileMenu}
-                  className="text-[11px] font-bold text-blue-600 hover:underline">
+                  className="text-[11px] font-bold text-[#331638] hover:underline">
                   All Services Hub &rarr;
                 </Link>
               </div>
@@ -545,7 +545,7 @@ export const SiteNavbar: React.FC = () => {
                         <i
                           className={`${
                             srv.iconClass || 'fa-solid fa-wand-magic-sparkles'
-                          } text-blue-600 text-sm shrink-0`}
+                          } text-[#331638] text-sm shrink-0`}
                         />
                         <span className="truncate">{srv.name}</span>
                       </Link>
@@ -566,7 +566,7 @@ export const SiteNavbar: React.FC = () => {
                     </div>
 
                     {isExpanded && subList.length > 0 && (
-                      <div className="pl-6 py-1 space-y-1 bg-slate-50/70 rounded-xl my-1 border-l-2 border-blue-200">
+                      <div className="pl-6 py-1 space-y-1 bg-[#FAF8FB] rounded-xl my-1 border-l-2 border-[#331638]/30">
                         {subList.map((sub: any, sIdx: number) => {
                           const subTitle =
                             typeof sub === 'string'
@@ -583,7 +583,7 @@ export const SiteNavbar: React.FC = () => {
                               key={sIdx}
                               href={rawSubLink}
                               onClick={closeMobileMenu}
-                              className="block py-1 text-xs text-slate-700 hover:text-blue-600 truncate">
+                              className="block py-1 text-xs text-slate-700 hover:text-[#331638] truncate">
                               {subTitle}
                             </Link>
                           );
@@ -635,7 +635,7 @@ export const SiteNavbar: React.FC = () => {
               <Link
                 href="/contact-us"
                 onClick={closeMobileMenu}
-                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-blue-500/25">
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-gradient-to-r from-[#331638] via-[#4A2052] to-[#6B3278] text-white text-xs font-bold uppercase tracking-wider shadow-lg shadow-[#331638]/25">
                 <span>Get Free Quote &amp; 5 Free Edits</span>
                 <i className="fa-solid fa-arrow-right text-xs" />
               </Link>

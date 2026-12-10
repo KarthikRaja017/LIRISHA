@@ -170,14 +170,14 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
             target="_blank"
             className="px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 bg-white hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-2 transition-all shadow-sm whitespace-nowrap shrink-0"
           >
-            <i className="fa-solid fa-arrow-up-right-from-square text-[#ff5b0a]"></i>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[#331638]"></i>
             <span>View Live Page</span>
           </Link>
           <button
             type="button"
             onClick={() => handleSave()}
             disabled={saving}
-            className="px-5 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
             <span>{saving ? "Saving..." : "Save Security Page"}</span>
@@ -197,7 +197,7 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
               type="text"
               value={heroBadge}
               onChange={(e) => setHeroBadge(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none focus:border-[#ff5b0a]"
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl font-bold text-slate-900 outline-none focus:border-[#331638]"
             />
           </div>
           <IconPicker
@@ -210,26 +210,26 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
 
         <div>
           <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-            <i className="fa-solid fa-heading text-[#ff5b0a]"></i> Headline Title
+            <i className="fa-solid fa-heading text-[#331638]"></i> Headline Title
           </label>
           <input
             type="text"
             value={heroTitle}
             onChange={(e) => setHeroTitle(e.target.value)}
-            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-bold text-slate-900 text-sm focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
             placeholder="Enterprise Data Security & Confidentiality | One Nine"
           />
         </div>
 
         <div>
           <label className="block text-xs font-bold text-slate-900 mb-2 flex items-center gap-2">
-            <i className="fa-solid fa-align-left text-[#ff5b0a]"></i> Security Commitment Tagline
+            <i className="fa-solid fa-align-left text-[#331638]"></i> Security Commitment Tagline
           </label>
           <textarea
             rows={3}
             value={heroTagline}
             onChange={(e) => setHeroTagline(e.target.value)}
-            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-medium text-slate-900 text-sm leading-relaxed focus:outline-none focus:border-[#ff5b0a] focus:ring-2 focus:ring-[#ff5b0a]/20 shadow-sm transition-all"
+            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl font-medium text-slate-900 text-sm leading-relaxed focus:outline-none focus:border-[#331638] focus:ring-2 focus:ring-[#331638]/20 shadow-sm transition-all"
             placeholder="Strict NDAs, 256-bit SSL encryption..."
           />
         </div>
@@ -355,7 +355,7 @@ export const SecurityPageEditor: React.FC<SecurityPageEditorProps> = ({
           type="button"
           onClick={() => handleSave()}
           disabled={saving}
-          className="px-6 py-2.5 rounded-xl bg-[#ff5b0a] hover:bg-[#e04f05] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
+          className="px-6 py-2.5 rounded-xl bg-[#331638] hover:bg-[#4A2052] text-white text-xs font-bold flex items-center gap-2 shadow-md transition-all disabled:opacity-50 whitespace-nowrap shrink-0"
         >
           <i className={`fa-solid ${saving ? "fa-spinner fa-spin" : "fa-floppy-disk"}`}></i>
           <span>{saving ? "Saving Changes..." : "Save Security Page"}</span>

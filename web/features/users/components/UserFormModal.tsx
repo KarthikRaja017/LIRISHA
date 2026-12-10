@@ -136,7 +136,7 @@ export const UserFormModal: React.FC<UserFormModalProps> = ({
               id="is_active"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="rounded border-gray-300 text-blue-600 focus:ring-blue-500 h-4 w-4"
+              className="rounded border-gray-300 text-[#331638] focus:ring-[#331638] h-4 w-4"
             />
             <label htmlFor="is_active" className="text-sm font-medium text-gray-700">
               Active Account
