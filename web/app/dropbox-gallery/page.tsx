@@ -24,7 +24,7 @@ export default function DropboxGalleryPage() {
     <main className="min-h-screen bg-gray-50">
 
       {/* ── Hero Banner ─────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] text-white pt-32 pb-16 sm:pt-36 sm:pb-20 px-4 text-center">
+      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] text-white pt-28 pb-11 sm:pt-32 sm:pb-12 px-4 text-center">
         <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
         <div className="relative z-10">
           <h1 className="font-display text-4xl md:text-5xl font-extrabold mb-3 text-white">

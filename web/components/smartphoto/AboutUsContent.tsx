@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
 import { PageCTA } from "./PageCTA";
+import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
 
 export const AboutUsContent: React.FC = () => {
@@ -50,11 +51,6 @@ export const AboutUsContent: React.FC = () => {
     .split(/\n\s*\n|\n/)
     .map((p) => p.trim())
     .filter((p) => p.length > 0);
-  const rawHeroImage = pageData?.hero?.image || "";
-  const heroImage =
-    rawHeroImage && !rawHeroImage.includes("about-banner-540x671")
-      ? rawHeroImage
-      : "/images/about/professionals-1.webp";
   const ctaText = pageData?.hero?.ctaText || "Get a Free Quote";
   const ctaLink = pageData?.hero?.ctaLink || "/contact-us";
 
@@ -248,135 +244,31 @@ export const AboutUsContent: React.FC = () => {
 
   return (
     <div className="bg-white">
-      {/* 1. MODERN INDUSTRIAL ARCHITECTURAL HERO BANNER */}
-      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 text-white">
-        {/* Architectural grid & atmospheric depth */}
-        <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
-        <div className="absolute -top-32 right-0 w-[460px] h-[460px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 left-10 w-[380px] h-[380px] bg-[#A855F7]/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              {/* Clean Industrial Breadcrumb + Eyebrow */}
-              <div className="flex flex-wrap items-center gap-3">
-                <nav aria-label="Breadcrumb">
-                  <ol className="flex items-center gap-2 font-mono text-xs text-[#C7B3CC] list-none p-0 m-0">
-                    <li>
-                      <Link href="/" className="text-[#E9D5FF] hover:text-white transition-colors font-semibold">
-                        Home
-                      </Link>
-                    </li>
-                    <li className="text-[#8E7696]">/</li>
-                    <li className="text-white/90 font-semibold">About Us</li>
-                  </ol>
-                </nav>
-                <span className="text-[#6B5474]">•</span>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF] bg-white/10 border border-white/20 backdrop-blur-sm">
-                  <i className={`${heroBadgeIcon} text-[#D8B4FE] text-[10px]`} />
-                  <span>{heroBadge}</span>
-                </div>
-              </div>
-
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[3.35rem] font-extrabold text-white tracking-tight leading-[1.08]">
-                {heroTitle}
-              </h1>
-
-              <div className="space-y-4 text-sm sm:text-base text-[#EADDF0]/90 leading-relaxed max-w-2xl">
-                {heroParagraphs.map((para, i) => (
-                  <p key={i} className="!mb-0">
-                    {para}
-                  </p>
-                ))}
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3.5">
-                <Link
-                  href={ctaLink}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/30 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
-                >
-                  <span>{ctaText}</span>
-                  <i className="fa-solid fa-arrow-right text-[11px]" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
-                >
-                  <span>Explore Services</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Column: Industrial Studio Production Console */}
-            <div className="lg:col-span-5">
-              <div className="relative rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-                {/* Console Header */}
-                <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-white/10">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
-                      STUDIO // PRODUCTION DESK
-                    </span>
-                  </div>
-                  <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
-                    ISO 9001:2015
-                  </span>
-                </div>
-
-                {/* Seamless Photographic Viewport */}
-                <div className="relative overflow-hidden rounded-xl aspect-[16/10] bg-[#130616] border border-white/10">
-                  <img
-                    alt={heroTitle}
-                    src={heroImage}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      target.src = "/Portfolio/Real Estate/Day to Dusk/Real Estate11_1.jpg";
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#130616]/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-black/55 backdrop-blur-md border border-white/15 text-white">
-                      DEDICATED RETOUCHING TEAMS
-                    </span>
-                    <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded-md bg-[#331638]/90 border border-[#D8B4FE]/35 text-[#E9D5FF]">
-                      12–24H SLA
-                    </span>
-                  </div>
-                </div>
-
-                {/* Telemetry Matrix Footer */}
-                <div className="grid grid-cols-3 gap-2.5 mt-3 pt-3 border-t border-white/10">
-                  <div className="rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2.5">
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">
-                      Artists
-                    </div>
-                    <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5">
-                      200+
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2.5">
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">
-                      First-Pass QC
-                    </div>
-                    <div className="font-display text-sm sm:text-base font-bold text-emerald-400 mt-0.5">
-                      99.4%
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-white/[0.05] border border-white/10 px-3 py-2.5">
-                    <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">
-                      Security
-                    </div>
-                    <div className="font-display text-sm sm:text-base font-bold text-[#E9D5FF] mt-0.5">
-                      NDA · SFTP
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 1. COMPACT INDUSTRIAL HERO BANNER */}
+      <InnerPageHero
+        breadcrumbCurrent="About Us"
+        badge={heroBadge}
+        badgeIcon={heroBadgeIcon}
+        title={heroTitle}
+        description={heroParagraphs}
+        actions={
+          <>
+            <Link
+              href={ctaLink}
+              className="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs sm:text-sm font-bold uppercase tracking-wider shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>{ctaText}</span>
+              <i className="fa-solid fa-arrow-right text-[11px]" />
+            </Link>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 text-xs sm:text-sm font-bold uppercase tracking-wider backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.97]"
+            >
+              <span>Explore Services</span>
+            </Link>
+          </>
+        }
+      />
 
       {/* 2. MILESTONE STATISTICS GRID */}
       <section className="py-12 lg:py-16 bg-white">

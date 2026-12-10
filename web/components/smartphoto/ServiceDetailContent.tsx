@@ -17,7 +17,7 @@ interface ServiceDetailProps {
 export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) => {
   return (
     <div className="service-detail-page bg-white">
-      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      {/* 1. COMPACT INDUSTRIAL HERO BANNER */}
       <InnerPageHero
         parentBreadcrumb={{ label: "Services", href: "/services" }}
         breadcrumbCurrent={service.name}
@@ -41,39 +41,6 @@ export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) 
               <span>Sample Gallery</span>
             </Link>
           </>
-        }
-        rightSlot={
-          <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3 backdrop-blur-xl">
-            <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
-                  SERVICE // SPECIFICATIONS
-                </span>
-              </div>
-              <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
-                ACTIVE LINE
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Turnaround</div>
-                <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5">{service.turnaroundTime || "12–24 Hours"}</div>
-              </div>
-              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Specialties</div>
-                <div className="font-display text-sm sm:text-base font-bold text-[#E9D5FF] mt-0.5">{service.subServices?.length || 0} Modules</div>
-              </div>
-              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Quality SLA</div>
-                <div className="font-display text-sm sm:text-base font-bold text-emerald-400 mt-0.5">99.4% Pass</div>
-              </div>
-              <div className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3">
-                <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC]">Deliverables</div>
-                <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5">PSD / TIFF / JPG</div>
-              </div>
-            </div>
-          </div>
         }
       />
 

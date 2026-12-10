@@ -192,46 +192,13 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
 
   return (
     <div className="services-page-inner bg-white">
-      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      {/* 1. COMPACT INDUSTRIAL HERO BANNER */}
       <InnerPageHero
         breadcrumbCurrent="Services"
         badge={heroBadge}
         badgeIcon={heroIcon || "fa-solid fa-layer-group"}
         title={heroTitle}
         description={heroTagline}
-        rightSlot={
-          <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3 backdrop-blur-xl">
-            <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
-                  CATALOG // {services.length} SERVICE PILLARS
-                </span>
-              </div>
-              <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
-                ISO 9001
-              </span>
-            </div>
-            <div className="grid grid-cols-2 gap-2.5">
-              {statsList.slice(0, 4).map((stat, sIdx) => (
-                <div
-                  key={sIdx}
-                  className="rounded-xl bg-white/[0.06] border border-white/10 px-3.5 py-3"
-                >
-                  <div className="font-mono text-[9.5px] uppercase tracking-wider text-[#C7B3CC] truncate">
-                    {stat.label}
-                  </div>
-                  <div className="font-display text-sm sm:text-base font-bold text-white mt-0.5 flex items-center gap-2">
-                    {stat.icon && (
-                      <i className={`${normalizeFaIcon(stat.icon)} text-xs text-[#D8B4FE]`} />
-                    )}
-                    <span>{stat.value}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        }
       />
 
       {/* 2. STATS BAR */}

@@ -8,6 +8,7 @@ import { PageContent } from '@/types/content';
 import { useSettings } from '@/context/SettingsContext';
 import { PageCTA } from './PageCTA';
 import { FAQSection } from './FAQSection';
+import { InnerPageHero } from './InnerPageHero';
 import { normalizeFaIcon } from '@/lib/icons';
 
 interface ContactUsContentProps {
@@ -306,115 +307,46 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
         </div>
       )}
 
-      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
-      <section className="relative overflow-hidden bg-[#160819] bg-gradient-to-br from-[#130616] via-[#220D27] to-[#331638] border-b border-[#331638] pt-32 pb-16 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 text-white">
-        <div className="absolute inset-0 industrial-grid-dark pointer-events-none" />
-        <div className="absolute -top-28 right-0 w-[440px] h-[440px] bg-[#6B3278]/25 rounded-full blur-3xl pointer-events-none" />
+      {/* 1. COMPACT INDUSTRIAL HERO BANNER */}
+      <InnerPageHero
+        breadcrumbCurrent="Contact Us"
+        badge={heroBadge}
+        badgeIcon={heroIcon || 'fa-solid fa-headset'}
+        title={heroTitle}
+        description={heroTagline}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all cursor-pointer"
+            >
+              <i className="fa-regular fa-envelope text-[#D8B4FE]" />
+              <span>{email}</span>
+              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/15 text-[#E9D5FF]">
+                Copy
+              </span>
+            </button>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap items-center gap-3">
-                <nav aria-label="Breadcrumb">
-                  <ol className="flex items-center gap-2 font-mono text-xs text-[#C7B3CC] list-none p-0 m-0">
-                    <li>
-                      <Link href="/" className="text-[#E9D5FF] hover:text-white transition-colors font-semibold">
-                        Home
-                      </Link>
-                    </li>
-                    <li className="text-[#8E7696]">/</li>
-                    <li className="text-white/90 font-semibold">Contact Us</li>
-                  </ol>
-                </nav>
-                <span className="text-[#6B5474]">•</span>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#E9D5FF] bg-white/10 border border-white/20 backdrop-blur-sm">
-                  <i className={`${normalizeFaIcon(heroIcon, 'fa-solid fa-headset')} text-[#D8B4FE] text-[10px]`} />
-                  <span>{heroBadge}</span>
-                </div>
-              </div>
+            <a
+              href={`tel:${phone.replace(/[^0-9+]/g, '')}`}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md transition-all"
+            >
+              <i className="fa-solid fa-phone text-[#D8B4FE]" />
+              <span>{phone}</span>
+            </a>
 
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.08] mb-0">
-                {heroTitle}
-              </h1>
-
-              <p className="text-sm sm:text-base text-[#EADDF0]/90 leading-relaxed max-w-2xl mb-0">
-                {heroTagline}
-              </p>
-            </div>
-
-            {/* Direct Channels Console Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-2.5">
-                <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
-                    DIRECT CHANNELS // 24/7 DESK
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-emerald-400 font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    ONLINE
-                  </span>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all text-left cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-lg bg-[#331638] border border-white/15 flex items-center justify-center text-[#E9D5FF] shrink-0">
-                      <i className="fa-regular fa-envelope text-sm" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#C7B3CC]">Studio Email</div>
-                      <div className="text-xs sm:text-sm font-bold text-white truncate">{email}</div>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-white/10 text-[#E9D5FF] shrink-0">
-                    Copy
-                  </span>
-                </button>
-
-                <a
-                  href={`tel:${phone.replace(/[^0-9+]/g, '')}`}
-                  className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all text-left"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-lg bg-[#331638] border border-white/15 flex items-center justify-center text-[#E9D5FF] shrink-0">
-                      <i className="fa-solid fa-phone text-sm" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#C7B3CC]">Toll-Free Production Line</div>
-                      <div className="text-xs sm:text-sm font-bold text-white truncate">{phone}</div>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-white/10 text-[#E9D5FF] shrink-0">
-                    Call
-                  </span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={handleChatClick}
-                  className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all text-left cursor-pointer"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="w-9 h-9 rounded-lg bg-[#331638] border border-white/15 flex items-center justify-center text-[#E9D5FF] shrink-0">
-                      <i className="fa-regular fa-comment-dots text-sm" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-mono text-[10px] uppercase tracking-wider text-[#C7B3CC]">Live Onboarding Desk</div>
-                      <div className="text-xs sm:text-sm font-bold text-white truncate">Instant Pilot Setup &amp; SLA Quote</div>
-                    </div>
-                  </div>
-                  <span className="font-mono text-[10px] font-bold px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/25 shrink-0">
-                    12–24H SLA
-                  </span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <button
+              type="button"
+              onClick={handleChatClick}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF5FB] text-[#331638] text-xs font-bold uppercase tracking-wider shadow-md transition-all cursor-pointer"
+            >
+              <i className="fa-regular fa-comment-dots" />
+              <span>Live Concierge</span>
+            </button>
+          </>
+        }
+      />
 
       {/* 2. MAIN FORM & LOCATION SHOWCASE (ALIGNED EQUAL-HEIGHT COLUMNS) */}
       <section className="py-14 sm:py-16">

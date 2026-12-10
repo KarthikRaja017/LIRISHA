@@ -188,53 +188,29 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
 
   return (
     <div className="portfolio-page bg-[#FAF8FB]">
-      {/* 1. MODERN INDUSTRIAL HERO BANNER */}
+      {/* 1. COMPACT INDUSTRIAL HERO BANNER */}
       <InnerPageHero
         breadcrumbCurrent={breadcrumbCurrentLabel}
         badge={heroBadge}
         badgeIcon={heroIcon}
         title={heroTitle}
         description={heroSubtitle}
-        rightSlot={
+        metaPills={
           showSummaryStats ? (
-            <div className="rounded-2xl bg-[#1F0B24]/95 border border-white/15 p-4 sm:p-5 shadow-2xl space-y-3 backdrop-blur-xl">
-              <div className="flex items-center justify-between pb-2.5 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#E9D5FF]">
-                    PORTFOLIO // BEFORE &amp; AFTER ARCHIVE
-                  </span>
-                </div>
-                <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[#D7C8DB]">
-                  CALIBRATED
+            <div className="flex flex-wrap items-center gap-2.5">
+              {[
+                { val: stat1Value, lbl: stat1Label },
+                { val: stat2Value, lbl: stat2Label },
+                { val: stat3Value, lbl: stat3Label },
+              ].map((st, idx) => (
+                <span
+                  key={idx}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 font-mono text-xs text-white"
+                >
+                  <strong className="text-[#E9D5FF]">{st.val}</strong>
+                  <span className="text-[#C7B3CC] text-[11px]">{st.lbl}</span>
                 </span>
-              </div>
-              <div className="grid grid-cols-3 gap-2.5 text-center">
-                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-3">
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-white tabular-nums">
-                    {stat1Value}
-                  </div>
-                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#C7B3CC] mt-0.5">
-                    {stat1Label}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-3">
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums">
-                    {stat2Value}
-                  </div>
-                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#C7B3CC] mt-0.5">
-                    {stat2Label}
-                  </div>
-                </div>
-                <div className="rounded-xl bg-white/[0.06] border border-white/10 px-2.5 py-3">
-                  <div className="font-display text-xl sm:text-2xl font-extrabold text-[#E9D5FF] tabular-nums">
-                    {stat3Value}
-                  </div>
-                  <div className="font-mono text-[9.5px] font-bold uppercase tracking-wider text-[#C7B3CC] mt-0.5">
-                    {stat3Label}
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           ) : undefined
         }

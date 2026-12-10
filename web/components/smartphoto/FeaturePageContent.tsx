@@ -6,6 +6,7 @@ import { getPageContent } from "@/lib/api/content";
 import { PageContent } from "@/types/content";
 import { PageCTA } from "./PageCTA";
 import { InnerPageHero } from "./InnerPageHero";
+import { PricingShowcase } from "./PricingShowcase";
 import { normalizeFaIcon } from "@/lib/icons";
 
 export interface FeaturePageProps {
@@ -500,6 +501,33 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                   <li><Link href="/privacy-policy" className="hover:text-[#331638] font-medium">Privacy Policy</Link></li>
                   <li><Link href="/glossary" className="hover:text-[#331638] font-medium">Editing Glossary</Link></li>
                 </ul>
+              </div>
+            </div>
+          ) : pageType === "pricing" ? (
+            <div className="space-y-12">
+              <PricingShowcase tiers={resolvedPricingTiers} />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {current.sections.map((sec: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="group industrial-card bg-[#FAF8FB] hover:bg-white p-6 sm:p-7 rounded-2xl border border-[#E2DAE6] shadow-sm hover:border-[#331638]/45 hover:shadow-[0_16px_38px_-14px_rgba(51,22,56,0.16)] transition-all"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg shrink-0 mt-0.5 transition-all duration-200 shadow-sm">
+                        <i className={`${normalizeFaIcon(sec.icon || current.icon)} text-[#331638] group-hover:text-white transition-colors`}></i>
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#1B0B1E] mb-2">
+                          {sec.title}
+                        </h3>
+                        <p className="text-[#5C4D61] text-sm sm:text-base leading-relaxed mb-0">
+                          {sec.content}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           ) : (
