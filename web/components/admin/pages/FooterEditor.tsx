@@ -33,16 +33,12 @@ const defaultQuickLinks: FooterLinkItem[] = [
   { id: "ql-2", label: "About Us", url: '/about-us' },
   { id: "ql-3", label: "Contact Us", url: '/contact-us' },
   { id: "ql-4", label: "Portfolio", url: '/sample-images' },
-  { id: "ql-5", label: "Accessories", url: '/accessories' },
-  { id: "ql-6", label: "Privacy Policy", url: '/privacy-policy' },
 ];
 
 const defaultFeatureLinks: FooterLinkItem[] = [
   { id: "fl-1", label: "Security", url: '/security' },
   { id: "fl-2", label: "Quality", url: '/quality' },
-  { id: "fl-3", label: "24/7 Coverage", url: '/247-coverage' },
-  { id: "fl-4", label: "Pricing", url: '/pricing' },
-  { id: "fl-5", label: "Glossary", url: '/glossary' },
+  { id: "fl-3", label: "Pricing", url: '/pricing' },
 ];
 
 export const FooterEditor: React.FC<FooterEditorProps> = ({

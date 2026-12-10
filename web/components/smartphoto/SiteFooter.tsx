@@ -23,14 +23,12 @@ const defaultQuickLinks: FooterLinkItem[] = [
   { id: 'ql-4', label: 'Pricing & Packages', url: '/pricing' },
   { id: 'ql-5', label: 'Contact Us', url: '/contact-us' },
   { id: 'ql-6', label: 'Client & Admin Portal', url: '/login' },
-  { id: 'ql-7', label: 'Privacy Policy', url: '/privacy-policy' },
 ];
 
 const defaultFeatureLinks: FooterLinkItem[] = [
   { id: 'fl-1', label: 'Data Security & NDA', url: '/security' },
   { id: 'fl-2', label: 'Quality Guarantee', url: '/quality' },
-  { id: 'fl-3', label: '24/7 Global Production', url: '/247-coverage' },
-  { id: 'fl-4', label: 'Photo Terminology Glossary', url: '/glossary' },
+  { id: 'fl-3', label: 'Pricing & Packages', url: '/pricing' },
 ];
 
 const EXCLUDED_FOOTER_URLS = new Set([
@@ -47,6 +45,18 @@ const EXCLUDED_FOOTER_URLS = new Set([
   '/compliant-software.php',
   '/adobe-specialized-artists',
   '/adobe-specialized-artists.php',
+  '/articles',
+  '/articles.php',
+  '/accessories',
+  '/accessories.php',
+  '/testimonials',
+  '/testimonials.php',
+  '/privacy-policy',
+  '/privacy-policy.php',
+  '/glossary',
+  '/glossary.php',
+  '/247-coverage',
+  '/247-coverage.php',
 ]);
 
 const EXCLUDED_FOOTER_LABELS = new Set([
@@ -62,6 +72,15 @@ const EXCLUDED_FOOTER_LABELS = new Set([
   'compliant software',
   'adobe specialized artists',
   'adobe-certified artists',
+  'resource articles',
+  'articles',
+  'accessories',
+  'testimonials',
+  'privacy policy',
+  'glossary',
+  'photo terminology glossary',
+  '24/7 coverage',
+  '24/7 global production',
 ]);
 
 function filterFooterLinks(items: FooterLinkItem[]): FooterLinkItem[] {
