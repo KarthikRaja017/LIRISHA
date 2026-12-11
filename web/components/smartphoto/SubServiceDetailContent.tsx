@@ -7,6 +7,7 @@ import { getServiceBySlug } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { PageCTA } from "./PageCTA";
 import { InnerPageHero } from "./InnerPageHero";
+import { SITE_BRAND_NAME, SITE_URL } from "@/lib/seo";
 
 interface SubServiceDetailProps {
   categorySlug: string;
@@ -74,9 +75,45 @@ export const SubServiceDetailContent: React.FC<SubServiceDetailProps> = ({
   const parentSlug = parentCategory?.slug || categorySlug;
   const parentIcon = parentCategory?.iconClass || "fa-solid fa-layer-group";
   const siblingSubServices = parentCategory?.subServices || [];
+  const subUrl = `${SITE_URL}/${parentSlug.replace(/^\/+/, "")}/${subServiceSlug.replace(/^\/+/, "")}`;
+  const subServiceJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: resolvedTitle,
+        serviceType: resolvedTitle,
+        description: resolvedDescription,
+        url: subUrl,
+        areaServed: "Worldwide",
+        provider: {
+          "@type": "ProfessionalService",
+          name: SITE_BRAND_NAME,
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: parentName,
+            item: `${SITE_URL}/${parentSlug.replace(/^\/+/, "")}`,
+          },
+          { "@type": "ListItem", position: 3, name: resolvedTitle, item: subUrl },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="subservice-page-inner bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(subServiceJsonLd) }}
+      />
       {/* 1. MODERN INDUSTRIAL HERO BANNER */}
       <InnerPageHero
         parentBreadcrumb={{ label: parentName, href: `/${parentSlug}` }}

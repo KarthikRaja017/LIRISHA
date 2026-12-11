@@ -5,7 +5,13 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://www.onenineimageservices.com"
 ).replace(/\/+$/, "");
 
+export const SITE_BRAND_NAME = "One Nine Image Services";
+export const SITE_BRAND_ALT_NAME = "One Nine Image Editing Services";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/lirisha-logo-header.png`;
+
 export const SEO_KEYWORDS: string[] = [
+  "One Nine Image Services",
+  "One Nine Image Editing Services",
   "Outsource Image Editing Services",
   "outsourcing photo editing services",
   "Photo Editing Services",
@@ -44,12 +50,12 @@ function normalizeBrandTitle(title: string): string {
   const normalized = title
     .replace(
       /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
-      "One Nine"
+      "One Nine Image Services"
     )
     .trim();
-  if (!normalized) return "One Nine";
+  if (!normalized) return SITE_BRAND_NAME;
   if (!/\bOne Nine\b/i.test(normalized)) {
-    return `${normalized} | One Nine`;
+    return `${normalized} | ${SITE_BRAND_NAME}`;
   }
   return normalized;
 }
@@ -79,7 +85,7 @@ export async function getDynamicPageMetadata(
     const title = normalizeBrandTitle(page?.title?.trim() || defaultTitle);
     const description = (page?.metaDescription?.trim() || defaultDescription).replace(
       /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
-      "One Nine"
+      "One Nine Image Services"
     );
 
     return {
@@ -93,13 +99,21 @@ export async function getDynamicPageMetadata(
         title,
         description,
         url: canonicalUrl,
-        siteName: "One Nine Image Editing Services",
+        siteName: SITE_BRAND_NAME,
+        locale: "en_US",
         type: "website",
+        images: [
+          {
+            url: DEFAULT_OG_IMAGE,
+            alt: `${SITE_BRAND_NAME} — Outsourced Photo Editing`,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
         title,
         description,
+        images: [DEFAULT_OG_IMAGE],
       },
     };
   } catch {
@@ -107,7 +121,7 @@ export async function getDynamicPageMetadata(
       title: fallbackTitle,
       description: defaultDescription.replace(
         /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
-        "One Nine"
+        "One Nine Image Services"
       ),
       keywords: SEO_KEYWORDS,
       alternates: {
@@ -130,7 +144,7 @@ export async function getDynamicServiceMetadata(
   const fallbackTitle = normalizeBrandTitle(defaultTitle);
   const cleanDefaultDesc = defaultDescription.replace(
     /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
-    "One Nine"
+    "One Nine Image Services"
   );
   const canonicalPath = buildCanonicalPath(slug);
   const canonicalUrl = `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}`;
@@ -141,7 +155,7 @@ export async function getDynamicServiceMetadata(
       const title = normalizeBrandTitle(page?.title?.trim() || defaultTitle);
       const description = (page?.metaDescription?.trim() || cleanDefaultDesc).replace(
         /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
-        "One Nine"
+        "One Nine Image Services"
       );
       return {
         title,
@@ -152,18 +166,34 @@ export async function getDynamicServiceMetadata(
           title,
           description,
           url: canonicalUrl,
-          siteName: "One Nine Image Editing Services",
+          siteName: SITE_BRAND_NAME,
+          locale: "en_US",
           type: "website",
+          images: [{ url: DEFAULT_OG_IMAGE, alt: title }],
         },
-        twitter: { card: "summary_large_image", title, description },
+        twitter: {
+          card: "summary_large_image",
+          title,
+          description,
+          images: [DEFAULT_OG_IMAGE],
+        },
       };
     }
     const service = await getServiceBySlug(slug);
-    const title = normalizeBrandTitle(service?.name ? `${service.name} | One Nine` : defaultTitle);
+    const title = normalizeBrandTitle(
+      service?.name ? `${service.name} | ${SITE_BRAND_NAME}` : defaultTitle
+    );
     const description = (service?.tagline || service?.shortDesc || cleanDefaultDesc).replace(
       /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
-      "One Nine"
+      "One Nine Image Services"
     );
+    const ogImage =
+      service?.heroImage && service.heroImage.startsWith("http")
+        ? service.heroImage
+        : service?.heroImage && service.heroImage.startsWith("/")
+        ? `${SITE_URL}${service.heroImage}`
+        : DEFAULT_OG_IMAGE;
+
     return {
       title,
       description,
@@ -173,10 +203,17 @@ export async function getDynamicServiceMetadata(
         title,
         description,
         url: canonicalUrl,
-        siteName: "One Nine Image Editing Services",
+        siteName: SITE_BRAND_NAME,
+        locale: "en_US",
         type: "website",
+        images: [{ url: ogImage, alt: title }],
       },
-      twitter: { card: "summary_large_image", title, description },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        images: [ogImage],
+      },
     };
   } catch {
     return {

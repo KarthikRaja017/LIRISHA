@@ -18,17 +18,20 @@ interface FooterLinkItem {
 
 const defaultQuickLinks: FooterLinkItem[] = [
   { id: 'ql-1', label: 'All Services', url: '/services' },
-  { id: 'ql-2', label: 'Sample Portfolio', url: '/sample-images' },
-  { id: 'ql-3', label: 'About Our Studio', url: '/about-us' },
-  { id: 'ql-4', label: 'Pricing & Packages', url: '/pricing' },
-  { id: 'ql-5', label: 'Contact Us', url: '/contact-us' },
-  { id: 'ql-6', label: 'Client & Admin Portal', url: '/login' },
+  { id: 'ql-2', label: 'Real Estate Photo Editing', url: '/real-estate' },
+  { id: 'ql-3', label: '360 Virtual Staging', url: '/real-estate/360-virtual-staging' },
+  { id: 'ql-4', label: 'Sample Portfolio', url: '/sample-images' },
+  { id: 'ql-5', label: 'About Our Studio', url: '/about-us' },
+  { id: 'ql-6', label: 'Pricing & Packages', url: '/pricing' },
+  { id: 'ql-7', label: 'Contact Us', url: '/contact-us' },
+  { id: 'ql-8', label: 'Client & Admin Portal', url: '/login' },
 ];
 
 const defaultFeatureLinks: FooterLinkItem[] = [
   { id: 'fl-1', label: 'Data Security & NDA', url: '/security' },
   { id: 'fl-2', label: 'Quality Guarantee', url: '/quality' },
   { id: 'fl-3', label: 'Pricing & Packages', url: '/pricing' },
+  { id: 'fl-4', label: '360 Virtual Staging', url: '/real-estate/360-virtual-staging' },
 ];
 
 const EXCLUDED_FOOTER_URLS = new Set([

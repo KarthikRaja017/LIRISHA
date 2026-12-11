@@ -61,8 +61,31 @@ export const FAQSection: React.FC<FAQSectionProps> = ({ initialFaqs, heading, ba
     setOpenIndex((prev) => (prev === index ? null : index));
   };
 
+  const validFaqs = activeFaqs.filter((f) => f.question.trim() && f.answer.trim());
+  const faqJsonLd =
+    validFaqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: validFaqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return (
     <section className="py-12 sm:py-16 lg:py-28 bg-[#FAF8FB] border-t border-[#E2DAE6] industrial-grid-bg">
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-8 sm:mb-14 reveal-header">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-mono text-[11px] font-bold uppercase tracking-widest text-[#331638] bg-[#F4EFF6] border border-[#E2D6E7] mb-4">

@@ -8,6 +8,7 @@ import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { PageCTA } from "./PageCTA";
 import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
+import { SITE_BRAND_NAME, SITE_URL } from "@/lib/seo";
 
 
 interface ServiceDetailProps {
@@ -15,8 +16,40 @@ interface ServiceDetailProps {
 }
 
 export const ServiceDetailContent: React.FC<ServiceDetailProps> = ({ service }) => {
+  const serviceUrl = `${SITE_URL}/${(service.slug || service.id).replace(/^\/+/, "")}`;
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.name,
+        serviceType: service.name,
+        description: service.fullDesc || service.tagline || service.shortDesc,
+        url: serviceUrl,
+        areaServed: "Worldwide",
+        provider: {
+          "@type": "ProfessionalService",
+          name: SITE_BRAND_NAME,
+          url: SITE_URL,
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
+          { "@type": "ListItem", position: 3, name: service.name, item: serviceUrl },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="service-detail-page bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       {/* 1. COMPACT INDUSTRIAL HERO BANNER */}
       <InnerPageHero
         parentBreadcrumb={{ label: "Services", href: "/services" }}

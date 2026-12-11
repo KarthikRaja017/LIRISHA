@@ -17,8 +17,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(
     "home",
-    "Outsource Photo Editing Services Company | One Nine",
-    "One Nine is a premier photo editing outsourcing company providing clipping path, portrait retouching, real estate photo editing, and 360 panorama services with 12-24 hr turnaround."
+    "One Nine Image Services | Outsource Photo Editing & 360 Virtual Staging",
+    "One Nine Image Services is an outsourced photo editing company providing real estate photo editing, HDR blending, 360 virtual staging, clipping path, portrait retouching, e-commerce product editing, and wedding post-production with 12–24 hr turnaround."
   );
 }
 

@@ -21,9 +21,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   );
 
   const title = matched?.name || cleanSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const description = matched?.description || `Professional ${title} services with 12-24h turnaround.`;
   return {
-    title: `${title} | Real Estate Image Editing | One Nine`,
-    description: matched?.description || `Professional ${title} services with 12-24h turnaround.`,
+    title: `${title} | Real Estate Image Editing | One Nine Image Services`,
+    description,
+    alternates: {
+      canonical: `/real-estate/${cleanSlug}`,
+    },
+    openGraph: {
+      title: `${title} | One Nine Image Services`,
+      description,
+      type: "website",
+    },
   };
 }
 

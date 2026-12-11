@@ -156,6 +156,19 @@ export const FALLBACK_SERVICES: ServiceCategory[] = [
         "description": "Furnish vacant rooms or visualize modern architectural renovations to help potential buyers fall in love and see full property value."
       },
       {
+        "id": "360-virtual-staging",
+        "link": "/real-estate/360-virtual-staging",
+        "name": "360 Virtual Staging",
+        "beforeSrc": "/Portfolio/Real Estate/360 Virtual Staging/bedroom1.jpg",
+        "afterSrc": "/Portfolio/Real Estate/360 Virtual Staging/bedroom1_final.jpg",
+        "features": [
+          "True 360\u00b0 spherical perspective furniture placement",
+          "Natural window lighting & surface reflection matching",
+          "Compatible with Matterport, Kuula, CloudPano & Zillow 3D"
+        ],
+        "description": "Photorealistic 360 Virtual Staging for vacant panoramic interiors so buyers can explore fully furnished 360\u00b0 virtual tours."
+      },
+      {
         "id": "360-virtual-tours",
         "link": "/real-estate/360-virtual-tours",
         "name": "360 Virtual Tours",
