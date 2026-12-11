@@ -14,8 +14,11 @@
 
 var CONFIG = {
   SHEET_NAME: "Contact Submissions",
-  // Leave blank to automatically send alerts to the Google Sheet owner's email.
-  // Or enter an explicit email address if you want alerts sent to a specific inbox.
+  // Automatically sends an alert + copy to the Google account that owns this sheet
+  NOTIFY_SHEET_OWNER: true,
+  // Extra email address(es) to receive the exact same alert (comma-separated)
+  ADDITIONAL_ALERT_EMAILS: "info@onenineimageservices.com",
+  // Optional extra override (comma-separated). Any valid emails listed here are also included.
   OWNER_EMAIL: "",
   // Optional shared secret. If set, must match GOOGLE_SHEET_WEBHOOK_SECRET in web/.env.local
   WEBHOOK_SECRET: "",
@@ -61,7 +64,7 @@ function doPost(e) {
       ok: true,
       submissionId: result.submissionId,
       rowNumber: result.rowNumber,
-      notifiedEmail: result.ownerEmail,
+      notifiedEmails: result.notifiedEmails,
     });
   } catch (err) {
     return jsonResponse_({
@@ -142,9 +145,9 @@ function saveSubmissionAndNotify_(payload) {
 
   SpreadsheetApp.flush();
 
-  var ownerEmail = getOwnerEmail_(ss);
-  if (ownerEmail) {
-    sendOwnerAlertEmail_(ss, sheet, ownerEmail, {
+  var recipients = getAlertRecipients_(ss);
+  if (recipients.length > 0) {
+    sendOwnerAlertEmail_(ss, sheet, recipients.join(", "), {
       submissionId: submissionId,
       formattedTime: formattedTime,
       source: source,
@@ -163,7 +166,7 @@ function saveSubmissionAndNotify_(payload) {
   return {
     submissionId: submissionId,
     rowNumber: nextRow,
-    ownerEmail: ownerEmail,
+    notifiedEmails: recipients,
   };
 }
 
@@ -192,20 +195,53 @@ function getOrCreateSheet_(ss) {
   return sheet;
 }
 
-function getOwnerEmail_(ss) {
-  if (CONFIG.OWNER_EMAIL && CONFIG.OWNER_EMAIL.trim()) {
-    return CONFIG.OWNER_EMAIL.trim();
-  }
+function getSheetOwnerEmail_(ss) {
   try {
     var owner = ss.getOwner();
     if (owner && owner.getEmail()) {
-      return owner.getEmail();
+      return owner.getEmail().trim();
     }
   } catch (_ignored) {}
-  return Session.getEffectiveUser().getEmail();
+  try {
+    return (Session.getEffectiveUser().getEmail() || "").trim();
+  } catch (_ignored2) {
+    return "";
+  }
 }
 
-function sendOwnerAlertEmail_(ss, sheet, ownerEmail, record) {
+function getAlertRecipients_(ss) {
+  var rawCandidates = [];
+
+  if (CONFIG.NOTIFY_SHEET_OWNER) {
+    var sheetOwner = getSheetOwnerEmail_(ss);
+    if (sheetOwner) rawCandidates.push(sheetOwner);
+  }
+
+  if (CONFIG.ADDITIONAL_ALERT_EMAILS) {
+    rawCandidates = rawCandidates.concat(String(CONFIG.ADDITIONAL_ALERT_EMAILS).split(","));
+  }
+
+  if (CONFIG.OWNER_EMAIL) {
+    rawCandidates = rawCandidates.concat(String(CONFIG.OWNER_EMAIL).split(","));
+  }
+
+  var seen = {};
+  var recipients = [];
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  for (var i = 0; i < rawCandidates.length; i++) {
+    var candidate = String(rawCandidates[i] || "").trim();
+    var lower = candidate.toLowerCase();
+    if (candidate && emailPattern.test(candidate) && !seen[lower]) {
+      seen[lower] = true;
+      recipients.push(candidate);
+    }
+  }
+
+  return recipients;
+}
+
+function sendOwnerAlertEmail_(ss, sheet, recipientList, record) {
   var sheetUrl = ss.getUrl() + "#gid=" + sheet.getSheetId();
   var subject =
     "[" +
@@ -263,12 +299,12 @@ function sendOwnerAlertEmail_(ss, sheet, ownerEmail, record) {
     "    </table>" +
     "  </div>" +
     '  <div style="background:#FAF8FB;padding:12px 24px;font-size:11px;color:#7E6E85;border-top:1px solid #E2DAE6;">' +
-    "    Sent automatically to the sheet owner (" + escapeHtml_(ownerEmail) + "). Hit Reply to respond directly to " + escapeHtml_(record.email || "the sender") + "." +
+    "    Sent automatically to: " + escapeHtml_(recipientList) + ". Hit Reply to respond directly to " + escapeHtml_(record.email || "the sender") + "." +
     "  </div>" +
     "</div>";
 
   var emailOptions = {
-    to: ownerEmail,
+    to: recipientList,
     subject: subject,
     body: plainBody,
     htmlBody: htmlBody,

@@ -19,7 +19,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Outsource Image Editing Services | Photo Editing Services Company - One Nine",
   description:
-    "One Nine is a trusted image editing company offering outsourcing photo editing services globally: Real estate photo editing, HDR blending, sky replacement, digital declutter, day to twilight, virtual staging, portrait retouching, clipping path service, background removal, ecommerce product photo editing, 360 panorama photo editor, wedding photo editing, and image enhancement.",
+    "One Nine is a trusted image editing company offering outsourcing photo editing services globally: Real estate photo editing, HDR blending, sky replacement, digital declutter, day to twilight, virtual staging, 360 virtual staging, portrait retouching, clipping path service, background removal, ecommerce product photo editing, 360 panorama photo editor, wedding photo editing, and image enhancement.",
   keywords: SEO_KEYWORDS,
   icons: {
     icon: [

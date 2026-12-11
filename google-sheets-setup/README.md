@@ -47,7 +47,9 @@ Every submission appends a row to the `Contact Submissions` tab with these exact
 2. Delete any default `function myFunction() {}` code in `Code.gs`.
 3. Open [`Code.gs`](./Code.gs) from this folder, copy the entire file, and paste it into the Apps Script editor.
 4. *(Optional)* Review `CONFIG` at the top of `Code.gs`:
-   - `OWNER_EMAIL`: Leave as `""` (empty) to **automatically** send alerts to the Google account that owns the sheet. (Or type a specific email if you want alerts sent elsewhere.)
+   - `NOTIFY_SHEET_OWNER`: `true` by default — automatically sends alerts to the Google account that owns the sheet.
+   - `ADDITIONAL_ALERT_EMAILS`: Pre-configured as `"info@onenineimageservices.com"` so **both** the sheet owner and `info@onenineimageservices.com` receive the exact same alert & copy. You can add more comma-separated emails here anytime.
+   - `OWNER_EMAIL`: Optional extra comma-separated emails if needed.
    - `WEBHOOK_SECRET`: Leave as `""` or set a random secret string (if you set one, add the exact same string to `GOOGLE_SHEET_WEBHOOK_SECRET` in `web/.env.local` and Render).
 5. Click the **Save** icon (`Ctrl + S`).
 

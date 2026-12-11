@@ -25,6 +25,8 @@ export const SEO_KEYWORDS: string[] = [
   "Ecommerce photo editing",
   "Product Photo Editing",
   "360 panorama photo editor",
+  "360 Virtual Staging",
+  "360 Virtual Staging services",
   "Virtual Staging services",
   "Virtual Renovation",
   "Virtual Home Staging",
