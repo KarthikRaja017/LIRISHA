@@ -3,7 +3,7 @@ import { ServicesContent } from "@/components/smartphoto/ServicesContent";
 import { getPageContent, getServicesResult } from "@/lib/api/content";
 import { getDynamicPageMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicPageMetadata(

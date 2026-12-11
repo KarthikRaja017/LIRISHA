@@ -13,8 +13,6 @@ import {
   AuditLogListResponse,
 } from "@/types/content";
 
-const PUBLIC_REVALIDATE_SECONDS = 60;
-const PUBLIC_CLIENT_CACHE_MS = 120_000;
 const PUBLIC_TIMEOUT_MS = 6_000;
 
 const dedupe = <T extends (...args: any[]) => any>(fn: T): T => {
@@ -58,9 +56,7 @@ export function notifyCmsUpdate(type: "services" | "pages" | "settings" | "galle
 
 const publicGetOptions = (tag: string, skipClientCache: boolean = false) => ({
   timeoutMs: PUBLIC_TIMEOUT_MS,
-  revalidateSeconds: PUBLIC_REVALIDATE_SECONDS,
   tags: ["cms", tag],
-  clientCacheTtlMs: PUBLIC_CLIENT_CACHE_MS,
   skipClientCache,
 });
 

@@ -11,7 +11,7 @@ from app.errors.exceptions import ValidationError
 
 settings_bp = Blueprint("settings", __name__)
 settings_repo = SettingsRepository()
-_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
+_PUBLIC_CACHE_HEADER = "no-cache, must-revalidate"
 
 
 @settings_bp.route("", methods=["GET"])

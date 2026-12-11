@@ -90,7 +90,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({
       if (!e.detail || e.detail.type === "services" || e.detail.scope === "services") {
         fetchServices();
       }
-      if (!e.detail || e.detail.scope === "pages") {
+      if (!e.detail || e.detail.type === "pages" || e.detail.scope === "pages") {
         fetchPage();
       }
     };

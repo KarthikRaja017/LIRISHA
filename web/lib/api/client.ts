@@ -144,11 +144,13 @@ class ApiClient {
     const url = this.buildUrl(endpoint, params);
     const cacheKey = `${method}:${url}`;
 
-    // 1. Client-side fast cache lookup & inflight deduplication for public GETs
-    if (isBrowser && method === "GET" && clientCacheTtlMs && !skipClientCache) {
-      const cached = readClientCache<T>(cacheKey);
-      if (cached !== null) {
-        return cached;
+    // 1. Client-side fast cache lookup & inflight deduplication for GETs
+    if (isBrowser && method === "GET" && !skipClientCache) {
+      if (clientCacheTtlMs && clientCacheTtlMs > 0) {
+        const cached = readClientCache<T>(cacheKey);
+        if (cached !== null) {
+          return cached;
+        }
       }
       const existingInflight = inflightRequests.get(cacheKey);
       if (existingInflight) {
@@ -258,7 +260,7 @@ class ApiClient {
       }
     };
 
-    if (isBrowser && method === "GET" && clientCacheTtlMs && !skipClientCache) {
+    if (isBrowser && method === "GET" && !skipClientCache) {
       const promise = executeFetch().finally(() => {
         inflightRequests.delete(cacheKey);
       });

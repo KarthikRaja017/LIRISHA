@@ -92,7 +92,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
     }
 
     const handleCmsUpdate = (e: any) => {
-      if (e.detail?.scope === 'pages') {
+      if (!e.detail || e.detail.type === 'pages' || e.detail.scope === 'pages') {
         syncPage();
       }
     };

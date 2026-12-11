@@ -7,7 +7,7 @@ import { FadeInObserver } from "@/components/smartphoto/FadeInObserver";
 import { SEO_KEYWORDS } from "@/lib/seo";
 import { getServices, getSettings } from "@/lib/api/content";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
   width: "device-width",

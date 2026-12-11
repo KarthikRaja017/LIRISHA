@@ -11,7 +11,7 @@ from app.errors.exceptions import NotFoundError
 
 resources_bp = Blueprint("resources", __name__)
 resource_repo = ResourceRepository()
-_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
+_PUBLIC_CACHE_HEADER = "no-cache, must-revalidate"
 
 
 @resources_bp.route("", methods=["GET"])

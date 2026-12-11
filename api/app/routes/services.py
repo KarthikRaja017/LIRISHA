@@ -12,7 +12,7 @@ from app.errors.exceptions import NotFoundError, ValidationError, DatabaseError
 
 services_bp = Blueprint("services", __name__)
 service_repo = ServiceRepository()
-_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
+_PUBLIC_CACHE_HEADER = "no-cache, must-revalidate"
 
 
 @services_bp.route("", methods=["GET"])

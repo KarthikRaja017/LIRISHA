@@ -12,7 +12,7 @@ from app.errors.exceptions import NotFoundError, ValidationError, DatabaseError
 
 gallery_bp = Blueprint("gallery", __name__)
 gallery_repo = GalleryRepository()
-_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
+_PUBLIC_CACHE_HEADER = "no-cache, must-revalidate"
 
 
 @gallery_bp.route("", methods=["GET"])

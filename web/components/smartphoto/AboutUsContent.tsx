@@ -29,12 +29,10 @@ export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = nu
         });
     };
 
-    if (!initialPage) {
-      fetchAbout();
-    }
+    fetchAbout();
 
     const handleCmsUpdate = (e: any) => {
-      if (!e.detail || e.detail.type === "pages") {
+      if (!e.detail || e.detail.type === "pages" || e.detail.scope === "pages") {
         fetchAbout();
       }
     };
@@ -44,7 +42,7 @@ export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = nu
       isMounted = false;
       window.removeEventListener("lirisha_cms_update", handleCmsUpdate);
     };
-  }, [initialPage]);
+  }, []);
 
   // 1. Hero Banner Content
   const heroBadge = pageData?.hero?.badge || "ONE NINE IMAGE EDITING SERVICES";
@@ -59,6 +57,7 @@ export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = nu
     .filter((p) => p.length > 0);
   const ctaText = pageData?.hero?.ctaText || "Start 5 Free Trial Edits";
   const ctaLink = pageData?.hero?.ctaLink || "/contact-us";
+  const heroImage = pageData?.hero?.image || "";
 
   // 2. Statistics Section Content
   const defaultStatIcons = [
@@ -257,6 +256,8 @@ export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = nu
         badgeIcon={heroBadgeIcon}
         title={heroTitle}
         description={heroParagraphs}
+        sideImage={heroImage || undefined}
+        sideImageAlt={heroTitle}
         actions={
           <>
             <Link
@@ -322,6 +323,7 @@ export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = nu
 
           <div className="mb-10">
             <img
+              key={automationImage}
               alt="One Nine Image Editing Services Studio Workflow"
               src={automationImage}
               className="w-full h-auto max-h-[540px] object-contain mx-auto block mix-blend-multiply"
@@ -390,6 +392,7 @@ export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = nu
 
             <div className="lg:col-span-6">
               <img
+                key={scaleImage}
                 alt="One Nine Image Editing Services Retouching Team"
                 src={scaleImage}
                 className="w-full h-auto max-h-[520px] object-contain mx-auto block mix-blend-multiply"

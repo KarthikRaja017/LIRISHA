@@ -84,9 +84,7 @@ export const SettingsProvider: React.FC<{
       } catch {}
     }
 
-    if (!initialSettings || Object.keys(initialSettings).length === 0) {
-      fetchSettings();
-    }
+    fetchSettings();
 
     const handleCmsUpdate = (e: Event) => {
       const custom = e as CustomEvent<{ type?: string }>;

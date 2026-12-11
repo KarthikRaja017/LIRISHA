@@ -40,10 +40,13 @@ var HEADERS = [
 ];
 
 function doGet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
   return jsonResponse_({
     ok: true,
     service: "Contact Sheet Webhook",
+    version: "v2",
     sheetName: CONFIG.SHEET_NAME,
+    alertRecipients: getAlertRecipients_(ss),
   });
 }
 
@@ -83,6 +86,14 @@ function doPost(e) {
  * and verify that a test row + owner email alert work end-to-end.
  */
 function testSetup() {
+  // Cache the owner's email while running interactively in the Apps Script editor
+  try {
+    var activeEmail = (Session.getActiveUser().getEmail() || Session.getEffectiveUser().getEmail() || "").trim();
+    if (activeEmail) {
+      PropertiesService.getScriptProperties().setProperty("CACHED_OWNER_EMAIL", activeEmail);
+    }
+  } catch (_ignored) {}
+
   var result = saveSubmissionAndNotify_({
     submissionId: "TEST-" + new Date().getTime(),
     submittedAt: new Date().toISOString(),
@@ -203,8 +214,16 @@ function getSheetOwnerEmail_(ss) {
     }
   } catch (_ignored) {}
   try {
-    return (Session.getEffectiveUser().getEmail() || "").trim();
-  } catch (_ignored2) {
+    var eff = (Session.getEffectiveUser().getEmail() || "").trim();
+    if (eff) return eff;
+  } catch (_ignored2) {}
+  try {
+    var act = (Session.getActiveUser().getEmail() || "").trim();
+    if (act) return act;
+  } catch (_ignored3) {}
+  try {
+    return (PropertiesService.getScriptProperties().getProperty("CACHED_OWNER_EMAIL") || "").trim();
+  } catch (_ignored4) {
     return "";
   }
 }

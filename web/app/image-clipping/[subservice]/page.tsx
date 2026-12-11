@@ -8,7 +8,7 @@ interface PageProps {
   }>;
 }
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { subservice } = await params;

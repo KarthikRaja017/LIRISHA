@@ -12,7 +12,7 @@ from app.errors.exceptions import NotFoundError, ValidationError, DatabaseError
 
 pages_bp = Blueprint("pages", __name__)
 page_repo = PageRepository()
-_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
+_PUBLIC_CACHE_HEADER = "no-cache, must-revalidate"
 
 
 @pages_bp.route("", methods=["GET"])
