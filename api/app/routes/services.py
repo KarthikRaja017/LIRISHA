@@ -6,10 +6,13 @@ from flask import Blueprint, request
 from app.repositories.service_repository import ServiceRepository
 from app.utils.response import success_response
 from app.utils.audit import record_audit_log
-from app.errors.exceptions import NotFoundError, ValidationError
+from app.utils.cache import cache_get, cache_set, cache_invalidate_prefix
+from app.extensions.database import is_db_online
+from app.errors.exceptions import NotFoundError, ValidationError, DatabaseError
 
 services_bp = Blueprint("services", __name__)
 service_repo = ServiceRepository()
+_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
 
 
 @services_bp.route("", methods=["GET"])
@@ -18,8 +21,17 @@ def get_services():
     GET /api/v1/services
     Returns list of all active service categories.
     """
+    if request.args.get("fresh") != "1":
+        cached = cache_get("services:all")
+        if cached is not None:
+            return success_response(data=cached, message="Services retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
+
+    if not is_db_online():
+        raise DatabaseError(message="Backend database is temporarily unavailable")
     services = service_repo.find_all()
-    return success_response(data=services, message="Services retrieved successfully")
+    if services:
+        cache_set("services:all", services, ttl_seconds=120.0)
+    return success_response(data=services, message="Services retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
 
 
 @services_bp.route("/reorder", methods=["PUT"])
@@ -35,6 +47,7 @@ def reorder_services():
         raise ValidationError(message="A non-empty 'items' or 'order' list is required")
     bdata = service_repo.find_all()
     updated = service_repo.reorder(items)
+    cache_invalidate_prefix("services:")
     record_audit_log(
         entity_type="service",
         entity_id="reorder",
@@ -52,10 +65,19 @@ def get_service_by_id(identifier: str):
     GET /api/v1/services/<identifier>
     Returns details of a specific service by slug or id.
     """
+    cache_key = f"services:item:{identifier}"
+    if request.args.get("fresh") != "1":
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return success_response(data=cached, message="Service retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
+
+    if not is_db_online():
+        raise DatabaseError(message="Backend database is temporarily unavailable")
     service = service_repo.find_by_slug_or_id(identifier)
     if not service:
         raise NotFoundError(message=f"Service '{identifier}' not found")
-    return success_response(data=service, message="Service retrieved successfully")
+    cache_set(cache_key, service, ttl_seconds=120.0)
+    return success_response(data=service, message="Service retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
 
 
 @services_bp.route("", methods=["POST"])
@@ -66,6 +88,7 @@ def create_service():
         raise NotFoundError(message="Service 'id' and 'name' are required")
     bdata = service_repo.find_by_slug_or_id(body["id"])
     created = service_repo.upsert(body)
+    cache_invalidate_prefix("services:")
     record_audit_log(
         entity_type="service",
         entity_id=created["id"],
@@ -86,6 +109,7 @@ def update_service(identifier: str):
     if "displayOrder" not in body and "display_order" not in body and bdata:
         body["displayOrder"] = bdata.get("displayOrder", 0)
     updated = service_repo.upsert(body)
+    cache_invalidate_prefix("services:")
     record_audit_log(
         entity_type="service",
         entity_id=identifier,
@@ -104,6 +128,7 @@ def delete_service(identifier: str):
     deleted = service_repo.delete(identifier)
     if not deleted:
         raise NotFoundError(message=f"Service '{identifier}' not found")
+    cache_invalidate_prefix("services:")
     record_audit_log(
         entity_type="service",
         entity_id=identifier,

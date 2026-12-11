@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ServiceDetailContent } from "@/components/smartphoto/ServiceDetailContent";
-import { getServiceBySlug } from "@/lib/api/content";
+import { ServicePageView } from "@/components/smartphoto/ServicePageView";
+import { getServiceResultBySlug } from "@/lib/api/content";
 import { getDynamicServiceMetadata } from "@/lib/seo";
 
 interface PageProps {
@@ -10,28 +9,27 @@ interface PageProps {
   }>;
 }
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const cleanSlug = slug.replace(/\.php$/, "");
-  const service = await getServiceBySlug(cleanSlug);
-  if (!service) {
+  const res = await getServiceResultBySlug(cleanSlug);
+  if (res.status === "error") {
+    return { title: "Service Temporarily Under Work | One Nine" };
+  }
+  if (!res.data) {
     return { title: "Service Not Found | One Nine" };
   }
   return await getDynamicServiceMetadata(
     cleanSlug,
-    `${service.name} | One Nine`,
-    service.tagline || service.shortDesc || "Professional image editing solutions."
+    `${res.data.name} | One Nine`,
+    res.data.tagline || res.data.shortDesc || "Professional image editing solutions."
   );
 }
 
 export default async function ServicesDynamicPage({ params }: PageProps) {
   const { slug } = await params;
   const cleanSlug = slug.replace(/\.php$/, "");
-  const service = await getServiceBySlug(cleanSlug);
-  if (!service) {
-    notFound();
-  }
-  return <ServiceDetailContent service={service} />;
+  return <ServicePageView slug={cleanSlug} />;
 }

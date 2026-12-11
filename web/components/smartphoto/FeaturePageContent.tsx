@@ -544,9 +544,6 @@ export const FeaturePageContent: React.FC<FeaturePageProps> = ({ pageType }) => 
                           <div className="industrial-icon-socket w-11 h-11 rounded-xl bg-[#F4EFF6] border border-[#E2D6E7] text-[#331638] group-hover:bg-[#331638] group-hover:border-[#331638] group-hover:text-white flex items-center justify-center text-lg transition-all duration-200 shadow-sm shrink-0">
                             <i className={`${normalizeFaIcon(tier.icon, "fa-solid fa-tag")} text-[#331638] group-hover:text-white transition-colors`}></i>
                           </div>
-                          <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-[#E2DAE6] text-[#7E6E85]">
-                            TIER {String(tIdx + 1).padStart(2, "0")}
-                          </span>
                         </div>
                         <h3 className="text-lg font-bold text-[#1B0B1E] mb-2">
                           {tier.name}

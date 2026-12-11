@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { normalizeFaIcon } from "@/lib/icons";
+import { submitContactInquiry } from "@/lib/api/contact";
 
 export interface EnquiryFormProps {
   initialData?: {
@@ -57,7 +58,9 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
   });
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submissionId, setSubmissionId] = useState<string | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
@@ -70,7 +73,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
     return errs;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -78,11 +81,37 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
       return;
     }
     setErrors({});
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    const matchedTags = scopeTags.filter((tag) =>
+      formData.requirements.includes(tag),
+    );
+    const derivedService =
+      matchedTags.length > 0 ? matchedTags.join(", ") : "General Enquiry";
+
+    try {
+      const result = await submitContactInquiry({
+        fullName: formData.fullName,
+        email: formData.email,
+        phone: formData.phone,
+        service: derivedService,
+        description: formData.requirements,
+        source: "Homepage Enquiry Form",
+        files: selectedFile ? [selectedFile] : [],
+      });
+
+      setSubmissionId(result.submissionId || null);
       setSubmitted(true);
-    }, 700);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : "Failed to submit your enquiry. Please try again.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -157,11 +186,18 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                   <p className="text-sm text-[#5C4D61] leading-relaxed max-w-md mx-auto mb-6">
                     {successMessage}
                   </p>
+                  {submissionId && (
+                    <p className="font-mono text-xs text-[#331638] bg-[#F4EFF6] border border-[#DFC7E5] inline-block px-3 py-1 rounded-lg mb-6">
+                      Reference ID: {submissionId}
+                    </p>
+                  )}
 
+                  <div>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
+                      setSubmissionId(null);
                       setFormData({
                         fullName: "",
                         email: "",
@@ -174,6 +210,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                   >
                     <span>Send Another Enquiry</span>
                   </button>
+                  </div>
                 </div>
               ) : (
                 <form
@@ -300,6 +337,13 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({ initialData }) => {
                       className="w-full px-3.5 py-2.5 rounded-lg border border-[#E2DAE6] text-xs sm:text-sm text-[#1B0B1E] placeholder-slate-400 bg-[#FAF8FB] focus:bg-white focus:border-[#331638] focus:outline-none focus:ring-2 focus:ring-[#331638]/15 transition-all resize-none"
                     />
                   </div>
+
+                  {submitError && (
+                    <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-start gap-2">
+                      <i className="fa-solid fa-circle-exclamation mt-0.5 shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
 
                   {/* Row 3: Compact Upload Dropzone + Submit Button Side-by-Side */}
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch pt-0.5">

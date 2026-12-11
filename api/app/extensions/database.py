@@ -7,6 +7,7 @@ NO ORM - All database queries are executed via direct parameterized SQL.
 import logging
 import os
 import socket
+import time
 from contextlib import contextmanager
 from typing import Generator
 from urllib.parse import urlparse
@@ -21,6 +22,8 @@ logger = logging.getLogger("app.database")
 _pool: ConnectionPool | None = None
 _pool_pid: int | None = None
 _db_online: bool = False
+_last_failed_init_ts: float = 0.0
+_RETRY_COOLDOWN_SECONDS: float = 15.0
 
 
 def _is_server_reachable(conn_url: str, timeout: float = 4.0) -> bool:
@@ -41,12 +44,16 @@ def _get_or_create_pool(app=None) -> ConnectionPool | None:
     Prevents deadlocks in prefork WSGI servers like Gunicorn where child processes
     inherit invalid background threads from parent processes.
     """
-    global _pool, _pool_pid, _db_online
+    global _pool, _pool_pid, _db_online, _last_failed_init_ts
     current_pid = os.getpid()
 
     # Reuse pool if already created in this process
     if _pool is not None and _pool_pid == current_pid and not _pool.closed:
         return _pool
+
+    # Short cooldown after a failed connection attempt so requests fail fast instead of hanging
+    if app is None and _last_failed_init_ts > 0 and (time.monotonic() - _last_failed_init_ts) < _RETRY_COOLDOWN_SECONDS:
+        return None
 
     # If pool belongs to parent process or closed, clear it
     if _pool is not None:
@@ -102,6 +109,7 @@ def _get_or_create_pool(app=None) -> ConnectionPool | None:
         _pool = new_pool
         _pool_pid = current_pid
         _db_online = True
+        _last_failed_init_ts = 0.0
         logger.info(f"PostgreSQL connection pool initialized and verified for PID {current_pid}.")
         return _pool
     except Exception as e:
@@ -109,6 +117,7 @@ def _get_or_create_pool(app=None) -> ConnectionPool | None:
         _pool = None
         _pool_pid = None
         _db_online = False
+        _last_failed_init_ts = time.monotonic()
         return None
 
 

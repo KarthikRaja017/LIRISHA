@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { ServiceDetailContent } from "@/components/smartphoto/ServiceDetailContent";
-import { getServiceBySlug } from "@/lib/api/content";
+import { ServicePageView } from "@/components/smartphoto/ServicePageView";
 import { getDynamicServiceMetadata } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   return await getDynamicServiceMetadata(
@@ -15,9 +13,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PhotoRestorationServicePage() {
-  const service = await getServiceBySlug("photo-restoration");
-  if (!service) {
-    notFound();
-  }
-  return <ServiceDetailContent service={service} />;
+  return <ServicePageView slug="photo-restoration" />;
 }

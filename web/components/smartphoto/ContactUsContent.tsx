@@ -10,6 +10,7 @@ import { PageCTA } from './PageCTA';
 import { FAQSection } from './FAQSection';
 import { InnerPageHero } from './InnerPageHero';
 import { normalizeFaIcon } from '@/lib/icons';
+import { submitContactInquiry } from '@/lib/api/contact';
 
 interface ContactUsContentProps {
   initialPage?: PageContent | null;
@@ -64,6 +65,8 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submissionId, setSubmissionId] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [copyToast, setCopyToast] = useState<string | null>(null);
@@ -225,7 +228,7 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
     return errs;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -233,9 +236,22 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       return;
     }
     setErrors({});
+    setSubmitError(null);
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+
+    try {
+      const result = await submitContactInquiry({
+        fullName: formData.firstName,
+        email: formData.email,
+        phone: formData.phone,
+        service: formData.service,
+        description: formData.description,
+        consentSms: formData.consentSms,
+        source: 'Contact Us Page',
+        files: selectedFiles,
+      });
+
+      setSubmissionId(result.submissionId || null);
       setIsSubmitted(true);
       setFormData({
         firstName: '',
@@ -249,7 +265,15 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
-    }, 1200);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Failed to submit your request. Please try again.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const hubsTitle = contactSection?.hubsTitle || 'Global Production Hubs';
@@ -387,14 +411,22 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                       <p className="text-sm text-emerald-800 max-w-md mx-auto mb-6">
                         {quoteSuccessMessage}
                       </p>
+                      {submissionId && (
+                        <p className="font-mono text-xs text-emerald-700 bg-emerald-100/80 inline-block px-3 py-1 rounded-lg mb-6">
+                          Reference ID: {submissionId}
+                        </p>
+                      )}
+                      <div>
                       <button
                         type="button"
                         onClick={() => {
                           setIsSubmitted(false);
+                          setSubmissionId(null);
                         }}
                         className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold transition shadow-md">
                         Send Another Request
                       </button>
+                      </div>
                     </div>
                   ) : (
                     <form
@@ -619,6 +651,12 @@ export const ContactUsContent: React.FC<ContactUsContentProps> = ({
                       </div>
 
                       <div className="space-y-4 pt-2">
+                        {submitError && (
+                          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium flex items-start gap-2">
+                            <i className="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+                            <span>{submitError}</span>
+                          </div>
+                        )}
                         {/* Consent Checkbox */}
                         <div className="flex items-start gap-2.5">
                           <input

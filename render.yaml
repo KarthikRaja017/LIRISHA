@@ -63,3 +63,7 @@ services:
         sync: false
       - key: NEXT_PUBLIC_SUPABASE_STORAGE_BUCKET
         value: lirisha-assets
+      - key: GOOGLE_SHEET_WEBHOOK_URL
+        sync: false
+      - key: GOOGLE_SHEET_WEBHOOK_SECRET
+        sync: false

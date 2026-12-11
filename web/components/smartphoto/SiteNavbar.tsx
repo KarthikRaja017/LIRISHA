@@ -8,15 +8,21 @@ import { ServiceCategory } from '@/types/content';
 import { getServices } from '@/lib/api/content';
 import { normalizeFaIcon } from '@/lib/icons';
 
-export const SiteNavbar: React.FC = () => {
+export interface SiteNavbarProps {
+  initialServices?: ServiceCategory[];
+}
+
+export const SiteNavbar: React.FC<SiteNavbarProps> = ({ initialServices = [] }) => {
   const { getSettingValue } = useSettings();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'services' | null>(null);
-  const [activeServiceTab, setActiveServiceTab] = useState<string>('');
+  const [activeServiceTab, setActiveServiceTab] = useState<string>(
+    initialServices.length > 0 ? initialServices[0].id : ''
+  );
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
-  const [services, setServices] = useState<ServiceCategory[]>([]);
+  const [services, setServices] = useState<ServiceCategory[]>(initialServices);
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const rawLogo = getSettingValue('site_logo', '');
@@ -66,11 +72,15 @@ export const SiteNavbar: React.FC = () => {
         .catch(() => {});
     };
 
-    fetchServices();
+    if (initialServices.length === 0) {
+      fetchServices();
+    }
 
     const handleCmsUpdate = (e: any) => {
       if (!e.detail || e.detail.type === 'services') {
-        fetchServices();
+        if (initialServices.length === 0) {
+      fetchServices();
+    }
       }
     };
 

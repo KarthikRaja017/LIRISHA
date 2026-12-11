@@ -4,9 +4,10 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { PageContent, ServiceCategory } from "@/types/content";
-import { getPageContent, getServices } from "@/lib/api/content";
+import { getPageContent, getServicesResult } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
+import { BackendMaintenanceState } from "@/components/ui/BackendMaintenanceState";
 import { PageCTA } from "./PageCTA";
 import { FAQSection } from "./FAQSection";
 import { InnerPageHero } from "./InnerPageHero";
@@ -15,20 +16,51 @@ import { normalizeFaIcon } from "@/lib/icons";
 interface ServicesContentProps {
   initialServices?: ServiceCategory[];
   initialPage?: PageContent | null;
+  initialError?: boolean;
 }
 
-export const ServicesContent: React.FC<ServicesContentProps> = ({ initialServices, initialPage }) => {
+export const ServicesContent: React.FC<ServicesContentProps> = ({
+  initialServices,
+  initialPage,
+  initialError = false,
+}) => {
   const [services, setServices] = useState<ServiceCategory[]>(initialServices || []);
   const [pageData, setPageData] = useState<PageContent | null>(initialPage || null);
-  const [loading, setLoading] = useState(!initialServices || initialServices.length === 0);
+  const [loading, setLoading] = useState(
+    !initialError && (!initialServices || initialServices.length === 0)
+  );
+  const [backendError, setBackendError] = useState<boolean>(initialError);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+
+  const loadServices = () => {
+    setLoading(true);
+    setBackendError(false);
+    getServicesResult(true)
+      .then((res) => {
+        if (res.status === "ok" && res.data && res.data.length > 0) {
+          setServices(res.data);
+          setBackendError(false);
+        } else if (res.status === "error") {
+          setBackendError(true);
+        }
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  };
 
   useEffect(() => {
     let isMounted = true;
     const fetchServices = () => {
-      getServices()
-        .then((data) => {
-          if (isMounted && data && data.length > 0) setServices(data);
+      getServicesResult()
+        .then((res) => {
+          if (!isMounted) return;
+          if (res.status === "ok" && res.data && res.data.length > 0) {
+            setServices(res.data);
+            setBackendError(false);
+          } else if (res.status === "error") {
+            setBackendError(true);
+          }
         })
         .finally(() => {
           if (isMounted) setLoading(false);
@@ -43,7 +75,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
         .catch(() => {});
     };
 
-    if (!initialServices || initialServices.length === 0) {
+    if (!initialError && (!initialServices || initialServices.length === 0)) {
       setLoading(true);
       fetchServices();
     } else {
@@ -71,7 +103,7 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
       window.removeEventListener("lirisha_cms_update", handleUpdate);
       window.removeEventListener("storage", fetchServices);
     };
-  }, [initialServices, initialPage]);
+  }, [initialServices, initialPage, initialError]);
 
   const filteredServices =
     selectedCategory === "all"
@@ -187,6 +219,17 @@ export const ServicesContent: React.FC<ServicesContentProps> = ({ initialService
           subMessage="Fetching editing solutions from database"
         />
       </div>
+    );
+  }
+
+  if (!loading && (backendError || services.length === 0)) {
+    return (
+      <BackendMaintenanceState
+        title="Services Catalog Is Currently Under Work"
+        message="We could not load the live services catalog from our backend servers right now. Please retry in a moment or contact our studio team directly."
+        errorCode="SERVICES_SYNC"
+        onRetry={loadServices}
+      />
     );
   }
 

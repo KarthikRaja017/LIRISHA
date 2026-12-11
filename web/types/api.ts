@@ -19,4 +19,8 @@ export interface RequestOptions extends Omit<RequestInit, "body"> {
   params?: Record<string, string | number | boolean | undefined | null>;
   body?: unknown;
   timeoutMs?: number;
+  revalidateSeconds?: number;
+  tags?: string[];
+  clientCacheTtlMs?: number;
+  skipClientCache?: boolean;
 }

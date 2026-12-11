@@ -10,7 +10,8 @@ from app.constants.status_codes import HTTP_200_OK, HTTP_201_CREATED, HTTP_204_N
 def success_response(
     data: Any = None,
     message: str = "Request successful",
-    status_code: int = HTTP_200_OK
+    status_code: int = HTTP_200_OK,
+    cache_control: Optional[str] = None,
 ) -> Tuple[Response, int]:
     """
     Builds a standard success response tuple.
@@ -27,7 +28,10 @@ def success_response(
         "message": message,
         "data": data if data is not None else {}
     }
-    return jsonify(payload), status_code
+    resp = jsonify(payload)
+    if cache_control:
+        resp.headers["Cache-Control"] = cache_control
+    return resp, status_code
 
 
 def created_response(

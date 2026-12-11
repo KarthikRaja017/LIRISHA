@@ -8,8 +8,12 @@ import { PageCTA } from "./PageCTA";
 import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
 
-export const AboutUsContent: React.FC = () => {
-  const [pageData, setPageData] = useState<PageContent | null>(null);
+interface AboutUsContentProps {
+  initialPage?: PageContent | null;
+}
+
+export const AboutUsContent: React.FC<AboutUsContentProps> = ({ initialPage = null }) => {
+  const [pageData, setPageData] = useState<PageContent | null>(initialPage);
 
   useEffect(() => {
     let isMounted = true;
@@ -25,7 +29,9 @@ export const AboutUsContent: React.FC = () => {
         });
     };
 
-    fetchAbout();
+    if (!initialPage) {
+      fetchAbout();
+    }
 
     const handleCmsUpdate = (e: any) => {
       if (!e.detail || e.detail.type === "pages") {
@@ -38,7 +44,7 @@ export const AboutUsContent: React.FC = () => {
       isMounted = false;
       window.removeEventListener("lirisha_cms_update", handleCmsUpdate);
     };
-  }, []);
+  }, [initialPage]);
 
   // 1. Hero Banner Content
   const heroBadge = pageData?.hero?.badge || "ONE NINE IMAGE EDITING SERVICES";

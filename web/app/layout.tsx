@@ -5,8 +5,9 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { SettingsProvider } from "@/context/SettingsContext";
 import { FadeInObserver } from "@/components/smartphoto/FadeInObserver";
 import { SEO_KEYWORDS } from "@/lib/seo";
+import { getServices, getSettings } from "@/lib/api/content";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -30,11 +31,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [initialSettings, initialServices] = await Promise.all([
+    getSettings(),
+    getServices(),
+  ]);
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -65,9 +71,9 @@ export default function RootLayout({
       </head>
       <body className="font-sans antialiased text-[var(--text-primary)] bg-[var(--background)]" suppressHydrationWarning>
         <AuthProvider>
-          <SettingsProvider>
+          <SettingsProvider initialSettings={initialSettings}>
             <FadeInObserver />
-            <SiteShell>{children}</SiteShell>
+            <SiteShell initialServices={initialServices}>{children}</SiteShell>
           </SettingsProvider>
         </AuthProvider>
       </body>

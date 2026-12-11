@@ -6,10 +6,12 @@ from flask import Blueprint, request
 from app.repositories.settings_repository import SettingsRepository
 from app.utils.response import success_response
 from app.utils.audit import record_audit_log
+from app.utils.cache import cache_get, cache_set, cache_invalidate_prefix
 from app.errors.exceptions import ValidationError
 
 settings_bp = Blueprint("settings", __name__)
 settings_repo = SettingsRepository()
+_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
 
 
 @settings_bp.route("", methods=["GET"])
@@ -18,8 +20,15 @@ def get_all_settings():
     GET /api/v1/settings
     Returns all site settings (logo, favicon, contact info, branding).
     """
+    if request.args.get("fresh") != "1":
+        cached = cache_get("settings:all")
+        if cached is not None:
+            return success_response(data=cached, message="Settings retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
+
     settings = settings_repo.get_all()
-    return success_response(data=settings, message="Settings retrieved successfully")
+    if settings:
+        cache_set("settings:all", settings, ttl_seconds=120.0)
+    return success_response(data=settings, message="Settings retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
 
 
 @settings_bp.route("/<key>", methods=["GET"])
@@ -28,10 +37,17 @@ def get_setting_by_key(key: str):
     GET /api/v1/settings/<key>
     Returns setting for a specific key.
     """
+    cache_key = f"settings:key:{key}"
+    if request.args.get("fresh") != "1":
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return success_response(data=cached, message="Setting retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
+
     setting = settings_repo.get_by_key(key)
     if not setting:
         return success_response(data={"key": key, "value": ""}, message="Setting not set")
-    return success_response(data=setting, message="Setting retrieved successfully")
+    cache_set(cache_key, setting, ttl_seconds=120.0)
+    return success_response(data=setting, message="Setting retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
 
 
 @settings_bp.route("", methods=["PUT", "POST"])
@@ -48,6 +64,7 @@ def update_settings():
 
     bdata = settings_repo.get_all()
     updated = settings_repo.bulk_upsert(items)
+    cache_invalidate_prefix("settings:")
     changed_keys = list(items.keys())
     before_subset = {k: bdata.get(k) for k in changed_keys if k in bdata}
     after_subset = {k: updated.get(k) for k in changed_keys if k in updated}
@@ -73,6 +90,7 @@ def update_single_setting(key: str):
     metadata = body.get("metadata", {})
     bdata = settings_repo.get_by_key(key)
     setting = settings_repo.upsert(key=key, value=value, metadata=metadata)
+    cache_invalidate_prefix("settings:")
     record_audit_log(
         entity_type="setting",
         entity_id=key,

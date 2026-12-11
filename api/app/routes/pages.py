@@ -6,10 +6,13 @@ from flask import Blueprint, request
 from app.repositories.page_repository import PageRepository
 from app.utils.response import success_response, created_response
 from app.utils.audit import record_audit_log
-from app.errors.exceptions import NotFoundError, ValidationError
+from app.utils.cache import cache_get, cache_set, cache_invalidate_prefix
+from app.extensions.database import is_db_online
+from app.errors.exceptions import NotFoundError, ValidationError, DatabaseError
 
 pages_bp = Blueprint("pages", __name__)
 page_repo = PageRepository()
+_PUBLIC_CACHE_HEADER = "public, max-age=30, stale-while-revalidate=120"
 
 
 @pages_bp.route("", methods=["GET"])
@@ -18,8 +21,17 @@ def get_pages():
     GET /api/v1/pages
     Returns list of all available dynamic pages.
     """
+    if request.args.get("fresh") != "1":
+        cached = cache_get("pages:all")
+        if cached is not None:
+            return success_response(data=cached, message="Pages retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
+
+    if not is_db_online():
+        raise DatabaseError(message="Backend database is temporarily unavailable")
     pages = page_repo.find_all()
-    return success_response(data=pages, message="Pages retrieved successfully")
+    if pages:
+        cache_set("pages:all", pages, ttl_seconds=120.0)
+    return success_response(data=pages, message="Pages retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
 
 
 @pages_bp.route("/<slug>", methods=["GET"])
@@ -28,10 +40,19 @@ def get_page_by_slug(slug: str):
     GET /api/v1/pages/<slug>
     Returns dynamic content, hero, and sections for a specific page.
     """
+    cache_key = f"pages:slug:{slug}"
+    if request.args.get("fresh") != "1":
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return success_response(data=cached, message="Page content retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
+
+    if not is_db_online():
+        raise DatabaseError(message="Backend database is temporarily unavailable")
     page = page_repo.find_by_slug(slug)
     if not page:
         raise NotFoundError(message=f"Page '{slug}' not found")
-    return success_response(data=page, message="Page content retrieved successfully")
+    cache_set(cache_key, page, ttl_seconds=120.0)
+    return success_response(data=page, message="Page content retrieved successfully", cache_control=_PUBLIC_CACHE_HEADER)
 
 
 @pages_bp.route("/<slug>", methods=["PUT", "POST"])
@@ -57,6 +78,7 @@ def upsert_page(slug: str):
         hero=hero,
         sections=sections
     )
+    cache_invalidate_prefix("pages:")
     record_audit_log(
         entity_type="page",
         entity_id=slug,

@@ -31,22 +31,38 @@ function normalizeBrandSetting(value: string): string {
   );
 }
 
+const SETTINGS_CACHE_KEY = "lirisha_settings_cache_v1";
+
 const SettingsContext = createContext<SettingsContextType>({
   settings: defaultSettings,
-  loading: true,
+  loading: false,
   getSettingValue: (key, fallback = "") => defaultSettings[key]?.value || fallback,
   refreshSettings: async () => {},
 });
 
-export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [settings, setSettings] = useState<SiteSettingsMap>(defaultSettings);
-  const [loading, setLoading] = useState(true);
+export const SettingsProvider: React.FC<{
+  children: React.ReactNode;
+  initialSettings?: SiteSettingsMap;
+}> = ({ children, initialSettings }) => {
+  const [settings, setSettings] = useState<SiteSettingsMap>(() => ({
+    ...defaultSettings,
+    ...(initialSettings || {}),
+  }));
+  const [loading, setLoading] = useState(false);
 
   const fetchSettings = async () => {
     try {
       const data = await getSettings();
       if (data && Object.keys(data).length > 0) {
-        setSettings((prev) => ({ ...prev, ...data }));
+        setSettings((prev) => {
+          const merged = { ...prev, ...data };
+          if (typeof window !== "undefined") {
+            try {
+              window.localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(merged));
+            } catch {}
+          }
+          return merged;
+        });
       }
     } catch (err) {
       console.warn("Could not load dynamic settings, using defaults", err);
@@ -56,7 +72,22 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   useEffect(() => {
-    fetchSettings();
+    if (typeof window !== "undefined" && (!initialSettings || Object.keys(initialSettings).length === 0)) {
+      try {
+        const cachedRaw = window.localStorage.getItem(SETTINGS_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw) as SiteSettingsMap;
+          if (cached && Object.keys(cached).length > 0) {
+            setSettings((prev) => ({ ...prev, ...cached }));
+          }
+        }
+      } catch {}
+    }
+
+    if (!initialSettings || Object.keys(initialSettings).length === 0) {
+      fetchSettings();
+    }
+
     const handleCmsUpdate = (e: Event) => {
       const custom = e as CustomEvent<{ type?: string }>;
       if (!custom.detail || custom.detail.type === "settings") {

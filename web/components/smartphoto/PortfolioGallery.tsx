@@ -6,6 +6,7 @@ import { GalleryTab, PageContent } from "@/types/content";
 import { getGalleryTabs, getPageContent } from "@/lib/api/content";
 import { ImageComparisonSlider } from "./ImageComparisonSlider";
 import { BrandLoader } from "@/components/ui/BrandLoader";
+import { BackendMaintenanceState } from "@/components/ui/BackendMaintenanceState";
 import { PageCTA } from "./PageCTA";
 import { InnerPageHero } from "./InnerPageHero";
 import { normalizeFaIcon } from "@/lib/icons";
@@ -339,11 +340,24 @@ export const PortfolioGallery: React.FC<PortfolioGalleryProps> = ({
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-20 bg-white rounded-3xl border border-[#E5DCE8] text-[#5C4D61]">
-                  <i className="fa-regular fa-images text-3xl text-[#A692AC] mb-3 block"></i>
-                  <p className="text-sm font-medium">
-                    {emptyStateMessage}
-                  </p>
+                <div className="py-8">
+                  <BackendMaintenanceState
+                    compact
+                    badge="GALLERY // UNDER WORK"
+                    title="Portfolio Samples Are Updating"
+                    message={emptyStateMessage}
+                    onRetry={() => {
+                      setLoading(true);
+                      getGalleryTabs()
+                        .then((data) => {
+                          if (data && data.length > 0) {
+                            setTabs(data);
+                            setActiveTabId(data[0].id);
+                          }
+                        })
+                        .finally(() => setLoading(false));
+                    }}
+                  />
                 </div>
               )}
             </div>

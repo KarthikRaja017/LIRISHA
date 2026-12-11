@@ -3,6 +3,91 @@ import { ApiResponse, RequestOptions } from "@/types/api";
 import { ApiError } from "./errors";
 import { getToken } from "@/lib/auth/token";
 
+const PRODUCTION_API_URL = "https://lirisha-api.onrender.com/api/v1";
+const SESSION_CACHE_PREFIX = "lirisha_api_cache_v1:";
+
+interface ClientCacheEntry {
+  expiresAt: number;
+  data: unknown;
+}
+
+const memoryCache = new Map<string, ClientCacheEntry>();
+const inflightRequests = new Map<string, Promise<unknown>>();
+let localApiOfflineUntil = 0;
+
+export function clearClientApiCache(prefix?: string): void {
+  if (!prefix) {
+    memoryCache.clear();
+  } else {
+    for (const key of memoryCache.keys()) {
+      if (key.includes(prefix)) {
+        memoryCache.delete(key);
+      }
+    }
+  }
+
+  if (typeof window !== "undefined") {
+    try {
+      const keysToDelete: string[] = [];
+      for (let i = 0; i < window.sessionStorage.length; i++) {
+        const k = window.sessionStorage.key(i);
+        if (k && k.startsWith(SESSION_CACHE_PREFIX)) {
+          if (!prefix || k.includes(prefix)) {
+            keysToDelete.push(k);
+          }
+        }
+      }
+      keysToDelete.forEach((k) => window.sessionStorage.removeItem(k));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
+}
+
+function readClientCache<T>(cacheKey: string): T | null {
+  const memEntry = memoryCache.get(cacheKey);
+  if (memEntry) {
+    if (memEntry.expiresAt > Date.now()) {
+      return memEntry.data as T;
+    }
+    memoryCache.delete(cacheKey);
+  }
+
+  if (typeof window !== "undefined") {
+    try {
+      const raw = window.sessionStorage.getItem(`${SESSION_CACHE_PREFIX}${cacheKey}`);
+      if (raw) {
+        const parsed = JSON.parse(raw) as ClientCacheEntry;
+        if (parsed && parsed.expiresAt > Date.now()) {
+          memoryCache.set(cacheKey, parsed);
+          return parsed.data as T;
+        }
+        window.sessionStorage.removeItem(`${SESSION_CACHE_PREFIX}${cacheKey}`);
+      }
+    } catch {
+      // Ignore malformed cache
+    }
+  }
+
+  return null;
+}
+
+function writeClientCache(cacheKey: string, data: unknown, ttlMs: number): void {
+  const entry: ClientCacheEntry = {
+    expiresAt: Date.now() + ttlMs,
+    data,
+  };
+  memoryCache.set(cacheKey, entry);
+
+  if (typeof window !== "undefined") {
+    try {
+      window.sessionStorage.setItem(`${SESSION_CACHE_PREFIX}${cacheKey}`, JSON.stringify(entry));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+}
+
 class ApiClient {
   private baseUrl?: string;
 
@@ -13,11 +98,20 @@ class ApiClient {
   }
 
   private getBaseUrl(): string {
-    const raw = this.baseUrl || APP_CONFIG.apiUrl;
-    return raw.replace(/\/$/, "");
+    const raw = (this.baseUrl || APP_CONFIG.apiUrl).replace(/\/$/, "");
+    if (
+      localApiOfflineUntil > Date.now() &&
+      (raw.includes("localhost:8000") || raw.includes("127.0.0.1:8000"))
+    ) {
+      return PRODUCTION_API_URL;
+    }
+    return raw;
   }
 
-  private buildUrl(endpoint: string, params?: Record<string, string | number | boolean | undefined | null>): string {
+  private buildUrl(
+    endpoint: string,
+    params?: Record<string, string | number | boolean | undefined | null>
+  ): string {
     const cleanEndpoint = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
     const url = new URL(`${this.getBaseUrl()}${cleanEndpoint}`);
 
@@ -39,114 +133,167 @@ class ApiClient {
       body,
       headers: customHeaders = {},
       timeoutMs = APP_CONFIG.requestTimeoutMs,
+      revalidateSeconds,
+      tags,
+      clientCacheTtlMs,
+      skipClientCache = false,
       ...rest
     } = options;
 
+    const isBrowser = typeof window !== "undefined";
     const url = this.buildUrl(endpoint, params);
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    const cacheKey = `${method}:${url}`;
 
-    const token = getToken();
-    const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
-
-    const headers: Record<string, string> = {
-      Accept: "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(customHeaders as Record<string, string>),
-    };
-
-    if (!isFormData) {
-      headers["Content-Type"] = "application/json";
+    // 1. Client-side fast cache lookup & inflight deduplication for public GETs
+    if (isBrowser && method === "GET" && clientCacheTtlMs && !skipClientCache) {
+      const cached = readClientCache<T>(cacheKey);
+      if (cached !== null) {
+        return cached;
+      }
+      const existingInflight = inflightRequests.get(cacheKey);
+      if (existingInflight) {
+        return existingInflight as Promise<T>;
+      }
     }
 
-    let response: Response;
-    try {
-      try {
-      response = await fetch(url, {
+    // Mutating requests invalidate client cache immediately
+    if (method !== "GET") {
+      clearClientApiCache();
+    }
+
+    const executeFetch = async (): Promise<T> => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+      const token = getToken();
+      const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
+
+      const headers: Record<string, string> = {
+        Accept: "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(customHeaders as Record<string, string>),
+      };
+
+      if (!isFormData) {
+        headers["Content-Type"] = "application/json";
+      }
+
+      const fetchInit: RequestInit = {
         method,
         headers,
-        body: isFormData ? (body as any) : (body ? JSON.stringify(body) : undefined),
+        body: isFormData ? (body as BodyInit) : body ? JSON.stringify(body) : undefined,
         signal: controller.signal,
-        ...(method === "GET" && !("cache" in rest) ? { cache: "no-store" as RequestCache } : {}),
         ...rest,
-      });
+      };
 
-      } catch (fetchErr: unknown) {
-        // If local backend is down (connection refused / false-flag CORS error because server is not running),
-        // seamlessly retry against the live production Render API
-        if (
-          url.includes("localhost:8000") ||
-          url.includes("127.0.0.1:8000")
-        ) {
-          const fallbackUrl = url.replace(
-            /https?:\/\/(localhost|127\.0\.0\.1):8000\/api\/v1/,
-            "https://lirisha-api.onrender.com/api/v1"
-          );
-          console.warn(
-            `[ApiClient] Local server offline at ${url}. Seamlessly falling back to live API: ${fallbackUrl}`
-          );
-          response = await fetch(fallbackUrl, {
-            method,
-            headers,
-            body: isFormData ? (body as any) : (body ? JSON.stringify(body) : undefined),
-            signal: controller.signal,
-            ...rest,
-          });
-        } else {
-          throw fetchErr;
+      if (method === "GET") {
+        if (!isBrowser && typeof revalidateSeconds === "number") {
+          fetchInit.next = {
+            revalidate: revalidateSeconds,
+            ...(tags && tags.length > 0 ? { tags } : {}),
+          };
+        } else if (!("cache" in rest) && !("next" in rest)) {
+          fetchInit.cache = "no-store";
         }
       }
 
-      clearTimeout(timeoutId);
+      let response: Response;
+      try {
+        try {
+          response = await fetch(url, fetchInit);
+        } catch (fetchErr: unknown) {
+          // If local backend is down, trip circuit breaker for 60s and fall back to production Render API
+          if (url.includes("localhost:8000") || url.includes("127.0.0.1:8000")) {
+            localApiOfflineUntil = Date.now() + 60_000;
+            const fallbackUrl = url.replace(
+              /https?:\/\/(localhost|127\.0\.0\.1):8000\/api\/v1/,
+              PRODUCTION_API_URL
+            );
+            response = await fetch(fallbackUrl, fetchInit);
+          } else {
+            throw fetchErr;
+          }
+        }
 
-      if (response.status === 204) {
-        return {} as T;
-      }
+        clearTimeout(timeoutId);
 
-      const json = await response.json().catch(() => null);
+        if (response.status === 204) {
+          return {} as T;
+        }
 
-      if (!response.ok) {
-        if (json && json.success === false) {
-          throw ApiError.fromResponse(json, response.status);
+        const json = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          if (json && json.success === false) {
+            throw ApiError.fromResponse(json, response.status);
+          }
+          throw new ApiError(
+            response.statusText || "HTTP Request Failed",
+            response.status,
+            "HTTP_ERROR"
+          );
+        }
+
+        const apiResponse = json as ApiResponse<T>;
+        const data = apiResponse.data;
+
+        if (isBrowser && method === "GET" && clientCacheTtlMs && !skipClientCache) {
+          writeClientCache(cacheKey, data, clientCacheTtlMs);
+        }
+
+        return data;
+      } catch (error: unknown) {
+        clearTimeout(timeoutId);
+        if (error instanceof ApiError) {
+          throw error;
+        }
+        if (error instanceof Error && error.name === "AbortError") {
+          throw new ApiError("Request timed out", 408, "TIMEOUT");
         }
         throw new ApiError(
-          response.statusText || "HTTP Request Failed",
-          response.status,
-          "HTTP_ERROR"
+          error instanceof Error ? error.message : "Network error occurred",
+          500,
+          "NETWORK_ERROR"
         );
       }
+    };
 
-      const apiResponse = json as ApiResponse<T>;
-      return apiResponse.data;
-    } catch (error: unknown) {
-      clearTimeout(timeoutId);
-      if (error instanceof ApiError) {
-        throw error;
-      }
-      if (error instanceof Error && error.name === "AbortError") {
-        throw new ApiError("Request timed out", 408, "TIMEOUT");
-      }
-      throw new ApiError(
-        error instanceof Error ? error.message : "Network error occurred",
-        500,
-        "NETWORK_ERROR"
-      );
+    if (isBrowser && method === "GET" && clientCacheTtlMs && !skipClientCache) {
+      const promise = executeFetch().finally(() => {
+        inflightRequests.delete(cacheKey);
+      });
+      inflightRequests.set(cacheKey, promise);
+      return promise;
     }
+
+    return executeFetch();
   }
 
   public get<T>(endpoint: string, options?: Omit<RequestOptions, "method">): Promise<T> {
     return this.request<T>(endpoint, { ...options, method: "GET" });
   }
 
-  public post<T>(endpoint: string, body?: unknown, options?: Omit<RequestOptions, "method" | "body">): Promise<T> {
+  public post<T>(
+    endpoint: string,
+    body?: unknown,
+    options?: Omit<RequestOptions, "method" | "body">
+  ): Promise<T> {
     return this.request<T>(endpoint, { ...options, method: "POST", body });
   }
 
-  public put<T>(endpoint: string, body?: unknown, options?: Omit<RequestOptions, "method" | "body">): Promise<T> {
+  public put<T>(
+    endpoint: string,
+    body?: unknown,
+    options?: Omit<RequestOptions, "method" | "body">
+  ): Promise<T> {
     return this.request<T>(endpoint, { ...options, method: "PUT", body });
   }
 
-  public patch<T>(endpoint: string, body?: unknown, options?: Omit<RequestOptions, "method" | "body">): Promise<T> {
+  public patch<T>(
+    endpoint: string,
+    body?: unknown,
+    options?: Omit<RequestOptions, "method" | "body">
+  ): Promise<T> {
     return this.request<T>(endpoint, { ...options, method: "PATCH", body });
   }
 

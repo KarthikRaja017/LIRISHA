@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { normalizeFaIcon } from "@/lib/icons";
 import { getPageContent } from "@/lib/api/content";
+import { BackendMaintenanceState } from "@/components/ui/BackendMaintenanceState";
 
 export interface ServiceCardItem {
   id?: string | number;
@@ -39,6 +40,7 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
     initialData?.headingLine2 || "Image Editing Services"
   );
   const [selectedFilter, setSelectedFilter] = useState<string>("all");
+  const [syncDone, setSyncDone] = useState<boolean>(Boolean(initialData?.items));
 
   // Synchronize strictly from backend home page services_showcase data
   useEffect(() => {
@@ -58,7 +60,10 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
             if (showcase.headingLine2) setHeading2(showcase.headingLine2);
           }
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => {
+          if (isMounted) setSyncDone(true);
+        });
     };
 
     if (!initialData?.items) {
@@ -78,7 +83,19 @@ export const ServicesScroll: React.FC<ServicesScrollProps> = ({ initialData }) =
     };
   }, [initialData]);
 
-  if (cards.length === 0) return null;
+  if (cards.length === 0) {
+    if (!syncDone) return null;
+    return (
+      <section className="py-12 sm:py-16 bg-[#FAF8FB] border-y border-[#E5DCE8]/80">
+        <BackendMaintenanceState
+          compact
+          badge="SERVICES // UNDER WORK"
+          title="Service Showcase Is Updating"
+          message="Live service details are currently syncing with our backend servers. Please retry in a moment or reach out to our team."
+        />
+      </section>
+    );
+  }
 
   const visibleCards =
     selectedFilter === "all"

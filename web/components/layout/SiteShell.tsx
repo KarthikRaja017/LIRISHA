@@ -1,22 +1,21 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { SiteNavbar } from '@/components/smartphoto/SiteNavbar';
 import { SiteFooter } from '@/components/smartphoto/SiteFooter';
 import { CustomCursor } from '@/components/smartphoto/CustomCursor';
-import { useSettings } from '@/context/SettingsContext';
-import { BrandLoader } from '@/components/ui/BrandLoader';
+import { ServiceCategory } from '@/types/content';
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({
+  children,
+  initialServices = [],
+}: {
+  children: React.ReactNode;
+  initialServices?: ServiceCategory[];
+}) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith('/admin');
-  const { loading: settingsLoading } = useSettings();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     if (isAdmin) {
@@ -56,24 +55,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     );
   }
 
-  // Show camera favicon loader before backend data / settings arrive
-  if (!mounted || settingsLoading) {
-    return (
-      <BrandLoader
-        fullScreen
-        size="lg"
-        message="Loading One Nine..."
-        // subMessage="Connecting to database & live assets"
-      />
-    );
-  }
-
   return (
     <div
       key="public-shell"
       className="relative min-h-screen flex flex-col bg-white">
       <CustomCursor />
-      <SiteNavbar />
+      <SiteNavbar initialServices={initialServices} />
       <main className="main-section flex-1 !mt-0">{children}</main>
       <SiteFooter />
     </div>

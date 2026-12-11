@@ -158,15 +158,11 @@ export const PricingShowcase: React.FC<PricingShowcaseProps> = ({ tiers }) => {
                         }`}
                       />
                     </div>
-                    <span
-                      className={`font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-md border ${
-                        isFeatured
-                          ? "bg-emerald-500/20 border-emerald-400/30 text-emerald-300"
-                          : "bg-white border-[#E2DAE6] text-[#7E6E85]"
-                      }`}
-                    >
-                      {isFeatured ? "POPULAR" : `TIER // ${String(tIdx + 1).padStart(2, "0")}`}
-                    </span>
+                    {isFeatured && (
+                      <span className="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-md border bg-emerald-500/20 border-emerald-400/30 text-emerald-300">
+                        POPULAR
+                      </span>
+                    )}
                   </div>
 
                   <h3

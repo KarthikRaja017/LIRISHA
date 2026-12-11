@@ -1,8 +1,9 @@
 """
 Flask Application Factory.
 """
+import gzip
 import os
-from flask import Flask
+from flask import Flask, request
 from app.config.config import get_config
 from app.extensions.database import init_db, close_db
 from app.extensions.cors import init_cors
@@ -44,6 +45,35 @@ def create_app(config_object=None) -> Flask:
 
     # Register middleware
     register_request_logger(app)
+
+    @app.after_request
+    def compress_response(response):
+        accept_encoding = request.headers.get("Accept-Encoding", "")
+        if (
+            "gzip" not in accept_encoding.lower()
+            or response.status_code < 200
+            or response.status_code >= 300
+            or response.direct_passthrough
+            or "Content-Encoding" in response.headers
+        ):
+            return response
+
+        content_type = response.headers.get("Content-Type", "")
+        if "application/json" not in content_type and "text/" not in content_type:
+            return response
+
+        raw_data = response.get_data()
+        if len(raw_data) < 512:
+            return response
+
+        compressed = gzip.compress(raw_data, compresslevel=5)
+        response.set_data(compressed)
+        response.headers["Content-Encoding"] = "gzip"
+        response.headers["Content-Length"] = str(len(compressed))
+        vary = response.headers.get("Vary", "")
+        if "Accept-Encoding" not in vary:
+            response.headers["Vary"] = f"{vary}, Accept-Encoding".strip(", ")
+        return response
 
     # Register Blueprints (v1 API)
     from app.routes.health import health_bp
