@@ -223,8 +223,8 @@ export const SiteFooter: React.FC = () => {
                 }}
               />
             </Link>
-            <span className="hidden sm:inline-block h-6 w-px bg-white/15" />
-            <p className="text-xs text-[#C7B3CC] max-w-xl leading-relaxed">
+            <span className="hidden sm:inline-block h-8 sm:h-10 w-px bg-white/15" />
+            <p className="text-sm sm:text-base text-[#C7B3CC] max-w-xl leading-relaxed mb-0">
               {brandDesc}
             </p>
           </div>
