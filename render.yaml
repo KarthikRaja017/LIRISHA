@@ -55,6 +55,8 @@ services:
         value: 20.18.0
       - key: NEXT_PUBLIC_APP_NAME
         value: LIRISHA
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://www.onenineimageservices.com
       - key: NEXT_PUBLIC_API_URL
         sync: false
       - key: NEXT_PUBLIC_SUPABASE_URL

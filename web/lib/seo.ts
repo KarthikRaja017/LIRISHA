@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { getPageContent, getServiceBySlug } from "./api/content";
 
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.onenineimageservices.com"
+).replace(/\/+$/, "");
+
 export const SEO_KEYWORDS: string[] = [
   "Outsource Image Editing Services",
   "outsourcing photo editing services",
@@ -38,13 +42,22 @@ export const SEO_KEYWORDS: string[] = [
 
 function normalizeBrandTitle(title: string): string {
   const normalized = title
-    .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine")
+    .replace(
+      /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
+      "One Nine"
+    )
     .trim();
   if (!normalized) return "One Nine";
   if (!/\bOne Nine\b/i.test(normalized)) {
     return `${normalized} | One Nine`;
   }
   return normalized;
+}
+
+function buildCanonicalPath(slug: string): string {
+  const clean = slug.replace(/^\/+|\/+$/g, "").replace(/\.php$/i, "");
+  if (!clean || clean === "home") return "/";
+  return `/${clean}`;
 }
 
 /**
@@ -58,19 +71,29 @@ export async function getDynamicPageMetadata(
   defaultDescription: string
 ): Promise<Metadata> {
   const fallbackTitle = normalizeBrandTitle(defaultTitle);
+  const canonicalPath = buildCanonicalPath(slug);
+  const canonicalUrl = `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}`;
+
   try {
     const page = await getPageContent(slug);
     const title = normalizeBrandTitle(page?.title?.trim() || defaultTitle);
-    const description = (page?.metaDescription?.trim() || defaultDescription)
-      .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
+    const description = (page?.metaDescription?.trim() || defaultDescription).replace(
+      /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
+      "One Nine"
+    );
 
     return {
       title,
       description,
       keywords: SEO_KEYWORDS,
+      alternates: {
+        canonical: canonicalPath,
+      },
       openGraph: {
         title,
         description,
+        url: canonicalUrl,
+        siteName: "One Nine Image Editing Services",
         type: "website",
       },
       twitter: {
@@ -82,8 +105,14 @@ export async function getDynamicPageMetadata(
   } catch {
     return {
       title: fallbackTitle,
-      description: defaultDescription.replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine"),
+      description: defaultDescription.replace(
+        /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
+        "One Nine"
+      ),
       keywords: SEO_KEYWORDS,
+      alternates: {
+        canonical: canonicalPath,
+      },
     };
   }
 }
@@ -99,30 +128,54 @@ export async function getDynamicServiceMetadata(
   defaultDescription: string
 ): Promise<Metadata> {
   const fallbackTitle = normalizeBrandTitle(defaultTitle);
-  const cleanDefaultDesc = defaultDescription.replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
+  const cleanDefaultDesc = defaultDescription.replace(
+    /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
+    "One Nine"
+  );
+  const canonicalPath = buildCanonicalPath(slug);
+  const canonicalUrl = `${SITE_URL}${canonicalPath === "/" ? "" : canonicalPath}`;
+
   try {
     const page = await getPageContent(slug);
     if (page?.title || page?.metaDescription) {
       const title = normalizeBrandTitle(page?.title?.trim() || defaultTitle);
-      const description = (page?.metaDescription?.trim() || cleanDefaultDesc)
-        .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
+      const description = (page?.metaDescription?.trim() || cleanDefaultDesc).replace(
+        /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
+        "One Nine"
+      );
       return {
         title,
         description,
         keywords: SEO_KEYWORDS,
-        openGraph: { title, description, type: "website" },
+        alternates: { canonical: canonicalPath },
+        openGraph: {
+          title,
+          description,
+          url: canonicalUrl,
+          siteName: "One Nine Image Editing Services",
+          type: "website",
+        },
         twitter: { card: "summary_large_image", title, description },
       };
     }
     const service = await getServiceBySlug(slug);
     const title = normalizeBrandTitle(service?.name ? `${service.name} | One Nine` : defaultTitle);
-    const description = (service?.tagline || service?.shortDesc || cleanDefaultDesc)
-      .replace(/\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi, "One Nine");
+    const description = (service?.tagline || service?.shortDesc || cleanDefaultDesc).replace(
+      /\b(?:SmartPHOTOeditors|SmartPhotoEditors|Smart\s*Photo\s*Editors|LIRISHA)\b/gi,
+      "One Nine"
+    );
     return {
       title,
       description,
       keywords: SEO_KEYWORDS,
-      openGraph: { title, description, type: "website" },
+      alternates: { canonical: canonicalPath },
+      openGraph: {
+        title,
+        description,
+        url: canonicalUrl,
+        siteName: "One Nine Image Editing Services",
+        type: "website",
+      },
       twitter: { card: "summary_large_image", title, description },
     };
   } catch {
@@ -130,6 +183,7 @@ export async function getDynamicServiceMetadata(
       title: fallbackTitle,
       description: cleanDefaultDesc,
       keywords: SEO_KEYWORDS,
+      alternates: { canonical: canonicalPath },
     };
   }
 }

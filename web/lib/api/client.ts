@@ -14,6 +14,7 @@ interface ClientCacheEntry {
 const memoryCache = new Map<string, ClientCacheEntry>();
 const inflightRequests = new Map<string, Promise<unknown>>();
 let localApiOfflineUntil = 0;
+let serverPublicApiDownUntil = 0;
 
 export function clearClientApiCache(prefix?: string): void {
   if (!prefix) {
@@ -164,8 +165,16 @@ class ApiClient {
     }
 
     const executeFetch = async (): Promise<T> => {
+      // Fail fast during SSR if the remote API just timed out/failed within the last 20s
+      if (!isBrowser && method === "GET" && serverPublicApiDownUntil > Date.now() && !skipClientCache) {
+        throw new ApiError("Backend temporarily unreachable", 503, "BACKEND_COOLDOWN");
+      }
+
+      const effectiveTimeoutMs =
+        !isBrowser && method === "GET" ? Math.min(timeoutMs, 3500) : timeoutMs;
+
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const timeoutId = setTimeout(() => controller.abort(), effectiveTimeoutMs);
 
       const token = getToken();
       const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
@@ -247,10 +256,19 @@ class ApiClient {
       } catch (error: unknown) {
         clearTimeout(timeoutId);
         if (error instanceof ApiError) {
+          if (!isBrowser && error.status >= 500) {
+            serverPublicApiDownUntil = Date.now() + 20_000;
+          }
           throw error;
         }
         if (error instanceof Error && error.name === "AbortError") {
+          if (!isBrowser && method === "GET") {
+            serverPublicApiDownUntil = Date.now() + 20_000;
+          }
           throw new ApiError("Request timed out", 408, "TIMEOUT");
+        }
+        if (!isBrowser && method === "GET") {
+          serverPublicApiDownUntil = Date.now() + 20_000;
         }
         throw new ApiError(
           error instanceof Error ? error.message : "Network error occurred",
